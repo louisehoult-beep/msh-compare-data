@@ -1,6 +1,6 @@
 // deno test --allow-read supabase/functions/livedesk/rules_test.ts
 import { assertEquals } from "jsr:@std/assert@1";
-import { fromRevenueCat, HUB_LINK_DAYS, isReviewerAccount, readDevice, status } from "./rules.ts";
+import { fromRevenueCat, HUB_LINK_DAYS, isReviewerAccount, readDevice, status, transferFromRevenueCat } from "./rules.ts";
 
 const NOW = Date.parse("2026-10-01T09:00:00Z");
 const day = 86400_000;
@@ -52,4 +52,12 @@ Deno.test("only the App Review demo account is protected from delete-account", (
   assertEquals(isReviewerAccount(" Review@ElevateAndThrive.uk "), true);
   assertEquals(isReviewerAccount("someone@example.com"), false);
   assertEquals(isReviewerAccount(undefined), false);
+});
+
+Deno.test("transferFromRevenueCat keeps only Supabase ids and needs both sides", () => {
+  const a = "11111111-1111-1111-1111-111111111111", b = "22222222-2222-2222-2222-222222222222";
+  assertEquals(transferFromRevenueCat({ type: "TRANSFER", transferred_from: [a, "$RCAnonymousID:x"], transferred_to: [b] }), { from: [a], to: [b] });
+  assertEquals(transferFromRevenueCat({ type: "TRANSFER", transferred_from: ["$RCAnonymousID:x"], transferred_to: [b] }), null);
+  assertEquals(transferFromRevenueCat({ type: "TRANSFER", transferred_from: [a], transferred_to: [a] }), null);
+  assertEquals(transferFromRevenueCat({ type: "RENEWAL", app_user_id: a }), null);
 });
