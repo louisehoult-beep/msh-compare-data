@@ -11,8 +11,8 @@
   "contact": "contact@elevateandthrive.uk"
  },
  "lane": "digital",
- "dataAsOf": "29/11/2026",
- "generated": "2026-11-29",
+ "dataAsOf": "30/11/2026",
+ "generated": "2026-11-30",
  "source": "Find a Tender and Contracts Finder award notices in the Hub's digital lane (data/digital-lane.json), Open Government Licence v3.",
  "sectionRule": "Software and IT notices only. Each row is one supplier named on one Find a Tender or Contracts Finder award notice that an NHS buyer classified under a Common Procurement Vocabulary (CPV) code beginning 48 (software packages and information systems) or 72 (IT services). Those codes cover payroll, finance and office systems as much as clinical ones, so a row is not a claim of health technology. A row is counted as clinical only where the notice title names a clinical system. Medical device awards (CPV division 33) appear in the award sections above and are never repeated here.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
@@ -24,23 +24,23 @@
   "laneCoverage": {
    "complete": true,
    "window": {
-    "from": "2026-11-21",
-    "to": "2026-11-29",
+    "from": "2026-11-22",
+    "to": "2026-11-30",
     "days": 8,
-    "run": "2026-11-29"
+    "run": "2026-11-30"
    },
    "notes": [
-    "Find a Tender (tender stage): 3 digital lane notice(s) from 2438 release(s) over 25 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (tender stage): 0 digital lane notice(s) from 99 release(s) over 1 page(s), back to 2026-11-21",
-    "Find a Tender (planning stage): 2 digital lane notice(s) from 2438 release(s) over 25 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-21"
+    "Find a Tender (tender stage): 4 digital lane notice(s) from 2862 release(s) over 29 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (tender stage): 0 digital lane notice(s) from 99 release(s) over 1 page(s), back to 2026-11-22",
+    "Find a Tender (planning stage): 3 digital lane notice(s) from 2862 release(s) over 29 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-22"
    ]
   }
  },
  "counts": {
   "companies": 52,
-  "awardRows": 122,
-  "unmatched": 260,
+  "awardRows": 123,
+  "unmatched": 262,
   "ambiguous": 0,
   "alreadyInMedicalFeed": 0
  },
@@ -401,6 +401,27 @@
    }
   ],
   "Altera Digital Health": [
+   {
+    "title": "Electronic Patient Records support services (EPR)",
+    "buyer": "BOLTON NHS FOUNDATION TRUST",
+    "date": "2026-11-30",
+    "url": "https://www.find-tender.service.gov.uk/Notice/113088-2026",
+    "ocid": "ocds-h6vhtk-07c6c9",
+    "source": "Find a Tender",
+    "valueAmount": 4431343.65,
+    "valueCurrency": "GBP",
+    "periodEnd": null,
+    "isFramework": false,
+    "digitalCpv": [
+     "72261000"
+    ],
+    "clinical": true,
+    "lane": "digital",
+    "noticeSupplierName": "ALTERA HEALTHCARE (IT) UK LTD",
+    "noticeSupplierCount": 1,
+    "company": "Altera Digital Health",
+    "matchedOn": "\"altera healthcare it uk ltd\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   },
    {
     "title": "Windows patching service",
     "buyer": "MEDWAY NHS FOUNDATION TRUST",
@@ -2880,6 +2901,46 @@
   ]
  },
  "unmatched": [
+  {
+   "title": "Medical Appraisal System",
+   "buyer": "Gateshead Health NHS Foundation Trust",
+   "date": "2026-11-30",
+   "url": "https://www.find-tender.service.gov.uk/Notice/113232-2026",
+   "ocid": "ocds-h6vhtk-07c71e",
+   "source": "Find a Tender",
+   "valueAmount": 15251.5,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-12-16",
+   "isFramework": false,
+   "digitalCpv": [
+    "48180000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "VITALHUB UK LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"vitalhub\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Demand & Capacity Advisor",
+   "buyer": "AIREDALE NHS FOUNDATION TRUST",
+   "date": "2026-11-30",
+   "url": "https://www.find-tender.service.gov.uk/Notice/113166-2026",
+   "ocid": "ocds-h6vhtk-05ec10",
+   "source": "Find a Tender",
+   "valueAmount": 140000,
+   "valueCurrency": "GBP",
+   "periodEnd": "2029-11-05",
+   "isFramework": false,
+   "digitalCpv": [
+    "72221000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "MS HEALTH INSIGHT LTD",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"ms health insight\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
   {
    "title": "Voluntary Ex Ante Transparency (VEAT) Notice: Extension of Bury, Rochdale and Oldham (BRO) Care Organisation Patient Administration System (PAS) Contract with DH Opco UK Ltd (Dedalus)",
    "buyer": "NORTHERN CARE ALLIANCE NHS FOUNDATION TRUST",

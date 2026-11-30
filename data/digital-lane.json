@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "29/11/2026",
- "generated": "2026-11-29",
+ "dataAsOf": "30/11/2026",
+ "generated": "2026-11-30",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,27 +22,119 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-11-21",
-   "to": "2026-11-29",
+   "from": "2026-11-22",
+   "to": "2026-11-30",
    "days": 8,
-   "run": "2026-11-29"
+   "run": "2026-11-30"
   },
   "notes": [
-   "Find a Tender (tender stage): 3 digital lane notice(s) from 2438 release(s) over 25 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 99 release(s) over 1 page(s), back to 2026-11-21",
-   "Find a Tender (planning stage): 2 digital lane notice(s) from 2438 release(s) over 25 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-21"
+   "Find a Tender (tender stage): 4 digital lane notice(s) from 2862 release(s) over 29 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 99 release(s) over 1 page(s), back to 2026-11-22",
+   "Find a Tender (planning stage): 3 digital lane notice(s) from 2862 release(s) over 29 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-22"
   ]
  },
  "counts": {
-  "awards": 437,
-  "awardsClinical": 54,
-  "openNotices": 14,
+  "awards": 440,
+  "awardsClinical": 55,
+  "openNotices": 16,
   "openNoticesClinical": 3,
   "marketEngagement": 2,
   "marketEngagementClinical": 0
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "tender",
+   "title": "Building Management System (BMS)",
+   "buyer": "SOMERSET NHS FOUNDATION TRUST",
+   "published": "2026-11-30",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72267000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/113089-2026",
+   "ocid": "ocds-h6vhtk-07c01e"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Demand & Capacity Advisor",
+   "buyer": "AIREDALE NHS FOUNDATION TRUST",
+   "published": "2026-11-30",
+   "suppliers": [
+    "MS HEALTH INSIGHT LTD"
+   ],
+   "isFramework": false,
+   "contractEnd": "2029-11-05",
+   "value": 140000,
+   "digitalCpv": [
+    "72221000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/113166-2026",
+   "ocid": "ocds-h6vhtk-05ec10"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "planning",
+   "title": "BCHC 0-19 Child Health Screening Tool",
+   "buyer": "Birmingham Community Healthcare NHS Foundation Trust",
+   "published": "2026-11-30",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000",
+    "48517000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/113256-2026",
+   "ocid": "ocds-h6vhtk-07c729"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Medical Appraisal System",
+   "buyer": "Gateshead Health NHS Foundation Trust",
+   "published": "2026-11-30",
+   "suppliers": [
+    "VITALHUB UK LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-12-16",
+   "value": 15251.5,
+   "digitalCpv": [
+    "48180000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/113232-2026",
+   "ocid": "ocds-h6vhtk-07c71e"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "Electronic Patient Records support services (EPR)",
+   "buyer": "BOLTON NHS FOUNDATION TRUST",
+   "published": "2026-11-30",
+   "suppliers": [
+    "ALTERA HEALTHCARE (IT) UK LTD"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": 4431343.65,
+   "digitalCpv": [
+    "72261000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/113088-2026",
+   "ocid": "ocds-h6vhtk-07c6c9"
+  },
   {
    "lane": "digital",
    "clinical": false,
@@ -700,23 +792,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/110153-2026",
    "ocid": "ocds-h6vhtk-07c055"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "tender",
-   "title": "Building Management System (BMS)",
-   "buyer": "SOMERSET NHS FOUNDATION TRUST",
-   "published": "2026-11-20",
-   "suppliers": [],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "72267000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/110032-2026",
-   "ocid": "ocds-h6vhtk-07c01e"
   },
   {
    "lane": "digital",
@@ -2859,25 +2934,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/101762-2026",
    "ocid": "ocds-h6vhtk-0791bc"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "award",
-   "title": "Demand & Capacity Advisor",
-   "buyer": "AIREDALE NHS FOUNDATION TRUST",
-   "published": "2026-10-27",
-   "suppliers": [
-    "MS HEALTH INSIGHT LTD"
-   ],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "72221000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/101755-2026",
-   "ocid": "ocds-h6vhtk-05ec10"
   },
   {
    "lane": "digital",
@@ -8450,6 +8506,28 @@
    "clinical": false
   },
   {
+   "title": "Building Management System (BMS)",
+   "buyer": "SOMERSET NHS FOUNDATION TRUST",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-11-30",
+   "closingDate": "2026-12-21T10:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/113089-2026",
+   "source": "Find a Tender",
+   "cpv": "72267000",
+   "valueAmount": 1200000,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-07c01e",
+   "lane": "digital",
+   "digitalCpv": [
+    "72267000"
+   ],
+   "clinical": false
+  },
+  {
    "title": "Sterile Services: Track and Trace Software | 7556/27",
    "buyer": "Guy's and St Thomas' NHS Foundation Trust",
    "status": "active",
@@ -8645,6 +8723,29 @@
     "48814200"
    ],
    "clinical": true
+  },
+  {
+   "title": "BCHC 0-19 Child Health Screening Tool",
+   "buyer": "Birmingham Community Healthcare NHS Foundation Trust",
+   "status": "planning",
+   "rawStatus": "planning",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-11-30",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/113256-2026",
+   "source": "Find a Tender",
+   "cpv": "48000000",
+   "valueAmount": null,
+   "valueCurrency": "",
+   "valueBasis": "",
+   "ocid": "ocds-h6vhtk-07c729",
+   "lane": "digital",
+   "digitalCpv": [
+    "48000000",
+    "48517000"
+   ],
+   "clinical": false
   }
  ],
  "marketEngagement": [
@@ -8911,6 +9012,12 @@
    "to": "2026-11-29",
    "days": 8,
    "run": "2026-11-29"
+  },
+  {
+   "from": "2026-11-22",
+   "to": "2026-11-30",
+   "days": 8,
+   "run": "2026-11-30"
   }
  ]
 }
