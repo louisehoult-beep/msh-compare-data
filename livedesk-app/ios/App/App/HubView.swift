@@ -157,6 +157,15 @@ final class HubWebViewController: UIViewController, WKNavigationDelegate, WKUIDe
         #endif
         let nav = UINavigationController(rootViewController: hub)
         nav.modalPresentationStyle = .fullScreen
+        // Navy bar, white title and buttons (navy means white text)
+        let bar = UINavigationBarAppearance()
+        bar.configureWithOpaqueBackground()
+        bar.backgroundColor = UIColor(red: 0.043, green: 0.11, blue: 0.2, alpha: 1)
+        bar.titleTextAttributes = [.foregroundColor: UIColor.white]
+        nav.navigationBar.standardAppearance = bar
+        nav.navigationBar.scrollEdgeAppearance = bar
+        nav.navigationBar.compactAppearance = bar
+        nav.navigationBar.tintColor = .white
         vc.present(nav, animated: true)
     }
 
@@ -164,7 +173,7 @@ final class HubWebViewController: UIViewController, WKNavigationDelegate, WKUIDe
         super.viewDidLoad()
         title = "The Hub"
         view.backgroundColor = UIColor(red: 0.043, green: 0.11, blue: 0.2, alpha: 1)
-        navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(done))
+        navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Done", style: .plain, target: self, action: #selector(done))
         navigationItem.rightBarButtonItem = UIBarButtonItem(title: "Back", style: .plain, target: self, action: #selector(back))
 
         let config = WKWebViewConfiguration()
