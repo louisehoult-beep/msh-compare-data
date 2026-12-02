@@ -273,7 +273,11 @@ async function openHub() {
   setBusy('Opening the Hub...');
   const r = await api('hub-login');
   S.busy = '';
-  if (r.status === 200 && r.body.url) { S.note = ''; render(); await showHub(r.body.url); return; }
+  if (r.status === 200 && r.body.url) {
+    // existing website account: the link is the Hub login page, not a one-time sign-in
+    S.note = r.body.existing ? 'Sign in with your Hub password.' : '';
+    render(); await showHub(r.body.url); return;
+  }
   S.note = r.body.why === 'no-hub'
     ? 'No Hub membership bought in this app was found on this account. If you have just bought one, it can take a minute to set up.'
     : 'Could not open the Hub just now. Check your connection and try again.';
