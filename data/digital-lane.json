@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "30/11/2026",
- "generated": "2026-11-30",
+ "dataAsOf": "02/12/2026",
+ "generated": "2026-12-02",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,23 +22,23 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-11-22",
-   "to": "2026-11-30",
+   "from": "2026-11-24",
+   "to": "2026-12-02",
    "days": 8,
-   "run": "2026-11-30"
+   "run": "2026-12-02"
   },
   "notes": [
-   "Find a Tender (tender stage): 4 digital lane notice(s) from 2862 release(s) over 29 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 99 release(s) over 1 page(s), back to 2026-11-22",
-   "Find a Tender (planning stage): 3 digital lane notice(s) from 2862 release(s) over 29 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-22"
+   "Find a Tender (tender stage): 5 digital lane notice(s) from 2988 release(s) over 30 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-24",
+   "Find a Tender (planning stage): 5 digital lane notice(s) from 2988 release(s) over 30 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-24"
   ]
  },
  "counts": {
   "awards": 440,
   "awardsClinical": 55,
-  "openNotices": 16,
-  "openNoticesClinical": 3,
+  "openNotices": 20,
+  "openNoticesClinical": 4,
   "marketEngagement": 2,
   "marketEngagementClinical": 0
  },
@@ -8551,6 +8551,50 @@
    "clinical": false
   },
   {
+   "title": "sPFM (Sourced Plasma for Medicines) Collection Technology",
+   "buyer": "NHS Blood and Transplant",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-12-01",
+   "closingDate": "2027-01-15T12:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/113848-2026",
+   "source": "Find a Tender",
+   "cpv": "33100000",
+   "valueAmount": 90000000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-061219",
+   "lane": "digital",
+   "digitalCpv": [
+    "72416000"
+   ],
+   "clinical": false
+  },
+  {
+   "title": "Fertility clinic management solution",
+   "buyer": "University College London Hospitals NHS FT",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-12-01",
+   "closingDate": "2027-01-26T12:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/113431-2026",
+   "source": "Find a Tender",
+   "cpv": "48814200",
+   "valueAmount": 400000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-07c791",
+   "lane": "digital",
+   "digitalCpv": [
+    "48814200"
+   ],
+   "clinical": false
+  },
+  {
    "title": "Population Health Management (PHM)",
    "buyer": "NHS SOUTH WEST LONDON INTEGRATED CARE BOARD",
    "status": "planning",
@@ -8746,6 +8790,51 @@
     "48517000"
    ],
    "clinical": false
+  },
+  {
+   "title": "ESNEFT3470 Future information and document management strategy RFI",
+   "buyer": "East Suffolk and North Essex NHS Foundation Trust",
+   "status": "planning",
+   "rawStatus": "planning",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-12-01",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/113845-2026",
+   "source": "Find a Tender",
+   "cpv": "72252000",
+   "valueAmount": null,
+   "valueCurrency": "",
+   "valueBasis": "",
+   "ocid": "ocds-h6vhtk-07c865",
+   "lane": "digital",
+   "digitalCpv": [
+    "72252000"
+   ],
+   "clinical": false
+  },
+  {
+   "title": "Future NHS Federated Data Platform - Market Engagement",
+   "buyer": "NHS England",
+   "status": "planning",
+   "rawStatus": "planning",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-12-01",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/113536-2026",
+   "source": "Find a Tender",
+   "cpv": "48000000",
+   "valueAmount": null,
+   "valueCurrency": "",
+   "valueBasis": "",
+   "ocid": "ocds-h6vhtk-07c7c7",
+   "lane": "digital",
+   "digitalCpv": [
+    "48000000",
+    "72000000"
+   ],
+   "clinical": true
   }
  ],
  "marketEngagement": [
@@ -9018,6 +9107,12 @@
    "to": "2026-11-30",
    "days": 8,
    "run": "2026-11-30"
+  },
+  {
+   "from": "2026-11-24",
+   "to": "2026-12-02",
+   "days": 8,
+   "run": "2026-12-02"
   }
  ]
 }
