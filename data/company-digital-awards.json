@@ -11,8 +11,8 @@
   "contact": "contact@elevateandthrive.uk"
  },
  "lane": "digital",
- "dataAsOf": "19/11/2026",
- "generated": "2026-11-19",
+ "dataAsOf": "02/12/2026",
+ "generated": "2026-12-02",
  "source": "Find a Tender and Contracts Finder award notices in the Hub's digital lane (data/digital-lane.json), Open Government Licence v3.",
  "sectionRule": "Software and IT notices only. Each row is one supplier named on one Find a Tender or Contracts Finder award notice that an NHS buyer classified under a Common Procurement Vocabulary (CPV) code beginning 48 (software packages and information systems) or 72 (IT services). Those codes cover payroll, finance and office systems as much as clinical ones, so a row is not a claim of health technology. A row is counted as clinical only where the notice title names a clinical system. Medical device awards (CPV division 33) appear in the award sections above and are never repeated here.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
@@ -24,23 +24,23 @@
   "laneCoverage": {
    "complete": true,
    "window": {
-    "from": "2026-11-11",
-    "to": "2026-11-19",
+    "from": "2026-11-24",
+    "to": "2026-12-02",
     "days": 8,
-    "run": "2026-11-19"
+    "run": "2026-12-02"
    },
    "notes": [
-    "Find a Tender (tender stage): 0 digital lane notice(s) from 47 release(s) over 1 page(s)",
-    "Contracts Finder (tender stage): 0 digital lane notice(s) from 99 release(s) over 1 page(s), back to 2026-11-11",
-    "Find a Tender (planning stage): 1 digital lane notice(s) from 42 release(s) over 1 page(s)",
-    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-11"
+    "Find a Tender (tender stage): 5 digital lane notice(s) from 2988 release(s) over 30 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-24",
+    "Find a Tender (planning stage): 5 digital lane notice(s) from 2988 release(s) over 30 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-24"
    ]
   }
  },
  "counts": {
-  "companies": 49,
-  "awardRows": 113,
-  "unmatched": 230,
+  "companies": 52,
+  "awardRows": 123,
+  "unmatched": 262,
   "ambiguous": 0,
   "alreadyInMedicalFeed": 0
  },
@@ -91,6 +91,28 @@
    }
   ],
   "Accurx": [
+   {
+    "title": "Scribe Voice Technology Solution",
+    "buyer": "Sussex Community NHS Foundation Trust",
+    "date": "2026-11-23",
+    "url": "https://www.find-tender.service.gov.uk/Notice/110609-2026",
+    "ocid": "ocds-h6vhtk-07c15a",
+    "source": "Find a Tender",
+    "valueAmount": null,
+    "valueCurrency": null,
+    "periodEnd": null,
+    "isFramework": false,
+    "digitalCpv": [
+     "48314000",
+     "72260000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "Accurx Limited",
+    "noticeSupplierCount": 1,
+    "company": "Accurx",
+    "matchedOn": "\"accurx limited\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   },
    {
     "title": "GP Practice Software",
     "buyer": "Aneurin Bevan University Health Board",
@@ -158,6 +180,48 @@
    }
   ],
   "Allocate Software": [
+   {
+    "title": "BHNFT - Datix Risk Management Software",
+    "buyer": "Barnsley Hospital NHS Foundation Trust",
+    "date": "2026-11-18",
+    "url": "https://www.find-tender.service.gov.uk/Notice/109151-2026",
+    "ocid": "ocds-h6vhtk-07be48",
+    "source": "Find a Tender",
+    "valueAmount": 15402.0,
+    "valueCurrency": "GBP",
+    "periodEnd": "2027-10-30",
+    "isFramework": false,
+    "digitalCpv": [
+     "48517000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "allocate Software Limited",
+    "noticeSupplierCount": 1,
+    "company": "Allocate Software",
+    "matchedOn": "\"allocate software limited\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   },
+   {
+    "title": "BHNFT - Datix Risk Management Software",
+    "buyer": "Barnsley Hospital NHS Foundation Trust",
+    "date": "2026-11-18",
+    "url": "https://www.find-tender.service.gov.uk/Notice/109149-2026",
+    "ocid": "ocds-h6vhtk-07be46",
+    "source": "Find a Tender",
+    "valueAmount": 15402.0,
+    "valueCurrency": "GBP",
+    "periodEnd": "2027-10-30",
+    "isFramework": false,
+    "digitalCpv": [
+     "48517000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "allocate Software Limited",
+    "noticeSupplierCount": 1,
+    "company": "Allocate Software",
+    "matchedOn": "\"allocate software limited\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   },
    {
     "title": "Workforce Tech Solutions Y&S",
     "buyer": "YORK AND SCARBOROUGH TEACHING HOSPITALS NHS FOUNDATION TRUST",
@@ -338,6 +402,27 @@
   ],
   "Altera Digital Health": [
    {
+    "title": "Electronic Patient Records support services (EPR)",
+    "buyer": "BOLTON NHS FOUNDATION TRUST",
+    "date": "2026-11-30",
+    "url": "https://www.find-tender.service.gov.uk/Notice/113088-2026",
+    "ocid": "ocds-h6vhtk-07c6c9",
+    "source": "Find a Tender",
+    "valueAmount": 4431343.65,
+    "valueCurrency": "GBP",
+    "periodEnd": null,
+    "isFramework": false,
+    "digitalCpv": [
+     "72261000"
+    ],
+    "clinical": true,
+    "lane": "digital",
+    "noticeSupplierName": "ALTERA HEALTHCARE (IT) UK LTD",
+    "noticeSupplierCount": 1,
+    "company": "Altera Digital Health",
+    "matchedOn": "\"altera healthcare it uk ltd\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   },
+   {
     "title": "Windows patching service",
     "buyer": "MEDWAY NHS FOUNDATION TRUST",
     "date": "2026-10-26",
@@ -424,6 +509,29 @@
     "matchedOn": "the notice names \"Auditdata Ltd\", which normalises to \"auditdata\" — exactly the normalised form of this company's own name or a recorded alias."
    }
   ],
+  "B. Braun Medical": [
+   {
+    "title": "Provision of DoseLink Plus Infusion Software Licenses and Integration Services",
+    "buyer": "Cwm Taf Morgannwg University Health Board",
+    "date": "2026-11-18",
+    "url": "https://www.find-tender.service.gov.uk/Notice/109350-2026",
+    "ocid": "ocds-h6vhtk-07be94",
+    "source": "Find a Tender",
+    "valueAmount": null,
+    "valueCurrency": null,
+    "periodEnd": null,
+    "isFramework": false,
+    "digitalCpv": [
+     "48180000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "B Braun Medical Ltd.",
+    "noticeSupplierCount": 1,
+    "company": "B. Braun Medical",
+    "matchedOn": "\"b braun medical ltd\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   }
+  ],
   "Blueteq": [
    {
     "title": "BlueTeq Medicines Optimisation",
@@ -495,6 +603,27 @@
   ],
   "Change Healthcare": [
    {
+    "title": "TNscope pipeline - site license",
+    "buyer": "CAMBRIDGE UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+    "date": "2026-11-24",
+    "url": "https://www.find-tender.service.gov.uk/Notice/111073-2026",
+    "ocid": "ocds-h6vhtk-07c249",
+    "source": "Find a Tender",
+    "valueAmount": 13417.01,
+    "valueCurrency": "GBP",
+    "periodEnd": "2027-11-23",
+    "isFramework": false,
+    "digitalCpv": [
+     "48218000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "CHANGE HEALTHCARE UK HOLDINGS LIMITED",
+    "noticeSupplierCount": 1,
+    "company": "Change Healthcare",
+    "matchedOn": "\"change healthcare uk holdings limited\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   },
+   {
     "title": "Medcon Horizon Cardiology System",
     "buyer": "SOMERSET NHS FOUNDATION TRUST",
     "date": "2026-08-12",
@@ -540,6 +669,27 @@
    }
   ],
   "Civica": [
+   {
+    "title": "Civica - Data Complaints, DPIAs & Incident  Breach MGMT",
+    "buyer": "NHS Wales Shared Services Partnership-Procurement Services (hosted by Velindre University NHS Trust)",
+    "date": "2026-11-26",
+    "url": "https://www.find-tender.service.gov.uk/Notice/112284-2026",
+    "ocid": "ocds-h6vhtk-07c500",
+    "source": "Find a Tender",
+    "valueAmount": 75750,
+    "valueCurrency": "GBP",
+    "periodEnd": null,
+    "isFramework": false,
+    "digitalCpv": [
+     "72268000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "Civica UK Limited",
+    "noticeSupplierCount": 1,
+    "company": "Civica",
+    "matchedOn": "\"civica uk limited\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   },
    {
     "title": "Declarations of Interest Management System",
     "buyer": "NHS SURREY AND SUSSEX INTEGRATED CARE BOARD",
@@ -671,6 +821,27 @@
    }
   ],
   "Dedalus": [
+   {
+    "title": "Provision of EPR services",
+    "buyer": "NORTH CHESHIRE & MERSEY NHS FOUNDATION TRUST",
+    "date": "2026-11-18",
+    "url": "https://www.find-tender.service.gov.uk/Notice/109136-2026",
+    "ocid": "ocds-h6vhtk-07bc40",
+    "source": "Find a Tender",
+    "valueAmount": null,
+    "valueCurrency": null,
+    "periodEnd": null,
+    "isFramework": false,
+    "digitalCpv": [
+     "72268000"
+    ],
+    "clinical": true,
+    "lane": "digital",
+    "noticeSupplierName": "DH OPCO UK LTD",
+    "noticeSupplierCount": 1,
+    "company": "Dedalus",
+    "matchedOn": "\"dh opco uk ltd\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   },
    {
     "title": "Provision of EPR services",
     "buyer": "NORTH CHESHIRE & MERSEY NHS FOUNDATION TRUST",
@@ -1507,6 +1678,29 @@
     "matchedOn": "\"healthrota limited\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
    }
   ],
+  "Heidelberg Engineering": [
+   {
+    "title": "Annual support contract & Licensing Plan for HEYEX 2",
+    "buyer": "North West Anglia NHS Foundation Trust",
+    "date": "2026-11-19",
+    "url": "https://www.find-tender.service.gov.uk/Notice/109966-2026",
+    "ocid": "ocds-h6vhtk-07bff9",
+    "source": "Find a Tender",
+    "valueAmount": 10495.0,
+    "valueCurrency": "GBP",
+    "periodEnd": "2027-09-27",
+    "isFramework": false,
+    "digitalCpv": [
+     "72267000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "Heidelberg Engineering Limited",
+    "noticeSupplierCount": 1,
+    "company": "Heidelberg Engineering",
+    "matchedOn": "the notice names \"Heidelberg Engineering Limited\", which normalises to \"heidelberg engineering\" — exactly the normalised form of this company's own name or a recorded alias."
+   }
+  ],
   "Heidi Health": [
    {
     "title": "Ambient Voice Technology Interim Agreement",
@@ -2254,6 +2448,29 @@
     "matchedOn": "\"philips electronics uk limited\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
    }
   ],
+  "QIAGEN UK": [
+   {
+    "title": "LIAISON QuantiFERON-TB Gold Plus II",
+    "buyer": "CAMBRIDGE UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+    "date": "2026-11-23",
+    "url": "https://www.find-tender.service.gov.uk/Notice/110506-2026",
+    "ocid": "ocds-h6vhtk-07c123",
+    "source": "Find a Tender",
+    "valueAmount": 12059.48,
+    "valueCurrency": "GBP",
+    "periodEnd": "2027-11-22",
+    "isFramework": false,
+    "digitalCpv": [
+     "72000000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "QIAGEN LIMITED",
+    "noticeSupplierCount": 1,
+    "company": "QIAGEN UK",
+    "matchedOn": "the notice names \"QIAGEN LIMITED\", which normalises to \"qiagen\" — exactly the normalised form of this company's own name or a recorded alias."
+   }
+  ],
   "Raysearch UK Ltd": [
    {
     "title": "RayStation Service Contract",
@@ -2684,6 +2901,649 @@
   ]
  },
  "unmatched": [
+  {
+   "title": "Medical Appraisal System",
+   "buyer": "Gateshead Health NHS Foundation Trust",
+   "date": "2026-11-30",
+   "url": "https://www.find-tender.service.gov.uk/Notice/113232-2026",
+   "ocid": "ocds-h6vhtk-07c71e",
+   "source": "Find a Tender",
+   "valueAmount": 15251.5,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-12-16",
+   "isFramework": false,
+   "digitalCpv": [
+    "48180000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "VITALHUB UK LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"vitalhub\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Demand & Capacity Advisor",
+   "buyer": "AIREDALE NHS FOUNDATION TRUST",
+   "date": "2026-11-30",
+   "url": "https://www.find-tender.service.gov.uk/Notice/113166-2026",
+   "ocid": "ocds-h6vhtk-05ec10",
+   "source": "Find a Tender",
+   "valueAmount": 140000,
+   "valueCurrency": "GBP",
+   "periodEnd": "2029-11-05",
+   "isFramework": false,
+   "digitalCpv": [
+    "72221000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "MS HEALTH INSIGHT LTD",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"ms health insight\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Voluntary Ex Ante Transparency (VEAT) Notice: Extension of Bury, Rochdale and Oldham (BRO) Care Organisation Patient Administration System (PAS) Contract with DH Opco UK Ltd (Dedalus)",
+   "buyer": "NORTHERN CARE ALLIANCE NHS FOUNDATION TRUST",
+   "date": "2026-11-27",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112818-2026",
+   "ocid": "ocds-h6vhtk-07c639",
+   "source": "Find a Tender",
+   "valueAmount": 468460.57,
+   "valueCurrency": "GBP",
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "48814000"
+   ],
+   "clinical": true,
+   "lane": "digital",
+   "noticeSupplierName": "DH Opco UK Ltd (Dedalus)",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"dh opco uk ltd dedalus\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Voluntary Ex Ante Transparency (VEAT) Notice: Extension of Salford Care Organisation (SCO) Patient Administration System (PAS) Contract with DH Opco UK Ltd (Dedalus)",
+   "buyer": "NORTHERN CARE ALLIANCE NHS FOUNDATION TRUST",
+   "date": "2026-11-27",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112816-2026",
+   "ocid": "ocds-h6vhtk-07c638",
+   "source": "Find a Tender",
+   "valueAmount": 717039.4,
+   "valueCurrency": "GBP",
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "48814000",
+    "48814200"
+   ],
+   "clinical": true,
+   "lane": "digital",
+   "noticeSupplierName": "DH Opco UK Ltd (Dedalus)",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"dh opco uk ltd dedalus\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Procurement of Specialist Support for the Implementation of a Cluster Data Platform (CDP) Programme",
+   "buyer": "NHS BATH AND NORTH EAST SOMERSET, SWINDON AND WILTSHIRE INTEGRATED CARE BOARD",
+   "date": "2026-11-27",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112774-2026",
+   "ocid": "ocds-h6vhtk-07c620",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72200000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Transparity",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"transparity\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "DAWN AC Software - Maintenance",
+   "buyer": "MID CHESHIRE HOSPITALS NHS FOUNDATION TRUST",
+   "date": "2026-11-27",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112596-2026",
+   "ocid": "ocds-h6vhtk-07c5be",
+   "source": "Find a Tender",
+   "valueAmount": 14205.87,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-08-30",
+   "isFramework": false,
+   "digitalCpv": [
+    "72267000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "4S INFORMATION SYSTEMS LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"4s information systems\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "IG Review",
+   "buyer": "The Christie NHS Foundation Trust",
+   "date": "2026-11-27",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112534-2026",
+   "ocid": "ocds-h6vhtk-07c598",
+   "source": "Find a Tender",
+   "valueAmount": 37713.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2026-12-27",
+   "isFramework": false,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Information Governance Services Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"information governance services\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Annual Hosting Website and Intranet",
+   "buyer": "Cambridgeshire & Peterborough NHS Foundation Trust",
+   "date": "2026-11-27",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112518-2026",
+   "ocid": "ocds-h6vhtk-07bdb0",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72222300"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "VERSEONE GROUP LTD",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"verseone group\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Trend AI Deep Security",
+   "buyer": "The Christie NHS Foundation Trust",
+   "date": "2026-11-27",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112494-2026",
+   "ocid": "ocds-h6vhtk-07c57f",
+   "source": "Find a Tender",
+   "valueAmount": 16878.68,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-11-19",
+   "isFramework": false,
+   "digitalCpv": [
+    "48517000"
+   ],
+   "clinical": true,
+   "lane": "digital",
+   "noticeSupplierName": "Softcat Plc",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"softcat\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Integra IDP Module",
+   "buyer": "MID CHESHIRE HOSPITALS NHS FOUNDATION TRUST",
+   "date": "2026-11-27",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112461-2026",
+   "ocid": "ocds-h6vhtk-07c565",
+   "source": "Find a Tender",
+   "valueAmount": 41150.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-03-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "72540000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "INTEGRATED BUSINESS SOFTWARE AND SOLUTIONS LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"integrated business software and solutions\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "SolarWinds",
+   "buyer": "NHS Wales Shared Services Partnership-Procurement Services (hosted by Velindre University NHS Trust)",
+   "date": "2026-11-26",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112250-2026",
+   "ocid": "ocds-h6vhtk-07c4f0",
+   "source": "Find a Tender",
+   "valueAmount": 63879,
+   "valueCurrency": "GBP",
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72268000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Prosperon Networks Ltd.",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"prosperon networks\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Drug Knowledge Base for Electronic Health and Care Record",
+   "buyer": "SOMERSET NHS FOUNDATION TRUST",
+   "date": "2026-11-26",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112114-2026",
+   "ocid": "ocds-h6vhtk-07b5c1",
+   "source": "Find a Tender",
+   "valueAmount": 2556297,
+   "valueCurrency": "GBP",
+   "periodEnd": "2036-03-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "FIRST DATABANK UK LTD",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"first databank\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "CoStar License Subscription",
+   "buyer": "NHS Property Services Limited",
+   "date": "2026-11-26",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112091-2026",
+   "ocid": "ocds-h6vhtk-07c498",
+   "source": "Find a Tender",
+   "valueAmount": 156334.94,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-10-30",
+   "isFramework": false,
+   "digitalCpv": [
+    "72212218"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "CoStar UK LImited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"costar\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Patient Growth Programme",
+   "buyer": "LIVERPOOL HEART AND CHEST HOSPITAL NHS FOUNDATION TRUST",
+   "date": "2026-11-25",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111667-2026",
+   "ocid": "ocds-h6vhtk-07c3a0",
+   "source": "Find a Tender",
+   "valueAmount": 90000,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-11-09",
+   "isFramework": false,
+   "digitalCpv": [
+    "72224000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "RIVA HEALTHCARE LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"riva healthcare\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Genomic Analysis Platform – SomaHRD",
+   "buyer": "Manchester University NHS Foundation Trust",
+   "date": "2026-11-25",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111644-2026",
+   "ocid": "ocds-h6vhtk-07c38e",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Congenica Ltd",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"congenica\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Eolas Medical Device Platform License - Antimicrobial Space",
+   "buyer": "MERSEY AND WEST LANCASHIRE TEACHING HOSPITALS NHS TRUST",
+   "date": "2026-11-25",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111582-2026",
+   "ocid": "ocds-h6vhtk-07c36a",
+   "source": "Find a Tender",
+   "valueAmount": 14500.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-07-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "48180000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "EOLAS MEDICAL LTD",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"eolas medical\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Dalux Field Pro & Box Pro Platform",
+   "buyer": "Manchester University NHS Foundation Trust",
+   "date": "2026-11-25",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111573-2026",
+   "ocid": "ocds-h6vhtk-07c365",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Dalux Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"dalux\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Fava Clinical Genomics Platform for PADEL",
+   "buyer": "Manchester University NHS Foundation Trust",
+   "date": "2026-11-25",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111520-2026",
+   "ocid": "ocds-h6vhtk-07bf34",
+   "source": "Find a Tender",
+   "valueAmount": 56750.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2029-10-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Fava Health Ltd",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"fava health\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Directory Manager",
+   "buyer": "Coventry and Warwickshire Partnership NHS Trust",
+   "date": "2026-11-25",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111460-2026",
+   "ocid": "ocds-h6vhtk-07c31e",
+   "source": "Find a Tender",
+   "valueAmount": 12360.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-10-19",
+   "isFramework": false,
+   "digitalCpv": [
+    "48517000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "CLOUD 21 LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"cloud 21\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Firewall Planning",
+   "buyer": "LIVERPOOL HEART AND CHEST HOSPITAL NHS FOUNDATION TRUST",
+   "date": "2026-11-24",
+   "url": "https://www.find-tender.service.gov.uk/Notice/111261-2026",
+   "ocid": "ocds-h6vhtk-07c2ae",
+   "source": "Find a Tender",
+   "valueAmount": 27392.01,
+   "valueCurrency": "GBP",
+   "periodEnd": "2026-12-11",
+   "isFramework": false,
+   "digitalCpv": [
+    "72700000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "TRUSTMARQUE SOLUTIONS LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"trustmarque solutions\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Associate Support with PLC Programme",
+   "buyer": "Leeds Teaching Hospitals NHS Trust",
+   "date": "2026-11-24",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110884-2026",
+   "ocid": "ocds-h6vhtk-07c1ef",
+   "source": "Find a Tender",
+   "valueAmount": 23200.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2026-12-23",
+   "isFramework": false,
+   "digitalCpv": [
+    "72224000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Kimberley Pledger Coaching and Consulting",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"kimberley pledger coaching and consulting\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Provision of similarity and AI writing detection service",
+   "buyer": "NHS England",
+   "date": "2026-11-24",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110876-2026",
+   "ocid": "ocds-h6vhtk-07c1e9",
+   "source": "Find a Tender",
+   "valueAmount": 10975.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-11-02",
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000",
+    "48517000"
+   ],
+   "clinical": true,
+   "lane": "digital",
+   "noticeSupplierName": "Turnitin UK Ltd",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"turnitin\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Oncology ePrescribing",
+   "buyer": "Royal Surrey County Hospital NHS Foundation Trust",
+   "date": "2026-11-23",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110567-2026",
+   "ocid": "ocds-h6vhtk-0551bb",
+   "source": "Find a Tender",
+   "valueAmount": 376391.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2031-11-22",
+   "isFramework": false,
+   "digitalCpv": [
+    "48180000"
+   ],
+   "clinical": true,
+   "lane": "digital",
+   "noticeSupplierName": "iQ HealthTech",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"iq healthtech\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "SBU-DCO-102-SP-26",
+   "buyer": "Swansea Bay University Health Board",
+   "date": "2026-11-23",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110455-2026",
+   "ocid": "ocds-h6vhtk-07c103",
+   "source": "Find a Tender",
+   "valueAmount": 148770,
+   "valueCurrency": "GBP",
+   "periodEnd": null,
+   "isFramework": true,
+   "digitalCpv": [
+    "72220000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "CGI UK Ltd",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"cgi\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Provision of Passive Structured Cabling Infrastructure",
+   "buyer": "NHS Lanarkshire",
+   "date": "2026-11-23",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110402-2026",
+   "ocid": "ocds-h6vhtk-07c0e8",
+   "source": "Find a Tender",
+   "valueAmount": 200000,
+   "valueCurrency": "GBP",
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72700000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "OCS Technical Services Ltd",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"ocs technical services\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "PAHT - Transformation Platform - NDL Evolve",
+   "buyer": "The Princess Alexandra Hospital NHS Trust",
+   "date": "2026-11-20",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110154-2026",
+   "ocid": "ocds-h6vhtk-07c056",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72260000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "NDL Software Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"ndl software\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "PAHT - Transformation Platform - NDL Evolve",
+   "buyer": "The Princess Alexandra Hospital NHS Trust",
+   "date": "2026-11-20",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110153-2026",
+   "ocid": "ocds-h6vhtk-07c055",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72260000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "NDL Software Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"ndl software\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "ENHT - Labgnostic- X-LAB LTD",
+   "buyer": "East and North Hertfordshire Teaching NHS Trust",
+   "date": "2026-11-19",
+   "url": "https://www.find-tender.service.gov.uk/Notice/109751-2026",
+   "ocid": "ocds-h6vhtk-07bf8a",
+   "source": "Find a Tender",
+   "valueAmount": 20323.93,
+   "valueCurrency": "GBP",
+   "periodEnd": "2026-12-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "48218000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "X-Labs Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"x labs\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Fava Clinical Genomics Platform",
+   "buyer": "Manchester University NHS Foundation Trust",
+   "date": "2026-11-19",
+   "url": "https://www.find-tender.service.gov.uk/Notice/109570-2026",
+   "ocid": "ocds-h6vhtk-07bf34",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Fava Health Ltd",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"fava health\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "MS Fabric F64",
+   "buyer": "SOUTH WESTERN AMBULANCE SERVICE NHS FOUNDATION TRUST",
+   "date": "2026-11-18",
+   "url": "https://www.find-tender.service.gov.uk/Notice/109453-2026",
+   "ocid": "ocds-h6vhtk-07bef5",
+   "source": "Find a Tender",
+   "valueAmount": 45134.72,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-11-17",
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "MICROSOFT LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"microsoft\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Warehouse File Tracking Software",
+   "buyer": "NHS Business Services Authority",
+   "date": "2026-11-18",
+   "url": "https://www.find-tender.service.gov.uk/Notice/109441-2026",
+   "ocid": "ocds-h6vhtk-06497a",
+   "source": "Find a Tender",
+   "valueAmount": 241726.8,
+   "valueCurrency": "GBP",
+   "periodEnd": "2032-02-08",
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000",
+    "72212420"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Asset Workflows Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"asset workflows\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Home Spirometry platform",
+   "buyer": "CAMBRIDGE UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+   "date": "2026-11-18",
+   "url": "https://www.find-tender.service.gov.uk/Notice/109267-2026",
+   "ocid": "ocds-h6vhtk-07be8e",
+   "source": "Find a Tender",
+   "valueAmount": 29403.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-11-17",
+   "isFramework": false,
+   "digitalCpv": [
+    "48180000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "PATIENTMPOWER LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"patientmpower\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
   {
    "title": "Annual Hosting Website and Intranet",
    "buyer": "Cambridgeshire & Peterborough NHS Foundation Trust",

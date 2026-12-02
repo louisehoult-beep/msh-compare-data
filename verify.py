@@ -4074,6 +4074,45 @@ def check_supplier_ranges(doc):
 
     check_second_catalogues(doc)
     check_named_taxonomy_structure(doc)
+    check_held_ranges(doc)
+    check_not_products(doc)
+
+
+def check_not_products(doc):
+    """A page read at source and ruled not a product (_meta.notProducts) is never
+    published again, whichever script wrote the range."""
+    scripts = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    from crawl_supplier_site import is_ruled_non_product
+    for name in sorted((doc.get("_meta") or {}).get("notProducts") or {}):
+        rec = (doc.get("suppliers") or {}).get(name) or {}
+        back = [p.get("n") or "" for p in rec.get("products") or []
+                if is_ruled_non_product(doc, name, p)]
+        if back:
+            FAIL("supplier-products",
+                 "%s publishes %d row(s) ruled not products (%s). Run them out with "
+                 "drop_non_products; never publish over _meta.notProducts."
+                 % (name, len(back), "; ".join(back[:3])))
+
+
+def check_held_ranges(doc):
+    """A range held by a ruling (_meta.holds) stays out of member view. The only
+    products a held supplier may publish are the ones the hold names as
+    `publishable`; a hold with none may not appear in `suppliers` at all."""
+    for name, hold in sorted(((doc.get("_meta") or {}).get("holds") or {}).items()):
+        rec = (doc.get("suppliers") or {}).get(name)
+        if rec is None:
+            continue
+        allowed = set(hold.get("publishable") or [])
+        extra = [p.get("n") or "" for p in rec.get("products") or []
+                 if p.get("n") not in allowed]
+        if extra or not allowed:
+            FAIL("supplier-products",
+                 "%s is held since %s under %s but publishes %d product(s) the hold does "
+                 "not allow (%s). Restore the hold; never publish over it."
+                 % (name, hold.get("heldOn"), hold.get("policy"),
+                    len(extra), "; ".join(extra[:3]) or "empty record"))
 
 
 # A SITE THAT FILES ITS RANGE ACROSS TWO CATALOGUES (29/08/2026).

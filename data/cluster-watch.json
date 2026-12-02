@@ -10,7 +10,7 @@
   "ref": "ETH-D47111DC3",
   "contact": "contact@elevateandthrive.uk"
  },
- "generated": "2026-11-19",
+ "generated": "2026-12-01",
  "configRead": "2026-10-16",
  "note": "What each ICB cluster has published, read from the sources in config/cluster-watch-sources.json. A first read is a baseline; a change is published only when seen on two different days. A failed read keeps the stored state and is never reported as a removal.",
  "clusters": [
@@ -27,8 +27,8 @@
      "label": "Birmingham and Solihull Integrated Medicines Optimisation Committee (IMOC) minutes",
      "kind": "doclib",
      "url": "https://birminghamandsurroundsformulary.nhs.uk/docs/default.asp?DocLib=APM&Sort=B",
-     "checkedOn": "2026-11-18",
-     "status": "error",
+     "checkedOn": "2026-12-01",
+     "status": "ok",
      "firstRead": "2026-10-16",
      "items": [
       {
@@ -210,6 +210,10 @@
       {
        "id": "726",
        "title": "IMOC Minutes 2026 09 (September 2026)"
+      },
+      {
+       "id": "733",
+       "title": "IMOC Minutes 2026 10 (October 2026)"
       }
      ],
      "pending": {},
@@ -330,7 +334,7 @@
      ],
      "pending": {},
      "lastError": {
-      "on": "2026-11-19",
+      "on": "2026-12-01",
       "message": "read returned no items where 25 were stored"
      }
     },
@@ -339,8 +343,8 @@
      "label": "Birmingham and Solihull formulary, Skin chapter 13.2.1 Emollients",
      "kind": "chapter",
      "url": "https://www.birminghamandsurroundsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
-     "checkedOn": "2026-11-18",
-     "status": "error",
+     "checkedOn": "2026-12-01",
+     "status": "ok",
      "firstRead": "2026-10-16",
      "hash": "e222aa7e11a98f35",
      "chars": 34313,
@@ -357,7 +361,7 @@
      "label": "Black Country formulary, Skin chapter 13.2.1 Emollients",
      "kind": "chapter",
      "url": "https://www.blackcountryformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
-     "checkedOn": "2026-11-19",
+     "checkedOn": "2026-12-01",
      "status": "ok",
      "firstRead": "2026-10-16",
      "hash": "f5e26d6e2be1c76a",
@@ -386,7 +390,7 @@
      "label": "Coventry and Warwickshire Area Prescribing Committee formulary revisions log",
      "kind": "dirlist",
      "url": "https://www.covwarkformulary.nhs.uk/docs/admin/revisions/",
-     "checkedOn": "2026-11-19",
+     "checkedOn": "2026-12-01",
      "status": "ok",
      "firstRead": "2026-10-16",
      "items": [
@@ -454,7 +458,7 @@
      "label": "Herefordshire and Worcestershire ICB dermatology prescribing guidance list",
      "kind": "linklist",
      "url": "https://herefordshireandworcestershire.icb.nhs.uk/documents/clinical-and-prescribing-policies-guidance-and-pathways/dermatology",
-     "checkedOn": "2026-11-19",
+     "checkedOn": "2026-12-01",
      "status": "ok",
      "firstRead": "2026-10-16",
      "items": [
@@ -524,6 +528,21 @@
  ],
  "events": [
   {
+   "date": "2026-11-21",
+   "icb": "QHL",
+   "kind": "cluster",
+   "role": "medicines",
+   "headline": "Birmingham and Solihull Integrated Medicines Optimisation Committee (IMOC) minutes: new minutes listed: IMOC Minutes 2026 10 (October 2026)",
+   "detail": "The list at this address now includes \"IMOC Minutes 2026 10 (October 2026)\", which was not in the list stored on 2026-10-16. It has not been read by a person; open it to see what it says.",
+   "sources": [
+    "https://birminghamandsurroundsformulary.nhs.uk/docs/default.asp?DocLib=APM&Sort=B"
+   ],
+   "alsoIcbs": [
+    "QUA"
+   ],
+   "id": "2a1ce895b758"
+  },
+  {
    "date": "2026-10-30",
    "icb": "QHL",
    "kind": "cluster",
@@ -570,8 +589,6 @@
   }
  ],
  "errorsToday": [
-  "bsol-imoc-minutes: The read operation timed out",
-  "bc-imog-minutes: read returned no items where 25 were stored",
-  "bsol-skin-13-02-01: The read operation timed out"
+  "bc-imog-minutes: read returned no items where 25 were stored"
  ]
 }

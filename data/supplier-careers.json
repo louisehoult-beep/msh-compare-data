@@ -10,7 +10,7 @@
   "ref": "ETH-D503B3895",
   "contact": "contact@elevateandthrive.uk"
  },
- "generatedOn": "2026-11-17",
+ "generatedOn": "2026-12-01",
  "firstRun": false,
  "rule": "A careers page URL is recorded on the company's own link or a conventional path answering from its own domain. A role COUNT is recorded only where each role was read as a discrete record — an applicant tracking system's public API, or schema.org JobPosting structured data. Layouts are never pattern-counted. Everything else is refused, with the reason kept.",
  "scope": "UK ROLES ONLY. Where the source can filter by its own country facet, ukRoleCount is the company's own UK total and ukCountFrom says 'source'. Otherwise the whole board is read and UK roles are picked out from the locations the company published; roles it published with NO location are EXCLUDED and counted in rolesUnplaceable, because folding them in either direction would invent a number. totalRolesAllLocations, where present, is the source's own worldwide figure — context, never the headline.",
@@ -18,15 +18,15 @@
  "ukRule": "uk is true only where the company's own published location names a UK nation, city or region; false where it names somewhere else; null where no location was published. rolesWithoutLocation gives the denominator a UK count must be read against.",
  "sharedRoleRule": "Each role URL is attributed once. Where several supplier records share one careers site (e.g. four Abbott entities on one Abbott board), the role is held by one record chosen deterministically — the record whose own domain is the careers site's domain; otherwise the group's parent record; otherwise the lowest record by name — and the others do not repeat it. Identity policy shared-careers-site-role-attribution (Lou, 28/09/2026).",
  "counts": {
-  "checked": 436,
-  "withCareersPage": 395,
+  "checked": 485,
+  "withCareersPage": 433,
   "withRoleCount": 32,
-  "refused": 401,
-  "ukRoles": 155,
-  "distinctRoleUrls": 155,
+  "refused": 450,
+  "ukRoles": 145,
+  "distinctRoleUrls": 145,
   "attributedToAnotherRecord": 3,
   "completeBreakdowns": 32,
-  "rolesUnplaceable": 1318
+  "rolesUnplaceable": 1220
  },
  "suppliers": [
   {
@@ -72,14 +72,14 @@
   {
    "name": "AOTI",
    "domain": "aotinc.net",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://aotinc.net/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "greenhouse",
    "atsAccount": "aoti",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 3,
+   "rolesUnplaceable": 5,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -99,7 +99,7 @@
   {
    "name": "Abbott Diabetes Care",
    "domain": "www.abbott.co.uk",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.abbott.com/en-us/careers",
    "careersUrlFoundBy": "path",
    "ats": "workday",
@@ -108,37 +108,109 @@
    "totalRolesAllLocations": 2000,
    "ukCountFrom": "source",
    "rolesUnplaceable": 0,
-   "ukRoleCount": 51,
-   "rolesRetrieved": 51,
+   "ukRoleCount": 45,
+   "rolesRetrieved": 45,
    "complete": true,
-   "commercialRoles": 15,
+   "commercialRoles": 13,
    "clinicalRoles": 3,
-   "newRoles": 3,
+   "newRoles": 11,
    "roles": [
     {
-     "title": "Head Medical Affairs EUCAN",
+     "title": "Associate Program Manager",
      "location": "3 Locations",
      "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/France---Paris/Head-Medical-Affairs-EUCAN_31166926",
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Maidenhead/Associate-Program-Manager_31168541",
      "commercial": false,
      "clinical": false,
      "new": true
     },
     {
-     "title": "Level 3 Engineering Apprenticeship - September 2027 Intake",
+     "title": "Clinical Specialist NMD - North",
+     "location": "4 Locations",
+     "uk": true,
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom-Leeds/Clinical-Specialist-NMD---North_31162850",
+     "commercial": false,
+     "clinical": true,
+     "new": true
+    },
+    {
+     "title": "Laboratory Technician onsite at Abingdon",
+     "location": "United Kingdom - Abingdon",
+     "uk": true,
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Abingdon/Laboratory-Technician-onsite-at-Abingdon_31167968",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Manufacturing Team Lead / Shift Lead (4 on 4 off, Nights)",
      "location": "United Kingdom - Witney",
      "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Level-3-Engineering-Apprenticeship---September-2027-Intake_31165444",
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Manufacturing-Shift-Lead--4-on-4-off--Nights-_31164194",
      "commercial": false,
      "clinical": false,
      "new": true
     },
     {
-     "title": "Regional Sales Manager, Southwest & Ireland NMD",
-     "location": "United Kingdom > Solihull : Remote",
+     "title": "Marketing Internship (ADC Commercial)",
+     "location": "United Kingdom - Maidenhead",
      "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Solihull--Remote/Regional-Sales-Manager--Southwest-Central-Ireland_31166770",
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Maidenhead/Marketing-Internship--ADC-Commercial-_31168853",
      "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Multi-Skilled Maintenance Engineer",
+     "location": "England - Witney",
+     "uk": true,
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/England---Witney/Multi-Skilled-Maintenance-Engineer_31168631",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Occupational Health Advisor - York",
+     "location": "United Kingdom-York",
+     "uk": true,
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom-York/Occupational-Health-Advisor---York_31167236",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Regional Account Manager Point of Care South West & South",
+     "location": "10 Locations",
+     "uk": true,
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Maidenhead/Regional-Account-Manager-Point-of-Care-South-West---South_31167756",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Sales Excellence Manager – Europe East, North & South",
+     "location": "3 Locations",
+     "uk": true,
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/South-Africa---Johannesburg/Sales-Excellence-Manager---Europe-East--North---South_31167568",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Senior Field Technical Engineer - EP - London/South East UK",
+     "location": "England - Maidenhead",
+     "uk": true,
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/England---Maidenhead/Senior-Field-Technical-Engineer-EP_31166580-1",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "STARS Technician - Product Quality Inspection",
+     "location": "United Kingdom - Witney",
+     "uk": true,
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/STARS-Technician---Product-Quality-Inspection_31152338",
+     "commercial": false,
      "clinical": false,
      "new": true
     },
@@ -156,15 +228,6 @@
      "location": "United Kingdom - Abingdon",
      "uk": true,
      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Abingdon/Associate-Inside-Sales-Ambassador_31166541",
-     "commercial": true,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Business Development Manager Rapid Diagnostics - North West",
-     "location": "6 Locations",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Maidenhead/Business-Development-Manager-Rapid-Diagnostics---North-West_31162529",
      "commercial": true,
      "clinical": false,
      "new": false
@@ -188,19 +251,10 @@
      "new": false
     },
     {
-     "title": "Clinical Specialist - Endovascular",
+     "title": "Clinical Specialist - Endovascular ( Midlands)",
      "location": "United Kingdom - Maidenhead",
      "uk": true,
      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Maidenhead/Clinical-Specialist---Endovascular_31166650",
-     "commercial": false,
-     "clinical": true,
-     "new": false
-    },
-    {
-     "title": "Clinical Specialist NMD - North",
-     "location": "4 Locations",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Solihull--Remote/Clinical-Specialist-NMD---North_31162850",
      "commercial": false,
      "clinical": true,
      "new": false
@@ -210,15 +264,6 @@
      "location": "United Kingdom > Loughton : Remote",
      "uk": true,
      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Loughton--Remote/Collectors--Drug---Alcohol-testing----various-locations-nationwide_31107882",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Continuous Improvement Specialist - Product Investigation",
-     "location": "United Kingdom - Witney",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Operational-Excellence-Specialist_31162611",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -287,15 +332,6 @@
      "new": false
     },
     {
-     "title": "Key Account Manager Cardiometabolics Field based Central Region",
-     "location": "United Kingdom - Maidenhead",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Maidenhead/Key-Account-Manager-Cardiometabolics-Field-based-Central-Region_31158286",
-     "commercial": true,
-     "clinical": false,
-     "new": false
-    },
-    {
      "title": "Key Account Manager Rapid Diagnostics (Scotland)",
      "location": "3 Locations",
      "uk": true,
@@ -314,20 +350,20 @@
      "new": false
     },
     {
+     "title": "Level 3 Engineering Apprenticeship - September 2027 Intake",
+     "location": "United Kingdom - Witney",
+     "uk": true,
+     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Level-3-Engineering-Apprenticeship---September-2027-Intake_31165444",
+     "commercial": false,
+     "clinical": false,
+     "new": false
+    },
+    {
      "title": "Marketing Manager (Reimbursed)",
      "location": "United Kingdom - Maidenhead",
      "uk": true,
      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Maidenhead/Marketing-Manager--Reimbursed-_31164589",
      "commercial": true,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Multi-Skilled Maintenance Engineer",
-     "location": "England - Witney",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/England---Witney/Multi-Skilled-Maintenance-Engineer_31155415",
-     "commercial": false,
      "clinical": false,
      "new": false
     },
@@ -341,15 +377,6 @@
      "new": false
     },
     {
-     "title": "National Sales Manager Endovascular & Vessel Closure",
-     "location": "United Kingdom > Maidenhead : Remote",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom--Maidenhead--Remote/National-Sales-Manager-Endovascular---Vessel-Closure_31166814",
-     "commercial": true,
-     "clinical": false,
-     "new": false
-    },
-    {
      "title": "Occupational Health Advisors (Pipeline for current and future openings in the UK)",
      "location": "8 Locations",
      "uk": true,
@@ -359,28 +386,10 @@
      "new": false
     },
     {
-     "title": "Planning Project Lead - Manufacturing",
-     "location": "United Kingdom - Witney",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Planning-Project-Lead---Manufacturing_31156187",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
      "title": "Quality Assurance Specialist.",
      "location": "United Kingdom : Blythe Valley Park , Elder (Plot C1b), Central Boulevard Solihull",
      "uk": true,
      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom--Blythe-Valley-Park--Elder-Plot-C1b-Central-Boulevard-Solihull/Quality-Assurance-Specialist_31165001",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Regional Business Manager North UK & Ireland",
-     "location": "5 Locations",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Maidenhead/Regional-Business-Manager---North-West_31162194",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -408,15 +417,6 @@
      "location": "United Kingdom - Witney",
      "uk": true,
      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Senior-Control-Systems-Engineer-I---Automation---PLC_31160011",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Senior Field Technical Engineer EP",
-     "location": "United Kingdom > Solihull : Remote",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Solihull--Remote/Senior-Field-Technical-Engineer-EP_31166580-1",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -458,15 +458,6 @@
      "new": false
     },
     {
-     "title": "Senior Regulatory Affairs Specialist",
-     "location": "United Kingdom - Witney",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Senior-Regulatory-Affairs-Specialist_31152152",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
      "title": "Senior Software Developer",
      "location": "United Kingdom - Witney",
      "uk": true,
@@ -480,33 +471,6 @@
      "location": "United Kingdom - Witney",
      "uk": true,
      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Senior-Specialist--Good-Manufacturing-Practices_31163945",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Senior Team Manager, Analytical Chemistry",
-     "location": "United Kingdom - Witney",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Senior-Team-Manager--Analytical-Chemistry_31162299",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Site EHS Manager",
-     "location": "United Kingdom - Witney",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Site-EHS-Manager_31162748",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Statistics & Analysis Manager",
-     "location": "United Kingdom - Witney",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/Statistics---Analysis-Manager_31157639",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -530,15 +494,6 @@
      "new": false
     },
     {
-     "title": "System Project Lead",
-     "location": "United Kingdom - Witney",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Witney/System-Project-Lead_31163818",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
      "title": "Territory Manager Electrophysiology (Central London)",
      "location": "2 Locations",
      "uk": true,
@@ -552,15 +507,6 @@
      "location": "United Kingdom > Maidenhead : Remote",
      "uk": true,
      "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom--Maidenhead--Remote/Territory-Manager-Endovascular--London---South-East-_31159811",
-     "commercial": true,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Territory Manager MCS, Heart Failure - North UK",
-     "location": "3 Locations",
-     "uk": true,
-     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/United-Kingdom---Solihull--Remote/Territory-Manager-MCS--Heart-Failure---North-UK_31150377",
      "commercial": true,
      "clinical": false,
      "new": false
@@ -580,7 +526,7 @@
   {
    "name": "Abbott Diagnostics",
    "domain": "www.diagnostics.abbott",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.abbott.com/careers.html",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
@@ -590,7 +536,7 @@
    "rolesAttributedElsewhere": [
     {
      "to": "Abbott Diabetes Care",
-     "roles": 51
+     "roles": 45
     }
    ],
    "rolesAttributedTo": "Abbott Diabetes Care",
@@ -599,7 +545,7 @@
   {
    "name": "Abbott Laboratories Limited",
    "domain": "www.abbott.co.uk",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.abbott.com/en-us/careers",
    "careersUrlFoundBy": "path",
    "ats": "workday",
@@ -608,7 +554,7 @@
    "rolesAttributedElsewhere": [
     {
      "to": "Abbott Diabetes Care",
-     "roles": 51
+     "roles": 45
     }
    ],
    "rolesAttributedTo": "Abbott Diabetes Care",
@@ -617,7 +563,7 @@
   {
    "name": "Abbott Medical U.K. Ltd",
    "domain": "www.abbott.co.uk",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.abbott.com/en-us/careers",
    "careersUrlFoundBy": "path",
    "ats": "workday",
@@ -626,7 +572,7 @@
    "rolesAttributedElsewhere": [
     {
      "to": "Abbott Diabetes Care",
-     "roles": 51
+     "roles": 45
     }
    ],
    "rolesAttributedTo": "Abbott Diabetes Care",
@@ -660,14 +606,14 @@
   {
    "name": "Accora",
    "domain": "accora.care",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://accora.care/careers",
    "careersUrlFoundBy": "nav",
    "ats": "workable",
    "atsAccount": "accora",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 4,
+   "rolesUnplaceable": 3,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -779,22 +725,50 @@
   {
    "name": "Alcon Eye Care UK",
    "domain": "www.alcon.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.alcon.com/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "alcon",
    "countMethod": "ats",
-   "totalRolesAllLocations": 334,
+   "totalRolesAllLocations": 279,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 239,
-   "ukRoleCount": 0,
-   "rolesRetrieved": 0,
+   "rolesUnplaceable": 196,
+   "ukRoleCount": 3,
+   "rolesRetrieved": 3,
    "complete": true,
-   "commercialRoles": 0,
+   "commercialRoles": 3,
    "clinicalRoles": 0,
-   "newRoles": 0,
-   "roles": []
+   "newRoles": 3,
+   "roles": [
+    {
+     "title": "Business Development Manager (South East London) Vision Care",
+     "location": "London, UK",
+     "uk": true,
+     "url": "https://alcon.wd5.myworkdayjobs.com/careers_alcon/job/London-UK/Business-Development-Manager--South-East-London--Vision-Care_R-2026-51188-1",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Independent Business Development Manager- Midlands and Home Counties",
+     "location": "Remote - England",
+     "uk": true,
+     "url": "https://alcon.wd5.myworkdayjobs.com/careers_alcon/job/Remote---England/Independent-Business-Development-Manager--Midlands-and-Home-Counties_R-2026-51088",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Senior Manager Learning Design, International Commercial L&D (Remote, Europe)",
+     "location": "Remote - England",
+     "uk": true,
+     "url": "https://alcon.wd5.myworkdayjobs.com/careers_alcon/job/Remote---England/Senior-Manager-Learning-Design--International-Commercial-L-D--Remote--Europe-_R-2026-50986-1",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    }
+   ]
   },
   {
    "name": "Alliance Healthcare",
@@ -860,6 +834,19 @@
    "careersUrl": "https://www.ambu.com/corporate-info/careers/life-at-ambu",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Amgen",
+   "domain": "amgen.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://careers.amgen.com/",
+   "careersUrlFoundBy": "nav",
+   "ats": "workday",
+   "atsAccount": "amgen",
+   "countMethod": "ats",
+   "rolesUrl": "https://careers.amgen.com/en",
+   "totalRolesAllLocations": 1703,
+   "refused": "the source publishes no country filter, and only 500 of its 1703 roles were retrieved before the fetch cap. UK roles picked out of a partial board would be a floor, not a count, so none is stated. The page is linked."
   },
   {
    "name": "Anetic Aid Ltd",
@@ -1156,15 +1143,15 @@
   {
    "name": "Bracco UK Limited",
    "domain": "www.bracco.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.bracco.com/careers",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "bracco",
    "countMethod": "ats",
-   "totalRolesAllLocations": 159,
+   "totalRolesAllLocations": 157,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 105,
+   "rolesUnplaceable": 104,
    "ukRoleCount": 2,
    "rolesRetrieved": 2,
    "complete": true,
@@ -1203,7 +1190,7 @@
   {
    "name": "Brainomix",
    "domain": "www.brainomix.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://apply.workable.com/brainomix-2/",
    "careersUrlFoundBy": "nav",
    "ats": "workable",
@@ -1295,7 +1282,7 @@
   {
    "name": "CardioScan Ltd",
    "domain": "www.cardioscan.co",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.cardioscan.co/careers",
    "careersUrlFoundBy": "nav",
    "ats": "bamboohr",
@@ -1387,14 +1374,14 @@
   {
    "name": "Civica",
    "domain": "www.civica.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.civica.com/en-us/about-us/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "workable",
    "atsAccount": "civica-uk-ltd-1",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 74,
+   "rolesUnplaceable": 79,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -1502,6 +1489,14 @@
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
+   "name": "Credenhill Ltd (trading as Daylong Direct)",
+   "domain": "daylongdirect.co.uk",
+   "checkedOn": "2026-10-06",
+   "careersUrl": "https://daylongdirect.co.uk/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
    "name": "Creo Medical Limited",
    "domain": "www.creomedical.com",
    "checkedOn": "2026-10-06",
@@ -1593,32 +1588,21 @@
   {
    "name": "Daniels Health (Sharpsmart)",
    "domain": "www.sharpsmart.co.uk",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.sharpsmart.co.uk/careers",
    "careersUrlFoundBy": "nav",
    "ats": "greenhouse",
    "atsAccount": "sharpsmart",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 14,
-   "ukRoleCount": 1,
-   "rolesRetrieved": 1,
+   "rolesUnplaceable": 8,
+   "ukRoleCount": 0,
+   "rolesRetrieved": 0,
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 0,
-   "newRoles": 1,
-   "roles": [
-    {
-     "title": "HGV Class 2 Driver",
-     "location": "Stoke",
-     "uk": true,
-     "url": "https://job-boards.greenhouse.io/sharpsmart/jobs/4502652009",
-     "posted": "2026-11-16",
-     "commercial": false,
-     "clinical": false,
-     "new": true
-    }
-   ]
+   "newRoles": 0,
+   "roles": []
   },
   {
    "name": "Daro Group Limited",
@@ -1637,77 +1621,12 @@
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
-   "name": "Credenhill Ltd (trading as Daylong Direct)",
-   "domain": "daylongdirect.co.uk",
-   "checkedOn": "2026-10-06",
-   "careersUrl": "https://daylongdirect.co.uk/careers/",
-   "careersUrlFoundBy": "nav",
-   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
-  },
-  {
    "name": "De Soutter Medical Ltd",
    "domain": "www.de-soutter.com",
    "checkedOn": "2026-10-06",
    "careersUrl": "https://www.de-soutter.com/US-Careers",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
-  },
-  {
-   "name": "Dedalus",
-   "domain": "www.dedalus.com",
-   "checkedOn": "2026-11-17",
-   "careersUrl": "https://www.dedalus.com/global/en/working-at-dedalus/",
-   "careersUrlFoundBy": "nav",
-   "ats": "workday",
-   "atsAccount": "dedalus",
-   "countMethod": "ats",
-   "totalRolesAllLocations": 39,
-   "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 30,
-   "ukRoleCount": 4,
-   "rolesRetrieved": 4,
-   "complete": true,
-   "commercialRoles": 1,
-   "clinicalRoles": 0,
-   "newRoles": 0,
-   "roles": [
-    {
-     "title": "Integration Support Analyst",
-     "location": "GBR - Leeds",
-     "uk": true,
-     "url": "https://dedalus.wd3.myworkdayjobs.com/External/job/GBR---Leeds/Integration-Support-Analyst_JR108887",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "LIMS and Diagnostic Imaging Sales Manager",
-     "location": "GBR - Leeds",
-     "uk": true,
-     "url": "https://dedalus.wd3.myworkdayjobs.com/External/job/GBR---Leeds/Business-Development-Manager_JR108030",
-     "commercial": true,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "LIMS Implementation Specialist",
-     "location": "GBR - Leeds",
-     "uk": true,
-     "url": "https://dedalus.wd3.myworkdayjobs.com/External/job/GBR---Leeds/LIMS-Implementation-Specilaist-2_JR108633",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Project Manager",
-     "location": "GBR - Leeds",
-     "uk": true,
-     "url": "https://dedalus.wd3.myworkdayjobs.com/External/job/GBR---Leeds/Project-Manager_JR108421",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    }
-   ]
   },
   {
    "name": "Dekomed Limited",
@@ -1784,7 +1703,7 @@
   {
    "name": "EOS Imaging",
    "domain": "www.eos-imaging.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://apply.workable.com/eos-imaging/",
    "careersUrlFoundBy": "nav",
    "ats": "workable",
@@ -1828,22 +1747,58 @@
   {
    "name": "Elekta",
    "domain": "www.elekta.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.elekta.com/company/careers/",
    "careersUrlFoundBy": "path",
    "ats": "workday",
    "atsAccount": "elekta",
    "countMethod": "ats",
-   "totalRolesAllLocations": 97,
+   "totalRolesAllLocations": 92,
    "ukCountFrom": "source",
    "rolesUnplaceable": 0,
-   "ukRoleCount": 19,
-   "rolesRetrieved": 19,
+   "ukRoleCount": 18,
+   "rolesRetrieved": 18,
    "complete": true,
-   "commercialRoles": 3,
-   "clinicalRoles": 1,
-   "newRoles": 0,
+   "commercialRoles": 4,
+   "clinicalRoles": 2,
+   "newRoles": 4,
    "roles": [
+    {
+     "title": "Head of AI Strategy",
+     "location": "Crawley",
+     "uk": true,
+     "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Head-of-AI-Strategy_R2026-1730",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Jira Applications Specialist",
+     "location": "Crawley",
+     "uk": true,
+     "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Jira-Applications-Specialist_R2026-1655",
+     "commercial": false,
+     "clinical": true,
+     "new": true
+    },
+    {
+     "title": "Product Manager - Treatment Planning",
+     "location": "Crawley",
+     "uk": true,
+     "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Product-Manager---Treatment-Planning_R2026-1597",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Senior Regulatory Affairs Engineer",
+     "location": "Crawley",
+     "uk": true,
+     "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Senior-Regulatory-Affairs-Engineer_R2026-1678",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
     {
      "title": "Application Specialist",
      "location": "Crawley",
@@ -1860,15 +1815,6 @@
      "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Clinical-Solution-Specialist--Medical-Physicist_R2026-1467",
      "commercial": false,
      "clinical": true,
-     "new": false
-    },
-    {
-     "title": "Contract Manager",
-     "location": "Crawley",
-     "uk": true,
-     "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Contract-Manager_R2026-1540",
-     "commercial": false,
-     "clinical": false,
      "new": false
     },
     {
@@ -1890,24 +1836,6 @@
      "new": false
     },
     {
-     "title": "Junior Software Engineer",
-     "location": "Crawley",
-     "uk": true,
-     "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Junior-Software-Engineer_R2026-1527",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Lead Electronics Engineer – FPGA",
-     "location": "Crawley",
-     "uk": true,
-     "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Lead-Electronics-Engineer---FPGA_R2026-1480",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
      "title": "Lead Software Developer in Test",
      "location": "Crawley",
      "uk": true,
@@ -1917,7 +1845,7 @@
      "new": false
     },
     {
-     "title": "Patent Paralegal",
+     "title": "Patent Administrator",
      "location": "Crawley",
      "uk": true,
      "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Patent-Paralegal_R2026-1516-1",
@@ -1939,24 +1867,6 @@
      "location": "2 Locations",
      "uk": true,
      "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Shanghai/Principal-Systems-Architect_R2026-1445",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Safety Engineer",
-     "location": "Crawley",
-     "uk": true,
-     "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Crawley/Safety-Engineer_R2025-1874-1",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Senior Algorithm Engineer",
-     "location": "3 Locations",
-     "uk": true,
-     "url": "https://elekta.wd3.myworkdayjobs.com/Elekta_Careers/job/Helsinki/Senior-Algorithm-Engineer_R2026-1317",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -2020,7 +1930,7 @@
   {
    "name": "Endosoft Limited",
    "domain": "www.endosoft.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.endosoft.com/careers/",
    "careersUrlFoundBy": "nav",
    "countMethod": "jsonld",
@@ -2143,20 +2053,31 @@
   {
    "name": "Flen Health UK Ltd",
    "domain": "flenhealth.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.flenhealth.com/careers",
    "careersUrlFoundBy": "nav",
    "countMethod": "jsonld",
-   "totalRolesAllLocations": 3,
+   "totalRolesAllLocations": 4,
    "ukCountFrom": "location strings published by the company",
    "rolesUnplaceable": 2,
-   "ukRoleCount": 0,
-   "rolesRetrieved": 0,
+   "ukRoleCount": 1,
+   "rolesRetrieved": 1,
    "complete": true,
-   "commercialRoles": 0,
+   "commercialRoles": 1,
    "clinicalRoles": 0,
-   "newRoles": 0,
-   "roles": []
+   "newRoles": 1,
+   "roles": [
+    {
+     "title": "Territory Business Manager - UK-East Midlands and South Yorkshire",
+     "location": "United Kingdom",
+     "uk": true,
+     "url": "https://www.flenhealth.com/careers",
+     "posted": "2026-11-26",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    }
+   ]
   },
   {
    "name": "Fontus Health",
@@ -2237,6 +2158,14 @@
    "refused": "the careers page hands off to a workday account named “gn”, which does not carry this company's own identity — a parent or group careers site. Its roles are not this company's, so no count is stated. The page is linked."
   },
   {
+   "name": "GSK",
+   "domain": "gsk.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.gsk.com:443/en-gb/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
    "name": "GV Health",
    "domain": "www.gvhealth.com",
    "checkedOn": "2026-10-13",
@@ -2287,31 +2216,22 @@
   {
    "name": "Globus Medical UK Ltd",
    "domain": "www.globusmedical.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.globusmedical.com/about/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "globusmedical",
    "countMethod": "ats",
-   "totalRolesAllLocations": 315,
+   "totalRolesAllLocations": 318,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 115,
-   "ukRoleCount": 6,
-   "rolesRetrieved": 6,
+   "rolesUnplaceable": 118,
+   "ukRoleCount": 5,
+   "rolesRetrieved": 5,
    "complete": true,
    "commercialRoles": 4,
-   "clinicalRoles": 2,
-   "newRoles": 1,
+   "clinicalRoles": 1,
+   "newRoles": 0,
    "roles": [
-    {
-     "title": "Clinical Specialist - North West",
-     "location": "United Kingdom",
-     "uk": true,
-     "url": "https://globusmedical.wd5.myworkdayjobs.com/GMED_Careers/job/United-Kingdom/Clinical-Specialist---North-West_JR106327",
-     "commercial": false,
-     "clinical": true,
-     "new": true
-    },
     {
      "title": "Account Manager",
      "location": "United Kingdom - Elstree",
@@ -2418,17 +2338,17 @@
   {
    "name": "Haemonetics",
    "domain": "www.haemonetics.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.haemonetics.com/careers",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "haemonetics",
    "countMethod": "ats",
-   "totalRolesAllLocations": 115,
+   "totalRolesAllLocations": 101,
    "ukCountFrom": "source",
    "rolesUnplaceable": 0,
-   "ukRoleCount": 5,
-   "rolesRetrieved": 5,
+   "ukRoleCount": 3,
+   "rolesRetrieved": 3,
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 1,
@@ -2441,15 +2361,6 @@
      "url": "https://haemonetics.wd5.myworkdayjobs.com/HAE/job/GB-Remote/Clinical-Specialist---Interventional-Technologies--Vascular-Closure----London-based_R10875-1",
      "commercial": false,
      "clinical": true,
-     "new": false
-    },
-    {
-     "title": "Customer Support Specialist - Oxford based",
-     "location": "GB Remote",
-     "uk": true,
-     "url": "https://haemonetics.wd5.myworkdayjobs.com/HAE/job/GB-Remote/Customer-Support-Specialist---Oxford-based_R11016-2",
-     "commercial": false,
-     "clinical": false,
      "new": false
     },
     {
@@ -2469,15 +2380,6 @@
      "commercial": false,
      "clinical": false,
      "new": false
-    },
-    {
-     "title": "Software Support I",
-     "location": "Coventry, UK",
-     "uk": true,
-     "url": "https://haemonetics.wd5.myworkdayjobs.com/HAE/job/Coventry-UK/Software-Support-I_R10904-1",
-     "commercial": false,
-     "clinical": false,
-     "new": false
     }
    ]
   },
@@ -2492,15 +2394,15 @@
   {
    "name": "Healogics",
    "domain": "www.healogics.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.healogics.com/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "healogics",
    "countMethod": "ats",
-   "totalRolesAllLocations": 213,
+   "totalRolesAllLocations": 191,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 6,
+   "rolesUnplaceable": 4,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -2520,14 +2422,14 @@
   {
    "name": "Heartflow UK Ltd",
    "domain": "www.heartflow.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.heartflow.com/about/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "greenhouse",
    "atsAccount": "heartflowinc",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 30,
+   "rolesUnplaceable": 32,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -2958,6 +2860,15 @@
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
+   "name": "MSD (Merck Sharp & Dohme) UK",
+   "domain": "msd-uk.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.msd-uk.com/",
+   "careersUrlFoundBy": "nav",
+   "ats": "workday",
+   "refused": "the careers page hands off to a workday account named “msd”, which does not carry this company's own identity — a parent or group careers site. Its roles are not this company's, so no count is stated. The page is linked."
+  },
+  {
    "name": "Magentus Software Limited",
    "domain": "www.magentus.com",
    "checkedOn": "2026-10-20",
@@ -3000,31 +2911,22 @@
   {
    "name": "Materialise",
    "domain": "www.materialise.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.materialise.com/en/careers",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "materialise",
    "countMethod": "ats",
-   "totalRolesAllLocations": 49,
+   "totalRolesAllLocations": 42,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 38,
-   "ukRoleCount": 10,
-   "rolesRetrieved": 10,
+   "rolesUnplaceable": 32,
+   "ukRoleCount": 9,
+   "rolesRetrieved": 9,
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 0,
    "newRoles": 0,
    "roles": [
-    {
-     "title": "Process Engineer",
-     "location": "Plymouth",
-     "uk": true,
-     "url": "https://materialise.wd103.myworkdayjobs.com/Materialise_Jobs/job/Plymouth/Process-Engineer_JR104593",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
     {
      "title": "Production Operator - Medical",
      "location": "Plymouth",
@@ -3143,15 +3045,15 @@
   {
    "name": "Medela",
    "domain": "www.medela.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.medela.com/en/working-at-medela",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "medela",
    "countMethod": "ats",
-   "totalRolesAllLocations": 9,
+   "totalRolesAllLocations": 11,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 4,
+   "rolesUnplaceable": 6,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -3256,31 +3158,22 @@
   {
    "name": "Merit Medical",
    "domain": "merit.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.merit.com/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "merit",
    "countMethod": "ats",
-   "totalRolesAllLocations": 103,
+   "totalRolesAllLocations": 92,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 32,
-   "ukRoleCount": 2,
-   "rolesRetrieved": 2,
+   "rolesUnplaceable": 27,
+   "ukRoleCount": 1,
+   "rolesRetrieved": 1,
    "complete": true,
    "commercialRoles": 1,
    "clinicalRoles": 0,
-   "newRoles": 2,
+   "newRoles": 0,
    "roles": [
-    {
-     "title": "Strategic Accounts Coordinator",
-     "location": "United Kingdom, Virtual",
-     "uk": true,
-     "url": "https://merit.wd503.myworkdayjobs.com/Merit/job/United-Kingdom-Virtual/Strategic-Accounts-Coordinator_JR117539",
-     "commercial": false,
-     "clinical": false,
-     "new": true
-    },
     {
      "title": "Territory Manager- UK East London",
      "location": "United Kingdom, Virtual",
@@ -3288,7 +3181,7 @@
      "url": "https://merit.wd503.myworkdayjobs.com/Merit/job/United-Kingdom-Virtual/Territory-Manager--UK-East-London_JR117619",
      "commercial": true,
      "clinical": false,
-     "new": true
+     "new": false
     }
    ]
   },
@@ -3415,6 +3308,18 @@
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
+   "name": "Novartis",
+   "domain": "novartis.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.novartis.com/careers",
+   "careersUrlFoundBy": "nav",
+   "ats": "workday",
+   "atsAccount": "novartis",
+   "countMethod": "ats",
+   "totalRolesAllLocations": 864,
+   "refused": "the source publishes no country filter, and only 500 of its 864 roles were retrieved before the fetch cap. UK roles picked out of a partial board would be a floor, not a count, so none is stated. The page is linked."
+  },
+  {
    "name": "Novo Nordisk Ltd",
    "domain": "www.novonordisk.co.uk",
    "checkedOn": "2026-11-03",
@@ -3496,6 +3401,14 @@
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
+   "name": "Optimus Medical Ltd",
+   "domain": "www.optimus-medical.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://optimus-medical.com/careers",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
    "name": "Optos",
    "domain": "www.optos.com",
    "checkedOn": "2026-11-03",
@@ -3522,13 +3435,13 @@
   {
    "name": "Orthofix Limited",
    "domain": "orthofix.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://orthofix.com/about/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "orthofix",
    "countMethod": "ats",
-   "totalRolesAllLocations": 22,
+   "totalRolesAllLocations": 21,
    "ukCountFrom": "source",
    "rolesUnplaceable": 0,
    "ukRoleCount": 0,
@@ -3695,14 +3608,14 @@
   {
    "name": "Penumbra",
    "domain": "penumbrainc.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.penumbrainc.com/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "lever",
    "atsAccount": "penumbrainc",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 23,
+   "rolesUnplaceable": 26,
    "ukRoleCount": 1,
    "rolesRetrieved": 1,
    "complete": true,
@@ -3721,6 +3634,14 @@
      "new": false
     }
    ]
+  },
+  {
+   "name": "Pfizer",
+   "domain": "pfizer.co.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.pfizer.co.uk/page/16e80837-a5ac-4bdf-85f2-fae1d2cd5918",
+   "careersUrlFoundBy": "nav",
+   "refused": "careers page returned HTTP 404"
   },
   {
    "name": "Phagenesis",
@@ -3813,23 +3734,31 @@
   {
    "name": "QIAGEN UK",
    "domain": "www.qiagen.com",
-   "checkedOn": "2026-11-17",
-   "careersUrl": "https://www.qiagen.com/careers",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.qiagen.com/us/careers",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "qiagen",
    "countMethod": "ats",
-   "rolesUrl": "https://www.qiagen.com/us/careers",
-   "totalRolesAllLocations": 137,
+   "totalRolesAllLocations": 110,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 111,
-   "ukRoleCount": 5,
-   "rolesRetrieved": 5,
+   "rolesUnplaceable": 87,
+   "ukRoleCount": 3,
+   "rolesRetrieved": 3,
    "complete": true,
    "commercialRoles": 2,
    "clinicalRoles": 1,
-   "newRoles": 0,
+   "newRoles": 1,
    "roles": [
+    {
+     "title": "Global Customisation Specialist – Forensics and Applied Testing",
+     "location": "Remote United Kingdom",
+     "uk": true,
+     "url": "https://qiagen.wd502.myworkdayjobs.com/QIAGEN/job/Remote-United-Kingdom/Global-Customisation-Specialist---Forensics-and-Applied-Testing_JR00001163",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
     {
      "title": "Account Manager – Clinical Bioinformatics Sales, UK and Ireland",
      "location": "Remote United Kingdom",
@@ -3837,33 +3766,6 @@
      "url": "https://qiagen.wd502.myworkdayjobs.com/QIAGEN/job/Remote-United-Kingdom/Account-Manager---Clinical-Bioinformatics-Sales--UK-and-Ireland_JR00001279",
      "commercial": true,
      "clinical": true,
-     "new": false
-    },
-    {
-     "title": "Bioinformatician – Molecular Diagnostics",
-     "location": "Manchester",
-     "uk": true,
-     "url": "https://qiagen.wd502.myworkdayjobs.com/QIAGEN/job/Manchester/Bioinformatician---Molecular-Diagnostics_JR00001216-1",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Degree Apprenticeship – Technical Assistant",
-     "location": "Manchester",
-     "uk": true,
-     "url": "https://qiagen.wd502.myworkdayjobs.com/QIAGEN/job/Manchester/Apprentice-Technical-Assistant_JR00001222",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Senior Director Medical Affairs, Oncology Precision Diagnostics",
-     "location": "Manchester",
-     "uk": true,
-     "url": "https://qiagen.wd502.myworkdayjobs.com/QIAGEN/job/Manchester/Senior-Director-Medical-Affairs--Oncology-Precision-Diagnostics_JR00000959",
-     "commercial": false,
-     "clinical": false,
      "new": false
     },
     {
@@ -3896,15 +3798,15 @@
   {
    "name": "QuidelOrtho (Ortho Clinical Diagnostics UK)",
    "domain": "www.quidelortho.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.quidelortho.com/global/en/careers/careers-home",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "orthoclinical",
    "countMethod": "ats",
-   "totalRolesAllLocations": 18,
+   "totalRolesAllLocations": 13,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 16,
+   "rolesUnplaceable": 13,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -3980,22 +3882,31 @@
   {
    "name": "ResMed",
    "domain": "www.resmed.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://careers.resmed.com/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "resmed",
    "countMethod": "ats",
-   "totalRolesAllLocations": 264,
+   "totalRolesAllLocations": 252,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 95,
-   "ukRoleCount": 1,
-   "rolesRetrieved": 1,
+   "rolesUnplaceable": 88,
+   "ukRoleCount": 2,
+   "rolesRetrieved": 2,
    "complete": true,
-   "commercialRoles": 0,
+   "commercialRoles": 1,
    "clinicalRoles": 0,
-   "newRoles": 0,
+   "newRoles": 1,
    "roles": [
+    {
+     "title": "Consumer Marketing Specialist (Fixed-term contract)",
+     "location": "Didcot, United Kingdom",
+     "uk": true,
+     "url": "https://resmed.wd3.myworkdayjobs.com/Resmed_External_Careers/job/Didcot-United-Kingdom/Consumer-Marketing-Specialist--Fixed-term-contract-_JR_055766-1",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
     {
      "title": "Warehouse Operative",
      "location": "Didcot, United Kingdom",
@@ -4006,14 +3917,6 @@
      "new": false
     }
    ]
-  },
-  {
-   "name": "Richardson Healthcare",
-   "domain": "directmedimaging.com",
-   "checkedOn": "2026-11-17",
-   "careersUrl": "https://triimaging.com/careers/",
-   "careersUrlFoundBy": "nav",
-   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
    "name": "Roche Diagnostics UK",
@@ -4119,19 +4022,20 @@
   {
    "name": "Saluda Medical",
    "domain": "www.saludamedical.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.saludamedical.com/about-saluda/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "bamboohr",
    "atsAccount": "saludamedical",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 22,
+   "rolesUnplaceable": 19,
    "ukRoleCount": 1,
    "rolesRetrieved": 1,
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 0,
+   "newRoles": 0,
    "roles": [
     {
      "title": "Principal Quality Design Assurance Engineer",
@@ -4139,9 +4043,18 @@
      "uk": true,
      "url": "https://saludamedical.bamboohr.com/careers/954",
      "commercial": false,
-     "clinical": false
+     "clinical": false,
+     "new": false
     }
    ]
+  },
+  {
+   "name": "Sanofi",
+   "domain": "sanofi.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://jobs.sanofi.com",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
    "name": "Sarstedt Ltd",
@@ -4246,19 +4159,20 @@
   {
    "name": "Sirtex Medical",
    "domain": "www.sirtex.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.sirtex.com/us/about-sirtex/careers/explore-global-career-opportunities/",
    "careersUrlFoundBy": "nav",
    "ats": "smartrecruiters",
    "atsAccount": "Sirtex",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 8,
+   "rolesUnplaceable": 18,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 0,
+   "newRoles": 0,
    "roles": []
   },
   {
@@ -4280,45 +4194,45 @@
   {
    "name": "Smith+Nephew",
    "domain": "www.smith-nephew.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.smith-nephew.com/en-us/careers",
    "careersUrlFoundBy": "path",
    "ats": "workday",
    "atsAccount": "smithnephew",
    "countMethod": "ats",
-   "totalRolesAllLocations": 385,
+   "totalRolesAllLocations": 376,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 264,
-   "ukRoleCount": 14,
-   "rolesRetrieved": 14,
+   "rolesUnplaceable": 260,
+   "ukRoleCount": 13,
+   "rolesRetrieved": 13,
    "complete": true,
    "commercialRoles": 3,
    "clinicalRoles": 0,
    "newRoles": 3,
    "roles": [
     {
-     "title": "Global Master Planner, AWM",
-     "location": "UK - Hull GBU Office",
-     "uk": true,
-     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Hull-GBU-Office/Global-Master-Planner--AWM_R92590",
-     "commercial": false,
-     "clinical": false,
-     "new": true
-    },
-    {
-     "title": "Medical Education Manager, Non Healing Wounds NEUCAN",
+     "title": "Lead Evidence Evaluation Specialist",
      "location": "UK - Field",
      "uk": true,
-     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Field/Medical-Education-Manager--Non-Healing-Wounds-NEUCAN_R91675",
+     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Field/Lead-Evidence-Evaluation-Specialist_R92969-1",
      "commercial": false,
      "clinical": false,
      "new": true
     },
     {
-     "title": "SIOP Lead, AWM",
-     "location": "UK - Hull GBU Office",
+     "title": "Procedural Training Specialist",
+     "location": "UK - Watford",
      "uk": true,
-     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Hull-GBU-Office/SIOP-Lead--AWM_R92700",
+     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Watford/Procedural-Training-Specialist_R92695",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Senior OpEx Engineer (2 years Fixed Term Contract)",
+     "location": "UK - Hull Manufacturing",
+     "uk": true,
+     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Hull-Manufacturing/Senior-OpEx-Engineer--12-months-Fixed-Term-Contract-_R92709",
      "commercial": false,
      "clinical": false,
      "new": true
@@ -4329,15 +4243,6 @@
      "uk": true,
      "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Hull-GBU-Office/Account-Manager--Sports-Medicine-_R91166",
      "commercial": true,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "AI Tech Lead – Sourcing",
-     "location": "UK - Watford",
-     "uk": true,
-     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Watford/IT-AI-Lead---Sourcing_R91988",
-     "commercial": false,
      "clinical": false,
      "new": false
     },
@@ -4369,28 +4274,19 @@
      "new": false
     },
     {
-     "title": "Interim Assistant Company Secretary",
-     "location": "UK - Watford",
-     "uk": true,
-     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Watford/Interim-Senior-Assistant-Company-Secretary_R92506",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Loan Set Controller Graduate - East London",
-     "location": "ZAF - East London",
-     "uk": true,
-     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/ZAF---East-London/Loan-Set-Controller-Graduate---East-London_R92856",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Occupational Health and Wellbeing Lead",
+     "title": "Global Master Planner, AWM",
      "location": "UK - Hull GBU Office",
      "uk": true,
-     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Hull-GBU-Office/Occupational-Health-and-Wellbeing-Lead_R91136",
+     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Hull-GBU-Office/Global-Master-Planner--AWM_R92590",
+     "commercial": false,
+     "clinical": false,
+     "new": false
+    },
+    {
+     "title": "Medical Education Manager, Non Healing Wounds NEUCAN",
+     "location": "UK - Field",
+     "uk": true,
+     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Field/Medical-Education-Manager--Non-Healing-Wounds-NEUCAN_R91675",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -4418,6 +4314,15 @@
      "location": "UK - Watford",
      "uk": true,
      "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Watford/Senior-Company-Secretarial-Assistant_R91473",
+     "commercial": false,
+     "clinical": false,
+     "new": false
+    },
+    {
+     "title": "SIOP Lead, AWM",
+     "location": "UK - Hull GBU Office",
+     "uk": true,
+     "url": "https://smithnephew.wd5.myworkdayjobs.com/External/job/UK---Hull-GBU-Office/SIOP-Lead--AWM_R92700",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -4533,28 +4438,136 @@
   {
    "name": "Stryker",
    "domain": "www.stryker.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://careers.stryker.com:443/",
    "careersUrlFoundBy": "path",
    "ats": "workday",
    "atsAccount": "stryker",
    "countMethod": "ats",
-   "totalRolesAllLocations": 1466,
+   "totalRolesAllLocations": 1463,
    "ukCountFrom": "source",
    "rolesUnplaceable": 0,
-   "ukRoleCount": 30,
-   "rolesRetrieved": 30,
+   "ukRoleCount": 35,
+   "rolesRetrieved": 35,
    "complete": true,
-   "commercialRoles": 7,
-   "clinicalRoles": 1,
-   "newRoles": 1,
+   "commercialRoles": 11,
+   "clinicalRoles": 4,
+   "newRoles": 13,
    "roles": [
     {
-     "title": "Senior Staff Advanced Engineer, Logistics",
+     "title": "3PL SME, Logistics Operations",
+     "location": "Newbury, United Kingdom",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Newbury-United-Kingdom/XMLNAME-3PL-SME--Logistics-Operations_R574005",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Associate Brand Manager EMEA - Neurovscular (Hemorrhagic Stroke)",
+     "location": "4 Locations",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Amsterdam-Netherlands/Associate-Brand-Manager-EMEA---Neurovscular--Hemorrhagic-Stroke-_R577422",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Field Clinical Specialist, Peripheral Vascular - South UK",
+     "location": "8 Locations",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/London-United-Kingdom/Field-Clinical-Specialist--Peripheral-Vascular---South-UK_R577173",
+     "commercial": false,
+     "clinical": true,
+     "new": true
+    },
+    {
+     "title": "Field Service Engineer - North East England",
+     "location": "Newbury, United Kingdom",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Newbury-United-Kingdom/Field-Service-Engineer---North-East-England_R578994-1",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Production Operative",
+     "location": "Belfast, United Kingdom",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Belfast-United-Kingdom/Production-Operative_R571698",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Sales Associate, Endoscopy Visualisation (South Central UK)",
+     "location": "6 Locations",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Newbury-United-Kingdom/Sales-Associate--Endoscopy-Visualisation--South-Central-UK-_R578757",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Sales Representative",
+     "location": "5 Locations",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Oxford-England/Sales-Representative_R577659",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Sales Representative",
+     "location": "6 Locations",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Cambridge-England/Sales-Representative_R575504",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Sales Representative, Neurosurgical - Scotland",
      "location": "2 Locations",
      "uk": true,
-     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Venlo-Netherlands/Senior-Staff-Advanced-Engineer--Logistics_R576793",
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Edinburgh-Scotland/Sales-Representative--Neurosurgical---Scotland_R578219",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Sales Representative, Theatre Infrastructure/Communications - South UK",
+     "location": "6 Locations",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Newbury-United-Kingdom/Sales-Representative--Theatre-Infrastructure-Communications---South-UK_R578117",
+     "commercial": true,
+     "clinical": true,
+     "new": true
+    },
+    {
+     "title": "Senior Brand Manager, EMEA | Operating Theatre Integration & Infrastructure",
+     "location": "7 Locations",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Amsterdam-Netherlands/Senior-Brand-Manager--EMEA---Operating-Theatre-Integration---Infrastructure_R574329",
      "commercial": false,
+     "clinical": true,
+     "new": true
+    },
+    {
+     "title": "Senior Quality Systems Specialist - Integration",
+     "location": "Belfast, United Kingdom",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Belfast-United-Kingdom/Senior-Quality-Systems-Specialist---Integration_R577892",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    },
+    {
+     "title": "Territory Sales Manager, Acute Care - South East UK - 12 month FTC",
+     "location": "5 Locations",
+     "uk": true,
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Brighton-England/Territory-Sales-Manager--Patient-Transport---South-East-UK---12-month-FTC_R574803-1",
+     "commercial": true,
      "clinical": false,
      "new": true
     },
@@ -4577,38 +4590,11 @@
      "new": false
     },
     {
-     "title": "Brand Manager EMEA - Neurovascular (Access)",
-     "location": "5 Locations",
-     "uk": true,
-     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Amsterdam-Netherlands/Brand-Manager-EMEA---Neurovascular--Access-_R573693",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Brand Manager EMEA - Neurovascular (Acute Ischemic Stroke)",
-     "location": "5 Locations",
-     "uk": true,
-     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Amsterdam-Netherlands/Brand-Manager-EMEA---Neurovascular--Acute-Ischemic-Stroke-_R573694",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
      "title": "Brand Manager, EMEA | Foot & Ankle",
      "location": "10 Locations",
      "uk": true,
      "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Amsterdam-Netherlands/Brand-Manager--EMEA---Foot---Ankle_R568303",
      "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Enabling Technologies Capital Sales Account Executive – UK",
-     "location": "3 Locations",
-     "uk": true,
-     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Central-London-London/Enabling-Technologies-Capital-Sales-Account-Executive---UK_R562506",
-     "commercial": true,
      "clinical": false,
      "new": false
     },
@@ -4626,15 +4612,6 @@
      "location": "Newbury, United Kingdom",
      "uk": true,
      "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Newbury-United-Kingdom/Finance-Analyst_R575760-1",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Logistics Operations Manager",
-     "location": "Newbury, United Kingdom",
-     "uk": true,
-     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Newbury-United-Kingdom/Logistics-Operations-Manager_R575282",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -4721,24 +4698,6 @@
      "new": false
     },
     {
-     "title": "Sales Representative, Trauma - South Scotland",
-     "location": "2 Locations",
-     "uk": true,
-     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Edinburgh-Scotland/Sales-Representative--Trauma---South-Scotland_R574057-1",
-     "commercial": true,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Senior Manufacturing System Engineer",
-     "location": "Belfast, United Kingdom",
-     "uk": true,
-     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Belfast-United-Kingdom/Senior-Manufacturing-System-Engineer_R573763-1",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
      "title": "Senior Quality Engineer",
      "location": "Belfast, United Kingdom",
      "uk": true,
@@ -4757,10 +4716,10 @@
      "new": false
     },
     {
-     "title": "Staff Implementation Engineer",
-     "location": "Newbury, United Kingdom",
+     "title": "Senior Staff Advanced Engineer, Logistics",
+     "location": "2 Locations",
      "uk": true,
-     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Newbury-United-Kingdom/Staff-Implementation-Engineer_R574870",
+     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Venlo-Netherlands/Senior-Staff-Advanced-Engineer--Logistics_R576793",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -4770,15 +4729,6 @@
      "location": "Newbury, United Kingdom",
      "uk": true,
      "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Newbury-United-Kingdom/Supervisor--Logistics-Operations_R574972-1",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
-    {
-     "title": "Technical Customer Support",
-     "location": "Belfast, United Kingdom",
-     "uk": true,
-     "url": "https://stryker.wd1.myworkdayjobs.com/StrykerCareers/job/Belfast-United-Kingdom/Technical-Customer-Support_R576055",
      "commercial": false,
      "clinical": false,
      "new": false
@@ -4894,10 +4844,51 @@
    "refused": "careers page returned HTTP 403"
   },
   {
+   "name": "TBG Solutions Limited",
+   "domain": "tbg-solutions.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://tbg-solutions.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
    "name": "TFX Group Ltd (Teleflex Medical)",
    "domain": "www.teleflex.com",
    "checkedOn": "2026-11-03",
    "careersUrl": "https://www.teleflex.com/usa/en/careers/index.html",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "TP Leasing Limited",
+   "domain": "tpleasing.co.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://tpleasing.co.uk/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "TSC Endovision",
+   "domain": "tsc-life.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.tsc-life.com/about-us/careers/",
+   "careersUrlFoundBy": "nav",
+   "ats": "personio",
+   "refused": "personio detected — it renders its listings in the browser, so the roles cannot be read as records. The page is linked; the count is not stated."
+  },
+  {
+   "name": "Takeda",
+   "domain": "takeda.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.takeda.com/careers",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "TayCare Medical Ltd",
+   "domain": "taycare.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://taycare.com/careers-2/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
@@ -4918,10 +4909,246 @@
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
+   "name": "The Barcode Warehouse Limited",
+   "domain": "www.thebarcodewarehouse.co.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.thebarcodewarehouse.co.uk/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Thera Trainer UK Ltd",
+   "domain": "thera-trainer.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://thera-trainer.com/en-us/company/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Thriva",
+   "domain": "thriva.co",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://thrivalimited.recruit.charliehr.com/careers",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "TidalSense",
+   "domain": "tidalsense.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://tidalsense.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Timesco Healthcare Ltd",
+   "domain": "timesco.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://timesco.com/careers/",
+   "careersUrlFoundBy": "path",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Tobii Dynavox Ltd",
+   "domain": "uk.tobiidynavox.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://careers.tobiidynavox.com/",
+   "careersUrlFoundBy": "nav",
+   "ats": "workday",
+   "refused": "the careers page hands off to a workday account named “us”, which does not carry this company's own identity — a parent or group careers site. Its roles are not this company's, so no count is stated. The page is linked."
+  },
+  {
+   "name": "Topcon GB Medical",
+   "domain": "topconhealthcare.eu",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://topconhealthcare.eu/en_EU/careers",
+   "careersUrlFoundBy": "nav",
+   "ats": "smartrecruiters",
+   "atsAccount": "TopconEuropeMedicalBV",
+   "countMethod": "ats",
+   "ukCountFrom": "location strings published by the company",
+   "rolesUnplaceable": 3,
+   "ukRoleCount": 0,
+   "rolesRetrieved": 0,
+   "complete": true,
+   "commercialRoles": 0,
+   "clinicalRoles": 0,
+   "roles": []
+  },
+  {
+   "name": "Total Mobile",
+   "domain": "www.totalmobile.co.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.totalmobile.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Tristel Solutions Limited",
+   "domain": "tristel.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://tristel.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "UNEEG Medical UK Ltd",
+   "domain": "www.uneeg.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.uneeg.com/career/",
+   "careersUrlFoundBy": "nav",
+   "refused": "careers page returned HTTP 404"
+  },
+  {
+   "name": "Unisurge International Limited",
+   "domain": "unisurge.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://unisurge.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "VWS (UK) Ltd",
+   "domain": "www.veoliawatertechnologies.co.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.veoliawatertechnologies.co.uk/careers",
+   "careersUrlFoundBy": "nav",
+   "ats": "workday",
+   "refused": "the careers page hands off to a workday account named “veoliauki”, which does not carry this company's own identity — a parent or group careers site. Its roles are not this company's, so no count is stated. The page is linked."
+  },
+  {
+   "name": "Valley Northern Ltd",
+   "domain": "www.valleynorthern.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.valleynorthern.com/careers",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Vernacare",
+   "domain": "www.vernacare.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://vernacare.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Vision Pharmaceuticals Ltd T/A Spectrum",
+   "domain": "www.spectrumophthalmics.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.spectrumophthalmics.uk/news/spectrum-at-beavrs-2026-in-oxford/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Vision RT Ltd",
+   "domain": "visionrt.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://visionrt.com/contact-us/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Vitalograph",
+   "domain": "www.vitalograph.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://vitalograph.com/about/careers",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Viveca Biomed Ltd",
+   "domain": "www.vivecabiomed.co.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.vivecabiomed.co.uk/vacancies.html",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Vygon (UK)",
+   "domain": "www.vygon.co.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://vygon.co.uk/value-life/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "W.L. Gore & Associates",
+   "domain": "www.goremedical.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.goremedical.com/education/learn-360",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "WS Audiology",
+   "domain": "www.wsa.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.wsa.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Wassenburg Medical",
+   "domain": "www.wassenburgmedical.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.wassenburgmedical.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Wealden Rehab",
+   "domain": "wealdenrehab.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://wealdenrehab.com/work-for-us",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Welland Medical Ltd",
+   "domain": "www.wellandmedical.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://wellandmedical.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
    "name": "Werfen (Instrumentation Laboratory) UK",
    "domain": "www.werfen.com",
    "checkedOn": "2026-11-03",
    "careersUrl": "https://www.werfen.com/en/careers",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Winncare UK",
+   "domain": "www.winncare.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.winncare.uk/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Xiel Ltd",
+   "domain": "xiel.co.uk",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://xiel.co.uk/careers",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Xograph Healthcare Ltd",
+   "domain": "www.xograph.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://www.xograph.com/careers/",
+   "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Xstrahl",
+   "domain": "xstrahl.com",
+   "checkedOn": "2026-12-01",
+   "careersUrl": "https://xstrahl.com/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
@@ -4936,30 +5163,39 @@
   {
    "name": "Zoll Medical UK Limited",
    "domain": "www.zoll.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://careers.zoll.com/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "zoll",
    "countMethod": "ats",
-   "totalRolesAllLocations": 243,
+   "totalRolesAllLocations": 257,
    "ukCountFrom": "location strings published by the company",
    "rolesUnplaceable": 68,
-   "ukRoleCount": 1,
-   "rolesRetrieved": 1,
+   "ukRoleCount": 2,
+   "rolesRetrieved": 2,
    "complete": true,
-   "commercialRoles": 0,
-   "clinicalRoles": 0,
-   "newRoles": 0,
+   "commercialRoles": 1,
+   "clinicalRoles": 1,
+   "newRoles": 2,
    "roles": [
     {
-     "title": "Customer Experience Partner - Hospital & EMS",
+     "title": "Clinical Support Specialist-UK South",
+     "location": "UK London",
+     "uk": true,
+     "url": "https://zoll.wd5.myworkdayjobs.com/ZOLLMedicalCorp/job/UK-London/Clinical-Support-Specialist-UK-South_R20992",
+     "commercial": false,
+     "clinical": true,
+     "new": true
+    },
+    {
+     "title": "Territory Manager Public Safety UK",
      "location": "United Kingdom Remote",
      "uk": true,
-     "url": "https://zoll.wd5.myworkdayjobs.com/ZOLLMedicalCorp/job/United-Kingdom-Remote/Customer-Experience-Partner---Hospital---EMS_R20734-1",
-     "commercial": false,
+     "url": "https://zoll.wd5.myworkdayjobs.com/ZOLLMedicalCorp/job/United-Kingdom-Remote/Territory-Manager-Public-Safety-UK_R20908",
+     "commercial": true,
      "clinical": false,
-     "new": false
+     "new": true
     }
    ]
   },
@@ -5023,31 +5259,22 @@
   {
    "name": "Össur UK",
    "domain": "www.ossur.com",
-   "checkedOn": "2026-11-17",
+   "checkedOn": "2026-12-01",
    "careersUrl": "https://www.ossur.com/global/about-ossur/careers-at-ossur",
    "careersUrlFoundBy": "path",
    "ats": "workday",
    "atsAccount": "ossur",
    "countMethod": "ats",
-   "totalRolesAllLocations": 19,
+   "totalRolesAllLocations": 24,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 3,
-   "ukRoleCount": 2,
-   "rolesRetrieved": 2,
+   "rolesUnplaceable": 10,
+   "ukRoleCount": 1,
+   "rolesRetrieved": 1,
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 0,
    "newRoles": 0,
    "roles": [
-    {
-     "title": "Electronic Engineer m/f - Livingston, Scotland",
-     "location": "Livingston, United Kingdom",
-     "uk": true,
-     "url": "https://ossur.wd3.myworkdayjobs.com/OssurCareersGlobal/job/Livingston-United-Kingdom/Electronic-Engineer-m-f---Livingston--Scotland_REQ-5377",
-     "commercial": false,
-     "clinical": false,
-     "new": false
-    },
     {
      "title": "Senior Mobile Apps Developer M/F | Livingston, UK",
      "location": "Livingston, United Kingdom",

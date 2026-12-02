@@ -17,7 +17,9 @@ different stage filter
 ------------------------------------------------------------------------
 Find a Tender    — above-threshold, UK statutory. OCDS release packages.
     https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages
-        ?stages=tender&limit=100&updatedFrom=…&updatedTo=…
+        ?limit=100&updatedFrom=…&updatedTo=…      (NO stages filter: it drops
+        every Procurement Act 2023 notice, see walk_fts; stage read from
+        tender.status instead)
     Notice URL:  /Notice/{id}      id is "nnnnnn-yyyy"   (capital N)
 
 Contracts Finder — below-threshold and sub-£139k. OCDS search.
@@ -188,9 +190,31 @@ def get(url, timeout=90, retries=3):
             time.sleep(5 * attempt)
 
 
+def item_cpvs(tender):
+    """Every CPV on the notice's items, in order, de-duplicated."""
+    out = []
+    for item in tender.get("items") or []:
+        for c in [item.get("classification") or {}] + list(item.get("additionalClassifications") or []):
+            cid = str(c.get("id") or "")
+            if c.get("scheme") == "CPV" and cid and cid not in out:
+                out.append(cid)
+    return out
+
+
 def headline_cpv(tender):
+    """The notice's main CPV.
+
+    Fixed 20/11/2026: Procurement Act 2023 notices (legalBasis 2023/54) carry NO
+    tender.classification. Their CPVs sit only on tender.items[], the first one
+    being the main code. Reading tender.classification alone gave "" for every
+    such notice, so a medical tender with a plain title ("Urology and Bowel
+    Management", 107391-2026, all CPVs in 33) failed relevant() and was dropped.
+    """
     cl = tender.get("classification") or {}
-    return str(cl["id"]) if cl.get("scheme") == "CPV" and cl.get("id") else ""
+    if cl.get("scheme") == "CPV" and cl.get("id"):
+        return str(cl["id"])
+    items = item_cpvs(tender)
+    return items[0] if items else ""
 
 
 def relevant(tender, title):
@@ -203,6 +227,35 @@ def relevant(tender, title):
 
 def cf_guid(release_id):
     return re.sub(r"-\d+$", "", release_id or "")
+
+
+def tender_value(tender):
+    """(amount, currency, basis) for a tender, or (None, "", "").
+
+    Old-regime (PCR 2015) notices give tender.value.amount, net of VAT.
+    Procurement Act 2023 notices give tender.value.amountGross (incl. VAT) and
+    no amount, so 107391-2026 (Urology and Bowel Management, £260m) showed "—"
+    until 20/11/2026. Some Act notices give no tender-level value at all and put
+    it on tender.lots[].value; those are summed only when every valued lot
+    shares one currency, otherwise no value is shown rather than a wrong one.
+    basis says which figure was used: "net", "gross" or "lots".
+    """
+    v = tender.get("value") or {}
+    if v.get("amount") is not None:
+        return v["amount"], v.get("currency") or "GBP", "net"
+    if v.get("amountGross") is not None:
+        return v["amountGross"], v.get("currency") or "GBP", "gross"
+    total, currencies = 0, set()
+    for lot in tender.get("lots") or []:
+        lv = (lot or {}).get("value") or {}
+        amt = lv.get("amount") if lv.get("amount") is not None else lv.get("amountGross")
+        if amt is None:
+            continue
+        total += amt
+        currencies.add(lv.get("currency") or "GBP")
+    if len(currencies) == 1:
+        return total, currencies.pop(), "lots"
+    return None, "", ""
 
 
 def row_from_release(rel, source, today_iso, keep=None):
@@ -226,7 +279,7 @@ def row_from_release(rel, source, today_iso, keep=None):
         # than publish a stale "still open" row.
         return None
     buyer = ((rel.get("buyer") or {}).get("name") or "").strip()
-    value = tender.get("value") or {}
+    value_amount, value_currency, value_basis = tender_value(tender)
     rid = rel.get("id", "")
     url = (FTS_NOTICE.format(rid) if source == "Find a Tender"
            else (CF_NOTICE.format(cf_guid(rid)) if cf_guid(rid) else ""))
@@ -238,7 +291,7 @@ def row_from_release(rel, source, today_iso, keep=None):
         stage = "preliminary market engagement / planning"
     else:
         stage = "open tender"
-    return {
+    row = {
         "title": title,
         "buyer": buyer,
         "status": status,
@@ -250,50 +303,116 @@ def row_from_release(rel, source, today_iso, keep=None):
         "url": url,
         "source": source,
         "cpv": headline_cpv(tender),
-        "valueAmount": value.get("amount"),
-        "valueCurrency": value.get("currency") or ("GBP" if value.get("amount") is not None else ""),
+        "valueAmount": value_amount,
+        "valueCurrency": value_currency,
+        "valueBasis": value_basis,
         "speciality": tag_speciality(title, buyer),
         "ocid": rel.get("ocid", ""),
     }
+    if keep is not None:
+        # The digital lane admits on ANY CPV on the notice (headline, additional,
+        # items), so the row must carry them all or the gate re-tests only the
+        # headline and fails a correctly admitted row (21/11/2026: 110185-2026,
+        # headline 75310000, admitted on item CPV 72212450).
+        cl = tender.get("classification") or {}
+        allc = [str(cl["id"])] if cl.get("scheme") == "CPV" and cl.get("id") else []
+        for c in list(tender.get("additionalClassifications") or []):
+            if c.get("scheme") == "CPV" and c.get("id") and str(c["id"]) not in allc:
+                allc.append(str(c["id"]))
+        for c in item_cpvs(tender):
+            if c not in allc:
+                allc.append(c)
+        row["allCpv"] = allc
+    return row
 
 
-def fetch_fts(days, today_iso, max_pages=MAX_PAGES, stage="tender", keep=None):
-    """One pass over ONE OCDS stage.
+# Stage of a release, from the feed's own tender.status (the same field
+# row_from_release gates on). Used to split the single unstaged walk below.
+FTS_STAGE_STATUSES = {"tender": {"active"}, "planning": PLANNING_STATUSES}
 
-    Called once per stage (see fetch_fts_all). The two statutory feeds disagree
-    about how to ask for more than one stage in a single call, and BOTH failure
-    modes are silent — verified live 02/09/2026:
-      * Find a Tender: "stages=planning,tender" returns 0 releases (HTTP 200,
-        empty). Only repeated params work.
-      * Contracts Finder: repeated params make the LAST one win, dropping the
-        other stage entirely; only the comma form mixes them.
-    Rather than depend on either quirk, each stage gets its own pass and the
-    results are merged and de-duplicated. Slower, impossible to get silently
-    wrong.
+_FTS_WALKS = {}
+
+
+def walk_fts(days, max_pages=MAX_PAGES):
+    """Walk EVERY Find a Tender release updated in the window, with NO stage filter.
+
+    Fixed 20/11/2026. Until then this asked for "stages=tender" and
+    "stages=planning". Verified live 20/11/2026: Find a Tender's stages filter
+    returns ONLY old-regime notices (legalBasis 32014L0024/5, PCR 2015). Every
+    Procurement Act 2023 notice (legalBasis 2023/54), which is now most of the
+    feed, is silently left out. Over 12-20/11/2026 stages=tender gave 59 releases,
+    all old-regime; the unstaged feed for 09:00-10:00 on 12/11 alone held five
+    Act tenders (107380, 107390, 107391, 107392, 107396) that never appeared.
+    107391-2026, NHS Supply Chain's £260m Urology and Bowel Management tender,
+    was one of them. The stage is now decided here, from tender.status.
+
+    The walk is shared by both stage passes (and by refresh_digital_lane.py), so
+    the feed is read once per run. Returns (latest release per ocid, pages,
+    scanned, complete).
     """
+    key = (days, max_pages)
+    if key in _FTS_WALKS:
+        return _FTS_WALKS[key]
     now = dt.datetime.now(dt.timezone.utc)
     qs = urllib.parse.urlencode({
-        "stages": stage, "limit": 100,
+        "limit": 100,
         "updatedFrom": (now - dt.timedelta(days=days)).strftime("%Y-%m-%dT00:00:00"),
         "updatedTo": now.strftime("%Y-%m-%dT23:59:59")})
     url = "%s?%s" % (FTS_API, qs)
-    rows, pages, scanned, complete = [], 0, 0, True
+    releases, pages, scanned = [], 0, 0
     while url and pages < max_pages:
         data = get(url)
-        releases = data.get("releases", [])
-        scanned += len(releases)
-        for rel in releases:
-            row = row_from_release(rel, "Find a Tender", today_iso, keep)
-            if row:
-                rows.append(row)
+        got = data.get("releases", [])
+        scanned += len(got)
+        releases += got
         pages += 1
         url = (data.get("links") or {}).get("next")
         if url:
             time.sleep(PAGE_SLEEP)
-    if url and pages >= max_pages:
-        complete = False
+    complete = not (url and pages >= max_pages)
+    result = (latest_per_ocid(releases), pages, scanned, complete)
+    _FTS_WALKS[key] = result
+    return result
+
+
+def latest_per_ocid(releases):
+    """Keep only the newest release of each procurement, so a tender that has
+    since been awarded or cancelled is judged on its latest state, not on an
+    older "active" release still inside the window."""
+    best = {}
+    for rel in releases:
+        k = rel.get("ocid") or rel.get("id")
+        if k not in best or (rel.get("date") or "") > (best[k].get("date") or ""):
+            best[k] = rel
+    return sorted(best.values(), key=lambda r: r.get("date") or "", reverse=True)
+
+
+def release_stage(rel):
+    status = ((rel.get("tender") or {}).get("status") or "").strip().lower()
+    for stage, statuses in FTS_STAGE_STATUSES.items():
+        if status in statuses:
+            return stage
+    return None
+
+
+def fetch_fts(days, today_iso, max_pages=MAX_PAGES, stage="tender", keep=None):
+    """The rows for ONE stage, cut from the shared unstaged walk (walk_fts).
+
+    Contracts Finder still gets one feed pass per stage (see fetch_cf): its
+    stages filter does not have this fault. Find a Tender's does, so it is not
+    used at all; "stages=planning,tender" also returned 0 releases (02/09/2026).
+    """
+    releases, pages, scanned, complete = walk_fts(days, max_pages)
+    rows = []
+    for rel in releases:
+        if release_stage(rel) != stage:
+            continue
+        row = row_from_release(rel, "Find a Tender", today_iso, keep)
+        if row:
+            rows.append(row)
     note = ("Find a Tender (%s stage): %d open notice(s) from %d release(s) over "
-            "%d page(s)" % (stage, len(rows), scanned, pages))
+            "%d page(s), all notice types, stage read from tender.status"
+            % (stage, len(rows), scanned, pages))
     if not complete:
         note += (" — ⚠️ STOPPED AT THE %d-PAGE GUARD before the window was exhausted, "
                  "so this window was NOT fully walked and notices are missing." % max_pages)
@@ -344,6 +463,36 @@ def fetch_cf(days, today_iso, max_pages=CF_MAX_PAGES, stage="tender", keep=None)
 
 def dedup_key(row):
     return row.get("url", "") or (row.get("ocid", ""), row.get("title", ""))
+
+
+def backfill_values(existing):
+    """Re-read stored Find a Tender rows that have no value, by notice number.
+
+    assemble() carries stored rows forward, and a notice older than the fetch
+    window is never re-read, so a row written before tender_value() existed (or
+    before the notice carried a value) keeps valueAmount None for good. That is
+    why 107391-2026 still showed "-" on 25/11/2026 after the 20/11 fix. Only
+    the value fields are touched; a failed fetch leaves the row as it was.
+    Returns the number of rows filled.
+    """
+    filled = 0
+    for row in (existing or {}).get("_rows", []):
+        if row.get("source") != "Find a Tender" or row.get("valueAmount") is not None:
+            continue
+        m = re.search(r"/Notice/(\d+-\d{4})", row.get("url", ""))
+        if not m:
+            continue
+        try:
+            pkg = get("%s/%s" % (FTS_API, m.group(1)))
+        except Exception:
+            continue
+        for rel in (pkg or {}).get("releases") or []:
+            amount, currency, basis = tender_value(rel.get("tender") or {})
+            if amount is not None:
+                row.update(valueAmount=amount, valueCurrency=currency, valueBasis=basis)
+                filled += 1
+                break
+    return filled
 
 
 def assemble(rows, existing, window, notes, complete, today):
@@ -487,6 +636,11 @@ def main(argv=None):
     n_planning = sum(1 for r in deduped if r.get("status") == "planning")
     notes.append("Stage split: %d open tender(s), %d pipeline/PIN notice(s)."
                  % (len(deduped) - n_planning, n_planning))
+
+    n_filled = backfill_values(existing)
+    if n_filled:
+        notes.append("Filled the value on %d stored notice(s) from their own notice." % n_filled)
+        print("  filled value on %d stored notice(s)" % n_filled, flush=True)
 
     doc = assemble(deduped, existing, window, notes, ok, today)
 

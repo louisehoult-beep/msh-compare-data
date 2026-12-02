@@ -115,6 +115,9 @@ RUN = [
     "test_search_private_desks.py",      # 18/11/2026, private company desks never in the public search index
     "test_hub_search_findability.py",    # 18/11/2026, product searches reach the framework, Compare and pages (needs node)
     "test_digital_lane.py",              # 20/10/2026, digital health lane + Federated Data Platform profile
+    "test_sofia_carry.py",               # 27/11/2026, Sofia: only same-day verified items survive a refused read
+    "test_open_tenders_feed.py",         # 20/11/2026, Find a Tender stages= filter dropped Procurement Act notices (107391-2026)
+    "test_awards_feed.py",               # 20/11/2026, same stages= gap on the awards feed; Act award CPVs only on awards[].items (107411-2026)
     "test_company_digital_awards.py",    # 20/10/2026, digital awards layer (own file, exact-only match)
     "test_company_key_info.py",          # 22/10/2026, My Hub company briefs: sourced, no confidential wording, Ego matches the panel
     "test_digital_frameworks.py",        # 20/10/2026, GCA Technology Services 4, G-Cloud 15, coming NHS digital frameworks
@@ -212,6 +215,7 @@ RUN = [
     "test_vocabulary_duplicates.py",
     "test_whats_new.py",
     "test_weekly_briefing.py",           # 22/10/2026, offline, sends nothing
+    "test_workforce_source.py",          # 25/11/2026, offline
     "test_my_hub_logic.py",
     "test_my_hub_ui.py",             # 2026-10, My Hub modules wired, copy rules
     "test_my_hub_snapshot.py",       # 22/10/2026, My Hub snapshot cards
@@ -235,6 +239,9 @@ RUN = [
     "test_crawl_round2_shapes.py",
     # Added 16/10/2026 (^o524): hand-captured products survive a re-crawl.
     "test_crawl_manual_carry.py",
+    "test_supplier_holds.py",
+    # 27/11/2026: pages ruled not products stay out of a re-crawl. Offline.
+    "test_supplier_not_products.py",
     # 16/10/2026: framework-date guard (page 2802 contradiction). Offline.
     "test_framework_date_guard.py",
 ]

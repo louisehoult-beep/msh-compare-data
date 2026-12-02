@@ -1409,6 +1409,9 @@ def run_one(name, domain, prev):
     if not url:
         row["refused"] = how
         return row
+    if url.startswith("http://"):
+        # the publish gate (verify.py) requires https; a nav link can still be plain http (Amgen, 01/12/2026)
+        url = "https://" + url[len("http://"):]
     row["careersUrl"] = url
     row["careersUrlFoundBy"] = how
 
