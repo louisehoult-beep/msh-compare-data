@@ -26,8 +26,10 @@ import { StatusBar, Style } from '@capacitor/status-bar';
 import { FirebaseMessaging } from '@capacitor-firebase/messaging';
 import { Purchases } from '@revenuecat/purchases-capacitor';
 import { CONFIG } from './config.js';
+import { HubView, HUB_MENU, HUB_GROUPS, deskList, pathFor, hubUrl } from './hub.js';
 import {
-  deskTheme, filterFeed, itemsFromNotification, topStories, newCount, passFromLink, safeUrl, shortDate, stamp, filterCareers, rankCareers, passwordErrorNote } from './logic.js';
+  deskTheme, filterFeed, itemsFromNotification, topStories, newCount, passFromLink, safeUrl, shortDate, stamp, filterCareers, rankCareers, passwordErrorNote,
+  hubPlans, hasHub, canBuyHub, HUB_OFFERING } from './logic.js';
 
 const NATIVE = Capacitor.isNativePlatform();
 const PLATFORM = Capacitor.getPlatform(); // 'ios' | 'android' | 'web'
@@ -66,9 +68,14 @@ const S = {
   busy: '',
   packages: null,
   note: '',
+  showSignIn: false,  // a guest chose "Sign in" on the access screen
   focus: null,        // index of the one desk shown, or null for all
   openDesks: {},      // desk index -> showing every row
-  showSignIn: false,  // a guest chose "Sign in" on the access screen
+  hubPackages: [],    // Hub membership plans (RevenueCat offering "hub"); empty until the store products exist
+  hubActive: false,   // this store account holds the "hub" entitlement
+  hubAfterSignIn: false, // a guest chose a Hub plan and is confirming their email first
+  hubLoggedIn: false, // the Hub web view holds a Hub login (its own cookie store)
+  hubGroup: null,     // which Hub menu group is open: 'desks' | 'listen' | 'shiftkit'
 };
 
 const isGuest = () => !!(S.user && S.user.is_anonymous);
@@ -137,8 +144,14 @@ async function afterSignIn(user) {
   }
   await loadStatus();
   if (S.status && S.status.access) await loadFeed();
-  else await loadOfferings();
+  await loadOfferings();
+  if (S.hubAfterSignIn && canBuyHub(user)) {
+    S.hubAfterSignIn = false;
+    S.note = 'Email confirmed. Choose your Hub plan below.';
+    if (S.status && S.status.access) S.tab = 'account';
+  }
   render();
+  refreshHub();
   if (S.alertsOn) registerDevice();
 }
 
@@ -154,7 +167,9 @@ async function loadOfferings() {
       price: p.product.priceString,
       period: PERIOD[p.packageType] || '',
     }));
-  } catch { S.packages = []; }
+    S.hubPackages = hubPlans(o);
+  } catch { S.packages = []; S.hubPackages = []; }
+  try { S.hubActive = hasHub((await Purchases.getCustomerInfo()).customerInfo); } catch { /* offline */ }
 }
 
 // No account details needed to look at plans or subscribe (5.1.1(v)).
@@ -225,6 +240,65 @@ async function restore() {
   catch { S.busy = ''; S.note = 'Nothing to restore on this store account.'; render(); }
 }
 
+// Hub membership (plan step D2). The membership is a Hub (WordPress) account
+// under the app account's confirmed email; the server never trusts an email
+// typed on the phone. Guests confirm an email with a one-time code first.
+async function subscribeHub(pkgId) {
+  if (!canBuyHub(S.user)) {
+    S.hubAfterSignIn = true; S.showSignIn = true; S.withPassword = false; S.pendingEmail = '';
+    S.note = 'Your Hub membership is tied to your Hub account, so you can use it on the website too. Confirm your email with a one-time code first.';
+    render(); return;
+  }
+  setBusy('Opening the store...');
+  try {
+    const offerings = await Purchases.getOfferings();
+    const o = offerings.all && offerings.all[HUB_OFFERING];
+    const pkg = ((o && o.availablePackages) || []).find((p) => p.identifier === pkgId);
+    if (!pkg) throw new Error('package');
+    try { await Purchases.setEmail({ email: S.user.email }); } catch { /* the server uses the confirmed account email anyway */ }
+    const { customerInfo } = await Purchases.purchasePackage({ aPackage: pkg });
+    S.hubActive = hasHub(customerInfo);
+    await waitForAccess();
+    S.note = 'Your Hub membership is ready. Tap Open the Hub. If it says it is still being set up, try again in a minute.';
+    S.tab = 'account'; render();
+  } catch (e) {
+    S.busy = '';
+    if (!(e && (e.userCancelled || e.code === '1'))) S.note = 'The purchase did not complete. You have not been charged.';
+    render();
+  }
+}
+
+// One-time sign-in link to the Hub for a membership bought in the app.
+async function openHub() {
+  setBusy('Opening the Hub...');
+  const r = await api('hub-login');
+  S.busy = '';
+  if (r.status === 200 && r.body.url) { S.note = ''; render(); await showHub(r.body.url); return; }
+  S.note = r.body.why === 'no-hub'
+    ? 'No Hub membership bought in this app was found on this account. If you have just bought one, it can take a minute to set up.'
+    : 'Could not open the Hub just now. Check your connection and try again.';
+  render();
+}
+
+function hubCard() {
+  if (!CONFIG.revenueCatKey[PLATFORM]) return '';
+  if (S.hubActive) {
+    return `<section class="card feature"><h2>Hub membership</h2>
+      <p>Every desk and tool on the Hub. Signed in as <b>${esc(S.user && S.user.email)}</b>, the same account on the website.</p>
+      <button id="openhub" class="btn">Open the Hub</button></section>`;
+  }
+  if (!S.hubPackages.length) return '';
+  const plans = S.hubPackages.map((p) => `<button class="plan" data-hubplan="${esc(p.id)}"><b>${esc(p.title)}</b><span>${esc(p.price)} per ${esc(p.period)}</span></button>`).join('');
+  return `<section class="card">
+    <h2>Hub membership</h2>
+    <p>The whole Medical Sales Intelligence Hub: every desk and tool, company reports, the Value Case Calculator and the weekly Rep's Briefing. The Live Desk is included.</p>
+    <p class="small">Your membership is tied to your Hub account so you can use it on the website too.${canBuyHub(S.user) ? ` Hub account: <b>${esc(S.user.email)}</b>.` : ' You will confirm your email with a one-time code first.'}</p>
+    ${plans}
+    ${S.status && S.status.via === 'store' ? `<p class="small">The Hub includes the Live Desk. ${PLATFORM === 'ios' ? 'On iPhone your Live Desk subscription is replaced by the Hub one.' : 'After joining, cancel your Live Desk subscription in Google Play so you are not charged for both.'}</p>` : ''}
+    <p class="small">Payment is charged to your ${PLATFORM === 'ios' ? 'Apple ID' : 'Google Play'} account. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your ${PLATFORM === 'ios' ? 'App Store' : 'Google Play'} account settings.</p>
+  </section>`;
+}
+
 // The store tells our server through RevenueCat's webhook, usually within seconds.
 async function waitForAccess() {
   for (let i = 0; i < 10; i++) {
@@ -291,6 +365,13 @@ const ICONS = {
   brief: '<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3 13h18"/>',
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  ask: '<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.5a2 2 0 1 1 2.5 2c-.5.2-.5.6-.5 1"/><path d="M12 14.5h.01"/>',
+  down: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  kit: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/>',
+  tool: '<path d="M14.5 4.5a4 4 0 0 0-5 5L3 16l2 3 2-.5 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
 };
 const svg = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 
@@ -368,6 +449,7 @@ function viewAccess() {
       <button id="restore" class="link">Restore purchases</button>
       <button id="check" class="link">Check again</button>
     </section>` : ''}
+    ${hubCard()}
     ${S.note ? `<p class="note">${esc(S.note)}</p>` : ''}
     ${isGuest() ? '<p class="small">No account needed. Already subscribed on another device? Tap Restore purchases.</p>' : ''}
     <p class="small"><a data-open="${CONFIG.termsUrl}">Terms of use</a> · <a data-open="${CONFIG.privacyUrl}">Privacy policy</a> · ${isGuest() ? '<button id="signin" class="link inline">Sign in</button>' : '<button id="signout" class="link inline">Sign out</button>'}</p>
@@ -520,6 +602,7 @@ function viewAccount() {
     <section class="card"><p><b>${isGuest() ? 'No account (guest)' : esc(S.user && S.user.email)}</b></p><p>${via}</p>
       ${isGuest() ? '<p class="small">To use the Live Desk on another phone or tablet, install the app there and tap Restore purchases with the same store account. Signing in is optional.</p>' : ''}</section>
     ${st.via === 'store' ? `<button id="manage" class="btn ghost">Manage subscription</button>` : ''}
+    ${hubCard()}
     <button id="hub" class="btn ghost">${st.via === 'hub' ? 'Re-check Hub membership' : 'Connect Hub membership'}</button>
     ${CONFIG.revenueCatKey[PLATFORM] ? '<button id="restore" class="btn ghost">Restore purchases</button>' : ''}
     <p class="small"><a data-open="${CONFIG.supportUrl}">Help and contact</a> · <a data-open="${CONFIG.privacyUrl}">Privacy policy</a> · <a data-open="${CONFIG.termsUrl}">Terms</a></p>
@@ -532,7 +615,62 @@ function viewAccount() {
 
 function tabs() {
   const t = (k, l, i) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-tab="${k}">${svg(i)}${l}</button>`;
-  return `<nav class="tabs">${t('desk', 'Desk', 'desk')}${t('careers', 'Careers', 'brief')}${t('alerts', 'Alerts', 'bell')}${t('account', 'Account', 'user')}</nav>`;
+  return `<nav class="tabs">${t('desk', 'Desk', 'desk')}${t('hub', 'Hub', 'pillar')}${t('careers', 'Careers', 'brief')}${t('alerts', 'Alerts', 'bell')}${t('account', 'Account', 'user')}</nav>`;
+}
+
+// ---------------------------------------------------------------- the Hub tab
+async function refreshHub() {
+  if (!NATIVE) return;
+  try { S.hubLoggedIn = !!(await HubView.status()).loggedIn; } catch { S.hubLoggedIn = false; }
+  if (S.tab === 'hub' && !S.busy) render();
+}
+
+async function showHub(url) {
+  if (!NATIVE) { open(url); return; }
+  await HubView.open({ url });
+}
+
+function hubRow(key, label, icon, extra = '') {
+  return `<button class="hubrow" data-hub="${esc(key)}">${icon ? `<span class="ico sm">${svg(icon)}</span>` : ''}<span class="hubrow-l">${esc(label)}</span>${extra}<span class="chev">${svg('chev')}</span></button>`;
+}
+
+function hubGroupRows(group) {
+  if (group === 'desks') {
+    const list = deskList(CONFIG.specialities, S.chosen);
+    const mine = list.filter((d) => d.mine);
+    return (mine.length ? `<p class="hubsub">Your specialities</p>${mine.map((d) => hubRow(d.key, d.label)).join('')}<p class="hubsub">All desks</p>` : '')
+      + list.filter((d) => !d.mine).map((d) => hubRow(d.key, d.label)).join('')
+      + (mine.length ? '' : '<p class="small">Pick your specialities in the Alerts tab to see their desks first.</p>');
+  }
+  return (HUB_GROUPS[group] || []).map((m) => hubRow(m.key, m.label)).join('');
+}
+
+function viewHub() {
+  if (!S.hubLoggedIn) {
+    return `<main class="pad">
+      <h1>The Hub</h1>
+      <p class="lead">Every Hub desk and tool, inside the app, for Hub members.</p>
+      <section class="card feature">
+        <h2>Hub member?</h2>
+        <p>Log in once with your Hub details. The app keeps you logged in.</p>
+        <button class="btn" data-hub="login">Log in to the Hub</button>
+      </section>
+      ${hubCard()}
+      ${S.note ? `<p class="note">${esc(S.note)}</p>` : ''}
+    </main>`;
+  }
+  const rows = HUB_MENU.map((m) => {
+    if (!m.group) return hubRow(m.key, m.label, m.icon);
+    const openNow = S.hubGroup === m.group;
+    return `<button class="hubrow ${openNow ? 'open' : ''}" data-hubgroup="${m.group}"><span class="ico sm">${svg(m.icon)}</span><span class="hubrow-l">${esc(m.label)}</span><span class="chev">${svg('chev')}</span></button>`
+      + (openNow ? `<div class="hubgroup">${hubGroupRows(m.group)}</div>` : '');
+  }).join('');
+  return `<main class="pad">
+    <h1>The Hub</h1>
+    <nav class="hubmenu">${rows}</nav>
+    <button class="link" data-hub="signout">Sign out of the Hub</button>
+    ${S.note ? `<p class="note">${esc(S.note)}</p>` : ''}
+  </main>`;
 }
 
 function render() {
@@ -540,7 +678,7 @@ function render() {
   if (S.busy) html = `${header()}<main class="pad center"><div class="spinner"></div><p>${esc(S.busy)}</p></main>`;
   else if (!S.user || S.showSignIn) html = viewSignIn();
   else if (!S.status || !S.status.access) html = viewAccess();
-  else html = (S.tab === 'desk' ? deskHeader() : header()) + ({ desk: viewDesk, careers: viewCareers, alerts: viewAlerts, account: viewAccount }[S.tab])() + tabs();
+  else html = (S.tab === 'desk' ? deskHeader() : header()) + ({ desk: viewDesk, hub: viewHub, careers: viewCareers, alerts: viewAlerts, account: viewAccount }[S.tab])() + tabs();
   $app.innerHTML = html;
 }
 
@@ -549,6 +687,17 @@ $app.addEventListener('click', async (e) => {
   const el = e.target.closest('button, a, [data-open]');
   if (!el) return;
   if (el.dataset.open !== undefined) { e.preventDefault(); open(el.dataset.open); return; }
+  if (el.dataset.hubgroup) { S.hubGroup = S.hubGroup === el.dataset.hubgroup ? null : el.dataset.hubgroup; render(); return; }
+  if (el.dataset.hub) {
+    const key = el.dataset.hub;
+    if (key === 'signout') {
+      if (NATIVE) await HubView.signOut();
+      S.hubLoggedIn = false; S.hubGroup = null; S.note = 'Signed out of the Hub on this phone.'; render(); return;
+    }
+    const path = pathFor(key, CONFIG.specialities);
+    if (path) await showHub(hubUrl(path));
+    return;
+  }
   if (el.dataset.focus !== undefined) {
     const f = el.dataset.focus === 'all' || S.focus === Number(el.dataset.focus) ? null : Number(el.dataset.focus);
     S.focus = f; render();
@@ -569,11 +718,13 @@ $app.addEventListener('click', async (e) => {
   if (el.dataset.jump) { const t = document.getElementById(el.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (el.dataset.tab) {
     S.tab = el.dataset.tab; S.note = ''; render(); window.scrollTo(0, 0);
+    if (S.tab === 'hub') refreshHub();
     if (S.tab === 'careers') { await loadCareers(); S.careersLoaded = true; render(); }
     return;
   }
   if (el.dataset.mine !== undefined) { S.mine = el.dataset.mine === '1'; S.focus = null; await store.set('mine', S.mine ? '1' : '0'); render(); return; }
   if (el.dataset.plan) { subscribe(el.dataset.plan); return; }
+  if (el.dataset.hubplan) { subscribeHub(el.dataset.hubplan); return; }
   switch (el.id) {
     case 'send': {
       const email = (document.getElementById('email').value || '').trim().toLowerCase();
@@ -602,10 +753,11 @@ $app.addEventListener('click', async (e) => {
     }
     case 'signin': S.showSignIn = true; S.withPassword = false; S.pendingEmail = ''; S.note = ''; render(); return;
     case 'guest':
-      S.note = '';
+      S.note = ''; S.hubAfterSignIn = false;
       if (isGuest()) { S.showSignIn = false; render(); } else startAsGuest();
       return;
     case 'hub': connectHub(); return;
+    case 'openhub': openHub(); return;
     case 'restore': restore(); return;
     case 'check': setBusy('Checking...'); await waitForAccess(); return;
     case 'refresh': setBusy('Refreshing...'); await loadFeed(); S.busy = ''; render(); return;
@@ -641,6 +793,7 @@ $app.addEventListener('change', async (e) => {
 async function start() {
   if (NATIVE) {
     try { await StatusBar.setStyle({ style: Style.Dark }); } catch { /* not all devices */ }
+    HubView.addListener('closed', refreshHub);
     App.addListener('appUrlOpen', ({ url }) => { const p = passFromLink(url); if (p) linkWithPass(p); });
     App.addListener('resume', async () => { if (S.user && S.status && S.status.access && S.tab === 'desk') { await loadFeed(); render(); } else if (S.user && S.status && S.status.access && S.tab === 'careers') { await loadCareers(); render(); } });
     if (CONFIG.revenueCatKey[PLATFORM]) {

@@ -1,0 +1,94 @@
+# Live Desk 1.2.0 (Hub tab): compile the iOS app (Debug and Release) and screenshot
+# the Hub view in an iPhone simulator, logged out. Test only: no signing, no upload,
+# nothing to the stores. Runs on pushes to the livedesk-1.2.0 branch only.
+name: livedesk-1-2-0-ios-check
+on:
+  push:
+    branches: [livedesk-1.2.0]
+    paths: ['livedesk-app/**', '.github/workflows/livedesk-1-2-0-ios-check.yml']
+permissions:
+  contents: read
+concurrency:
+  group: livedesk-1-2-0-ios-check
+  cancel-in-progress: true
+jobs:
+  ios-sim:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: livedesk-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Xcode
+        run: |
+          latest=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$latest"
+          xcodebuild -version
+      - name: Web build and sync
+        run: |
+          npm ci
+          npm run build
+          npx cap sync ios
+      - name: Placeholder Firebase config (not in the repo; push is not tested here)
+        run: |
+          f=ios/App/App/GoogleService-Info.plist
+          [ -f "$f" ] || cat > "$f" <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>API_KEY</key><string>AIzaSyPLACEHOLDERPLACEHOLDERPLACEHOLDE0</string>
+          <key>GCM_SENDER_ID</key><string>000000000000</string>
+          <key>BUNDLE_ID</key><string>uk.co.medsalesintelligencehub.livedesk</string>
+          <key>PROJECT_ID</key><string>placeholder</string>
+          <key>GOOGLE_APP_ID</key><string>1:000000000000:ios:0000000000000000</string>
+          </dict></plist>
+          EOF
+      - name: Compile (simulator, Debug, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Compile (simulator, Release, unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build-release CODE_SIGNING_ALLOWED=NO build | tail -20
+      - name: Probe the Hub view in a simulator (logged out)
+        run: |
+          mkdir -p ../evidence
+          udid=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          echo "device $udid"
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
+          app=$(ls -d build/Build/Products/Debug-iphonesimulator/*.app | head -1)
+          xcrun simctl install "$udid" "$app"
+          bid=uk.co.medsalesintelligencehub.livedesk
+          for page in login medical-sales-hub/my-hub medical-sales-hub/urology medical-sales-hub/calendar; do
+            slug=$(echo "$page" | tr '/' '-')
+            xcrun simctl terminate "$udid" "$bid" || true
+            # --console-pty keeps the app's stdout/stderr (NSLog, crash reasons) for this launch
+            xcrun simctl launch --console-pty --terminate-running-process "$udid" "$bid" -hubUrl "https://medsalesintelligencehub.co.uk/$page/" > "../evidence/ios-console-$slug.log" 2>&1 &
+            CON=$!
+            sleep 40
+            xcrun simctl io "$udid" screenshot "../evidence/ios-$slug.png"
+            kill $CON 2>/dev/null || true
+          done
+          grep -h "MSHHubProbe" ../evidence/ios-console-*.log > ../evidence/ios-probe.log || true
+          # Unified log as a second source, and any crash reports
+          xcrun simctl spawn "$udid" log show --last 15m --style compact --predicate 'eventMessage CONTAINS "MSHHubProbe" OR (process == "App" AND messageType == fault)' >> ../evidence/ios-probe.log 2>&1 || true
+          mkdir -p ../evidence/crash
+          find ~/Library/Logs/DiagnosticReports -name "*.ips" -mmin -20 -exec cp {} ../evidence/crash/ \; 2>/dev/null || true
+          ls ../evidence/crash
+          tail -40 ../evidence/ios-console-login.log || true
+          cat ../evidence/ios-probe.log
+          grep -q 'MSHLiveDeskApp/ios' ../evidence/ios-probe.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-1-2-0-evidence
+          path: evidence/
