@@ -1,8 +1,8 @@
 <?php
 /*
  * WPCode snippet: "Live Desk app - store membership bridge" (PHP, run everywhere).
- * Plan step D2, 19/11/2026. DRAFT: not installed. Installing it is publishing
- * and needs Lou's word in chat (publish skill).
+ * Plan step D2, 19/11/2026. Installed 02/12/2026 as WPCode snippet 7349 (Lou's
+ * go in chat 02/12: "I want this all live and updated asap").
  *
  * Hub membership bought in the Live Desk app (App Store / Google Play, through
  * RevenueCat) reaches WordPress here. The Supabase webhook livedesk-revenuecat
@@ -14,6 +14,14 @@
  *   {v:1, action:"revoke", email, plan_id, expires_at, app_user, ...}
  *       end the app-bought subscription now (store expiry or refund). Website-
  *       bought subscriptions are never touched.
+ *       No WordPress account for that email yet: the grant is held (option
+ *       msh_ldb_pending) until the buyer claims it, because WordPress.com's
+ *       sign-up check refuses accounts created by a server call (02/12/2026).
+ *   {v:1, action:"claim_link", email, app_user}
+ *       for a held grant: a one-time, five-minute link. Opened in the buyer's
+ *       own browser (the app's web view) it creates their account there, applies
+ *       the membership, signs them in and lands on My Hub. If the account
+ *       exists already it returns a login link (bridge accounts) or /login/.
  *   {v:1, action:"login_link", wp_user_id, app_user}
  *       only for accounts this bridge created (the store email is unverified,
  *       so an existing website account is never signed in this way): a one-time, five-minute link that signs the member in to the Hub inside
@@ -92,12 +100,15 @@ if ( ! function_exists( 'msh_ldb_parse' ) ) {
 			}
 			return array( 'action' => 'login_link', 'wp_user_id' => $wp, 'app_user' => strtolower( $app ) );
 		}
-		if ( 'grant' !== $action && 'revoke' !== $action ) {
+		if ( 'grant' !== $action && 'revoke' !== $action && 'claim_link' !== $action ) {
 			return 'action';
 		}
 		$email = isset( $d['email'] ) && is_string( $d['email'] ) ? strtolower( trim( $d['email'] ) ) : '';
 		if ( '' === $email || strlen( $email ) > 254 || ! preg_match( '/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,63}$/i', $email ) ) {
 			return 'email';
+		}
+		if ( 'claim_link' === $action ) {
+			return array( 'action' => 'claim_link', 'email' => $email, 'app_user' => strtolower( $app ) );
 		}
 		$plan = isset( $d['plan_id'] ) ? $d['plan_id'] : 0;
 		if ( ! is_int( $plan ) || ! in_array( $plan, msh_ldb_hub_plans(), true ) ) {
@@ -205,6 +216,21 @@ if ( ! function_exists( 'msh_ldb_login_name' ) ) {
 	}
 }
 
+if ( ! function_exists( 'msh_ldb_pending_key' ) ) {
+	/* Held grants are keyed by a hash of the lower-cased email. */
+	function msh_ldb_pending_key( $email ) {
+		return hash( 'sha256', strtolower( trim( (string) $email ) ) );
+	}
+}
+
+if ( ! function_exists( 'msh_ldb_pending_claimable' ) ) {
+	/* May this app user claim this held grant now? Same app user, still in date. */
+	function msh_ldb_pending_claimable( $held, $app_user, $now ) {
+		return is_array( $held ) && isset( $held['app_user'], $held['expires'] )
+			&& $held['app_user'] === strtolower( (string) $app_user ) && (int) $held['expires'] > $now;
+	}
+}
+
 /* ---------------------------------------------------------------- WordPress */
 
 if ( function_exists( 'add_action' ) ) {
@@ -239,6 +265,9 @@ if ( function_exists( 'add_action' ) ) {
 			if ( 'login_link' === $req['action'] ) {
 				return msh_ldb_login_link( $req );
 			}
+			if ( 'claim_link' === $req['action'] ) {
+				return msh_ldb_claim_link( $req );
+			}
 			if ( ! function_exists( 'pms_get_member_subscriptions' ) || ! class_exists( 'PMS_Member_Subscription' ) ) {
 				return new WP_REST_Response( array( 'ok' => false, 'why' => 'pms' ), 500 );
 			}
@@ -253,22 +282,38 @@ if ( function_exists( 'add_action' ) ) {
 
 			$user = get_user_by( 'email', $req['email'] );
 			if ( ! $user ) {
+				/* No account: hold the grant for the buyer to claim (or drop it on revoke). */
+				$held = get_option( 'msh_ldb_pending', array() );
+				$held = is_array( $held ) ? $held : array();
+				$key  = msh_ldb_pending_key( $req['email'] );
 				if ( 'revoke' === $req['action'] ) {
-					return new WP_REST_Response( array( 'ok' => true, 'op' => 'none', 'wp_user_id' => null ), 200 );
+					unset( $held[ $key ] );
+					$op = 'none';
+				} else {
+					$held[ $key ] = $req;
+					$op = 'held';
 				}
-				$uid = wp_insert_user( array(
-					'user_login' => msh_ldb_login_name( $req['email'], 'username_exists' ),
-					'user_email' => $req['email'],
-					'user_pass'  => wp_generate_password( 32, true, true ),
-					'role'       => 'subscriber',
-				) );
-				if ( is_wp_error( $uid ) ) {
-					return new WP_REST_Response( array( 'ok' => false, 'why' => 'user' ), 500 );
+				update_option( 'msh_ldb_pending', $held, false );
+				if ( '' !== $req['event_id'] ) {
+					set_transient( 'msh_ldb_ev_' . md5( $req['event_id'] . '|' . $req['action'] ), 1, 7 * DAY_IN_SECONDS );
 				}
-				update_user_meta( $uid, 'msh_created_by', 'livedesk-app' );
-			} else {
-				$uid = (int) $user->ID;
+				return new WP_REST_Response( array( 'ok' => true, 'op' => $op, 'wp_user_id' => null ), 200 );
 			}
+			$uid = (int) $user->ID;
+			$res = msh_ldb_apply( $uid, $req );
+			if ( empty( $res['ok'] ) ) {
+				return new WP_REST_Response( $res, 500 );
+			}
+			if ( '' !== $req['event_id'] ) {
+				set_transient( 'msh_ldb_ev_' . md5( $req['event_id'] . '|' . $req['action'] ), 1, 7 * DAY_IN_SECONDS );
+			}
+			return new WP_REST_Response( $res, 200 );
+		}
+	}
+
+	if ( ! function_exists( 'msh_ldb_apply' ) ) {
+		/* Start, extend or end the app-bought Hub subscription of user $uid. */
+		function msh_ldb_apply( $uid, $req ) {
 			/* The store email is not proven to belong to the buyer. So the app may
 			   only ever sign in to accounts this bridge created; an existing
 			   website account gets the membership but its owner signs in with
@@ -279,8 +324,16 @@ if ( function_exists( 'add_action' ) ) {
 
 			$subs = array();
 			foreach ( (array) pms_get_member_subscriptions( array( 'user_id' => $uid ) ) as $s ) {
-				$o      = (object) ( is_object( $s ) ? get_object_vars( $s ) : $s );
-				$o->app = 'app' === pms_get_member_subscription_meta( (int) $o->id, 'msh_store_source', true );
+				/* Read through the object: PMS keeps status behind __get, so
+				   get_object_vars() would drop it. */
+				$a = is_array( $s ) ? $s : null;
+				$o = (object) array(
+					'id'                   => (int) ( $a ? $a['id'] : $s->id ),
+					'subscription_plan_id' => (int) ( $a ? $a['subscription_plan_id'] : $s->subscription_plan_id ),
+					'status'               => (string) ( $a ? $a['status'] : $s->status ),
+					'expiration_date'      => (string) ( $a ? $a['expiration_date'] : $s->expiration_date ),
+				);
+				$o->app = 'app' === pms_get_member_subscription_meta( $o->id, 'msh_store_source', true );
 				$subs[] = $o;
 			}
 			$now  = time();
@@ -302,12 +355,14 @@ if ( function_exists( 'add_action' ) ) {
 				$ok  = $sub->insert( array_merge( $data, array( 'user_id' => $uid, 'start_date' => gmdate( 'Y-m-d H:i:s', $now ) ) ) );
 				$sub_id = $ok ? (int) $sub->id : 0;
 				if ( ! $sub_id ) {
-					return new WP_REST_Response( array( 'ok' => false, 'why' => 'pms insert' ), 500 );
+					return array( 'ok' => false, 'why' => 'pms insert' );
 				}
 			} elseif ( 'update' === $plan['op'] ) {
-				$sub = new PMS_Member_Subscription( $sub_id );
-				if ( ! $sub->update( $data ) ) {
-					return new WP_REST_Response( array( 'ok' => false, 'why' => 'pms update' ), 500 );
+				/* Load by id: new PMS_Member_Subscription( $id ) would not, and its
+				   update() would then match no row and still report success. */
+				$sub = pms_get_member_subscription( $sub_id );
+				if ( ! $sub || (int) $sub->id !== (int) $sub_id || ! $sub->update( $data ) ) {
+					return array( 'ok' => false, 'why' => 'pms update' );
 				}
 			}
 			if ( $sub_id && 'none' !== $plan['op'] ) {
@@ -315,12 +370,82 @@ if ( function_exists( 'add_action' ) ) {
 				pms_update_member_subscription_meta( $sub_id, 'msh_store_product', $req['product'] );
 				pms_update_member_subscription_meta( $sub_id, 'msh_store_platform', $req['store'] );
 			}
-			if ( '' !== $req['event_id'] ) {
-				set_transient( 'msh_ldb_ev_' . md5( $req['event_id'] . '|' . $req['action'] ), 1, 7 * DAY_IN_SECONDS );
-			}
-			return new WP_REST_Response( array( 'ok' => true, 'op' => $plan['op'], 'why' => $plan['why'], 'wp_user_id' => $uid ), 200 );
+			return array( 'ok' => true, 'op' => $plan['op'], 'why' => $plan['why'], 'wp_user_id' => $uid );
 		}
 	}
+
+	if ( ! function_exists( 'msh_ldb_claim_link' ) ) {
+		function msh_ldb_claim_link( $req ) {
+			$user = get_user_by( 'email', $req['email'] );
+			if ( $user ) {
+				if ( msh_ldb_may_link( get_user_meta( $user->ID, 'msh_created_by', true ), user_can( $user, 'manage_options' ) )
+					&& get_user_meta( $user->ID, 'msh_livedesk_app_user', true ) === $req['app_user'] ) {
+					$out = msh_ldb_login_link( array( 'wp_user_id' => (int) $user->ID, 'app_user' => $req['app_user'] ) );
+					$d   = $out->get_data();
+					$d['wp_user_id'] = (int) $user->ID;
+					$out->set_data( $d );
+					return $out;
+				}
+				/* A website account: its owner signs in with their own password. */
+				return new WP_REST_Response( array( 'ok' => true, 'url' => home_url( '/login/' ), 'wp_user_id' => (int) $user->ID, 'existing' => true ), 200 );
+			}
+			$held = get_option( 'msh_ldb_pending', array() );
+			$key  = msh_ldb_pending_key( $req['email'] );
+			if ( ! is_array( $held ) || ! isset( $held[ $key ] ) || ! msh_ldb_pending_claimable( $held[ $key ], $req['app_user'], time() ) ) {
+				return new WP_REST_Response( array( 'ok' => false, 'why' => 'nothing held' ), 404 );
+			}
+			$token = msh_ldb_b64url( random_bytes( 32 ) );
+			set_transient( 'msh_ldb_claim_' . hash( 'sha256', $token ), $key, MSH_LDB_LOGIN_TTL );
+			return new WP_REST_Response( array( 'ok' => true, 'url' => add_query_arg( 'msh_app_claim', $token, home_url( '/' ) ), 'wp_user_id' => null ), 200 );
+		}
+	}
+
+	/* The one-time claim link, opened in the buyer's own browser: create the
+	   account (a normal browser sign-up), apply the held grant, sign in. */
+	add_action( 'init', function () {
+		if ( empty( $_GET['msh_app_claim'] ) || ! is_string( $_GET['msh_app_claim'] ) ) {
+			return;
+		}
+		$token = preg_replace( '/[^A-Za-z0-9_-]/', '', wp_unslash( $_GET['msh_app_claim'] ) );
+		$tkey  = 'msh_ldb_claim_' . hash( 'sha256', $token );
+		$key   = (string) get_transient( $tkey );
+		delete_transient( $tkey );
+		nocache_headers();
+		$held = get_option( 'msh_ldb_pending', array() );
+		$req  = ( '' !== $key && is_array( $held ) && isset( $held[ $key ] ) ) ? $held[ $key ] : null;
+		if ( ! $req || ! msh_ldb_pending_claimable( $req, $req['app_user'], time() ) || ! function_exists( 'pms_get_member_subscriptions' ) ) {
+			wp_safe_redirect( home_url( '/login/' ) );
+			exit;
+		}
+		$user = get_user_by( 'email', $req['email'] );
+		if ( $user ) {
+			$uid = (int) $user->ID;
+		} else {
+			$uid = wp_insert_user( array(
+				'user_login' => msh_ldb_login_name( $req['email'], 'username_exists' ),
+				'user_email' => $req['email'],
+				'user_pass'  => wp_generate_password( 32, true, true ),
+				'role'       => 'subscriber',
+			) );
+			if ( is_wp_error( $uid ) ) {
+				wp_die( esc_html__( 'We could not set up your Hub account automatically. Please email contact@elevateandthrive.uk and we will finish it for you; your membership is safe.' ), esc_html__( 'Hub account' ), array( 'response' => 200 ) );
+			}
+			update_user_meta( $uid, 'msh_created_by', 'livedesk-app' );
+		}
+		$res = msh_ldb_apply( $uid, $req );
+		if ( ! empty( $res['ok'] ) ) {
+			unset( $held[ $key ] );
+			update_option( 'msh_ldb_pending', $held, false );
+		}
+		if ( msh_ldb_may_link( get_user_meta( $uid, 'msh_created_by', true ), user_can( $uid, 'manage_options' ) ) ) {
+			wp_set_current_user( $uid );
+			wp_set_auth_cookie( $uid, true, is_ssl() );
+			wp_safe_redirect( get_permalink( MSH_LDB_MY_HUB ) ?: home_url( '/' ) );
+			exit;
+		}
+		wp_safe_redirect( home_url( '/login/' ) );
+		exit;
+	}, 1 );
 
 	if ( ! function_exists( 'msh_ldb_login_link' ) ) {
 		function msh_ldb_login_link( $req ) {

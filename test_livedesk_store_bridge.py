@@ -112,6 +112,20 @@ class BridgePhp(unittest.TestCase):
                 " msh_ldb_may_link('livedesk-app', true)]);")
         self.assertEqual(r, [True, False, False])
 
+    def test_claim_link_parse(self):
+        c = self.parse(json.dumps({"v": 1, "action": "claim_link", "email": " New@Buyer.com", "app_user": UID.upper()}))
+        self.assertEqual(c, {"action": "claim_link", "email": "new@buyer.com", "app_user": UID})
+        self.assertEqual(self.parse(json.dumps({"v": 1, "action": "claim_link", "email": "x", "app_user": UID})), "email")
+
+    def test_pending_held_grants(self):
+        r = php("echo json_encode([msh_ldb_pending_key(' A@B.com ') === msh_ldb_pending_key('a@b.com'),"
+                " msh_ldb_pending_claimable(['app_user'=>'%s','expires'=>%d], '%s', %d),"
+                " msh_ldb_pending_claimable(['app_user'=>'%s','expires'=>%d], 'other', %d),"
+                " msh_ldb_pending_claimable(['app_user'=>'%s','expires'=>%d], '%s', %d),"
+                " msh_ldb_pending_claimable(null, '%s', %d)]);"
+                % (UID, NOW + 60, UID.upper(), NOW, UID, NOW + 60, NOW, UID, NOW - 1, UID, NOW, UID, NOW))
+        self.assertEqual(r, [True, True, False, False, False])
+
     def test_login_name(self):
         r = php("$t = ['jane'=>1,'jane2'=>1]; echo json_encode([msh_ldb_login_name('jane@x.com', function($n) use ($t){return isset($t[$n]);}),"
                 " msh_ldb_login_name('a.b@x.com', function($n){return false;})]);")

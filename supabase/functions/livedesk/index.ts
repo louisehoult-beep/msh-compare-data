@@ -149,21 +149,32 @@ Deno.serve(async (req) => {
 
       case "hub-login": {
         // Only for an app account whose store-bought Hub membership is in date.
+        // No WordPress account yet (the bridge holds the grant): a one-time claim
+        // link creates it in the buyer's own browser. A website account the
+        // bridge did not create: the Hub login page (its owner's own password).
         if (!BRIDGE_SECRET || BRIDGE_SECRET.length < 32) return reply(origin, 500, { ok: false, why: "config" });
-        const rows = await rest("GET", "livedesk_hub_store?select=wp_user_id,store_expires_at&user_id=eq." + uid) as
-          { wp_user_id: number | null; store_expires_at: string | null }[];
+        const rows = await rest("GET", "livedesk_hub_store?select=wp_user_id,email,store_expires_at&user_id=eq." + uid) as
+          { wp_user_id: number | null; email: string | null; store_expires_at: string | null }[];
         const h = rows && rows.length ? rows[0] : null;
-        if (!h || !h.wp_user_id || !h.store_expires_at || Date.parse(h.store_expires_at) <= Date.now()) {
+        if (!h || !h.store_expires_at || Date.parse(h.store_expires_at) <= Date.now() || (!h.wp_user_id && !h.email)) {
           return reply(origin, 402, { ok: false, why: "no-hub" });
         }
-        const payload = JSON.stringify({ v: 1, action: "login_link", wp_user_id: h.wp_user_id, app_user: uid });
+        const payload = h.wp_user_id
+          ? JSON.stringify({ v: 1, action: "login_link", wp_user_id: h.wp_user_id, app_user: uid })
+          : JSON.stringify({ v: 1, action: "claim_link", email: h.email, app_user: uid });
         const w = await fetch(BRIDGE_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-MSH-Bridge": await bridgeHeader(BRIDGE_SECRET, payload) },
           body: payload,
         });
-        const out = await w.json().catch(() => ({})) as { url?: unknown };
+        const out = await w.json().catch(() => ({})) as { url?: unknown; wp_user_id?: unknown };
+        if (h.wp_user_id && w.status === 403) {
+          return reply(origin, 200, { ok: true, url: new URL(BRIDGE_URL).origin + "/login/", existing: true });
+        }
         if (!w.ok || typeof out.url !== "string") throw new Error("hub-login " + w.status);
+        if (!h.wp_user_id && typeof out.wp_user_id === "number") {
+          await rest("PATCH", "livedesk_hub_store?user_id=eq." + uid, { wp_user_id: out.wp_user_id }, "return=minimal");
+        }
         return reply(origin, 200, { ok: true, url: out.url });
       }
 
