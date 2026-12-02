@@ -12,24 +12,24 @@
  },
  "source": "NHS Supply Chain contract launch briefs",
  "source_url": "https://www.supplychain.nhs.uk/product-information/contract-launch-briefs/",
- "generated": "2026-11-25T02:58:39+00:00",
+ "generated": "2026-12-02T15:48:23+00:00",
  "parsing_rule": "Awarded suppliers are read from the region after 'on this framework - they are:', ending at the next section heading or the next delisting anchor. A delisting anchor is the bare heading 'Delisted suppliers', or any line that mentions both suppliers and delisting AND ends in a colon -- the briefs are hand-written and announce a delisting in at least ten different sentences, while every line that merely mentions delisting in passing ends in a full stop. In a delisted region a line is a supplier name only if it is under 80 characters and does not end in a full stop; anything else is attached to the preceding supplier as its note. Where the names run inline in the sentence rather than beneath it, or where the brief gives a delisted count but no names, the count is published and the names are withheld.",
  "invariant": "THREE checks, and a brief must pass all of them to be published. (1) Each brief states its own supplier count in prose and also lists the suppliers; only briefs where the two agree are published. (2) Where a brief states how many suppliers it is delisting, that number must match the delisted names read beneath it, or the names are withheld and only the count is published. (3) No supplier may appear on both the awarded and the delisted list of the same brief; a brief that says both about the same company is withheld entirely, because one of the two claims is wrong and there is no honest way to tell which. Briefs that fail are excluded and counted below. If fewer than 60% of briefs pass check (1) the script writes nothing at all.",
  "evidence_caveat": "A supplier on a framework CAN supply through it; that is not evidence of uptake, volume or market share at any trust. A delisting means the supplier is off THIS framework from its start date. It does not mean the company is in difficulty and it does not mean any given trust has stopped buying from them. Report what the brief says and no more.",
  "not_fetched": "The Product Matrix and Framework Matrix spreadsheets linked from each brief are behind authentication.supplychain.nhs.uk and are not taken.",
  "counts": {
-  "briefs_published": 110,
-  "briefs_excluded_failed_invariant": 30,
+  "briefs_published": 111,
+  "briefs_excluded_failed_invariant": 29,
   "briefs_unreachable": 0,
-  "frameworks_with_delistings": 38,
+  "frameworks_with_delistings": 39,
   "briefs_withholding_delisted_names": 4,
   "delisted_suppliers_known_but_unnamed": 17,
-  "distinct_awarded_suppliers": 1673,
-  "distinct_delisted_suppliers": 260,
-  "briefs_with_expiry_date": 110,
+  "distinct_awarded_suppliers": 1676,
+  "distinct_delisted_suppliers": 262,
+  "briefs_with_expiry_date": 111,
   "frameworks_live": 108,
   "frameworks_expired": 2,
-  "frameworks_not_yet_started": 0,
+  "frameworks_not_yet_started": 1,
   "briefs_naming_which_suppliers_are_new": 1
  },
  "excluded": [
@@ -100,10 +100,6 @@
   {
    "url": "https://www.supplychain.nhs.uk/product-information/contract-launch-brief/medical-pulp-products-macerators-for-pulping-patient-waste-pump-stations/",
    "reason": "page states 11 suppliers, parsed 14"
-  },
-  {
-   "url": "https://www.supplychain.nhs.uk/product-information/contract-launch-brief/operating-theatre-and-outpatient-microscopes-and-associated-accessories/",
-   "reason": "page states 10 suppliers, parsed 12"
   },
   {
    "url": "https://www.supplychain.nhs.uk/product-information/contract-launch-brief/operating-tables/",
@@ -1400,6 +1396,52 @@
    "stated_delisted_supplier_count": null,
    "delisted_parse_ok": true,
    "delisted_supplier_count": 8
+  },
+  {
+   "url": "https://www.supplychain.nhs.uk/product-information/contract-launch-brief/clinical-and-pathology-microscopes-and-related-accessories-and-services/",
+   "slug": "clinical-and-pathology-microscopes-and-related-accessories-and-services",
+   "framework": "Clinical and Pathology Microscopes and Related Accessories and Services",
+   "type": "New Contract",
+   "category": "Diagnostic Equipment and Services",
+   "reference": "2022/S 000-020537",
+   "supply_route": "Direct",
+   "start": "2026-12-07",
+   "expiry": "2028-12-06",
+   "suppliers": [
+    "Albert Waeschle Ltd",
+    "B Braun Medical Limited",
+    "Carl Zeiss Ltd",
+    "DP Medical Systems Ltd",
+    "Evident Scientific",
+    "Leica Microsystems (UK) Ltd",
+    "KeyMed Medical and Industrial Equipment Ltd",
+    "RB Medical Engineering Ltd."
+   ],
+   "delisted_suppliers": [
+    {
+     "name": "LiteOptics Ltd",
+     "reason": null,
+     "note": null
+    },
+    {
+     "name": "Prescott’s Surgical Ltd.",
+     "reason": null,
+     "note": null
+    }
+   ],
+   "parse_ok": true,
+   "parse_note": null,
+   "expired": false,
+   "status": "not_yet_started",
+   "new_supplier_count": null,
+   "delisted_product_count": null,
+   "term_months": 24,
+   "extension": "option to extend for an additional 24 months",
+   "stated_supplier_count": 8,
+   "supplier_count": 8,
+   "stated_delisted_supplier_count": null,
+   "delisted_parse_ok": true,
+   "delisted_supplier_count": 2
   },
   {
    "url": "https://www.supplychain.nhs.uk/product-information/contract-launch-brief/clinical-and-sharps-waste-management/",
