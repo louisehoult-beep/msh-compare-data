@@ -11,8 +11,8 @@
   "contact": "contact@elevateandthrive.uk"
  },
  "lane": "digital",
- "dataAsOf": "02/12/2026",
- "generated": "2026-12-02",
+ "dataAsOf": "03/12/2026",
+ "generated": "2026-12-03",
  "source": "Find a Tender and Contracts Finder award notices in the Hub's digital lane (data/digital-lane.json), Open Government Licence v3.",
  "sectionRule": "Software and IT notices only. Each row is one supplier named on one Find a Tender or Contracts Finder award notice that an NHS buyer classified under a Common Procurement Vocabulary (CPV) code beginning 48 (software packages and information systems) or 72 (IT services). Those codes cover payroll, finance and office systems as much as clinical ones, so a row is not a claim of health technology. A row is counted as clinical only where the notice title names a clinical system. Medical device awards (CPV division 33) appear in the award sections above and are never repeated here.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
@@ -24,23 +24,23 @@
   "laneCoverage": {
    "complete": true,
    "window": {
-    "from": "2026-11-24",
-    "to": "2026-12-02",
+    "from": "2026-11-25",
+    "to": "2026-12-03",
     "days": 8,
-    "run": "2026-12-02"
+    "run": "2026-12-03"
    },
    "notes": [
-    "Find a Tender (tender stage): 5 digital lane notice(s) from 2988 release(s) over 30 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-24",
-    "Find a Tender (planning stage): 5 digital lane notice(s) from 2988 release(s) over 30 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-24"
+    "Find a Tender (tender stage): 6 digital lane notice(s) from 3024 release(s) over 31 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-25",
+    "Find a Tender (planning stage): 7 digital lane notice(s) from 3024 release(s) over 31 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-25"
    ]
   }
  },
  "counts": {
   "companies": 52,
-  "awardRows": 123,
-  "unmatched": 262,
+  "awardRows": 124,
+  "unmatched": 270,
   "ambiguous": 0,
   "alreadyInMedicalFeed": 0
  },
@@ -1001,6 +1001,27 @@
    }
   ],
   "Endosoft Limited": [
+   {
+    "title": "Annual Support License Endovault - NLaG",
+    "buyer": "Northern Lincolnshire and Goole NHS Foundation Trust",
+    "date": "2026-12-01",
+    "url": "https://www.find-tender.service.gov.uk/Notice/113321-2026",
+    "ocid": "ocds-h6vhtk-07c74e",
+    "source": "Find a Tender",
+    "valueAmount": 47370.35,
+    "valueCurrency": "GBP",
+    "periodEnd": null,
+    "isFramework": true,
+    "digitalCpv": [
+     "48000000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "Endosoft Limited",
+    "noticeSupplierCount": 1,
+    "company": "Endosoft Limited",
+    "matchedOn": "\"endosoft limited\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
+   },
    {
     "title": "Workstation Licences and Cables",
     "buyer": "United Lincolnshire Teaching Hospitals NHS Trust",
@@ -2901,6 +2922,169 @@
   ]
  },
  "unmatched": [
+  {
+   "title": "MaST Clinical Caseload management Tool",
+   "buyer": "Nottinghamshire Healthcare NHS Foundation Trust",
+   "date": "2026-12-02",
+   "url": "https://www.find-tender.service.gov.uk/Notice/114328-2026",
+   "ocid": "ocds-h6vhtk-07c7f7",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72260000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Holmusk Europe Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"holmusk\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Laundry Replacement of the PLC Controlling",
+   "buyer": "NHS Wales Shared Services Partnership-Procurement Services (hosted by Velindre University NHS Trust)",
+   "date": "2026-12-02",
+   "url": "https://www.find-tender.service.gov.uk/Notice/114249-2026",
+   "ocid": "ocds-h6vhtk-077dfd",
+   "source": "Find a Tender",
+   "valueAmount": 24515.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-03-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "72263000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Deescan Controls ",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"deescan controls\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "PHW-FTS-62385 LUNG CANCER SCREENING WALES: PARTICIPANT ADMINISTRATION SYSTEM",
+   "buyer": "Public Health Wales NHS Trust",
+   "date": "2026-12-02",
+   "url": "https://www.find-tender.service.gov.uk/Notice/114211-2026",
+   "ocid": "ocds-h6vhtk-05953a",
+   "source": "Find a Tender",
+   "valueAmount": 697500.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2031-12-01",
+   "isFramework": false,
+   "digitalCpv": [
+    "48180000",
+    "48814000",
+    "48814200",
+    "72000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Nelson+ B.V",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"nelson b v\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "HPFT - IT related Project Management Services 2026",
+   "buyer": "Hertfordshire Partnership University NHS Foundation Trust",
+   "date": "2026-12-02",
+   "url": "https://www.find-tender.service.gov.uk/Notice/114023-2026",
+   "ocid": "ocds-h6vhtk-07c8ca",
+   "source": "Find a Tender",
+   "valueAmount": 69500.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-03-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "72224000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Hunter Healthcare Resourcing Ltd",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"hunter healthcare resourcing\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Provision of DEOS Optima Service for Mobile Breast Screening",
+   "buyer": "North West Anglia NHS Foundation Trust",
+   "date": "2026-12-01",
+   "url": "https://www.find-tender.service.gov.uk/Notice/113700-2026",
+   "ocid": "ocds-h6vhtk-07c80a",
+   "source": "Find a Tender",
+   "valueAmount": 25380.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2029-12-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "72318000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Deos Consultancy Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"deos consultancy\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Digital Documents Solutions (DDS) Framework",
+   "buyer": "Guy's and St Thomas' NHS Foundation Trust",
+   "date": "2026-12-01",
+   "url": "https://www.find-tender.service.gov.uk/Notice/113590-2026",
+   "ocid": "ocds-h6vhtk-02ba8e",
+   "source": "Find a Tender",
+   "valueAmount": 5000000000.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2028-03-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "G2 Speech UK Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"g2 speech\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Patient Engagement Portal & Messaging Platform",
+   "buyer": "Manchester University NHS Foundation Trust",
+   "date": "2026-12-01",
+   "url": "https://www.find-tender.service.gov.uk/Notice/113539-2026",
+   "ocid": "ocds-h6vhtk-07c78a",
+   "source": "Find a Tender",
+   "valueAmount": 400130.87,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-09-30",
+   "isFramework": false,
+   "digitalCpv": [
+    "48510000"
+   ],
+   "clinical": true,
+   "lane": "digital",
+   "noticeSupplierName": "IMImobile Europe Ltd",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"imimobile\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Provision of the OneLondon 4.0 Discovery Phase.",
+   "buyer": "NHS North East London Integrated Care Board",
+   "date": "2026-11-30",
+   "url": "https://www.find-tender.service.gov.uk/Notice/113269-2026",
+   "ocid": "ocds-h6vhtk-07c731",
+   "source": "Find a Tender",
+   "valueAmount": 1000000,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-06-24",
+   "isFramework": false,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "DELOITTE LLP",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"deloitte\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
   {
    "title": "Medical Appraisal System",
    "buyer": "Gateshead Health NHS Foundation Trust",
