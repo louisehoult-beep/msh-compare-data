@@ -357,6 +357,16 @@ SOURCES = [
     # service tender, a tilt-in-space care chair, an under-mattress safety mat, a postural care relaunch.
     # Not added: Arjo (investor-relations feed, half in Swedish), Prism Medical UK (one post a month),
     # AT Today (last post 01/10/2025), NAEP (403), Etac, Sunrise Medical, Invacare, Winncare (no feed).
+    # Added 04/12/2026 (weekly hub gap audit, branch only): stroke held 2 items in the last 31 days.
+    # Stroke (AHA/ASA journal, Wolters Kluwer) fetched 04/12/2026: HTTP 200, channel title
+    # "WoltersKluwer: Stroke: Table of Contents", 53 items, 26 dated 04/11-02/12/2026, newest 02/12/2026.
+    # The whole journal is stroke, so a whole-feed tag is safe. US-led; no UK stroke feed is reachable.
+    # Rejected same day: Stroke Association (stroke.org.uk /news/rss, /feed, /rss.xml all 403), European
+    # Stroke Journal (SAGE, newest item 30/09/2025), Intl J Stroke (SAGE, newest 25/05/2026),
+    # strokeaudit.org /feed/ (404), UK Stroke Forum (connection failed).
+    {"id": "stroke_aha", "name": "Stroke (AHA/ASA journal, contents)",
+     "url": "https://www.ahajournals.org/action/showFeed?type=etoc&feed=rss&jc=str",
+     "specialities": ["stroke"]},
     {"id": "thiis", "name": "THIIS Magazine", "url": "https://www.thiis.co.uk/feed/",
      "specialities": [], "paged": True},
     {"id": "bhta", "name": "British Healthcare Trades Association", "url": "https://www.bhta.com/feed/",
