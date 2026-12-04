@@ -66,6 +66,7 @@ HUB_SOURCES = ("Hub intelligence",)
 # the two names differ, this points the alert facet at the map's name. Nothing else is inferred.
 ALERT_FACET_ALIAS = {
     "anaesthetics": "anaesthesia-intensive-care", "haematology-oncology": "haematology",
+    "cardiology": "cardiovascular-disease-lipidology",  # MHRA facet first seen 04/12/2026
     "obstetrics-gynaecology": "obstetrics-gynaecology-fertility", "paediatrics": "paediatrics-neonatology",
     "radiology": "radiology-imaging", "urology": "urology-nephrology",
 }
