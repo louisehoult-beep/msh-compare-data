@@ -10,8 +10,8 @@
   "ref": "ETH-D9D253BB8",
   "contact": "contact@elevateandthrive.uk"
  },
- "dataAsOf": "03/12/2026",
- "generated": "2026-12-03",
+ "dataAsOf": "04/12/2026",
+ "generated": "2026-12-04",
  "source": "MHRA device safety alerts, gov.uk drug-device-alerts feed, Open Government Licence v3",
  "sourceUrl": "https://www.gov.uk/drug-device-alerts",
  "scopeRule": "Individual DSI-numbered Device Safety Information alerts and NatPSA-numbered National Patient Safety Alerts only. Medicines recalls/defect notices are drug batch issues, not devices, and are excluded. The weekly 'Field Safety Notices: X to Y' digest pages are NOT walked into their individual manufacturer notices in this version — that page lists many separate FSNs inside one body, a materially bigger parsing job than this file does. This is a stated coverage gap, not a claim of completeness.",
@@ -19,17 +19,17 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-11-25",
-   "to": "2026-12-03",
+   "from": "2026-11-26",
+   "to": "2026-12-04",
    "days": 8,
-   "run": "2026-12-03"
+   "run": "2026-12-04"
   },
   "note": "Alerts indexed from the two allowed alert types over the window listed. An absence here is a statement about this index, never about a supplier."
  },
  "counts": {
-  "alerts": 12,
+  "alerts": 13,
   "byAlertType": {
-   "device-safety-information": 10,
+   "device-safety-information": 11,
    "national-patient-safety": 2
   },
   "withCompanyResolved": 4,
@@ -37,6 +37,31 @@
  },
  "softwareAiRule": "softwareAi is true when the alert's own title or description names software, firmware, an app, an algorithm, artificial intelligence (AI), machine learning, software as a medical device (SaMD), cyber security, an interface or a display error. It is a flag on the alert's own words, not a judgement about the device.",
  "alerts": [
+  {
+   "title": "Steriflush prefilled syringes supplied in Procedure Packs:  stop using affected products and quarantine all remaining stock DSI/2026/015",
+   "url": "https://www.gov.uk/drug-device-alerts/steriflush-prefilled-syringes-supplied-in-procedure-packs-stop-using-affected-products-and-quarantine-all-remaining-stock",
+   "alertType": "device-safety-information",
+   "reference": null,
+   "issuedDate": "2026-12-03",
+   "specialisms": [
+    "anaesthetics",
+    "cancer",
+    "cardiology",
+    "care-home-staff",
+    "critical-care",
+    "haematology-oncology",
+    "paediatrics",
+    "radiology",
+    "theatre-practitioners",
+    "urology",
+    "vascular-cardiac-surgery"
+   ],
+   "company": null,
+   "companyMatch": "unresolved: Steriflush prefilled syringes supplied in Procedure Packs",
+   "description": "Sterisets Manufacturing S.A. have initiated a recall of Steriflush prefilled syringes as directed by the Portuguese competent authority Infarmed. This follows regulatory concerns identified during an inspection. Users should identify and quarantine all remaining stock.",
+   "play": "An active MHRA device safety action. Check whether your accounts still hold or use this device — if it's yours, that's a proactive account-protection call; if it's a competitor's, this is a live switching conversation this week.",
+   "softwareAi": false
+  },
   {
    "title": "Continuous renal replacement therapy (CRRT): Consider delayed administration of concurrent echinocandins, such as caspofungin, to reduce the risk of adsorption onto new polyacrylonitrile (PAN)-based filter membranes DSI/2026/014",
    "url": "https://www.gov.uk/drug-device-alerts/continuous-renal-replacement-therapy-crrt-consider-delayed-administration-of-concurrent-echinocandins-such-as-caspofungin-to-reduce-the-risk-of-adsorption-onto-new-polyacrylonitrile-pan-based-filter-membranes-dsi-slash-2026-slash-",
@@ -287,6 +312,31 @@
  ],
  "_rows": [
   {
+   "title": "Steriflush prefilled syringes supplied in Procedure Packs:  stop using affected products and quarantine all remaining stock DSI/2026/015",
+   "url": "https://www.gov.uk/drug-device-alerts/steriflush-prefilled-syringes-supplied-in-procedure-packs-stop-using-affected-products-and-quarantine-all-remaining-stock",
+   "alertType": "device-safety-information",
+   "reference": null,
+   "issuedDate": "2026-12-03",
+   "specialisms": [
+    "anaesthetics",
+    "cancer",
+    "cardiology",
+    "care-home-staff",
+    "critical-care",
+    "haematology-oncology",
+    "paediatrics",
+    "radiology",
+    "theatre-practitioners",
+    "urology",
+    "vascular-cardiac-surgery"
+   ],
+   "company": null,
+   "companyMatch": "unresolved: Steriflush prefilled syringes supplied in Procedure Packs",
+   "description": "Sterisets Manufacturing S.A. have initiated a recall of Steriflush prefilled syringes as directed by the Portuguese competent authority Infarmed. This follows regulatory concerns identified during an inspection. Users should identify and quarantine all remaining stock.",
+   "play": "An active MHRA device safety action. Check whether your accounts still hold or use this device — if it's yours, that's a proactive account-protection call; if it's a competitor's, this is a live switching conversation this week.",
+   "softwareAi": false
+  },
+  {
    "title": "Continuous renal replacement therapy (CRRT): Consider delayed administration of concurrent echinocandins, such as caspofungin, to reduce the risk of adsorption onto new polyacrylonitrile (PAN)-based filter membranes DSI/2026/014",
    "url": "https://www.gov.uk/drug-device-alerts/continuous-renal-replacement-therapy-crrt-consider-delayed-administration-of-concurrent-echinocandins-such-as-caspofungin-to-reduce-the-risk-of-adsorption-onto-new-polyacrylonitrile-pan-based-filter-membranes-dsi-slash-2026-slash-",
    "alertType": "device-safety-information",
@@ -535,12 +585,6 @@
   }
  ],
  "windows": [
-  {
-   "from": "2026-09-16",
-   "to": "2026-09-24",
-   "days": 8,
-   "run": "2026-09-24"
-  },
   {
    "from": "2026-09-17",
    "to": "2026-09-25",
@@ -894,6 +938,12 @@
    "to": "2026-12-03",
    "days": 8,
    "run": "2026-12-03"
+  },
+  {
+   "from": "2026-11-26",
+   "to": "2026-12-04",
+   "days": 8,
+   "run": "2026-12-04"
   }
  ]
 }
