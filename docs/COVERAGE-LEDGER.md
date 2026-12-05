@@ -48,7 +48,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Maternity, Obstetrics, Gynaecology and Sexual Health Products | womens | 57 | 26 | 45.6% | 14 | 32 | STARTED |
 | Urology and Bowel Management | continence | 57 | 21 | 36.8% | 25 | 34 | STARTED |
 | Advanced Wound Care | wound | 56 | 22 | 39.3% | 18 | 38 | STARTED |
-| Digital Diagnostic Solutions | digital | 54 | 10 | 18.5% | 1 | 39 | STARTED · 7 EXCLUDED |
+| Digital Diagnostic Solutions | digital | 54 | 10 | 18.5% | 4 | 36 | STARTED · 7 EXCLUDED |
 | Complete Ophthalmology Solutions 3 | ophthalmology | 53 | 18 | 34.0% | 16 | 30 | STARTED |
 | Pressure Area Care and Patient Handling | handling | 53 | 30 | 56.6% | 14 | 29 | STARTED |
 | Surgical Instruments | surgical | 50 | 13 | 26.0% | 19 | 25 | STARTED |
