@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "03/12/2026",
- "generated": "2026-12-03",
+ "dataAsOf": "05/12/2026",
+ "generated": "2026-12-05",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,27 +22,254 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-11-25",
-   "to": "2026-12-03",
+   "from": "2026-11-27",
+   "to": "2026-12-05",
    "days": 8,
-   "run": "2026-12-03"
+   "run": "2026-12-05"
   },
   "notes": [
-   "Find a Tender (tender stage): 6 digital lane notice(s) from 3024 release(s) over 31 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-25",
-   "Find a Tender (planning stage): 7 digital lane notice(s) from 3024 release(s) over 31 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-25"
+   "Find a Tender (tender stage): 6 digital lane notice(s) from 2992 release(s) over 30 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-27",
+   "Find a Tender (planning stage): 9 digital lane notice(s) from 2992 release(s) over 30 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-27"
   ]
  },
  "counts": {
-  "awards": 455,
-  "awardsClinical": 57,
-  "openNotices": 25,
-  "openNoticesClinical": 4,
+  "awards": 466,
+  "awardsClinical": 60,
+  "openNotices": 28,
+  "openNoticesClinical": 5,
   "marketEngagement": 2,
   "marketEngagementClinical": 0
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "planning",
+   "title": "ROH Patient Information System",
+   "buyer": "The Royal Orthopaedic Hospital NHS Foundation Trust",
+   "published": "2026-12-04",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72222100"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/115118-2026",
+   "ocid": "ocds-h6vhtk-07cb30"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "tender",
+   "title": "Gamma Camera",
+   "buyer": "Royal Surrey County Hospital NHS Foundation Trust",
+   "published": "2026-12-04",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48180000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/115107-2026",
+   "ocid": "ocds-h6vhtk-07cb24"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "DIGITAL FORENSICS AND INCIDENT RESPONSE RETAINE",
+   "buyer": "MERSEY AND WEST LANCASHIRE TEACHING HOSPITALS NHS TRUST",
+   "published": "2026-12-04",
+   "suppliers": [
+    "CDW LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": "2026-10-20",
+   "value": 22500.0,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/114999-2026",
+   "ocid": "ocds-h6vhtk-07cae6"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Website and Intranet Hosting",
+   "buyer": "UNIVERSITY HOSPITALS OF DERBY AND BURTON NHS FOUNDATION TRUST",
+   "published": "2026-12-04",
+   "suppliers": [
+    "VERSEONE GROUP LTD"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-10-31",
+   "value": 14269.32,
+   "digitalCpv": [
+    "48200000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/114974-2026",
+   "ocid": "ocds-h6vhtk-07cadc"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Occupational Health Management Platform",
+   "buyer": "UNIVERSITY HOSPITALS OF DERBY AND BURTON NHS FOUNDATION TRUST",
+   "published": "2026-12-04",
+   "suppliers": [
+    "COHORT SOFTWARE LTD"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-09-30",
+   "value": 47944.07,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/114930-2026",
+   "ocid": "ocds-h6vhtk-07cac4"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Door Access Control System",
+   "buyer": "East Midlands Ambulance Service NHS Trust",
+   "published": "2026-12-04",
+   "suppliers": [
+    "I2C Systems Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": "2029-11-23",
+   "value": 291155.44,
+   "digitalCpv": [
+    "48517000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/115285-2026",
+   "ocid": "ocds-h6vhtk-06b8dd"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "EPR Sexual Health",
+   "buyer": "LIVERPOOL UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+   "published": "2026-12-03",
+   "suppliers": [
+    "Idox Software Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": 678938,
+   "digitalCpv": [
+    "72212180"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/114681-2026",
+   "ocid": "ocds-h6vhtk-07ca3f"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "UHLG Integrated Risk Management System",
+   "buyer": "LIVERPOOL UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+   "published": "2026-12-03",
+   "suppliers": [
+    "InPhase Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": 362250.03,
+   "digitalCpv": [
+    "72212900"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/114671-2026",
+   "ocid": "ocds-h6vhtk-07ca3b"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "RivR Link Licences and Support",
+   "buyer": "NHS England",
+   "published": "2026-12-03",
+   "suppliers": [
+    "Reality in Virtual Reality Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-09-30",
+   "value": 42000.0,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/114621-2026",
+   "ocid": "ocds-h6vhtk-07ca24"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "planning",
+   "title": "Preliminary Market Engagement: Ambient Voice Technology (AVT)",
+   "buyer": "NHS England",
+   "published": "2026-12-03",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000",
+    "48180000",
+    "48810000",
+    "72000000",
+    "72263000",
+    "72300000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/114611-2026",
+   "ocid": "ocds-h6vhtk-07ca1c"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "Data and AI Training Licences",
+   "buyer": "NHS Business Services Authority",
+   "published": "2026-12-03",
+   "suppliers": [
+    "DataCamp, Inc."
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-11-30",
+   "value": 24046.47,
+   "digitalCpv": [
+    "48517000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/114588-2026",
+   "ocid": "ocds-h6vhtk-07ca0e"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Project management Systems",
+   "buyer": "MEDWAY NHS FOUNDATION TRUST",
+   "published": "2026-12-03",
+   "suppliers": [
+    "Health Net Connections"
+   ],
+   "isFramework": false,
+   "contractEnd": "2026-12-03",
+   "value": 19332.4,
+   "digitalCpv": [
+    "48331000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/114408-2026",
+   "ocid": "ocds-h6vhtk-07c9a8"
+  },
   {
    "lane": "digital",
    "clinical": false,
@@ -6016,25 +6243,6 @@
   {
    "lane": "digital",
    "clinical": false,
-   "stage": "award",
-   "title": "Door Access Control System",
-   "buyer": "East Midlands Ambulance Service NHS Trust",
-   "published": "2026-09-22",
-   "suppliers": [
-    "I2C Systems Limited"
-   ],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "48517000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/089599-2026",
-   "ocid": "ocds-h6vhtk-06b8dd"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
    "stage": "tender",
    "title": "Contracts for Innovation Cymru - Reducing Missed Appointments and Improving Access to Planned Care",
    "buyer": "Betsi Cadwaladr University Health Board",
@@ -8800,6 +9008,28 @@
    "clinical": false
   },
   {
+   "title": "Gamma Camera",
+   "buyer": "Royal Surrey County Hospital NHS Foundation Trust",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-12-04",
+   "closingDate": "2027-01-04T12:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/115107-2026",
+   "source": "Find a Tender",
+   "cpv": "33111620",
+   "valueAmount": 1320000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-07cb24",
+   "lane": "digital",
+   "digitalCpv": [
+    "48180000"
+   ],
+   "clinical": false
+  },
+  {
    "title": "Sterile Services: Track and Trace Software | 7556/27",
    "buyer": "Guy's and St Thomas' NHS Foundation Trust",
    "status": "active",
@@ -9221,6 +9451,55 @@
     "48430000"
    ],
    "clinical": false
+  },
+  {
+   "title": "ROH Patient Information System",
+   "buyer": "The Royal Orthopaedic Hospital NHS Foundation Trust",
+   "status": "planning",
+   "rawStatus": "planned",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-12-04",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/115118-2026",
+   "source": "Find a Tender",
+   "cpv": "72222100",
+   "valueAmount": null,
+   "valueCurrency": "",
+   "valueBasis": "",
+   "ocid": "ocds-h6vhtk-07cb30",
+   "lane": "digital",
+   "digitalCpv": [
+    "72222100"
+   ],
+   "clinical": false
+  },
+  {
+   "title": "Preliminary Market Engagement: Ambient Voice Technology (AVT)",
+   "buyer": "NHS England",
+   "status": "planning",
+   "rawStatus": "planning",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-12-03",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/114611-2026",
+   "source": "Find a Tender",
+   "cpv": "48000000",
+   "valueAmount": null,
+   "valueCurrency": "",
+   "valueBasis": "",
+   "ocid": "ocds-h6vhtk-07ca1c",
+   "lane": "digital",
+   "digitalCpv": [
+    "48000000",
+    "48180000",
+    "48810000",
+    "72000000",
+    "72263000",
+    "72300000"
+   ],
+   "clinical": true
   }
  ],
  "marketEngagement": [
@@ -9505,6 +9784,12 @@
    "to": "2026-12-03",
    "days": 8,
    "run": "2026-12-03"
+  },
+  {
+   "from": "2026-11-27",
+   "to": "2026-12-05",
+   "days": 8,
+   "run": "2026-12-05"
   }
  ]
 }
