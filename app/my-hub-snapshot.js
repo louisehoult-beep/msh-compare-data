@@ -30,9 +30,7 @@
   var asked = false;
 
   function esc(s) { return M.esc(s); }
-  function raw(path) {
-    return fetch(M.base + path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(path + ' ' + r.status); } return r.json(); });
-  }
+  function raw(path) { return M.json(path); }   // shared, timed, fetched once (my-hub.js)
   function repaint() { var el = document.getElementById('mx-snap'); if (el) { el.innerHTML = html(); } }
   function specs() { return M.specIds().map(function (id) { return M.byId[id]; }); }
   function nf(x) { return Number(x).toLocaleString('en-GB'); }

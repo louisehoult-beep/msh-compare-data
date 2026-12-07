@@ -22,9 +22,7 @@
   var asked = { cal: false };
 
   function esc(s) { return M.esc(s); }
-  function raw(path) {
-    return fetch(M.base + path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(path + ' ' + r.status); } return r.json(); });
-  }
+  function raw(path) { return M.json(path); }   // shared, timed, fetched once (my-hub.js)
   function repaint() { var el = document.getElementById('mx-panels'); if (el) { el.innerHTML = html(); } }
   function pins() { return P.pinnedPanels((M.acct && M.acct.state && M.acct.state.stars) || []); }
   function nameOf(slug) { var it = M.byId[slug]; return it ? it.label : slug; }

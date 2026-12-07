@@ -29,9 +29,7 @@
   function esc(s) { return M.esc(s); }
   function svg(n) { return M.svg(n); }
   function ids() { return (M.acct && M.acct.state && M.acct.state.companies) || []; }
-  function raw(path) {
-    return fetch(M.base + path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(path + ' ' + r.status); } return r.json(); });
-  }
+  function raw(path) { return M.json(path); }   // shared, timed, fetched once (my-hub.js)
   function repaint() { var el = document.getElementById('mx-know'); if (el) { el.innerHTML = html(); } }
   function stamp(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));

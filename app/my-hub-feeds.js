@@ -33,24 +33,33 @@
   function esc(s) { return M.esc(s); }
   function svg(n) { return M.svg(n); }
   function nowIso() { return new Date().toISOString(); }
-  function raw(path) {
-    return fetch(M.base + path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(path + ' ' + r.status); } return r.json(); });
-  }
+  function raw(path) { return M.json(path); }   // shared, timed, fetched once (my-hub.js)
 
   function load() {
     if (FEED.news === null) {
+      /* The member's own specialities are asked for first, and once they are
+         all in, a narrowed page draws its news without waiting for the other
+         forty-odd files (07/12/2026). The full list replaces it when the rest
+         arrive, for Everything and the "Show everything (n)" counts. */
+      var mineNow = M.mine();
       var ids = M.cat.items.filter(function (it) { return it.news; }).map(function (it) { return it.id; });
-      var got = [], left = ids.length, ok = 0;
+      ids.sort(function (a, b) { return (mineNow[b] ? 1 : 0) - (mineNow[a] ? 1 : 0); });
+      var got = [], left = ids.length, ok = 0, mineLeft = ids.filter(function (id) { return !!mineNow[id]; }).length, mineOk = 0;
       if (!left) { FEED.news = []; }
       ids.forEach(function (id) {
         raw('data/speciality-news/' + encodeURIComponent(id) + '.json')
           .then(function (d) {
             ok++;
+            if (mineNow[id]) { mineOk++; }
             ((d && d.items) || []).forEach(function (it) { if (it) { if (it.title) { if (/^https?:\/\/\S/i.test(String(it.link || ''))) { got.push({ it: it, spec: id }); } } } });
           })
           .catch(function () {})
           .then(function () {
             left--;
+            if (mineNow[id]) {
+              mineLeft--;
+              if (!mineLeft && left && mineOk && FEED.news === null && M.narrowed()) { FEED.news = L.dedupeNews(got.slice(), nowIso()); M.paintFeeds(); }
+            }
             if (left) { return; }
             FEED.news = ok ? L.dedupeNews(got, nowIso()) : false;
             M.paintFeeds();
@@ -119,7 +128,7 @@
   function keyNews() {
     var list = news(), n = M.specIds().length;
     var line = M.narrowed() ? 'From your ' + n + (n === 1 ? ' speciality' : ' specialities') : 'From every speciality';
-    var h = '<section aria-labelledby="mx-kn-t"><div class="sec-h"><h2 id="mx-kn-t">Key news</h2><span class="n">' + esc(line) + '</span>'
+    var h = '<section aria-labelledby="mx-news-t"><div class="sec-h"><h2 id="mx-news-t">Key news</h2><span class="n">' + esc(line) + '</span>'
       + '<a class="more" href="' + PAGES.news + '">All news' + svg('right') + '</a></div>';
     if (list === null) {
       return h + '<div class="card news" aria-busy="true"><div class="lead"><span class="sk dk w40"></span><span class="sk dk w90 h26"></span><span class="sk dk w60 h26"></span></div><ul class="nlist">' + skel(4) + '</ul></div></section>';
@@ -130,6 +139,7 @@
     }
     var lead = list[0], it = lead.it, sp = M.byId[lead.spec], st = L.newsStamp(it.published, M.today);
     h += '<div class="card news"><article class="lead"><span class="stag">' + esc(sp.label) + '</span>'
+      + (L.isNewSince(it.published, M.lastVisit) && String(it.published) <= nowIso() ? '<span class="mx-new">New since your last visit</span>' : '')
       + (it.opportunity ? '<span class="mx-opp">Opportunity</span>' : '')
       + '<h3><a href="' + esc(L.safeUrl(it.link)) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a></h3>'
       + (it.summary ? '<p>' + esc(L.tidy(it.summary)) + '</p>' : '')
@@ -138,7 +148,8 @@
     var rest = list.slice(1, openPanels.news ? list.length : NEWS_TOP);
     h += '<ul class="nlist">' + rest.map(function (g) {
       var s = g.it, p = M.byId[g.spec], t = L.newsStamp(s.published, M.today);
-      return '<li><div class="nrow"><div class="top"><span class="stag">' + esc(p.label) + '</span><time>' + esc(t.label) + '</time></div>' + starBtn(s)
+      var fresh = L.isNewSince(s.published, M.lastVisit) && String(s.published) <= nowIso();
+      return '<li><div class="nrow"><div class="top"><span class="stag">' + esc(p.label) + '</span>' + (fresh ? '<span class="mx-new">New</span>' : '') + '<time>' + esc(t.label) + '</time></div>' + starBtn(s)
         + '<a href="' + esc(L.safeUrl(s.link)) + '" target="_blank" rel="noopener"><h4>' + esc(s.title) + '</h4></a></div></li>';
     }).join('') + '</ul></div>';
     return h + moreBtn('news', list.length, NEWS_TOP, 'stories') + '</section>';
