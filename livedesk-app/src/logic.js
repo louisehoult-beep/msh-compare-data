@@ -152,3 +152,57 @@ export function hasHub(customerInfo) {
 export function canBuyHub(user) {
   return !!(user && !user.is_anonymous && user.email && (user.email_confirmed_at || user.confirmed_at));
 }
+
+// ---------------------------------------------------------------- 1.2.1 additions
+// The feed is rewritten every hour. Older than this and the Desk says so plainly
+// instead of showing the green "Updated" pill (an old feed looked live).
+export const STALE_HOURS = 3;
+export function isStale(asOf, now = Date.now(), hours = STALE_HOURS) {
+  const t = new Date(asOf).getTime();
+  if (Number.isNaN(t)) return false;
+  return now - t > hours * 3600 * 1000;
+}
+
+const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
+/** Every word of the query must appear somewhere in the text. Empty query matches. */
+export function matchesQuery(text, q) {
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const hay = norm(text);
+  return words.every((w) => hay.includes(w));
+}
+const rowText = (r) => [r.title, r.summary, r.badge, r.source, r.use, ...((r.members || []).map((m) => m.title))].join(' ');
+
+/** Panels narrowed to rows matching a search, and/or to rows marked new.
+ *  Note rows go whenever either narrowing is on; panels left empty are dropped. */
+export function narrowFeed(panels, { q = '', onlyNew = false } = {}) {
+  if (!String(q).trim() && !onlyNew) return panels;
+  return (panels || [])
+    .map((p) => ({ ...p, rows: (p.rows || []).filter((r) => r.kind !== 'note' && (!onlyNew || r.new) && matchesQuery(rowText(r) + ' ' + (p.title || ''), q)) }))
+    .filter((p) => p.rows.length);
+}
+
+/** Careers roles matching a search over title, company, location and kind. */
+export function searchCareers(roles, q) {
+  return (roles || []).filter((r) => matchesQuery([r.title, r.company, r.location, r.kind].join(' '), q));
+}
+
+// Saved items: kept on the phone only (Preferences), so they work offline and
+// nothing new is stored on the server. Keyed by link, else title.
+export const SAVED_MAX = 200;
+export const savedKey = (row) => String((row && (row.url || row.title)) || '');
+export function isSaved(saved, row) {
+  const k = savedKey(row);
+  return !!k && (saved || []).some((s) => savedKey(s) === k);
+}
+/** Saved list with this row added (newest first) or, if already there, removed. */
+export function toggleSaved(saved, row, desk = '', now = Date.now()) {
+  const list = Array.isArray(saved) ? saved : [];
+  const k = savedKey(row);
+  if (!k) return list;
+  if (list.some((s) => savedKey(s) === k)) return list.filter((s) => savedKey(s) !== k);
+  const item = { title: String(row.title || ''), url: String(row.url || ''), date: row.date || null, desk: String(desk || ''), savedAt: now };
+  if (row.badge) item.badge = String(row.badge);
+  if (row.summary) item.summary = String(row.summary);
+  return [item, ...list].slice(0, SAVED_MAX);
+}
