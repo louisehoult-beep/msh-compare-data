@@ -129,7 +129,7 @@ for sid in sorted(bip.SPECS):
 
 # 5. contrast / palette in the tool
 js = open(os.path.join(HERE, "app", "icb-pack.js")).read()
-check("t > 0.45 ? '#FFFFFF' : INK" in js, "heat-map text must switch to white on dark cells")
+check("t > 0.52 ? '#FFFFFF' : INK" in js, "heat-map text must switch to white on dark cells")
 for bad in ("#F5F1E8" if False else "cream", "taupe", "aubergine", "clay"):
     check(bad not in js.lower().replace("// ", ""), "retired palette word %r in the tool" % bad)
 

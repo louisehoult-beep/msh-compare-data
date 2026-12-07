@@ -304,7 +304,7 @@
        dashed edge, no drop shadow, ivory ground — never as a blank box that
        reads as a page that failed to load. */
     '.mcr .mcr-card--empty{background:#faf8f3;border-style:dashed;border-color:#ded6c4;box-shadow:none;}',
-    '.mcr .mcr-card--empty .mcr-card-t{color:#8d8677;}',
+    '.mcr .mcr-card--empty .mcr-card-t{color:#6f6b5e;}',
     '.mcr .mcr-card--empty .mcr-card-t:before{background:#cfc6b2;}',
     /* Collapsible panels. A well-covered company runs to twenty-odd panels,
        which is a very long scroll for a member looking for one of them, so
@@ -3254,8 +3254,8 @@
 
     h += '<div class="mcr-src" style="margin-top:22px;">' +
       '<b style="color:' + INK + ';font-weight:700;">Related Hub pages</b><br>' +
-      '<a href="/medical-sales-hub/frameworks/">Frameworks</a> &middot; ' +
-      '<a href="/medical-sales-hub/awards/">Award Tracker</a> &middot; ' +
+      '<a href="/medical-sales-hub/tender-history/">Frameworks and Awards</a> &middot; ' +
+      '<a href="/medical-sales-hub/suppliers/#q=' + encodeURIComponent(sub.name || '') + '">Supplier card</a> &middot; ' +
       '<a href="/medical-sales-hub/">Live Desk (alerts)</a> &middot; ' +
       '<a href="/medical-sales-hub/news/">News</a></div>';
     h += '</div></article>';
@@ -3502,7 +3502,7 @@
     return { byCat: byCat, bySupplierKey: bySupplierKey };
   }
 
-  function boot(index, seed, specMap, prodFile, fin, cache, fwDoc, awards, logoDoc, diffDoc, pendingDoc, digitalDoc) {
+  function boot(index, seed, specMap, prodFile, fin, cache, fwDoc, awards, logoDoc, diffDoc, pendingDoc, digitalDoc, later) {
     /* Brand marks, by company name. Held at module scope rather than passed
        through ctx because logoImg() and brandOf() are called from the print
        pack as well as the on-page card, and threading a ninth argument through
@@ -3557,8 +3557,30 @@
           });
         });
         return m;
-      })()
+      })(),
+      /* TWO-STAGE LOAD (07/12/2026). `later` is the promise for the heavy
+         files (awards, differentiator, filings, NHSSC cache, frameworks:
+         ~80 MB uncompressed). The picker opens without them; a report asked
+         for before they land waits for them rather than rendering with
+         sections missing, because a missing section reads as "none held". */
+      loading: !!later
     };
+    var waitingFor = null;
+    if (later) {
+      later.then(function (d) {
+        ctx.fin = d.fin || null;
+        ctx.cache = d.cache || null;
+        ctx.fwDoc = d.fwDoc || null;
+        ctx.fwByKey = fwIndex(d.fwDoc);
+        ctx.awards = d.awards || null;
+        ctx.digitalAwards = d.digitalDoc || null;
+        ctx.pending = d.pendingDoc || null;
+        ctx.diffDoc = d.diffDoc || null;
+        ctx.diff = diffIndex(d.diffDoc);
+        ctx.loading = false;
+        if (waitingFor !== null) { var q = waitingFor; waitingFor = null; show(q); }
+      });
+    }
 
     shell();
     var input = document.getElementById('mcrInput'),
@@ -3647,6 +3669,12 @@
     }
     function show(q) {
       var s = find(q);
+      if (s && ctx.loading) {
+        waitingFor = q;
+        result.innerHTML = '<div class="mcr-card mcr-card--empty"><div class="mcr-card-t">' + esc(s.name) +
+          '</div><div class="mcr-note">Loading frameworks, awards, filings and press for this report… it opens on its own in a few seconds.</div></div>';
+        return;
+      }
       var flag = (s && outOfScope) ? '<div style="margin:0 0 12px;padding:10px 14px;border-left:3px solid ' + G + ';background:' + SOFT +
         ';border-radius:0 8px 8px 0;font-size:12.5px;color:' + INK + ';line-height:1.6;"><b>' + esc(s.name) +
         '</b> is not recorded under ' + esc(ctx.spec.label(specSel.value)) +
@@ -3711,20 +3739,17 @@
     '<div class="mcr-note">Loading the index…</div></div></div>';
   // cache:'no-store' removed 17/08/2026 — the URLs already carry a daily CB,
   // so letting the browser reuse a same-day response is a feature, not a bug.
+  function opt(u) { return fetch(u).then(function (r) { return r.json(); }).catch(function () { return null; }); }
+  /* Stage 2 starts at once, in parallel; only the picker waits for stage 1. */
+  var later = Promise.all([opt(FIN), opt(NHSSC), opt(FWDATA), opt(AWARDS), opt(DIFF), opt(PENDING), opt(DIGITAL_AWARDS)])
+    .then(function (r) { return { fin: r[0], cache: r[1], fwDoc: r[2], awards: r[3], diffDoc: r[4], pendingDoc: r[5], digitalDoc: r[6] }; });
   Promise.all([
     fetch(IDX).then(function (r) { return r.json(); }),
     fetch(SEED).then(function (r) { return r.json(); }).catch(function () { return { suppliers: [] }; }),
-    fetch(SPECMAP).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch(PRODUCTS).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch(FIN).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch(NHSSC).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch(FWDATA).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch(AWARDS).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch(LOGOS).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch(DIFF).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch(PENDING).then(function (r) { return r.json(); }).catch(function () { return null; }),
-    fetch(DIGITAL_AWARDS).then(function (r) { return r.json(); }).catch(function () { return null; })
-  ]).then(function (res) { boot(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10], res[11]); })
+    opt(SPECMAP),
+    opt(PRODUCTS),
+    opt(LOGOS)
+  ]).then(function (res) { boot(res[0], res[1], res[2], res[3], null, null, null, null, res[4], null, null, null, later); })
     .catch(function () {
       MOUNT.innerHTML = '<div class="mcr"><div class="mcr-card mcr-card--empty">' +
         '<div class="mcr-card-t">Company intelligence report</div>' +
