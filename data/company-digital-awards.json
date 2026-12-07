@@ -11,8 +11,8 @@
   "contact": "contact@elevateandthrive.uk"
  },
  "lane": "digital",
- "dataAsOf": "06/12/2026",
- "generated": "2026-12-06",
+ "dataAsOf": "07/12/2026",
+ "generated": "2026-12-07",
  "source": "Find a Tender and Contracts Finder award notices in the Hub's digital lane (data/digital-lane.json), Open Government Licence v3.",
  "sectionRule": "Software and IT notices only. Each row is one supplier named on one Find a Tender or Contracts Finder award notice that an NHS buyer classified under a Common Procurement Vocabulary (CPV) code beginning 48 (software packages and information systems) or 72 (IT services). Those codes cover payroll, finance and office systems as much as clinical ones, so a row is not a claim of health technology. A row is counted as clinical only where the notice title names a clinical system. Medical device awards (CPV division 33) appear in the award sections above and are never repeated here.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
@@ -24,23 +24,23 @@
   "laneCoverage": {
    "complete": true,
    "window": {
-    "from": "2026-11-28",
-    "to": "2026-12-06",
+    "from": "2026-11-29",
+    "to": "2026-12-07",
     "days": 8,
-    "run": "2026-12-06"
+    "run": "2026-12-07"
    },
    "notes": [
-    "Find a Tender (tender stage): 5 digital lane notice(s) from 2539 release(s) over 26 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-28",
-    "Find a Tender (planning stage): 9 digital lane notice(s) from 2539 release(s) over 26 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-28"
+    "Find a Tender (tender stage): 7 digital lane notice(s) from 3002 release(s) over 31 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-29",
+    "Find a Tender (planning stage): 10 digital lane notice(s) from 3002 release(s) over 31 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-29"
    ]
   }
  },
  "counts": {
-  "companies": 53,
-  "awardRows": 125,
-  "unmatched": 278,
+  "companies": 54,
+  "awardRows": 126,
+  "unmatched": 283,
   "ambiguous": 0,
   "alreadyInMedicalFeed": 0
  },
@@ -1836,6 +1836,29 @@
     "matchedOn": "\"hospital services limited\" is held verbatim by this company, as its own name or a recorded alias, before any legal-form or territory word is stripped."
    }
   ],
+  "Illumina UK": [
+   {
+    "title": "Proprietary data analysis tools",
+    "buyer": "CAMBRIDGE UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+    "date": "2026-12-07",
+    "url": "https://www.find-tender.service.gov.uk/Notice/115593-2026",
+    "ocid": "ocds-h6vhtk-07cc3e",
+    "source": "Find a Tender",
+    "valueAmount": 49880.32,
+    "valueCurrency": "GBP",
+    "periodEnd": "2027-12-06",
+    "isFramework": false,
+    "digitalCpv": [
+     "48000000"
+    ],
+    "clinical": false,
+    "lane": "digital",
+    "noticeSupplierName": "ILLUMINA CAMBRIDGE LIMITED",
+    "noticeSupplierCount": 1,
+    "company": "Illumina UK",
+    "matchedOn": "the notice names \"ILLUMINA CAMBRIDGE LIMITED\", which normalises to \"illumina cambridge\" — exactly the normalised form of this company's own name or a recorded alias."
+   }
+  ],
   "Imosphere": [
    {
     "title": "CarePartner Licenses ",
@@ -2945,6 +2968,106 @@
   ]
  },
  "unmatched": [
+  {
+   "title": "Employee Relations Casework System for a 2 year term wef 01.11.2026",
+   "buyer": "HUMBER TEACHING NHS FOUNDATION TRUST",
+   "date": "2026-12-07",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115759-2026",
+   "ocid": "ocds-h6vhtk-07cc9e",
+   "source": "Find a Tender",
+   "valueAmount": 37264,
+   "valueCurrency": "GBP",
+   "periodEnd": "2028-11-01",
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Conformity Software Ltd",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"conformity software\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Procurement Market Intelligence - Tussell",
+   "buyer": "NHS Property Services Limited",
+   "date": "2026-12-07",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115718-2026",
+   "ocid": "ocds-h6vhtk-07cc86",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Tussell",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"tussell\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "COMPASS UNLIMITED USER OPERATING USAGE, EVALUATION & FLUSHING 3RD YEAR AS PER QUOTE",
+   "buyer": "HUMBER TEACHING NHS FOUNDATION TRUST",
+   "date": "2026-12-07",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115629-2026",
+   "ocid": "ocds-h6vhtk-07cc55",
+   "source": "Find a Tender",
+   "valueAmount": 12000,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-03-31",
+   "isFramework": false,
+   "digitalCpv": [
+    "72211000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Hydro Environmental Consultancy Services",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"hydro environmental consultancy services\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "NHS Devon ICB- Magic Notes",
+   "buyer": "NHS DEVON INTEGRATED CARE BOARD",
+   "date": "2026-12-07",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115524-2026",
+   "ocid": "ocds-h6vhtk-07cc11",
+   "source": "Find a Tender",
+   "valueAmount": 87500,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-12-06",
+   "isFramework": false,
+   "digitalCpv": [
+    "48512000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "BEAM UP LTD",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"beam up\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "EEAST - Inventory Management System (261015)",
+   "buyer": "East of England Ambulance Service NHS Trust",
+   "date": "2026-12-07",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115425-2026",
+   "ocid": "ocds-h6vhtk-07cbd8",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "CSS Europe Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"css\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
   {
    "title": "Door Access Control System",
    "buyer": "East Midlands Ambulance Service NHS Trust",
