@@ -30,9 +30,7 @@
   var asked = false;
 
   function esc(s) { return M.esc(s); }
-  function raw(path) {
-    return fetch(M.base + path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(path + ' ' + r.status); } return r.json(); });
-  }
+  function raw(path) { return M.json(path); }   // shared, timed, fetched once (my-hub.js)
   function repaint() { var el = document.getElementById('mx-snap'); if (el) { el.innerHTML = html(); } }
   function specs() { return M.specIds().map(function (id) { return M.byId[id]; }); }
   function nf(x) { return Number(x).toLocaleString('en-GB'); }
@@ -61,7 +59,8 @@
   function emptyIn(what) { return '<p class="empty">' + esc(what) + '</p>'; }
 
   function newsCard() {
-    var f = feed().news, body;
+    var f = M.feeds && M.feeds.newsFeed ? M.feeds.newsFeed(true) : feed().news, body;
+    var miss = M.feeds && M.feeds.missingNote ? M.feeds.missingNote(true) : '';
     if (f === null) { body = skel(); }
     else if (f === false) { body = emptyIn('News is unavailable just now.'); }
     else {
@@ -72,6 +71,7 @@
           + esc([M.byId[g.spec].label, g.it.source, st.label].filter(Boolean).join(', ')) + '</small></li>';
       }).join('') + '</ul>' : emptyIn('No news for your specialities in the last 60 days.');
     }
+    if (miss) { body = emptyIn(miss) + body; }
     return card('k-news', 'news', 'Key news', body, '/medical-sales-hub/news/', 'All news');
   }
 
@@ -94,6 +94,7 @@
     var body = !ready ? skel() : (rows ? '<ul class="snap-l">' + rows + '</ul>' : '')
       + notes.map(function (n) { return '<p class="empty">' + esc(n) + '</p>'; }).join('');
     if (ready) { if (!rows) { if (!notes.length) { body = emptyIn('No prescribing figures for your specialities.'); } } }
+    if (ready && specs().length > SPEC_MAX) { body += emptyIn('Figures are checked for your first ' + SPEC_MAX + ' specialities only.'); }
     var note = src ? 'GP practice prescribing in England, per month. Data: <a href="' + esc(src.sourceUrl) + '" target="_blank" rel="noopener">NHSBSA English Prescribing Dataset</a>. '
       + esc(src.attribution) : '';
     var first = shownSpecs[0];

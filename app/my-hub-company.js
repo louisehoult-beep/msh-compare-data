@@ -29,10 +29,11 @@
   function esc(s) { return M.esc(s); }
   function svg(n) { return M.svg(n); }
   function ids() { return (M.acct && M.acct.state && M.acct.state.companies) || []; }
-  function raw(path) {
-    return fetch(M.base + path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(path + ' ' + r.status); } return r.json(); });
+  function raw(path) { return M.json(path); }   // shared, timed, fetched once (my-hub.js)
+  function repaint() {
+    var el = document.getElementById('mx-know');
+    if (el) { M.keepFocus(function () { el.innerHTML = html(); }); }
   }
-  function repaint() { var el = document.getElementById('mx-know'); if (el) { el.innerHTML = html(); } }
   function stamp(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
     if (!m) { return ''; }
@@ -51,7 +52,8 @@
     });
   }
   function loadIndex() {
-    if (INDEX !== null) { return; }
+    if (INDEX) { return; }
+    INDEX = null;   // ask again after a failure
     raw('data/company-key-info/index.json').then(function (d) { INDEX = d; }, function () { INDEX = false; }).then(renderPick);
   }
 
@@ -165,6 +167,8 @@
     var id = t.getAttribute('data-co'), i = draft.indexOf(id);
     if (t.checked) { draft = [id]; } else { if (i !== -1) { draft.splice(i, 1); } }
     renderPick();
+    var again = Array.prototype.filter.call(M.mount.querySelectorAll('[data-co]'), function (x) { return x.getAttribute('data-co') === id; })[0] || document.getElementById('mx-cf');
+    if (again) { again.focus(); }
   });
   M.mount.addEventListener('input', function (e) { if (e.target && e.target.id === 'mx-cf') { renderPick(); } });
 

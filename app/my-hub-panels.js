@@ -22,9 +22,7 @@
   var asked = { cal: false };
 
   function esc(s) { return M.esc(s); }
-  function raw(path) {
-    return fetch(M.base + path, { cache: 'no-cache' }).then(function (r) { if (!r.ok) { throw new Error(path + ' ' + r.status); } return r.json(); });
-  }
+  function raw(path) { return M.json(path); }   // shared, timed, fetched once (my-hub.js)
   function repaint() { var el = document.getElementById('mx-panels'); if (el) { el.innerHTML = html(); } }
   function pins() { return P.pinnedPanels((M.acct && M.acct.state && M.acct.state.stars) || []); }
   function nameOf(slug) { var it = M.byId[slug]; return it ? it.label : slug; }
@@ -48,7 +46,7 @@
 
   function card(s, title, sub, body, link) {
     return '<section class="card panel mx-pinned" aria-label="' + esc(title) + '"><div class="ph"><span class="pi">' + M.svg('star') + '</span><h3>' + esc(title) + '</h3>'
-      + '<button type="button" class="star" aria-pressed="true" data-unstar="' + esc(s.u) + '" aria-label="Unpin ' + esc(title) + ' from My Hub">' + M.svg('star') + '</button></div>'
+      + '<button type="button" class="star" aria-pressed="true" data-unstar="' + esc(s.u) + '" data-k="unpin-' + esc(s.u) + '" aria-label="Unpin ' + esc(title) + ' from My Hub">' + M.svg('star') + '</button></div>'
       + (sub ? '<p class="note">' + esc(sub) + '</p>' : '') + body
       + '<a class="foot" href="' + esc(M.L.safeUrl(link)) + '">Open on ' + esc(nameOf(P.parsePanelKey(s.u).slug)) + ' page' + M.svg('right') + '</a></section>';
   }
