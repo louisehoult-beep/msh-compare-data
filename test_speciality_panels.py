@@ -351,10 +351,19 @@ for bad in ["pci consumbeles", "cardiology stents", "cath labs", "memokath",
     check("never admitted: %s" % bad, bad not in vtitles)
 
 print("\nTRUE POSITIVES — awards that must be on this patch")
+# Checked against EVERY award the rule admits, not the panel's display list. The
+# panel shows only the newest AWARD_CAP rows, so an older true positive (the
+# January 2022 "Vascular Grafts" award) falls off the screen as newer awards arrive
+# while the rule still admits it. Fixed 04/12/2026: this check was testing the
+# display cap, not the filter, and went red when the 40th row aged out.
+_vrule = B.SPECIALITY_RULES[VASCULAR]
+vall = " || ".join((a.get("title") or "") for a in B.matched_awards(
+    B.compile_rule(_vrule), _vrule, B.load("tender-history.json"),
+    B.load("framework-awards.json"))).lower()
 for good in ["vascular grafts", "insourcing of vascular surgery",
              "national vascular registry", "interventional radiology",
              "stent graft"]:
-    check("present: %s" % good, good in vtitles)
+    check("present: %s" % good, good in vall)
 
 print("\nFRAMEWORKS")
 vnames = [f["name"] for f in v["frameworks"]]
@@ -4748,8 +4757,15 @@ for other in ["Hearing Aid Batteries",
               "Audiological Diagnostics, Implantable Devices, Accessories & Services 2024",
               "Cochlear Implants and Accessories",
               "Hearing Aids, Hearing Aid Batteries, Custom Ear Moulds and Hearing Aid Accessories",
-              "Preliminary Market Engagement Questionnaire for Cochlear Implants and Accessories"]:
+              "Preliminary Market Engagement Questionnaire for Cochlear Implants and Accessories",
+              # a real row, 04/12/2026: it reached this page on tympan* until the
+              # exclude was widened, and turned the publish gate red for four days
+              "BCU-DCO-64712 - AUDIOLOGY - DIAGNOSTIC CLINICAL TEST EQUIPMENT TYMPANOMETER/OTOACOUSTIC EMMISSIONS"]:
     check("left to audiology: %s" % other[:44], not B.match_title(_en_rx, other))
+
+check("and the audiology page still admits the tympanometer row",
+      B.match_title(B.compile_rule(B.SPECIALITY_RULES["audiology-and-hearing"]),
+                    "BCU-DCO-64712 - AUDIOLOGY - DIAGNOSTIC CLINICAL TEST EQUIPMENT TYMPANOMETER/OTOACOUSTIC EMMISSIONS"))
 
 print("  and the rows that must keep reaching it")
 for good in ["WSFT - Capital Purchase - ENT - Disinfection equipment incl Warranty device",

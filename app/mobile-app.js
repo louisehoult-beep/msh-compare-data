@@ -183,13 +183,18 @@
 
   /* ---------- loading a tool ---------- */
   var loaded = {};
+  var LOAD_TIMEOUT = 20000;
   function load(t) {
     var p = panels[t.key];
     if (loaded[t.key]) { return; }
     loaded[t.key] = 'loading';
-    p.innerHTML = '<div class="ma-state"><div class="ma-spin"></div>Loading ' + t.title + '…</div>';
-    fetch(BASE + t.file + '?v=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); })
+    p.innerHTML = '<div class="ma-state" role="status"><div class="ma-spin"></div>Loading ' + t.title + '…</div>';
+    /* On a weak signal a request can hang for minutes with the spinner up.
+       Give up after LOAD_TIMEOUT and offer Try again instead. */
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, LOAD_TIMEOUT) : null;
+    fetch(BASE + t.file + '?v=' + Date.now(), { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (timer) { clearTimeout(timer); } if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.text(); })
       .then(function (code) {
         p.innerHTML = '';
         var host = document.createElement('div');
@@ -201,7 +206,14 @@
            Keep the spinner up until the tool puts something in it. */
         var wait = document.createElement('div');
         wait.className = 'ma-state';
+        wait.setAttribute('role', 'status');
         wait.innerHTML = '<div class="ma-spin"></div>Loading ' + t.title + '\u2026';
+        /* A tool whose own data never arrives would spin for ever: say so after a while. */
+        setTimeout(function () {
+          if (host.classList.contains('empty')) {
+            wait.innerHTML = t.title + ' is taking longer than usual. Check your signal, or come back to this tab in a moment.';
+          }
+        }, LOAD_TIMEOUT);
         host.appendChild(wait);
         p.appendChild(host);
         function filled() {
@@ -220,6 +232,7 @@
         }
       })
       .catch(function () {
+        if (timer) { clearTimeout(timer); }
         loaded[t.key] = false;
         p.innerHTML = '<div class="ma-state">' + t.title + ' didn’t load. Check your signal and try again.<br>' +
           '<button type="button">Try again</button></div>';
@@ -268,6 +281,9 @@
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var deferred = null;
+  /* Inside the Live Desk phone app's Hub view (its web view adds this token to
+     the user agent) the Hub is already an app: no "Add to Home Screen". */
+  var inLiveDeskApp = /MSHLiveDeskApp\//.test(ua);
 
   function steps() {
     var list = isIOS
@@ -279,8 +295,8 @@
          'Confirm. The Hub opens from its own icon. Log in once the first time you open it.'];
     document.getElementById('maSteps').innerHTML = list.map(function (s) { return '<li>' + s + '</li>'; }).join('');
   }
-  if (!standalone) { instBtn.classList.add('show'); }
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  if (!standalone && !inLiveDeskApp) { instBtn.classList.add('show'); }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); if (!inLiveDeskApp) { deferred = e; } });
   window.addEventListener('appinstalled', function () { instBtn.classList.remove('show'); });
   instBtn.addEventListener('click', function () {
     if (deferred) {

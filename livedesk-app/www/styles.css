@@ -203,3 +203,37 @@ input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .hubgroup { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 6px 16px; border-left: 2px solid var(--gold-d); margin-left: 14px; }
 .hubgroup .hubrow { background: transparent; padding: 10px 12px; font-size: 15px; font-weight: 600; }
 .hubsub { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 800; margin: 8px 0 2px; }
+
+/* ---------- 1.2.1: search, saved items, summaries, stale feed, pull to refresh */
+.live.stale { border-color: rgba(224, 190, 142, .6); color: #fff; }
+.live.stale .dot { background: var(--gold); }
+.live .link.inline[disabled] { text-decoration: none; opacity: .85; }
+.filter { flex-wrap: wrap; }
+.searchrow { display: flex; gap: 8px; align-items: center; padding: 4px 16px 6px; }
+.searchrow .count { margin-left: 0; flex: 0 0 auto; border: 0; font: inherit; font-size: 12px; font-weight: 800; padding: 9px 12px; }
+.searchrow .count.zero { border: 1px solid var(--line); }
+.searchrow .count.on { background: #fff; color: var(--navy); }
+.searchrow .count[disabled] { opacity: .7; }
+input[type=search] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; width: 100%; font-size: 16px; padding: 11px 14px 11px 38px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E0BE8E' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.5-4.5'/%3E%3C/svg%3E") 13px center / 17px no-repeat; color: #fff; }
+input[type=search]::placeholder { color: var(--mute); }
+#cq { margin: 4px 0 8px; }
+.rcount.pad0 { padding: 6px 16px 0; margin: 6px 0 0; }
+.tools { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+.tool { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px;
+  color: var(--dim); font: inherit; font-size: 12px; font-weight: 700; }
+.tool svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linejoin: round; }
+.tool.save.on { color: var(--navy); background: var(--gold); border-color: var(--gold); }
+.tool.save.on svg { fill: currentColor; }
+.sum { margin: 9px 0 0; font-size: 14px; line-height: 1.5; color: var(--dim); background: rgba(11, 28, 51, .55); border-radius: 10px; padding: 10px 12px; }
+.panel .row .meta .d + .d::before { content: "· "; }
+.ptr { position: fixed; top: calc(8px + var(--safe-top)); left: 50%; transform: translate(-50%, -50px); z-index: 20; background: var(--gold); color: var(--navy);
+  font-size: 13px; font-weight: 800; padding: 7px 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); opacity: 0; transition: opacity .15s; pointer-events: none; }
+.ptr.show { opacity: 1; }
+/* Speciality boxes: long names squeezed the tick box; keep every box the same size. */
+.spec input { flex: 0 0 22px; margin: 0; }
+/* Keyboard focus that shows on the dark background. */
+button:focus-visible, a:focus-visible, input:focus-visible, label:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* The eyebrow sat over the busiest part of the masthead photo on short headers. */
+.top:not(.tall) .eyebrow { text-shadow: 0 1px 3px rgba(0, 0, 0, .8); }
+.top:not(.tall)::before { background: linear-gradient(180deg, rgba(11, 28, 51, .55) 0%, rgba(11, 28, 51, .7) 45%, rgba(11, 28, 51, .95) 85%, rgba(11, 28, 51, 1) 100%); }

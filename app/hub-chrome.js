@@ -224,6 +224,9 @@
         panel.setAttribute('role', 'dialog');
         panel.setAttribute('aria-label', 'Search the Hub');
         panel.innerHTML = '<div data-hub-search-embed><input type="text" aria-label="Tell the Hub what you want to do" autocomplete="off" spellcheck="false" placeholder="What do you want to do today? e.g. meeting about Molnlycke"></div><div data-hub-search-results></div>';
+        /* Start closed, so the first tap opens it (before 02/12/2026 the first tap built the panel
+           and the toggle below shut it straight away; a second tap was needed). */
+        panel.hidden = true;
         document.body.appendChild(panel);
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
         document.addEventListener('mousedown', function (e) { if (!panel.hidden && !panel.contains(e.target) && !w.contains(e.target)) { close(); } });

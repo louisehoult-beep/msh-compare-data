@@ -43,25 +43,25 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Laboratory Diagnostics, Point of Care Testing and Pathology Managed Services | pathology | 122 | 43 | 35.2% | 39 | 53 | STARTED |
 | Total Orthopaedic Solutions 3 | ortho | 101 | 36 | 35.6% | 13 | 67 | STARTED |
 | Orthotics, Podiatry and Immobilisation | orthotics | 63 | 27 | 42.9% | 20 | 26 | STARTED |
-| Minimally Invasive Surgery, Related Equipment and Accessories | mis | 60 | 18 | 30.0% | 21 | 42 | STARTED |
+| Minimally Invasive Surgery, Related Equipment and Accessories | mis | 60 | 18 | 30.0% | 21 | 41 | STARTED |
 | Endoscopy, Endourology and Oncology Ablation Consumables and Associated Products | endoscopy, gastro, endourology, oncology | 58 | 27 | 46.6% | 13 | 31 | STARTED |
-| Maternity, Obstetrics, Gynaecology and Sexual Health Products | womens | 57 | 26 | 45.6% | 14 | 32 | STARTED |
+| Maternity, Obstetrics, Gynaecology and Sexual Health Products | womens | 57 | 26 | 45.6% | 14 | 31 | STARTED |
 | Urology and Bowel Management | continence | 57 | 21 | 36.8% | 25 | 34 | STARTED |
-| Advanced Wound Care | wound | 56 | 22 | 39.3% | 18 | 38 | STARTED |
-| Digital Diagnostic Solutions | digital | 54 | 10 | 18.5% | 1 | 39 | STARTED · 7 EXCLUDED |
-| Complete Ophthalmology Solutions 3 | ophthalmology | 53 | 18 | 34.0% | 16 | 30 | STARTED |
+| Advanced Wound Care | wound | 56 | 22 | 39.3% | 18 | 37 | STARTED |
+| Digital Diagnostic Solutions | digital | 54 | 10 | 18.5% | 4 | 36 | STARTED · 7 EXCLUDED |
+| Complete Ophthalmology Solutions 3 | ophthalmology | 53 | 18 | 34.0% | 16 | 29 | STARTED |
 | Pressure Area Care and Patient Handling | handling | 53 | 30 | 56.6% | 14 | 29 | STARTED |
-| Surgical Instruments | surgical | 50 | 13 | 26.0% | 19 | 25 | STARTED |
+| Surgical Instruments | surgical | 50 | 13 | 26.0% | 19 | 24 | STARTED |
 | Operating Theatres Equipment and Related Accessories and Services | theatres | 42 | 14 | 33.3% | 12 | 27 | STARTED |
 | Wound Closure | closure | 39 | 14 | 35.9% | 19 | 20 | STARTED |
 | Electrodes, Ultrasound Gels, Defibrillation and Related Consumables | cardiology | 37 | 16 | 43.2% | 6 | 28 | STARTED |
 | Respiratory Solutions | respiratory | 37 | 18 | 48.6% | 12 | 19 | STARTED · 1 EXCLUDED |
 | Patient Monitoring Equipment, Bedside Equipment Alarm Monitoring Systems, Related Products and Services | monitoring | 35 | 13 | 37.1% | 7 | 20 | STARTED |
-| Electrosurgical Consumables and Related Accessories | theatres | 33 | 15 | 45.5% | 11 | 22 | STARTED |
+| Electrosurgical Consumables and Related Accessories | theatres | 33 | 15 | 45.5% | 11 | 21 | STARTED |
 | Aids for Daily Living | rehab | 31 | 16 | 51.6% | 7 | 16 | STARTED |
 | Wheelchairs, Specialist Seating and Related Services | rehab | 31 | 10 | 32.3% | 6 | 19 | STARTED |
 | Skin Cleansing, Disinfection and Hygiene | skin-prep | 29 | 11 | 37.9% | 8 | 23 | STARTED |
-| General Wound Care | wound | 28 | 11 | 39.3% | 8 | 22 | STARTED |
+| General Wound Care | wound | 28 | 11 | 39.3% | 8 | 21 | STARTED |
 | Infusion Pumps and Administration Sets and Associated Products | bloodtx | 27 | 11 | 40.7% | 9 | 16 | STARTED |
 | Anaesthesia Machines, Ventilators, Neonatal Equipment and Phototherapy Systems, Related Accessories and Services | anaesthesia, neonatal | 25 | 10 | 40.0% | 8 | 14 | STARTED |
 | Renal Replacement Therapies Services, Technologies and Consumables | renal | 25 | 8 | 32.0% | 7 | 15 | STARTED |
@@ -74,7 +74,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Blood Collection Devices | bloodcoll | 19 | 9 | 47.4% | 8 | 11 | STARTED |
 | Enteral Feeding, Bile Bags and Associated Products | nutrition | 19 | 13 | 68.4% | 4 | 10 | STARTED |
 | Examination Gloves | infection | 19 | 6 | 31.6% | 5 | 13 | STARTED |
-| Central Venous Catheters and Associated Products | vascular | 18 | 10 | 55.6% | 4 | 11 | STARTED |
+| Central Venous Catheters and Associated Products | vascular | 18 | 10 | 55.6% | 4 | 10 | STARTED |
 | Infant Feeding and Accessories | neonatal | 18 | 7 | 38.9% | 2 | 13 | STARTED |
 | Patient Temperature Management | theatres | 18 | 13 | 72.2% | 4 | 12 | STARTED |
 | Technology Enabled Care, Electronic Assistive Technology and Lone Worker Devices | digital | 18 | 6 | 33.3% | 0 | 11 | STARTED · 2 EXCLUDED |
@@ -83,11 +83,11 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Radiotherapy Ancillary Devices incl Dosimetry Patient Positioning and QA Devices | imaging, oncology | 13 | 4 | 30.8% | 1 | 9 | STARTED · DEFERRED |
 | Radiotherapy Treatment Systems and Associated Options and Related Services | oncology | 13 | 6 | 46.2% | 3 | 6 | STARTED |
 | Disposable and Washable Continence Care | continence | 12 | 5 | 41.7% | 2 | 9 | STARTED |
-| Insulin Pumps, Continuous Glucose Monitoring, Products Contributing to the Delivery of Hybrid Closed Loop Pathways and Associated Products | diabetes | 12 | 2 | 16.7% | 2 | 10 | STARTED |
+| Insulin Pumps, Continuous Glucose Monitoring, Products Contributing to the Delivery of Hybrid Closed Loop Pathways and Associated Products | diabetes | 12 | 2 | 16.7% | 3 | 9 | STARTED |
 | Prosthetic Components and Associated Products | orthotics | 12 | 6 | 50.0% | 0 | 6 | STARTED · BLOCKED |
 | Surgical Gloves | theatres | 9 | 3 | 33.3% | 4 | 6 | STARTED |
 | CT Scanners and Associated Options and Related Services | imaging | 8 | 2 | 25.0% | 3 | 6 | STARTED |
-| Polymer Aprons | infection | 8 | 2 | 25.0% | 1 | 8 | STARTED |
+| Polymer Aprons | infection | 8 | 2 | 25.0% | 2 | 7 | STARTED |
 | Contrast Injectors, Consumables and Associated Options and Related Services | imaging | 5 | 1 | 20.0% | 0 | 4 | STARTED · BLOCKED |
 | Polymer Products | infection | 5 | 2 | 40.0% | 2 | 3 | STARTED |
 | Reusable Clinical and Sharps Waste Management Service | infection | 3 | 1 | 33.3% | 0 | 2 | STARTED · BLOCKED |
@@ -98,9 +98,9 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Male Intra-Urethral Catheter with Magnet Control | continence | 1 | 0 | 0.0% | 1 | 0 | NOT STARTED |
 | Non-Imaging Vibration Controlled Ultrasound System | ultrasound | 1 | 0 | 0.0% | 1 | 0 | NOT STARTED |
 | Airway Management Products and Associated Equipment | — | 54 | 0 | 0.0% | 38 | 28 | UNMAPPED |
-| Syringes, Needles and Associated Products | — | 52 | 0 | 0.0% | 37 | 30 | UNMAPPED |
+| Syringes, Needles and Associated Products | — | 52 | 0 | 0.0% | 37 | 29 | UNMAPPED |
 | Total Patient Assessment Device Solutions | — | 40 | 0 | 0.0% | 32 | 22 | UNMAPPED |
-| Procedure Packs | — | 29 | 0 | 0.0% | 20 | 18 | UNMAPPED |
+| Procedure Packs | — | 29 | 0 | 0.0% | 20 | 17 | UNMAPPED |
 | Non Invasive Ventilation, Sleep Therapy, CPAP and Sleep Monitoring Diagnostics | — | 28 | 0 | 0.0% | 22 | 8 | UNMAPPED |
 | Pulse Oximetry, Capnography and Related Monitoring Technologies | — | 26 | 0 | 0.0% | 25 | 9 | UNMAPPED |
 | Cardiac and Pulmonary Diagnostics and Exercise (Stress) Testing Solutions | — | 25 | 0 | 0.0% | 19 | 9 | UNMAPPED |
@@ -125,7 +125,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Structural Heart and Ventricular Assist Devices | — | 10 | 0 | 0.0% | 6 | 7 | UNMAPPED |
 | External Breast Prosthesis and Chest Support | — | 9 | 0 | 0.0% | 5 | 4 | UNMAPPED |
 | Perfusion Devices, Consumables and Associated Equipment | — | 9 | 0 | 0.0% | 7 | 6 | UNMAPPED |
-| Medical Hollowware | — | 8 | 0 | 0.0% | 8 | 4 | UNMAPPED |
+| Medical Hollowware | — | 8 | 0 | 0.0% | 8 | 3 | UNMAPPED |
 | Pressure Infusers and Associated Products | — | 8 | 0 | 0.0% | 6 | 4 | UNMAPPED |
 | Tray Wrap and Sterilisation Equipment | — | 8 | 0 | 0.0% | 8 | 4 | UNMAPPED |
 | Magnetic Resonance Imaging Scanners and Associated Option and Related Services | — | 7 | 0 | 0.0% | 3 | 5 | UNMAPPED |
