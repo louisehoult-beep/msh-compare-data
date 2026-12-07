@@ -567,6 +567,33 @@
       handNote.innerHTML = 'Carried over from Product Comparison: <strong>' + esc(focusProduct) + '</strong> (' + esc(h.company) + ') — pick the trust and who you&rsquo;re meeting, then <strong>Prepare me</strong>.';
     }
     window.addEventListener('msh-prep-handoff', applyHandoff);
+
+    /* Last selections (07/12/2026): a rep prepares for the same company and
+       speciality call after call. Kept in this browser only; a Product
+       Comparison hand-off, applied afterwards, still wins. */
+    function pick(sel, v){
+      var ok = !!v && [].some.call(sel.options, function(o){ return o.value === v; });
+      if (ok) sel.value = v;
+      return ok;
+    }
+    function saveLast(){
+      try {
+        localStorage.setItem('mshPrepLast', JSON.stringify({ sp: selSp.sel.value, co: selCo.sel.value,
+          pr: selPr.sel.value, tr: selTr.sel.value, aud: selAud.sel.value, early: early.checked }));
+      } catch(e){}
+    }
+    (function restoreLast(){
+      var l = null;
+      try { l = JSON.parse(localStorage.getItem('mshPrepLast') || 'null'); } catch(e){}
+      if (!l) return;
+      if (pick(selSp.sel, l.sp)) fillCompanies();
+      pick(selCo.sel, l.co);
+      fillProducts();
+      pick(selPr.sel, l.pr);
+      pick(selTr.sel, l.tr);
+      pick(selAud.sel, l.aud);
+      early.checked = !!l.early;
+    })();
     applyHandoff();
 
     function printPack(){
@@ -591,6 +618,7 @@
       setTimeout(function(){ pk.print(); }, 600);
     }
     btn.addEventListener('click', function(){
+      saveLast();
       // An explicitly chosen product wins over a stale Product Comparison hand-off.
       if (selPr.sel.value){ focusProduct = selPr.sel.value; focusEdge = ''; }
       var co = suppliers.filter(function(s){ return s.name === selCo.sel.value; })[0];
@@ -698,7 +726,7 @@
       var rows = [];
       if (p.wl) rows.push('<strong>' + num(p.wl) + '</strong> people on the waiting list'
         + (p.pct18 != null ? ', <strong>' + p.pct18 + '%</strong> of them within 18 weeks (the standard is 92%)' : '')
-        + (per.rtt ? ' <span style="color:#8a8778;font-size:11.5px;">RTT ' + esc(per.rtt) + '</span>' : '')
+        + (per.rtt ? ' <span style="color:#6f6b5e;font-size:11.5px;">RTT ' + esc(per.rtt) + '</span>' : '')
         + srcLink('rtt', 'NHS England'));
       if (p.w52) rows.push('<strong>' + num(p.w52) + '</strong> waiting 52+ weeks'
         + (p.w65 ? ', ' + num(p.w65) + ' over 65 weeks' : '')
@@ -711,7 +739,7 @@
          rather than being mapped to a plausible-looking word. */
       var CQC = { G: 'Good', RI: 'Requires improvement', O: 'Outstanding', I: 'Inadequate' };
       if (p.cqc) rows.push('CQC rated <strong>' + esc(CQC[p.cqc] || p.cqc) + '</strong> overall'
-        + (per.cqc ? ' <span style="color:#8a8778;font-size:11.5px;">as at ' + esc(per.cqc) + '</span>' : '')
+        + (per.cqc ? ' <span style="color:#6f6b5e;font-size:11.5px;">as at ' + esc(per.cqc) + '</span>' : '')
         + srcLink('cqc', 'CQC'));
       if (p.seg) rows.push('NHS Oversight Framework <strong>segment ' + p.seg + '</strong> of 4'
         + (p.seg >= 3 ? ' — under formal support, so savings and capacity land hard' : '')
@@ -766,7 +794,7 @@
           + '</div>';
       }
       return panel('Where the pressure is — their own published figures', li(rows) + spx
-        + '<div style="margin-top:8px;font-size:12px;color:#8a8778;">Each figure is the publisher’s own, copied unchanged and dated above. Nothing here is estimated or ranked. Open the source before you quote it in the room.</div>',
+        + '<div style="margin-top:8px;font-size:12px;color:#6f6b5e;">Each figure is the publisher’s own, copied unchanged and dated above. Nothing here is estimated or ranked. Open the source before you quote it in the room.</div>',
         '#6B2A34');
     }
 
@@ -807,7 +835,7 @@
       return panel('JAG endoscopy accreditation — the register\u2019s own word',
         '<div style="font-size:12.5px;color:#39424d;margin-bottom:4px;">' + esc(head) + '.</div>'
         + li(rows)
-        + '<div style="margin-top:8px;font-size:12px;color:#8a8778;">A row is one service, not the '
+        + '<div style="margin-top:8px;font-size:12px;color:#6f6b5e;">A row is one service, not the '
         + 'trust: a trust running several can hold a different status on each, and every status '
         + 'above is JAG\u2019s own word, copied unchanged. The register has no feed and no '
         + 'publication date, so a status changes on the page when it changes'
@@ -859,7 +887,7 @@
         return panel('Who to contact — named on this trust’s own tender notices',
           'None of the ' + num(all.length) + ' names on file for this trust was published on a notice whose title matches ' + esc(sp)
           + ', so none is listed here. All of them, with the notice each came from, are in the ' + link('Stakeholder Mapper', 'mapper') + '.'
-          + '<div style="margin-top:6px;font-size:12px;color:#8a8778;">Source: Find a Tender, Open Government Licence v3' + (CONTACTS_ASOF ? ', index as at ' + esc(CONTACTS_ASOF) : '') + '.</div>',
+          + '<div style="margin-top:6px;font-size:12px;color:#6f6b5e;">Source: Find a Tender, Open Government Licence v3' + (CONTACTS_ASOF ? ', index as at ' + esc(CONTACTS_ASOF) : '') + '.</div>',
           '#2E6B3E');
       }
       var sorted = list.slice().sort(function(a, b){
@@ -883,7 +911,7 @@
         (lead ? '<div style="font-size:12.5px;color:#39424d;margin-bottom:2px;">' + lead + '</div>' : '')
         + li(rows)
         + '<div style="margin-top:8px;font-size:12.5px;color:#39424d;">Each name was published as the enquiry contact for the notice shown — <strong>that notice is your reason to make contact</strong>. It is not a job title, and no seniority should be read into it.</div>'
-        + '<div style="margin-top:6px;font-size:12px;color:#8a8778;">'
+        + '<div style="margin-top:6px;font-size:12px;color:#6f6b5e;">'
         + hiddenNote
         + (mode === 'all' && sorted.length > show.length ? num(sorted.length) + ' named contacts on file for this trust — the full list, tagged by what they buy, is in the ' + link('Stakeholder Mapper', 'mapper') + '. ' : (hiddenNote ? '' : 'Full list and notice tagging in the ' + link('Stakeholder Mapper', 'mapper') + '. '))
         + 'Source: Find a Tender, Open Government Licence v3' + (CONTACTS_ASOF ? ', index as at ' + esc(CONTACTS_ASOF) : '') + '.</div>',
@@ -1028,7 +1056,7 @@
             : 'The Hub holds no framework or typed product for your company to rank rivals on, so these are suppliers in this speciality, most products first. ';
           h += panel('Your competitors' + (sp ? ' in ' + esc(sp) : '') + ' — and how you stack up',
             li(rows)
-            + '<div style="margin-top:8px;font-size:12px;color:#8a8778;">' + basisNote + '</div>'
+            + '<div style="margin-top:8px;font-size:12px;color:#6f6b5e;">' + basisNote + '</div>'
             + '<div style="margin-top:8px;">Compare product-for-product on the ' + link('Compare tab', 'compare') + ', and open any rival’s full profile in the ' + link('supplier directory', 'suppliers') + '.'
             + ' Then make your case where you win: ' + (v ? esc(v.angle) : 'your strengths') + ' — backed by the value figure below, not a feature list.</div>', '#6B2A34');
         }
@@ -1062,13 +1090,26 @@
          bare dot. Drop the unrenderable ones, and if none survive, drop the panel
          — no panel is the honest empty state here, not an empty one. */
       if (!isEarly && co && co.alerts && co.alerts.length){
-        var al = co.alerts.slice(0,4).map(function(a){
+        /* With a speciality chosen, an alert filed under a different one is
+           still shown (a rep must know their own recalls) but under its own
+           label, so a hip-stem notice never reads as wound care news. An alert
+           with no speciality, or one that cannot be resolved, stays in the
+           main list (07/12/2026). */
+        var wantA = sp ? wantedIds(sp) : null;
+        var mine = [], other = [];
+        co.alerts.forEach(function(a){
           var txt = String(a.title || a.p || '').trim();
-          if (!txt) return '';
-          return (a.date ? '<span style="color:#6b7684;">' + esc(a.date) + '</span> — ' : '') + esc(txt);
-        }).filter(function(s){ return s; });
-        if (al.length){
-          h += panel('Your live alerts & recalls', li(al) + '<div style="margin-top:8px;">Know your own position — and watch the ' + link('Live Desk', 'livedesk') + ' for competitors’.</div>');
+          if (!txt) return;
+          var line = (a.date ? '<span style="color:#6b7684;">' + esc(a.date) + '</span> — ' : '') + esc(txt);
+          var ids = wantA && a.speciality ? canonIds([a.speciality]) : [];
+          if (ids.length && !ids.some(function(id){ return wantA.indexOf(id) !== -1; })) other.push(line + ' <span style="color:#6b7684;">(' + esc(a.speciality) + ')</span>');
+          else mine.push(line);
+        });
+        if (mine.length || other.length){
+          h += panel('Your live alerts & recalls',
+            (mine.length ? li(mine.slice(0,4)) : '<div>None filed under this speciality.</div>')
+            + (other.length ? '<div style="margin-top:8px;font-weight:700;">Elsewhere in your company:</div>' + li(other.slice(0,2)) : '')
+            + '<div style="margin-top:8px;">Know your own position — and watch the ' + link('Live Desk', 'livedesk') + ' for competitors’.</div>');
         }
       }
 
@@ -1100,7 +1141,7 @@
             if (p.linkedin) b += liBtn('LinkedIn profile', p.linkedin);
             else b += liBtn('Find them on LinkedIn', 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent('"' + p.name + '" ' + trustShort(tr.name)));
             b += liBtn('Their recent posts', 'https://www.linkedin.com/search/results/content/?keywords=' + encodeURIComponent('"' + p.name + '"') + '&sortBy=%22date_posted%22');
-            if (p.source) b += ' <a href="' + esc(p.source) + '" target="_blank" rel="noopener" style="font-size:11.5px;color:#8a8778;">verified source &#8599;</a>';
+            if (p.source) b += ' <a href="' + esc(p.source) + '" target="_blank" rel="noopener" style="font-size:11.5px;color:#6f6b5e;">verified source &#8599;</a>';
             return b;
           });
           body += '<div style="margin-top:10px;font-weight:700;">Publicly listed contacts to be aware of:</div>' + li(pl);
@@ -1121,7 +1162,7 @@
         // What voices at/around the trust are saying publicly.
         if (tr.voices && tr.voices.length){
           var vl = tr.voices.map(function(v){
-            return '<strong>' + esc(v.who) + '</strong>' + (v.role ? ' (' + esc(v.role) + ')' : '') + (v.date ? ' <span style="color:#8a8778;font-size:11.5px;">' + esc(v.date) + '</span>' : '') + ' — ' + esc(v.what)
+            return '<strong>' + esc(v.who) + '</strong>' + (v.role ? ' (' + esc(v.role) + ')' : '') + (v.date ? ' <span style="color:#6f6b5e;font-size:11.5px;">' + esc(v.date) + '</span>' : '') + ' — ' + esc(v.what)
               + (v.source ? ' <a href="' + esc(v.source) + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-size:11.5px;font-weight:600;">source &#8599;</a>' : '');
           });
           body += '<div style="margin-top:10px;font-weight:700;">What they’re saying publicly:</div>' + li(vl);
@@ -1181,7 +1222,7 @@
         + '<div style="font-size:14.5px;line-height:1.65;color:#39424d;"><em>The Hub has done the homework — this is your intel. Your skill as a salesperson is what turns it into a sale: people buy from people, and the relationship matters. Walk in as a partner in their care, not a supplier at the door.</em></div>'
         + '<div style="font-size:13px;color:#0B1C33;font-weight:700;margin-top:8px;">&ldquo;Trust is the glue of life.&rdquo; &mdash; Stephen R. Covey</div>'
         + '</div>';
-      h += '<div style="font-size:12px;color:#8a8778;margin-top:6px;">Assembled from the live Hub — supplier directory, frameworks, Live Desk and Tools. Verify framework/award status at source before quoting.</div>';
+      h += '<div style="font-size:12px;color:#6f6b5e;margin-top:6px;">Assembled from the live Hub — supplier directory, frameworks, Live Desk and Tools. Verify framework/award status at source before quoting.</div>';
       return h;
     }
   }

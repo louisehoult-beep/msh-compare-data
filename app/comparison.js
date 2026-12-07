@@ -897,7 +897,7 @@
       + (rangeAdded ? '<strong>' + (PRODUCTS.length - rangeAdded).toLocaleString('en-GB') + '</strong> come from the procurement record — framework awards and NHS Supply Chain catalogue lines. The other <strong>' + rangeAdded.toLocaleString('en-GB') + '</strong> come from four suppliers’ own product websites, are marked <em>company’s own range</em> wherever they appear, and prove only that the company sells the item: they say nothing about NHS Supply Chain. ' : '')
       + 'A product that is missing is <strong>not yet indexed</strong>, not "nothing found". '
       + '<a href="mailto:louisehoult@elevateandthrive.uk?subject=' + askSub + '&body=' + askBody + '" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;">Ask for something to be added &rarr;</a> '
-      + '<span style="color:#8a8778;">— usually live within a working day.</span>';
+      + '<span style="color:#6f6b5e;">— usually live within a working day.</span>';
     wrap.appendChild(cov);
     /* Two speciality filters, and they do different jobs. SPECMAP narrows by
        DEVICE TYPE and covers nine specialities; inSpec narrows to the products
@@ -1179,7 +1179,7 @@
        and it is not the same fact as a cell it never filled in. Both are shown,
        differently, rather than flattened into one. */
     function iccCell(v){
-      if (!iccStated(v)) return '<span style="font-size:11px;color:#8a8778;">not stated</span>';
+      if (!iccStated(v)) return '<span style="font-size:11px;color:#6f6b5e;">not stated</span>';
       if (String(v).trim() === '-') return '<span style="font-size:12px;color:#6b7684;" title="The document prints a dash here">&ndash;</span>';
       return esc(v);
     }
@@ -1259,7 +1259,7 @@
       }
 
       var head = '<th style="padding:8px 10px;font-size:10.5px;text-transform:uppercase;'
-        + 'letter-spacing:.5px;color:#8a8778;text-align:left;position:sticky;left:0;background:'
+        + 'letter-spacing:.5px;color:#6f6b5e;text-align:left;position:sticky;left:0;background:'
         + SOFT + ';">Specification</th>';
       for (var j = 0; j < chosen.length; j++){
         var p = chosen[j];
@@ -1287,7 +1287,7 @@
         + 'border-radius:10px;min-width:100%;">'
         + '<thead><tr style="text-align:left;background:' + SOFT + ';">' + head + '</tr></thead>'
         + '<tbody>' + rows + '</tbody></table></div>'
-        + '<div style="font-size:11.5px;color:#8a8778;margin-top:6px;line-height:1.5;">'
+        + '<div style="font-size:11.5px;color:#6f6b5e;margin-top:6px;line-height:1.5;">'
         + 'Shaded rows are where the chosen products actually differ on a stated value. '
         + '<em>not stated</em> means this document does not give that specification for that '
         + 'product &mdash; <strong>not</strong> that the product lacks it. A dash is the '
@@ -1328,7 +1328,7 @@
         + 'border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;', '+ Add another product');
       var addWrap = el('div', 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;');
       addWrap.appendChild(addBtn);
-      var countNote = el('span', 'font-size:12px;color:#8a8778;');
+      var countNote = el('span', 'font-size:12px;color:#6f6b5e;');
       addWrap.appendChild(countNote);
       panel.appendChild(addWrap);
 
@@ -1580,21 +1580,21 @@
       var codeCell;
       if (li){
         codeCell = '<span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;">NPC ' + esc(li.npc) + (li.mpc ? ' · ' + esc(li.mpc) : '') + '</span>'
-          + (d.items.length > 1 ? '<span style="color:#8a8778;font-size:11px;"> +' + (d.items.length - 1) + ' packs</span>' : '')
+          + (d.items.length > 1 ? '<span style="color:#6f6b5e;font-size:11px;"> +' + (d.items.length - 1) + ' packs</span>' : '')
           + '<br><a href="' + lookupUrl(p.name) + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;font-size:11px;">all codes &#8599;</a>';
       } else if (p.code){
         codeCell = esc(p.code);
       } else if (NOTCAT[nk(p.name)]){
-        codeCell = '<span style="color:#8a8778;font-size:11.5px;font-style:italic;">not a catalogue line — ' + esc(NOTCAT[nk(p.name)].reason) + '</span>';
+        codeCell = '<span style="color:#6f6b5e;font-size:11.5px;font-style:italic;">not a catalogue line — ' + esc(NOTCAT[nk(p.name)].reason) + '</span>';
       } else {
         codeCell = '<a href="' + lookupUrl(p.name) + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;">look up &#8599;</a>';
       }
       return '<tr style="' + hl + 'border-bottom:1px solid ' + LINE + ';vertical-align:top;">'
         + '<td style="padding:7px 9px;">' + prodCell + '</td>'
         + '<td style="padding:7px 9px;">' + esc(p.supplier) + '</td>'
-        + '<td style="padding:7px 9px;color:#5a6470;font-size:12.5px;">' + (fwFor(p) ? esc(fwFor(p)) : '<span style="color:#8a8778;">—</span>') + '</td>'
+        + '<td style="padding:7px 9px;color:#5a6470;font-size:12.5px;">' + (fwFor(p) ? esc(fwFor(p)) : '<span style="color:#6f6b5e;">—</span>') + '</td>'
         + '<td style="padding:7px 9px;color:#5a6470;">' + codeCell + '</td>'
-        + '<td style="padding:7px 9px;color:#39424d;font-size:12.5px;">' + (kpt ? esc(kpt) : '<span style="color:#8a8778;">—</span>') + '</td></tr>';
+        + '<td style="padding:7px 9px;color:#39424d;font-size:12.5px;">' + (kpt ? esc(kpt) : '<span style="color:#6f6b5e;">—</span>') + '</td></tr>';
     }
 
     function detailCard(p, mine){
@@ -1607,11 +1607,11 @@
         + '<div style="font-size:12.5px;color:#45505c;margin-top:4px;line-height:1.5;">' + esc(items[0].desc || '') + '</div></div></div>';
       var rows = items.slice(0,6).map(function(it){
         return '<tr style="border-top:1px solid ' + LINE + ';"><td style="padding:5px 8px;font-size:12px;color:#39424d;">' + esc(it.pack || '—') + '</td>'
-          + '<td style="padding:5px 8px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:' + INK + ';">' + esc(it.npc) + (it.mpc ? ' <span style="color:#8a8778;">/ ' + esc(it.mpc) + '</span>' : '') + '</td>'
+          + '<td style="padding:5px 8px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:' + INK + ';">' + esc(it.npc) + (it.mpc ? ' <span style="color:#6f6b5e;">/ ' + esc(it.mpc) + '</span>' : '') + '</td>'
           + '<td style="padding:5px 8px;font-size:11px;">' + (it.status ? '<span style="color:#a24; font-weight:600;">' + esc(it.status) + '</span>' : '<span style="color:' + GRN + ';">live</span>') + '</td></tr>';
       }).join('');
-      var table = '<div style="overflow-x:auto;margin-top:8px;"><table style="width:100%;border-collapse:collapse;min-width:320px;"><thead><tr style="text-align:left;color:#8a8778;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;"><th style="padding:2px 8px;">Pack</th><th style="padding:2px 8px;">NPC / MPC</th><th style="padding:2px 8px;">Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-      var more = d.items.length > 6 ? '<div style="font-size:11px;color:#8a8778;margin-top:4px;">+' + (d.items.length - 6) + ' more packs — <a href="' + lookupUrl(p.name) + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;">see all on NHS Supply Chain &#8599;</a></div>' : '';
+      var table = '<div style="overflow-x:auto;margin-top:8px;"><table style="width:100%;border-collapse:collapse;min-width:320px;"><thead><tr style="text-align:left;color:#6f6b5e;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;"><th style="padding:2px 8px;">Pack</th><th style="padding:2px 8px;">NPC / MPC</th><th style="padding:2px 8px;">Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      var more = d.items.length > 6 ? '<div style="font-size:11px;color:#6f6b5e;margin-top:4px;">+' + (d.items.length - 6) + ' more packs — <a href="' + lookupUrl(p.name) + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;">see all on NHS Supply Chain &#8599;</a></div>' : '';
       var bd = mine ? '2px solid ' + OX : '1px solid ' + LINE;
       return '<div style="background:#fff;border:' + bd + ';border-radius:10px;padding:12px 14px;">' + head + table + more + '</div>';
     }
@@ -1641,11 +1641,11 @@
       { k: 'dehp',       label: 'DEHP present',           bool: true },
       { k: 'dehpfree',   label: 'DEHP-free',              bool: true }
     ];
-    var NOTSTATED = '<span style="color:#8a8778;font-style:italic;">not stated in the catalogue entry</span>';
+    var NOTSTATED = '<span style="color:#6f6b5e;font-style:italic;">not stated in the catalogue entry</span>';
 
     function bigImg(d){
       var it = d && d.items && d.items.filter(function(x){ return x.img; })[0];
-      if (!it) return '<div style="height:150px;display:flex;align-items:center;justify-content:center;background:#faf8f3;border:1px dashed ' + LINE + ';border-radius:8px;color:#8a8778;font-size:12px;text-align:center;padding:0 10px;">No catalogue image held<br>for this line</div>';
+      if (!it) return '<div style="height:150px;display:flex;align-items:center;justify-content:center;background:#faf8f3;border:1px dashed ' + LINE + ';border-radius:8px;color:#6f6b5e;font-size:12px;text-align:center;padding:0 10px;">No catalogue image held<br>for this line</div>';
       return '<a href="' + esc(it.img) + '" target="_blank" rel="noopener"><img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'\'" style="width:100%;height:150px;object-fit:contain;background:#fff;border:1px solid ' + LINE + ';border-radius:8px;"></a>';
     }
 
@@ -1674,14 +1674,14 @@
         h += '<div style="font-size:12.5px;color:#45505c;margin-top:6px;line-height:1.5;">' + esc(d.items[0].desc) + '</div>';
       }
       if (li){
-        h += '<div style="margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:' + INK + ';">NPC ' + esc(li.npc) + (li.mpc ? '<br><span style="color:#8a8778;">MPC ' + esc(li.mpc) + '</span>' : '') + '</div>';
+        h += '<div style="margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:' + INK + ';">NPC ' + esc(li.npc) + (li.mpc ? '<br><span style="color:#6f6b5e;">MPC ' + esc(li.mpc) + '</span>' : '') + '</div>';
         h += '<div style="font-size:11.5px;color:#5a6470;margin-top:4px;">' + (d.items.length) + ' pack variant' + (d.items.length === 1 ? '' : 's') + ' · ' +
           (d.items.some(function(it){ return it.status; })
             ? '<span style="color:#a24;font-weight:600;">a pack shows a status change</span>'
             : '<span style="color:' + GRN + ';">all live</span>') + '</div>';
         h += '<div style="margin-top:5px;"><a href="' + lookupUrl(p.name) + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;font-size:11.5px;">all codes on NHS Supply Chain &#8599;</a></div>';
       } else {
-        h += '<div style="margin-top:8px;font-size:11.5px;color:#8a8778;">' +
+        h += '<div style="margin-top:8px;font-size:11.5px;color:#6f6b5e;">' +
           (NOTCAT[nk(p.name)] ? 'Not a catalogue line — ' + esc(NOTCAT[nk(p.name)].reason)
                               : 'No live catalogue detail held for this line yet.') + '</div>';
       }
@@ -1702,7 +1702,7 @@
       if (!pd) return '';
       var descShort = pd.description ? (pd.description.length > 320 ? pd.description.slice(0, 320) + '…' : pd.description) : '';
       var h2 = '<div style="margin-top:8px;padding:8px 10px;background:#fff;border:1px dashed ' + LINE + ';border-radius:7px;">'
-        + '<div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8a8778;">From ' + esc(p.supplier) + '’s own product page</div>';
+        + '<div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#6f6b5e;">From ' + esc(p.supplier) + '’s own product page</div>';
       if (descShort) h2 += '<div style="font-size:12px;color:#39424d;margin-top:4px;line-height:1.5;">' + esc(descShort) + '</div>';
       if (pd.features && pd.features.length){
         h2 += '<ul style="margin:5px 0 0;padding-left:16px;font-size:11.5px;color:#45505c;line-height:1.5;">'
@@ -1711,7 +1711,7 @@
       if (pd.image){
         h2 += '<div style="margin-top:6px;"><img src="' + esc(pd.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" style="max-width:100%;max-height:110px;object-fit:contain;background:#fff;border:1px solid ' + LINE + ';border-radius:6px;"></div>';
       }
-      h2 += '<div style="margin-top:5px;font-size:10.5px;color:#9a958a;">'
+      h2 += '<div style="margin-top:5px;font-size:10.5px;color:#6f6b5e;">'
         + (pd.parsed === 'heuristic' ? 'Read from the page text, not a structured product record — ' : '')
         + 'captured ' + esc(ddmm(pd.capturedDate)) + ' &middot; <a href="' + esc(pd.sourceUrl) + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;">source &#8599;</a></div>'
         + '</div>';
@@ -1745,7 +1745,7 @@
       { k: 'contraindications', label: 'Contraindications' }
     ];
 
-    var SPECGAP = '<span style="font-size:11px;color:#8a8778;">*info not found</span>';
+    var SPECGAP = '<span style="font-size:11px;color:#6f6b5e;">*info not found</span>';
 
     function specsOf(p){
       var pd = pdetailFor(p);
@@ -1852,7 +1852,7 @@
       var range = scope === 'family'
         ? ' <span style="color:#8a6d00;font-weight:700;">range, not this exact product</span>'
         : '';
-      return '<div style="font-size:10.5px;color:#8a8778;margin-top:2px;">' + badge + ' '
+      return '<div style="font-size:10.5px;color:#6f6b5e;margin-top:2px;">' + badge + ' '
         + esc(name) + extra + (when ? ' &middot; ' + esc(ddmm(when)) : '') + range
         + (s.url ? ' &middot; <a href="' + esc(s.url) + '" target="_blank" rel="noopener" '
             + 'style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;">source &#8599;</a>' : '')
@@ -1916,7 +1916,7 @@
       return '<details style="margin-top:14px;border:1px solid ' + LINE + ';border-radius:10px;background:#fff;">'
         + '<summary style="padding:10px 12px;cursor:pointer;font-size:12.5px;font-weight:700;color:' + INK + ';">'
         + 'Every source we hold on ' + esc(dos.name)
-        + ' <span style="font-weight:400;color:#8a8778;">&mdash; ' + kindList.length
+        + ' <span style="font-weight:400;color:#6f6b5e;">&mdash; ' + kindList.length
         + (kindList.length === 1 ? ' kind of source, ' : ' kinds of source, ')
         + names.length + ' fields</span></summary>'
         + '<div style="padding:0 12px 12px;">'
@@ -1962,11 +1962,11 @@
       return standing
         + '<div style="overflow-x:auto;margin-top:8px;"><table style="width:100%;border-collapse:collapse;min-width:420px;background:#fff;border:1px solid ' + LINE + ';border-radius:10px;">'
         + '<thead><tr style="text-align:left;background:' + SOFT + ';">'
-        + '<th style="padding:8px 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#8a8778;">From the supplier&rsquo;s own page</th>'
+        + '<th style="padding:8px 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#6f6b5e;">From the supplier&rsquo;s own page</th>'
         + '<th style="padding:8px 10px;font-size:11.5px;color:#fff;background:' + MINE_C + ';">' + esc(mine.name) + ' <span style="font-weight:400;opacity:.85;">(you)</span>' + specSourceLine(mine) + '</th>'
         + '<th style="padding:8px 10px;font-size:11.5px;color:#fff;background:' + THEIR_C + ';">' + esc(theirs.name) + specSourceLine(theirs) + '</th></tr></thead><tbody>'
         + rows + '</tbody></table></div>'
-        + '<div style="font-size:11.5px;color:#8a8778;margin-top:6px;">'
+        + '<div style="font-size:11.5px;color:#6f6b5e;margin-top:6px;">'
         + '<em>*info not found</em> means that supplier&rsquo;s own product page does not state it &mdash; '
         + '<strong>not</strong> that the product lacks it, and not the same gap as &ldquo;not stated in the catalogue entry&rdquo; above.</div>';
     }
@@ -2010,11 +2010,11 @@
       }
       h += '<div style="overflow-x:auto;margin-top:10px;"><table style="width:100%;border-collapse:collapse;min-width:420px;background:#fff;border:1px solid ' + LINE + ';border-radius:10px;">'
         + '<thead><tr style="text-align:left;background:' + SOFT + ';">'
-        + '<th style="padding:8px 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#8a8778;">What</th>'
+        + '<th style="padding:8px 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#6f6b5e;">What</th>'
         + '<th style="padding:8px 10px;font-size:11.5px;color:#fff;background:' + MINE_C + ';">' + esc(mine.name) + ' <span style="font-weight:400;opacity:.85;">(you)</span></th>'
         + '<th style="padding:8px 10px;font-size:11.5px;color:#fff;background:' + THEIR_C + ';">' + esc(theirs.name) + '</th></tr></thead><tbody>'
         + rows + '</tbody></table></div>'
-        + '<div style="font-size:11.5px;color:#8a8778;margin-top:6px;">&#9670; marks a stated difference. Every cell is taken from that product&rsquo;s own NHS Supply Chain '
+        + '<div style="font-size:11.5px;color:#6f6b5e;margin-top:6px;">&#9670; marks a stated difference. Every cell is taken from that product&rsquo;s own NHS Supply Chain '
         + 'catalogue description &mdash; &ldquo;not stated&rdquo; means the entry is silent, <strong>not</strong> that the product lacks it. '
         + 'Confirm against the manufacturer&rsquo;s IFU before you quote anything clinically.</div>';
       return h + specsBlock(mine, theirs) + dossierBlock(mine) + dossierBlock(theirs);
@@ -2088,7 +2088,7 @@
           return '<div style="background:#fbf3df;border:1px solid #e8d5a8;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.65;color:#7a5b14;">'
             + '<strong>“' + esc(typedMine) + '” isn’t tracked yet.</strong> Nothing here is guessed — products only appear once they’ve been verified against the live NHS Supply Chain catalogue and the suppliers’ own published information.'
             + '<div style="margin-top:8px;"><a href="mailto:louisehoult@elevateandthrive.uk?subject=' + mailSub + '&body=' + mailBody + '" style="display:inline-block;background:#6B2A34;color:#fff;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13.5px;text-decoration:none;">Request this product &rarr;</a>'
-            + '<span style="font-size:12.5px;color:#8a8778;margin-left:10px;">it goes through the same verification and is usually live within a working day</span></div></div>';
+            + '<span style="font-size:12.5px;color:#6f6b5e;margin-left:10px;">it goes through the same verification and is usually live within a working day</span></div></div>';
         }
         return '<div style="color:#8a6d00;font-size:14px;padding:8px 0;">Type your product above (start typing to pick from the list) and press Compare.</div>';
       }
@@ -2109,7 +2109,7 @@
             + '<div style="background:#fbf3df;border:1px solid #e8d5a8;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.65;color:#7a5b14;">'
             + '<strong>“' + esc(typedTheirs) + '” isn’t tracked yet.</strong> Nothing here is guessed — products only appear once they’ve been verified against the live NHS Supply Chain catalogue and the suppliers’ own published information.'
             + '<div style="margin-top:8px;"><a href="mailto:louisehoult@elevateandthrive.uk?subject=' + mailSub2 + '&body=' + mailBody2 + '" style="display:inline-block;background:#6B2A34;color:#fff;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13.5px;text-decoration:none;">Request this product &rarr;</a>'
-            + '<span style="font-size:12.5px;color:#8a8778;margin-left:10px;">it goes through the same verification and is usually live within a working day</span></div></div>'
+            + '<span style="font-size:12.5px;color:#6f6b5e;margin-left:10px;">it goes through the same verification and is usually live within a working day</span></div></div>'
             + selfCard;
         }
         if (chosenSupTheirs){
@@ -2208,7 +2208,7 @@
       var diffHtml;
       if (diffPts.length){
         diffHtml = '<ul style="margin:2px 0 0;padding-left:18px;">' + diffPts.map(function(x){ return '<li style="margin:4px 0;">' + x + '</li>'; }).join('') + '</ul>'
-          + '<div style="font-size:11.5px;color:#8a8778;margin-top:6px;">Derived from each product’s own NHS Supply Chain catalogue description. Class-level differences — always confirm specifics against the manufacturer’s IFU before quoting clinically.</div>';
+          + '<div style="font-size:11.5px;color:#6f6b5e;margin-top:6px;">Derived from each product’s own NHS Supply Chain catalogue description. Class-level differences — always confirm specifics against the manufacturer’s IFU before quoting clinically.</div>';
       } else if (dMine && detailFor(theirs)){
         diffHtml = '<div style="font-size:13.5px;color:#39424d;">No catalogue-level material, format or regulatory difference found between these two — on paper this is a straight swap. Your differentiation is price, service, training and relationship (see below), not the product spec.</div>';
       } else {
@@ -2349,7 +2349,7 @@
       var dOn = DRIVERS.filter(function(d){ return d.on; });
       var dOff = DRIVERS.filter(function(d){ return !d.on; });
       function drow(d, on){
-        return '<li style="margin:4px 0;' + (on ? '' : 'opacity:.55;') + '"><strong>' + (on ? '✓ ' : '· ') + esc(d.n) + '</strong> — ' + d.ev + (on && d.note ? ' <span style="color:#14432f;font-weight:600;">Your case: ' + d.note + '.</span>' : (d.note ? ' <span style="color:#8a8778;">' + d.note + '.</span>' : '')) + ' <a href="' + d.src + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-size:11px;font-weight:600;">source &#8599;</a></li>';
+        return '<li style="margin:4px 0;' + (on ? '' : 'opacity:.55;') + '"><strong>' + (on ? '✓ ' : '· ') + esc(d.n) + '</strong> — ' + d.ev + (on && d.note ? ' <span style="color:#14432f;font-weight:600;">Your case: ' + d.note + '.</span>' : (d.note ? ' <span style="color:#6f6b5e;">' + d.note + '.</span>' : '')) + ' <a href="' + d.src + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-size:11px;font-weight:600;">source &#8599;</a></li>';
       }
       h += '<div style="background:#fff;border:1px solid ' + LINE + ';border-left:3px solid ' + GOLD + ';border-radius:10px;padding:14px 16px;margin:12px 0;"><div style="font-size:15px;font-weight:800;">Why trusts actually switch — and where your case lands</div><div style="font-size:12px;color:#6b7684;margin:2px 0 6px;">The evidenced switch drivers from published NHS sources. ✓ = active in your case now (' + dOn.length + ' of ' + DRIVERS.length + ').</div><ul style="margin:2px 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:#39424d;">' + dOn.map(function(d){ return drow(d, true); }).join('') + dOff.map(function(d){ return drow(d, false); }).join('') + '</ul></div>';
 
@@ -2374,7 +2374,7 @@
           return '<div style="flex:1 1 240px;max-width:340px;text-align:center;padding:10px;border:2px solid ' + (isMine ? GRN : LINE) + ';border-radius:10px;background:#fff;">' + imrow
             + '<div style="font-weight:800;font-size:13px;margin-top:6px;">' + esc(x.p.name) + (isMine ? ' <span style="color:' + GRN + ';font-size:11px;">(you)</span>' : '') + '</div>'
             + '<div style="font-size:11.5px;color:#6b7684;">' + esc(x.p.supplier) + '</div>'
-            + '<div style="font-size:10.5px;color:#9a958a;margin-top:2px;">click a photo for full size</div></div>';
+            + '<div style="font-size:10.5px;color:#6f6b5e;margin-top:2px;">click a photo for full size</div></div>';
         }).join('');
         h += '<div style="background:#fff;border:1px solid ' + LINE + ';border-left:3px solid ' + GRN + ';border-radius:10px;padding:14px 16px;margin:12px 0;">'
           + '<div style="font-size:15px;font-weight:800;">Look at them side by side — then think like the customer</div>'
@@ -2394,7 +2394,7 @@
         var cards = withDetail.map(function(p){ return detailCard(p, p === mine); }).join('');
         h += '<div style="margin:14px 0 4px;font-size:15px;font-weight:800;">Product detail — live from NHS Supply Chain</div>';
         h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;">' + cards + '</div>';
-        h += '<div style="font-size:11.5px;color:#8a8778;margin-top:6px;">Images, descriptions, pack sizes and NPC / MPC codes are drawn from the public NHS Supply Chain catalogue. Prices need a customer login.</div>';
+        h += '<div style="font-size:11.5px;color:#6f6b5e;margin-top:6px;">Images, descriptions, pack sizes and NPC / MPC codes are drawn from the public NHS Supply Chain catalogue. Prices need a customer login.</div>';
       }
 
       // Other tracked products in the same category — a quick way to switch who
@@ -2402,7 +2402,7 @@
       // head-to-head above (the rep asked for ONE clear comparison, not a list).
       var others = (chosenSupTheirs ? competitorsOf(mine, chosenSupTheirs) : allComps).filter(function(p){ return p !== theirs; });
       if (others.length){
-        h += '<div style="margin:14px 0 0;font-size:12.5px;color:#75808d;max-height:260px;overflow-y:auto;">All ' + others.length + ' other tracked match' + (others.length === 1 ? '' : 'es') + (chosenSupTheirs ? ' from ' + esc(chosenSupTheirs) : '') + ': ' + others.map(function(p){ return '<a href="#" class="msh-cmp-other" data-name="' + esc(p.name) + '" data-supplier="' + esc(p.supplier) + '" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;">' + esc(p.name) + ' (' + esc(p.supplier) + ')</a>'; }).join(', ') + ' — click one to compare against that instead.</div>';
+        h += '<div style="margin:14px 0 0;font-size:12.5px;color:#5f6b78;max-height:260px;overflow-y:auto;">All ' + others.length + ' other tracked match' + (others.length === 1 ? '' : 'es') + (chosenSupTheirs ? ' from ' + esc(chosenSupTheirs) : '') + ': ' + others.map(function(p){ return '<a href="#" class="msh-cmp-other" data-name="' + esc(p.name) + '" data-supplier="' + esc(p.supplier) + '" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;">' + esc(p.name) + ' (' + esc(p.supplier) + ')</a>'; }).join(', ') + ' — click one to compare against that instead.</div>';
       }
 
       // optional angle
@@ -2425,8 +2425,8 @@
       h += '<div style="background:' + SOFT + ';border:1px dashed ' + GOLD + ';border-radius:10px;padding:12px 16px;margin:12px 0;"><div style="font-size:13px;font-weight:700;color:' + INK + ';">Before the meeting — questions to work through yourself:</div><ul style="margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:#39424d;">' + qPrompts.map(function(q){ return '<li>' + q + '</li>'; }).join('') + '</ul></div>';
 
       // Hand-off into "Help me prepare" — carries this product & supplier across.
-      h += '<div style="margin:14px 0 6px;"><a href="#msh-meeting-prep" id="msh-handoff" data-supplier="' + esc(mine.supplier) + '" data-product="' + esc(mine.name) + '" style="display:inline-block;background:' + GRN + ';color:#fff;border-radius:8px;padding:11px 20px;font-weight:700;font-size:14px;text-decoration:none;">Take this into &ldquo;Help me prepare&rdquo; &rarr;</a><span style="font-size:12px;color:#8a8778;margin-left:10px;">carries this product into your meeting brief</span></div>';
-      h += '<div style="font-size:12px;color:#8a8778;">This comparison uses only what is published on the NHS Supply Chain catalogue and on each supplier’s own website — nothing else and nothing invented. Product names are the suppliers’ own; framework is top-level (verify the lot at source); NPC / MPC codes and images are from the public NHS Supply Chain catalogue (prices need login). An empty or “not stated” field means the source is silent, not that the product lacks it.</div>';
+      h += '<div style="margin:14px 0 6px;"><a href="#msh-meeting-prep" id="msh-handoff" data-supplier="' + esc(mine.supplier) + '" data-product="' + esc(mine.name) + '" style="display:inline-block;background:' + GRN + ';color:#fff;border-radius:8px;padding:11px 20px;font-weight:700;font-size:14px;text-decoration:none;">Take this into &ldquo;Help me prepare&rdquo; &rarr;</a><span style="font-size:12px;color:#6f6b5e;margin-left:10px;">carries this product into your meeting brief</span></div>';
+      h += '<div style="font-size:12px;color:#6f6b5e;">This comparison uses only what is published on the NHS Supply Chain catalogue and on each supplier’s own website — nothing else and nothing invented. Product names are the suppliers’ own; framework is top-level (verify the lot at source); NPC / MPC codes and images are from the public NHS Supply Chain catalogue (prices need login). An empty or “not stated” field means the source is silent, not that the product lacks it.</div>';
       return h;
     }
 

@@ -304,7 +304,7 @@
        dashed edge, no drop shadow, ivory ground — never as a blank box that
        reads as a page that failed to load. */
     '.mcr .mcr-card--empty{background:#faf8f3;border-style:dashed;border-color:#ded6c4;box-shadow:none;}',
-    '.mcr .mcr-card--empty .mcr-card-t{color:#8d8677;}',
+    '.mcr .mcr-card--empty .mcr-card-t{color:#6f6b5e;}',
     '.mcr .mcr-card--empty .mcr-card-t:before{background:#cfc6b2;}',
     /* Collapsible panels. A well-covered company runs to twenty-odd panels,
        which is a very long scroll for a member looking for one of them, so

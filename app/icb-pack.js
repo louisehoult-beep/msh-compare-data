@@ -255,7 +255,7 @@
       + '<p>' + esc(D.speciality.label) + ', from open data only. Every figure is from a named published source; anything that could not be verified is marked <span class="nv">Not verified</span>. Every block is editable in your browser: change it, then save an edited copy.</p>'
       + '<div class="pick"><div><label for="icbp-icb">Integrated Care Board (ICB)</label><select id="icbp-icb">' + icbOpts + '</select></div>'
       + '<div><label for="icbp-spec">Speciality</label><select id="icbp-spec">' + specOpts + '</select></div><div><label for="icbp-brand">Brand (ranked by items, England, 12 months)</label><select id="icbp-brand">' + brandOpts + '</select></div></div>'
-      + '<p><button id="icbp-save">Save edited copy</button><button id="icbp-print">Print or save as PDF</button></p></div></div>'
+      + '<p><button id="icbp-save">Save edited copy</button><button id="icbp-print">Print or save as PDF</button><button id="icbp-link">Copy link to this view</button></p></div></div>'
       + sec('', '1 · National overview', 'England', nat + '<p class="note">Market definition: ' + esc(D.market) + '. Brand: the first word of the NHSBSA presentation name, shown as the full product name where the first word is only part of it (Nurse It), with range numbers, drainage bags and maker names left in other. Items are the NHSBSA English Prescribing Dataset, primary care, 12 months to ' + labels[labels.length - 1] + '.</p>')
       + sec('warm', '2 · ICB view', 'Brand share and trend', icbv)
       + sec('', '2b · Hospital use', 'Secondary care: medicines issued by trust pharmacies', hosp)
@@ -273,6 +273,15 @@
     document.getElementById('icbp-icb').onchange = go;
     document.getElementById('icbp-brand').onchange = go;
     document.getElementById('icbp-print').onclick = function () { window.print(); };
+    document.getElementById('icbp-link').onclick = function () {
+      var btn = this, url = location.origin + location.pathname + '?spec=' + SPEC_ID
+        + '&icb=' + encodeURIComponent(document.getElementById('icbp-icb').value)
+        + '&brand=' + encodeURIComponent(document.getElementById('icbp-brand').value);
+      function done() { btn.textContent = 'Link copied'; setTimeout(function () { btn.textContent = 'Copy link to this view'; }, 1800); }
+      function manual() { window.prompt('Copy this link', url); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, manual);
+      else manual();
+    };
     document.getElementById('icbp-save').onclick = function () {
       var page = document.getElementById('icbp-page').cloneNode(true);
       [].forEach.call(page.querySelectorAll('.pick,button'), function (n) { n.parentNode.removeChild(n); });

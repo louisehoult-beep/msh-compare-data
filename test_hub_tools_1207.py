@@ -89,6 +89,21 @@ class CrossLinks(unittest.TestCase):
         self.assertIn("Copy brief as text", js)
         self.assertIn("function briefText()", js)
 
+    def test_meeting_prep_memory_and_alert_split(self):
+        js = read("app/meeting-prep.js")
+        self.assertIn("mshPrepLast", js)
+        self.assertLess(js.index("function restoreLast()"), js.index("    applyHandoff();\n"))
+        self.assertIn("canonIds([a.speciality])", js)
+        self.assertIn("Elsewhere in your company:", js)
+
+    def test_icb_pack_copy_link(self):
+        self.assertIn('id="icbp-link"', read("app/icb-pack.js"))
+
+    def test_low_contrast_greys_gone(self):
+        for f in ("app/meeting-prep.js", "app/comparison.js", "app/comptab.js", "data/whos-who.html"):
+            for c in ("color:#8a8778", "color:#8a94a0", "color:#9a958a", "color:#75808d"):
+                self.assertNotIn(c, read(f), f)
+
     def test_no_redirecting_footer_links(self):
         for f in ("app/supplier-search.js", "app/company-report.js"):
             js = read(f)
