@@ -29,6 +29,7 @@
   };
   var FEED = { news: null, cal: null, mhra: null };   // null = loading, false = failed
   var openRows = {}, openPanels = {};
+  var failed = {}, partial = null;
 
   function esc(s) { return M.esc(s); }
   function svg(n) { return M.svg(n); }
@@ -44,6 +45,7 @@
       var mineNow = M.mine();
       var ids = M.cat.items.filter(function (it) { return it.news; }).map(function (it) { return it.id; });
       ids.sort(function (a, b) { return (mineNow[b] ? 1 : 0) - (mineNow[a] ? 1 : 0); });
+      failed = {};
       var got = [], left = ids.length, ok = 0, mineLeft = ids.filter(function (id) { return !!mineNow[id]; }).length, mineOk = 0;
       if (!left) { FEED.news = []; }
       ids.forEach(function (id) {
@@ -53,14 +55,15 @@
             if (mineNow[id]) { mineOk++; }
             ((d && d.items) || []).forEach(function (it) { if (it) { if (it.title) { if (/^https?:\/\/\S/i.test(String(it.link || ''))) { got.push({ it: it, spec: id }); } } } });
           })
-          .catch(function () {})
+          .catch(function () { failed[id] = 1; })
           .then(function () {
             left--;
             if (mineNow[id]) {
               mineLeft--;
-              if (!mineLeft && left && mineOk && FEED.news === null && M.narrowed()) { FEED.news = L.dedupeNews(got.slice(), nowIso()); M.paintFeeds(); }
+              if (!mineLeft && left && mineOk && FEED.news === null && M.narrowed()) { partial = mineNow; FEED.news = L.dedupeNews(got.slice(), nowIso()); M.paintFeeds(); }
             }
             if (left) { return; }
+            partial = null;
             FEED.news = ok ? L.dedupeNews(got, nowIso()) : false;
             M.paintFeeds();
           });
@@ -77,8 +80,23 @@
     }
   }
 
-  function news() { return L.newsList(FEED.news, M.mine(), M.narrowed(), NEWS_TOP, nowIso()); }
-  function jobs() { return L.jobsList(FEED.news, M.mine(), M.narrowed()); }
+  /* The news feed as it can honestly answer for this view: null while the view
+     needs files that are not in yet, false when every file it needs failed. */
+  function newsFeed(narrowed) {
+    if (!FEED.news) { return FEED.news; }
+    var want = Object.keys(M.mine());
+    if (partial && (!narrowed || want.some(function (id) { return !partial[id]; }))) { return null; }
+    if (narrowed && want.length && want.every(function (id) { return !!failed[id]; })) { return false; }
+    return FEED.news;
+  }
+  /* Some, not all, of the member's own files failed: say which. */
+  function missingNote(narrowed) {
+    if (!narrowed || !newsFeed(true)) { return ''; }
+    var names = Object.keys(M.mine()).filter(function (id) { return !!failed[id]; }).map(function (id) { return M.byId[id].label; });
+    return names.length ? 'News for ' + L.joinNames(names) + ' could not load just now.' : '';
+  }
+  function news() { return L.newsList(newsFeed(M.narrowed()), M.mine(), M.narrowed(), NEWS_TOP, nowIso()); }
+  function jobs() { return L.jobsList(newsFeed(M.narrowed()), M.mine(), M.narrowed()); }
   function events() { return L.eventsList(FEED.cal, M.mine(), M.narrowed(), M.today, EVENT_DAYS); }
   function procs() { return L.procList(FEED.cal, M.mine(), M.narrowed(), M.today, PROC_DAYS); }
   /* The same list with the speciality filter off, for an honest empty state. */
@@ -123,13 +141,15 @@
   /* ---------- Key news ---------- */
   function starBtn(it) {
     var on = M.A.isStarred(L.safeUrl(it.link));
-    return '<button type="button" class="star" data-star="' + esc(L.safeUrl(it.link)) + '" data-star-t="' + esc(it.title) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove from Saved' : 'Save this story') + '">' + svg('star') + '</button>';
+    return '<button type="button" class="star" data-star="' + esc(L.safeUrl(it.link)) + '" data-star-t="' + esc(it.title) + '" data-k="star-' + esc(L.safeUrl(it.link)) + '" aria-pressed="' + on + '" aria-label="Save story: ' + esc(it.title) + '">' + svg('star') + '</button>';
   }
   function keyNews() {
     var list = news(), n = M.specIds().length;
     var line = M.narrowed() ? 'From your ' + n + (n === 1 ? ' speciality' : ' specialities') : 'From every speciality';
     var h = '<section aria-labelledby="mx-news-t"><div class="sec-h"><h2 id="mx-news-t">Key news</h2><span class="n">' + esc(line) + '</span>'
       + '<a class="more" href="' + PAGES.news + '">All news' + svg('right') + '</a></div>';
+    var miss = missingNote(M.narrowed());
+    if (miss) { h += '<p class="empty">' + esc(miss) + '</p>'; }
     if (list === null) {
       return h + '<div class="card news" aria-busy="true"><div class="lead"><span class="sk dk w40"></span><span class="sk dk w90 h26"></span><span class="sk dk w60 h26"></span></div><ul class="nlist">' + skel(4) + '</ul></div></section>';
     }
@@ -158,7 +178,7 @@
   /* ---------- On the desk ---------- */
   function prow(key, lead, title, sub, detail) {
     var open = !!openRows[key];
-    return '<li class="mx-pi' + (open ? ' open' : '') + '"><button type="button" class="prow" data-row="' + esc(key) + '" aria-expanded="' + open + '">'
+    return '<li class="mx-pi' + (open ? ' open' : '') + '"><button type="button" class="prow" data-row="' + esc(key) + '" data-k="row-' + esc(key) + '" aria-expanded="' + open + '">'
       + lead + '<div><h4>' + esc(title) + '</h4><p>' + esc(sub) + '</p></div></button><div class="pdet">' + detail + '</div></li>';
   }
   /* Photo headers (approved mock-up v4): a navy-washed photo behind the panel title. */
@@ -273,5 +293,5 @@
     M.paintFeeds();
   });
 
-  M.feeds = { load: load, html: html, FEED: FEED };
+  M.feeds = { load: load, html: html, FEED: FEED, newsFeed: newsFeed, missingNote: missingNote };
 })();

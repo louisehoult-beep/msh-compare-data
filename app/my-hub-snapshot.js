@@ -59,7 +59,8 @@
   function emptyIn(what) { return '<p class="empty">' + esc(what) + '</p>'; }
 
   function newsCard() {
-    var f = feed().news, body;
+    var f = M.feeds && M.feeds.newsFeed ? M.feeds.newsFeed(true) : feed().news, body;
+    var miss = M.feeds && M.feeds.missingNote ? M.feeds.missingNote(true) : '';
     if (f === null) { body = skel(); }
     else if (f === false) { body = emptyIn('News is unavailable just now.'); }
     else {
@@ -70,6 +71,7 @@
           + esc([M.byId[g.spec].label, g.it.source, st.label].filter(Boolean).join(', ')) + '</small></li>';
       }).join('') + '</ul>' : emptyIn('No news for your specialities in the last 60 days.');
     }
+    if (miss) { body = emptyIn(miss) + body; }
     return card('k-news', 'news', 'Key news', body, '/medical-sales-hub/news/', 'All news');
   }
 
@@ -92,6 +94,7 @@
     var body = !ready ? skel() : (rows ? '<ul class="snap-l">' + rows + '</ul>' : '')
       + notes.map(function (n) { return '<p class="empty">' + esc(n) + '</p>'; }).join('');
     if (ready) { if (!rows) { if (!notes.length) { body = emptyIn('No prescribing figures for your specialities.'); } } }
+    if (ready && specs().length > SPEC_MAX) { body += emptyIn('Figures are checked for your first ' + SPEC_MAX + ' specialities only.'); }
     var note = src ? 'GP practice prescribing in England, per month. Data: <a href="' + esc(src.sourceUrl) + '" target="_blank" rel="noopener">NHSBSA English Prescribing Dataset</a>. '
       + esc(src.attribution) : '';
     var first = shownSpecs[0];
