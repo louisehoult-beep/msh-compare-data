@@ -106,6 +106,12 @@ ELSEWHERE = {
 # second; the matcher case needs node, which ubuntu-latest has. RUN: it has no
 # workflow of its own.
 RUN = [
+    # 07/12/2026: every push-retry rebase in .github/workflows carries --autostash
+    # (company-intelligence lost a 90-minute run to "cannot rebase: unstaged changes").
+    # Static, reads the YAML only.
+    "test_workflow_rebase_autostash.py",
+    # 07/12/2026: atamis-opportunities.yml commits the live subset it writes. Static.
+    "test_workflow_commits_written_files.py",
     # 16/11/2026, the Wales buyer map: the seven Local Health Boards, NWSSP as the
     # route to market, and the Stakeholder Mapper's Wales branch. Static (reads the
     # built files and slices app/mst-logic.js), no network.

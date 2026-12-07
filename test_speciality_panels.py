@@ -4757,8 +4757,15 @@ for other in ["Hearing Aid Batteries",
               "Audiological Diagnostics, Implantable Devices, Accessories & Services 2024",
               "Cochlear Implants and Accessories",
               "Hearing Aids, Hearing Aid Batteries, Custom Ear Moulds and Hearing Aid Accessories",
-              "Preliminary Market Engagement Questionnaire for Cochlear Implants and Accessories"]:
+              "Preliminary Market Engagement Questionnaire for Cochlear Implants and Accessories",
+              # a real row, 04/12/2026: it reached this page on tympan* until the
+              # exclude was widened, and turned the publish gate red for four days
+              "BCU-DCO-64712 - AUDIOLOGY - DIAGNOSTIC CLINICAL TEST EQUIPMENT TYMPANOMETER/OTOACOUSTIC EMMISSIONS"]:
     check("left to audiology: %s" % other[:44], not B.match_title(_en_rx, other))
+
+check("and the audiology page still admits the tympanometer row",
+      B.match_title(B.compile_rule(B.SPECIALITY_RULES["audiology-and-hearing"]),
+                    "BCU-DCO-64712 - AUDIOLOGY - DIAGNOSTIC CLINICAL TEST EQUIPMENT TYMPANOMETER/OTOACOUSTIC EMMISSIONS"))
 
 print("  and the rows that must keep reaching it")
 for good in ["WSFT - Capital Purchase - ENT - Disinfection equipment incl Warranty device",

@@ -5673,7 +5673,15 @@ SPECIALITY_RULES = {
         # Secretary of State for Health and Social Care. A nasal cannula is oxygen
         # therapy: it goes in the nose and has nothing to do with this speciality. The
         # neighbouring forms are excluded with it before one of them arrives.
-        "exclude": r"\b(nasal cannula\w*|nasal high flow|nasal prong\w*|nasal oxygen|nasogastric|audiology)\b",
+        # AND A SECOND, ADDED 07/12/2026 BECAUSE A REAL ROW MATCHED AND WAS WRONG.
+        # "BCU-DCO-64712 - AUDIOLOGY - DIAGNOSTIC CLINICAL TEST EQUIPMENT
+        # TYMPANOMETER/OTOACOUSTIC EMMISSIONS" (NWSSP, 04/12/2026) reached this page on
+        # tympan*. The coverage note already says audiology diagnostic and fitting
+        # equipment, hearing aids and cochlear implants are the audiology and hearing
+        # page's, and that page admits this row on its own rule, so it is removed here
+        # rather than counted twice.
+        "exclude": r"\b(nasal cannula\w*|nasal high flow|nasal prong\w*|nasal oxygen|nasogastric|"
+                   r"audiolog\w*|audiometr\w*|hearing|cochlear)\b",
         # THE TWO CPV CODES SEEN ON GENUINE ROWS IN THIS DATA: 85121240, on Kettering
         # General Hospital's ENT Outsourcing notice, is the ENT services code;
         # 85111100 is on University Hospital Southampton's Urology and OMFS Insourcing
