@@ -74,7 +74,7 @@
               'stand stands mean means meaning called know ').split(' ');
 
   var TASKS = [
-    ['Prepare for a meeting', '/medical-sales-hub/med-sales-tools/#tool-prep'],
+    ['Prepare for a meeting', '/medical-sales-hub/med-sales-tools/#view-prep'],
     ['Compare against a competitor', '/medical-sales-hub/med-sales-tools/#tool-compare'],
     ['Research a supplier', '/medical-sales-hub/med-sales-tools/#tool-supplier'],
     ['Map the stakeholders', '/medical-sales-hub/med-sales-tools/#sec-map'],
@@ -486,7 +486,7 @@
     { id: 'meeting', words: ['meeting', 'meet', 'call', 'visit', 'appointment', 'pitch', 'present',
         'presentation', 'demo', 'introduce', 'intro', 'catch up with', 'seeing'],
       steps: [
-        ['Prepare for the meeting', '/medical-sales-hub/med-sales-tools/#tool-prep',
+        ['Prepare for the meeting', '/medical-sales-hub/med-sales-tools/#view-prep',
          'Builds your brief for the customer and the product in front of them.'],
         ['Map who else is in the room', '/medical-sales-hub/med-sales-tools/#sec-map',
          'Who decides, who influences, who signs.']

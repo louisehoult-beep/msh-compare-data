@@ -596,6 +596,18 @@
     })();
     applyHandoff();
 
+    /* ?prep_trust=CODE (07/12/2026): a trust name in the KOL finder links here.
+       The link is the newest choice, so it wins over the remembered trust. An
+       unknown code changes nothing. */
+    (function trustFromLink(){
+      var code = '';
+      try { code = new URLSearchParams(location.search).get('prep_trust') || ''; } catch(e){}
+      if (!code) return;
+      var hit = (cfg.trusts || []).filter(function(t){ return t.code === code; })[0];
+      var name = hit ? hit.name : (dirEntries.filter(function(e){ return e.code === code; })[0] || {}).n;
+      pick(selTr.sel, name);
+    })();
+
     function printPack(){
       var cmp = document.getElementById('msh-compare-out');
       var pk = window.open('', '_blank');

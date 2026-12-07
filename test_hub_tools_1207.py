@@ -99,6 +99,15 @@ class CrossLinks(unittest.TestCase):
     def test_icb_pack_copy_link(self):
         self.assertIn('id="icbp-link"', read("app/icb-pack.js"))
 
+    def test_kol_trust_opens_meeting_prep(self):
+        kol, prep = read("app/kol-finder.js"), read("app/meeting-prep.js")
+        self.assertIn("'/medical-sales-hub/med-sales-tools/?prep_trust='", kol)
+        self.assertIn("encodeURIComponent(p.trustCode) + '#view-prep", kol)
+        self.assertIn("get('prep_trust')", prep)
+        # the live page only opens #view-* anchors
+        for f in ("app/hub-search.js", "build_search_index.py"):
+            self.assertNotIn("#tool-prep", read(f), f)
+
     def test_low_contrast_greys_gone(self):
         for f in ("app/meeting-prep.js", "app/comparison.js", "app/comptab.js", "data/whos-who.html"):
             for c in ("color:#8a8778", "color:#8a94a0", "color:#9a958a", "color:#75808d"):
@@ -115,7 +124,7 @@ class CrossLinks(unittest.TestCase):
 class Parses(unittest.TestCase):
     def test_changed_files_parse(self):
         for f in ("supplier-search", "comptab", "company-report", "comparison",
-                  "icb-pack", "meeting-prep", "hub-search"):
+                  "icb-pack", "meeting-prep", "hub-search", "kol-finder"):
             r = subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(process.argv[1],'utf8'))",
                                 os.path.join(HERE, "app", f + ".js")], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, f + ": " + r.stderr[:300])
