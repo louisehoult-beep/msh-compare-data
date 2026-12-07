@@ -56,10 +56,10 @@
         '<div style="font-size:11.5px;letter-spacing:2px;font-weight:700;color:#0B1C33;">SUPPLIER INTELLIGENCE SEARCH</div>'+
         '<p style="margin:5px 0 12px;font-size:13.5px;color:'+DIM+';">Pick a speciality, then a supplier or brand — get their frameworks, products, and live alerts/recalls, all in one place. <span id="mssCount"></span></p>'+
         '<label style="display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:'+DIM+';margin:0 0 4px;">1 &middot; Speciality</label>'+
-        '<select id="mssSpec" style="width:100%;max-width:520px;padding:10px 15px;border-radius:99px;border:1px solid '+LINE+';font:inherit;font-size:14px;color:'+INK+';background:#ffffff;outline:none;margin:0 0 11px;"></select>'+
+        '<select id="mssSpec" style="width:100%;max-width:520px;box-sizing:border-box;padding:10px 15px;border-radius:99px;border:1px solid '+LINE+';font:inherit;font-size:14px;color:'+INK+';background:#ffffff;outline:none;margin:0 0 11px;"></select>'+
         '<label style="display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:'+DIM+';margin:0 0 4px;">2 &middot; Supplier or distributor <span id="mssScope" style="font-weight:400;text-transform:none;letter-spacing:0;color:'+DIM+';"></span></label>'+
         '<input id="mssInput" list="mssList" autocomplete="off" placeholder="e.g. BD, Vygon, Coloplast, Nexiva…" '+
-          'style="width:100%;max-width:520px;padding:11px 16px;border-radius:99px;border:1px solid '+LINE+';font:inherit;font-size:15px;color:'+INK+';background:#ffffff;-webkit-text-fill-color:'+INK+';caret-color:'+INK+';outline:none;">'+
+          'style="width:100%;max-width:520px;box-sizing:border-box;padding:11px 16px;border-radius:99px;border:1px solid '+LINE+';font:inherit;font-size:15px;color:'+INK+';background:#ffffff;-webkit-text-fill-color:'+INK+';caret-color:'+INK+';outline:none;">'+
         '<datalist id="mssList"></datalist>'+
         '<div id="mssChips" style="margin:10px 0 2px;display:flex;flex-wrap:wrap;gap:6px;"></div>'+
       '</div>'+
@@ -75,7 +75,12 @@
     var ph='<div style="width:56px;height:56px;flex:0 0 56px;border-radius:10px;background:#efe9db;border:1px solid '+LINE+';display:flex;align-items:center;justify-content:center;font-weight:700;color:#0B1C33;font-size:16px;">'+inits+'</div>';
     var thumb = s.image ? '<img src="'+esc(s.image)+'" alt="" referrerpolicy="no-referrer" loading="lazy" style="width:56px;height:56px;flex:0 0 56px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid '+LINE+';" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';"><div style="display:none;width:56px;height:56px;flex:0 0 56px;border-radius:10px;background:#efe9db;border:1px solid '+LINE+';align-items:center;justify-content:center;font-weight:700;color:#0B1C33;font-size:16px;">'+inits+'</div>' : ph;
     h+='<div style="display:flex;gap:13px;align-items:flex-start;">'+thumb+'<div><div style="font-size:20px;font-weight:700;color:'+INK+';">'+esc(s.name)+(s.autoDetected?' <span style="font-size:10px;font-weight:700;letter-spacing:.06em;color:#7a5b14;background:#f3e8cf;border-radius:99px;padding:2px 8px;vertical-align:3px;">AUTO — VERIFY AT SOURCE</span>':'')+(s.identityUnconfirmed?' <span style="font-size:10px;font-weight:700;letter-spacing:.06em;color:#8a2b2b;background:#fdeaea;border:1px solid #f0c4c4;border-radius:99px;padding:2px 8px;vertical-align:3px;" title="This name is exactly as the awarding source wrote it. No search confirms it as a specific registered company — no company number, financials, domain or logo are attached.">IDENTITY UNCONFIRMED</span>':'')+'</div>'+
-      (s.note?'<p style="margin:4px 0 0;font-size:13.5px;color:#37485a;">'+esc(s.note)+'</p>':'')+'</div></div>';
+      (s.note?'<p style="margin:4px 0 0;font-size:13.5px;color:#37485a;">'+esc(s.note)+'</p>':'')+
+      /* Cross-link (07/12/2026): the card is the quick view; the Company
+         Intelligence report is the deep one (filings, awards, people, press)
+         and resolves ?company= through the same supplier index. */
+      '<a href="/medical-sales-hub/company-report/?company='+encodeURIComponent(s.name)+'" style="display:inline-block;margin-top:8px;padding:6px 12px;border-radius:99px;background:#0B1C33 !important;color:#ffffff !important;font-size:12.5px;font-weight:700;text-decoration:none !important;">Full company report →</a>'+
+      '</div></div>';
     if(s.specialities&&s.specialities.length) h+='<div style="margin-top:8px;">'+s.specialities.map(function(x){return '<span style="display:inline-block;background:#f3ead2;color:#7a5b14;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:600;margin-right:6px;">'+esc(x)+'</span>';}).join('')+'</div>';
 
     /* FRAMEWORKS — AND A HARD SPLIT BETWEEN LIVE AND ENDED.
@@ -215,8 +220,7 @@
       h+=sec('Links', s.links.map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;font-size:13px;margin-right:14px;">'+esc(l.label)+' ↗</a>';}).join(''));
     }
     h+='<div style="margin-top:14px;padding-top:10px;border-top:1px solid '+LINE+';font-size:11px;color:'+DIM+';">Related Hub pages: '+
-       '<a href="/medical-sales-hub/frameworks/" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;">Frameworks</a> · '+
-       '<a href="/medical-sales-hub/awards/" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;">Award Tracker</a> · '+
+       '<a href="/medical-sales-hub/tender-history/" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;">Frameworks and Awards</a> · '+
        '<a href="/medical-sales-hub/" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;">Live Desk (alerts)</a> · '+
        '<a href="/medical-sales-hub/news/" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;">News</a></div>';
     h+='</div>';
@@ -347,27 +351,38 @@
     }
     fromHash();
     window.addEventListener('hashchange',fromHash);
+    redraw=function(){ if(input.value.trim()&&result.innerHTML) show(input.value); };
   }
 
   /* The range file is a bonus, never a dependency: if it fails the page shows
      exactly what it showed before it existed. The index is the one that matters,
      so it keeps its own error state. */
+  /* LOADING ORDER (07/12/2026). The range file is ~36 MB and used to be fetched
+     FIRST, with the index waiting behind it: the box stayed empty for 8+ seconds
+     on a fast line. Now the index and the speciality map load in parallel and
+     the search opens as soon as they land; the range arrives in the background
+     and re-draws the card on screen, if there is one. `cache:'no-store'` is also
+     gone: a per-day ?cb= keeps the data current without downloading the whole
+     36 MB again on every visit the same day. */
+  var CB='?cb='+new Date().toISOString().slice(0,10);
+  var redraw=null;
   function loadRange(){
-    return fetch(RANGE_URL,{cache:'no-store'})
+    return fetch(RANGE_URL+CB)
       .then(function(r){return r.json();})
       .then(function(j){ RANGE=(j&&j.suppliers)||{}; })
       .catch(function(){ RANGE={}; })
-      .then(function(){
-        return fetch(SPEC_URL,{cache:'no-store'})
-          .then(function(r){return r.json();})
-          .then(function(j){ SPECMAP=j||null; })
-          .catch(function(){ SPECMAP=null; });
-      });
+      .then(function(){ if(redraw) redraw(); });
   }
-  if(window.MSH_SUPPLIER_INDEX){ var d0=window.MSH_SUPPLIER_INDEX; loadRange().then(function(){run(d0);}); return; }
-  loadRange()
-    .then(function(){return fetch(DATA_URL,{cache:'no-store'});})
-    .then(function(r){return r.json();}).then(run).catch(function(){
+  function loadSpec(){
+    return fetch(SPEC_URL+CB)
+      .then(function(r){return r.json();})
+      .then(function(j){ SPECMAP=j||null; })
+      .catch(function(){ SPECMAP=null; });
+  }
+  loadRange();
+  if(window.MSH_SUPPLIER_INDEX){ var d0=window.MSH_SUPPLIER_INDEX; loadSpec().then(function(){run(d0);}); return; }
+  Promise.all([loadSpec(), fetch(DATA_URL+CB).then(function(r){return r.json();})])
+    .then(function(a){run(a[1]);}).catch(function(){
     MOUNT.innerHTML='<div style="font-family:Inter,sans-serif;color:'+DIM+';font-size:13px;padding:12px;">Supplier search is loading its data — if this persists, the index feed is temporarily unreachable.</div>';
   });
 })();

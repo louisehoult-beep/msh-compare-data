@@ -254,13 +254,21 @@
   };
 
   MOUNT.innerHTML = '<div style="font-family:Inter,system-ui,sans-serif;color:' + INK + ';padding:6px 0;">Loading comparison tool…</div>';
+  /* supplier-product-detail.json is ~52 MB uncompressed and is read only when a
+     comparison is drawn (ownPageBlock, specsOf). It used to hold the whole tool
+     back on open; since 07/12/2026 the pickers open without it and runCompare()
+     waits for it, so a comparison never renders "*info not found" for specs
+     that simply had not arrived yet. */
+  var PDETAIL_READY = false;
+  var pdetailP = fetch(PDETAILURL).then(function(r){return r.json();}).catch(function(){return {products:{}};})
+    .then(function(j){ PDETAIL = (j && j.products) || {}; PDETAIL_READY = true; });
   Promise.all([
     fetch(IDX).then(function(r){return r.json();}),
     fetch(CFG).then(function(r){return r.json();}),
     fetch(SEED).then(function(r){return r.json();}).catch(function(){return {suppliers:[]};}),
     fetch(NHSSC).then(function(r){return r.json();}).catch(function(){return {products:{}};}),
     fetch(RANGEURL).then(function(r){return r.json();}).catch(function(){return {suppliers:{}};}),
-    fetch(PDETAILURL).then(function(r){return r.json();}).catch(function(){return {products:{}};}),
+    Promise.resolve(null), /* PDETAIL: loaded above, off the critical path */
     // On any failure (network, 404, bad JSON) this resolves null and the baked-in
     // TYPES/GENERIC_TYPE_OVERRIDE/CANNULA_DISQUALIFIERS fallbacks above stand —
     // the tool degrades to the last-known-good taxonomy rather than dying.
@@ -282,7 +290,6 @@
       Object.keys(nm).forEach(function(sup){ nm[sup].forEach(function(n){ var k = sup + '|' + n; (PCAT_NAME[k] = PCAT_NAME[k] || []).push(c); }); });
     });
     RANGE = (res[4] && res[4].suppliers) || {};
-    PDETAIL = (res[5] && res[5].products) || {};
     ICC = (res[7] && res[7].matrices) || {};
     ((res[8] && res[8].dossiers) || []).forEach(function(d){ DOSSIERS[d.key] = d; });
     ((res[9] && res[9].dossiers) || []).forEach(function(d){ DOSSIERS[d.key] = d; });
@@ -1080,7 +1087,7 @@
     priceRow.appendChild(el('div', 'flex-basis:100%;font-size:12.5px;font-weight:700;color:#5a6470;', 'Do you know the current prices? If so, add them and the savings are calculated below. (optional — leave blank if not)'));
     function mkNum(label, ph, width){
       var box = el('div', 'display:flex;flex-direction:column;gap:4px;min-width:' + width + 'px;');
-      box.appendChild(el('label', 'font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9a958a;', esc(label)));
+      box.appendChild(el('label', 'font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#5f6b78;', esc(label)));
       var inpN = el('input', 'padding:9px 12px;border:1px solid ' + LINE + ';border-radius:8px;font-size:13.5px;background:#fff !important;color:#20303f !important;');
       inpN.type = 'text'; inpN.inputMode = 'decimal'; inpN.placeholder = ph;
       box.appendChild(inpN); return { box: box, inp: inpN };
@@ -1097,7 +1104,7 @@
     function numOf(inpEl){ var v = parseFloat(String(inpEl.inp.value).replace(/[\u00a3,\s]/g, '')); return (isFinite(v) && v > 0) ? v : null; }
     function mkSelect(label, opts){
       var box = el('div', 'display:flex;flex-direction:column;gap:4px;min-width:210px;');
-      box.appendChild(el('label', 'font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9a958a;', esc(label)));
+      box.appendChild(el('label', 'font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#5f6b78;', esc(label)));
       var sel = el('select', 'padding:9px 10px;border:1px solid ' + LINE + ';border-radius:8px;font-size:13.5px;background:#ffffff !important;color:#20303f !important;');
       opts.forEach(function(o){ var op = el('option'); op.value = o; op.textContent = o || '— none —'; sel.appendChild(op); });
       box.appendChild(sel); return { box: box, sel: sel };
@@ -1403,6 +1410,11 @@
 
     function runCompare(theirsOverride){
       if (theirsOverride != null) inp2.value = theirsOverride;
+      if (!PDETAIL_READY){
+        out.innerHTML = '<div style="padding:14px 4px;font-size:13.5px;color:#39424d;">Loading product specifications from each supplier’s own pages… the comparison opens on its own in a moment.</div>';
+        pdetailP.then(function(){ runCompare(); });
+        return;
+      }
       var typedMine = inp.value.trim();
       var typedTheirs = inp2.value.trim();
       var mine = resolveMine();

@@ -76,17 +76,21 @@ function mergeSuppliers(j){
    rather than being created fresh as notices-only. Either fetch may fail on its
    own without taking the other down: no suppliers means the tab falls back to
    notices-only, which is what it did before this file existed. */
+/* LOADING ORDER (07/12/2026). The range file (~36 MB) used to be fetched first
+   with the other two queued behind it, so the tab sat on its baked fallback for
+   several seconds. It only adds "full range" links, so it now loads in the
+   background and the tab re-renders when it lands. Suppliers still merge before
+   the issues feed. A per-day ?cb= replaces cache:'no-store' so a second visit
+   the same day does not download it all again. */
+var FEED_CB='?cb='+new Date().toISOString().slice(0,10);
 function loadFeed(){
-  return fetch(RANGE_URL,{cache:'no-store'})
+  fetch(RANGE_URL+FEED_CB)
     .then(function(r){return r.json();})
-    .then(function(j){RANGE=(j&&j.suppliers)||{};})
-    .catch(function(){RANGE={};})
-    .then(function(){return fetch(SUPPLIERS_URL,{cache:'no-store'});})
-    .then(function(r){return r.json();})
-    .then(function(s){mergeSuppliers(s);})
-    .catch(function(){})
-    .then(function(){return fetch(DATA_URL,{cache:'no-store'});})
-    .then(function(r){return r.json();});
+    .then(function(j){RANGE=(j&&j.suppliers)||{};if(document.getElementById('sec-comp')){render();}})
+    .catch(function(){});
+  var sup=fetch(SUPPLIERS_URL+FEED_CB).then(function(r){return r.json();}).catch(function(){return null;});
+  var feed=fetch(DATA_URL+FEED_CB).then(function(r){return r.json();});
+  return sup.then(function(s){if(s){mergeSuppliers(s);}return feed;});
 }
 try{loadFeed().then(function(j){
   if(j){if(j.specialities){
