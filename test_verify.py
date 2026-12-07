@@ -2160,6 +2160,41 @@ def link_check_cases():
     run("the whole host throttling us — must not cry wolf",
         lambda u, timeout=15: 503, False, True)
 
+    # 07/12/2026: the check runs LINK_WORKERS at a time. Parallel must not mean
+    # fewer checks: every unique URL is fetched, each non-200 exactly twice, and
+    # the warnings come out in feed order however the threads finish.
+    import threading, time as _t
+    many = {"specialities": {"s%d" % k: {"issues": [
+        {"p": "item %d" % k, "url": "https://www.supplychain.nhs.uk/icn/%d/" % k},
+        {"p": "dup %d" % k, "url": "https://www.supplychain.nhs.uk/icn/%d/" % k}]}
+        for k in range(30)}}
+    calls, lock = {}, threading.Lock()
+
+    def slow(u, timeout=15):
+        with lock:
+            calls[u] = calls.get(u, 0) + 1
+        if u == v.CONTROL_URL:
+            return 200
+        k = int(u.rstrip("/").rsplit("/", 1)[1])
+        _t.sleep(0.02 * ((k * 7) % 5))
+        return 404 if k % 3 == 0 else 200
+
+    v.warns[:] = []
+    v.check_source_links(many, offline=False, fetch=slow, pause=lambda s: None)
+    per = [m for _, m in v.warns if "returned 404" in m]
+    want = ["https://www.supplychain.nhs.uk/icn/%d/" % k for k in range(30) if k % 3 == 0]
+    ok = (len(calls) == 31
+          and all(calls[u] == 2 for u in want)
+          and all(c == 1 for u, c in calls.items() if u not in want)
+          and [m.rsplit(" ", 1)[1] for m in per] == want
+          and any("10 of 30 source link(s)" in m for _, m in v.warns))
+    if ok:
+        print("ok    parallel link check: every URL fetched, dead ones twice, warnings in feed order")
+    else:
+        print("HOLE  parallel link check lost or reordered checks: %d urls, %d warnings"
+              % (len(calls), len(per)))
+        failures += 1
+
     v.warns[:] = []
     return failures
 
