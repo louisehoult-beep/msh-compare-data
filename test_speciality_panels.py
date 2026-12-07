@@ -351,10 +351,19 @@ for bad in ["pci consumbeles", "cardiology stents", "cath labs", "memokath",
     check("never admitted: %s" % bad, bad not in vtitles)
 
 print("\nTRUE POSITIVES — awards that must be on this patch")
+# Checked against EVERY award the rule admits, not the panel's display list. The
+# panel shows only the newest AWARD_CAP rows, so an older true positive (the
+# January 2022 "Vascular Grafts" award) falls off the screen as newer awards arrive
+# while the rule still admits it. Fixed 04/12/2026: this check was testing the
+# display cap, not the filter, and went red when the 40th row aged out.
+_vrule = B.SPECIALITY_RULES[VASCULAR]
+vall = " || ".join((a.get("title") or "") for a in B.matched_awards(
+    B.compile_rule(_vrule), _vrule, B.load("tender-history.json"),
+    B.load("framework-awards.json"))).lower()
 for good in ["vascular grafts", "insourcing of vascular surgery",
              "national vascular registry", "interventional radiology",
              "stent graft"]:
-    check("present: %s" % good, good in vtitles)
+    check("present: %s" % good, good in vall)
 
 print("\nFRAMEWORKS")
 vnames = [f["name"] for f in v["frameworks"]]

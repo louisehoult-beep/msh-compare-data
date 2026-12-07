@@ -282,7 +282,15 @@ def build():
         # competitors
         comps = []
         mine = [(k, v) for k, v in brand_owner.items() if v == s['id']]
-        if mine:
+        # Human-curated competitor list on the seed record comes first (Lou, 04/12/2026)
+        by_name = {o['name']: o['id'] for o in sups}
+        curated_comp = set()
+        for c in s['rec'].get('competitors') or []:
+            oid = by_name.get(c.get('name')) if isinstance(c, dict) else None
+            if oid and oid != s['id'] and facts_by_id.get(oid) and oid not in curated_comp:
+                comps.append((oid, c.get('why') or 'Named competitor'))
+                curated_comp.add(oid)
+        if mine and not curated_comp:
             seen = {}
             for (pid, mid, brand), owner in brand_owner.items():
                 if owner == s['id'] or owner in seen:
@@ -320,6 +328,8 @@ def build():
                   or (x['k'] in ('tariff', 'discontinued') and (not mine or x.get('_pid') in own_pid))
                   or (x['k'] == 'news' and (not mine or mentions(x['t'], by_id[oid].get('brands', set()))))
                   or (x['k'] == 'framework' and x.get('_cat') in shared)][:MAX_COMP_FACTS]
+            if not of and oid in curated_comp:
+                of = sorted(facts_by_id[oid], key=rank)[:MAX_COMP_FACTS]
             of = [clean(x) for x in of]
             if of:
                 comp_out.append({'id': oid, 'n': by_id[oid]['name'], 'why': why, 'f': of})
