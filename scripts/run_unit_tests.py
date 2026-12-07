@@ -141,6 +141,7 @@ RUN = [
     "test_cluster_watch.py",             # 16/10/2026, ICB cluster watch (minutes, Skin chapter pages)
     "test_ask_passages.py",
     "test_hub_tools_demo_fixes.py",
+    "test_hub_tools_1207.py",
     "test_bnf_products.py",
     "test_breadcrumb_division.py",
     "test_robots_sitemaps.py",
