@@ -599,11 +599,40 @@
       if (out.textContent && out.textContent.indexOf('Pick your company') === -1){
         var pb = el('button', 'background:#20303f !important;color:#ffffff !important;border:0;border-radius:8px;padding:10px 18px;font-weight:800;font-size:13.5px;cursor:pointer;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.15);', 'Print / download the full meeting pack');
         pb.addEventListener('click', printPack);
+        /* Copy the brief as plain text (07/12/2026): reps paste call prep into a
+           CRM note or an email to themselves far more often than they print. */
+        var cb = el('button', 'background:#ffffff !important;color:#20303f !important;border:1px solid #20303f;border-radius:8px;padding:9px 16px;font-weight:800;font-size:13.5px;cursor:pointer;margin:0 0 12px 8px;', 'Copy brief as text');
+        cb.addEventListener('click', function(){
+          var txt = briefText();
+          function done(){ cb.textContent = 'Copied ✓'; setTimeout(function(){ cb.textContent = 'Copy brief as text'; }, 1800); }
+          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done(); }); }
+          else { fallbackCopy(txt); done(); }
+        });
+        out.insertBefore(cb, out.firstChild);
         out.insertBefore(pb, out.firstChild);
       }
       out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
+    /* Plain-text version of the brief on screen: the buttons, LinkedIn search
+       shortcuts and "verified source" link labels are dropped, everything else
+       is kept in reading order with the date it was prepared. */
+    function briefText(){
+      /* innerText needs layout, so it is read from the live brief with the
+         dropped elements hidden for that moment, not from a detached clone
+         (which would lose every line break). */
+      var hide = Array.prototype.slice.call(out.querySelectorAll('button,a[href*="linkedin.com/search"]'));
+      var was = hide.map(function(n){ var d = n.style.display; n.style.display = 'none'; return d; });
+      var body = (out.innerText || out.textContent || '');
+      hide.forEach(function(n, i){ n.style.display = was[i]; });
+      body = body.replace(/ company report ↗/g, '').replace(/\n{3,}/g, '\n\n').trim();
+      return body + '\n\nPrepared ' + new Date().toLocaleDateString('en-GB') + ' from the Medical Sales Intelligence Hub. Verify framework and status at source before quoting.';
+    }
+    function fallbackCopy(txt){
+      var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+    }
     function panel(title, bodyHtml, accent){
       return '<div style="background:' + PANEL + ';border:1px solid ' + LINE + ';border-left:3px solid ' + (accent||GOLD) + ';border-radius:10px;padding:14px 16px;margin:10px 0;">'
         + '<div style="font-size:15px;font-weight:800;color:' + INK + ';margin-bottom:6px;">' + title + '</div>'
@@ -986,7 +1015,11 @@
           var rows = comp.map(function(c){
             var pr = c.prods.slice(0, 3).map(esc).join(', ');
             var why = c.fw.length ? 'Also on ' + c.fw.slice(0, 3).map(esc).join(', ') + (c.fw.length > 3 ? ' and ' + (c.fw.length - 3) + ' more of your frameworks' : '') : '';
-            return '<strong>' + esc(c.s.name) + '</strong>' + (pr ? ' — ' + pr : '')
+            /* Each rival opens its own Company Intelligence report (07/12/2026),
+               which resolves ?company= through the same merged index. */
+            return '<strong>' + esc(c.s.name) + '</strong>'
+              + ' <a href="' + HUBP + 'company-report/?company=' + encodeURIComponent(c.s.name) + '" target="_blank" rel="noopener" style="font-size:12px;color:#14304F;text-decoration:underline;text-underline-offset:2px;font-weight:600;">company report ↗</a>'
+              + (pr ? ' — ' + pr : '')
               + (why ? '<br><span style="color:#6b7684;font-size:12.5px;">' + why + '</span>' : '');
           });
           var basisNote = cr.basis === 'evidence'
