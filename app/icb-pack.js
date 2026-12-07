@@ -50,7 +50,11 @@
     + '.icbp button{background:' + DEEP + ';color:#fff;border:1px solid ' + GOLDL + ';padding:9px 16px;font:14px Helvetica,Arial,sans-serif;cursor:pointer;margin-right:8px}'
     + '.icbp select{font:14px Helvetica,Arial,sans-serif;padding:8px;color:' + INK + ';background:#fff;border:1px solid ' + GOLD + ';max-width:100%}'
     + '.icbp label{font:700 12px Helvetica,Arial,sans-serif;display:block;margin-bottom:4px}.icbp .pick{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}'
-    + '.icbp .hm td{text-align:center;font-size:11px;padding:4px 3px;min-width:34px}.icbp .hm td:first-child{min-width:230px;text-align:left}'
+    + '.icbp .hm td{text-align:center;font-size:11.5px;font-weight:600;padding:4px 3px;min-width:34px}.icbp .hm td:first-child{min-width:230px;text-align:left}'
+    /* Phone (07/12/2026): long ICB and brand names held the pickers and the
+       un-wrapped tables wider than a 390px screen, so the page scrolled sideways. */
+    + '.icbp .pick>div{min-width:0;max-width:100%}.icbp *{box-sizing:border-box}'
+    + '@media (max-width:640px){.icbp .pick>div,.icbp select{width:100%}.icbp table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.icbp .hm td:first-child{min-width:160px}}'
     + '@media print{.icbp button,.icbp .pick{display:none}.icbp .dark{-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -68,7 +72,10 @@
     if (v == null || hi === lo) return ['#EDE7DC', INK];
     var t = Math.max(0, Math.min(1, (v - lo) / (hi - lo))), a = [237, 231, 220], b = [20, 48, 79];
     var c = a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); });
-    return ['rgb(' + c.join(',') + ')', t > 0.45 ? '#FFFFFF' : INK];
+    /* Switch point 0.52 (07/12/2026, was 0.45): the crossover where white and
+       ink give the same contrast on this ramp, so the worst mid-tone cell is
+       about 3.7:1 either way instead of 3.05:1 for white just past 0.45. */
+    return ['rgb(' + c.join(',') + ')', t > 0.52 ? '#FFFFFF' : INK];
   }
 
   function line(series, labels, colour) {
