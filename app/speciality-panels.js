@@ -655,8 +655,10 @@
         var fh = dl.fdp.headline;
         h += '<div class="sp-li-g">NHS Federated Data Platform</div>';
         h += '<p style="font-size:13px;line-height:1.6;margin:0;">' + n(fh.trustsLive) + ' NHS trusts and ' + n(fh.icbsLive) + ' integrated care boards (ICBs) live; ' +
-             n(fh.trustsSignedUp) + ' trusts signed up, as at ' + esc(dl.fdp.sourceAsAt || 'not stated') + '. NHS England updated these figures on ' + esc(dl.fdp.sourceUpdatedOn || 'a date not stated') +
-             (dl.fdp.sourceNextUpdate ? ', next update ' + esc(dl.fdp.sourceNextUpdate) : '') + '. ' +
+             n(fh.trustsSignedUp) + ' trusts signed up, as at ' + esc(dl.fdp.sourceAsAt || 'not stated') + '. ' +
+             (dl.fdp.frozen ? '<strong>Last updated ' + esc(dl.fdp.sourceUpdatedOn || 'on a date not stated') + '</strong> by NHS England, which no longer publishes the lists these figures came from.' :
+              'NHS England updated these figures on ' + esc(dl.fdp.sourceUpdatedOn || 'a date not stated') +
+              (dl.fdp.sourceNextUpdate ? ', next update ' + esc(dl.fdp.sourceNextUpdate) : '') + '. ') +
              (dl.fdp.url ? '<a href="' + esc(dl.fdp.url) + '" target="_blank" rel="noopener">NHS England\'s list of live organisations</a>.' : '') + '</p>';
       }
       h += '</div>';
