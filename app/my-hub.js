@@ -135,7 +135,7 @@
   function glanceHtml() {
     var F = M.feeds ? M.feeds.FEED : {};
     var g = M.L.sinceVisit({ since: M.lastVisit, today: M.today, nowIso: new Date().toISOString(), days: GLANCE_DAYS,
-      news: F.news, alerts: F.mhra, cal: F.cal, mine: M.mine(), narrowed: M.narrowed() });
+      news: M.feeds && M.feeds.newsFeed ? M.feeds.newsFeed(M.narrowed()) : F.news, alerts: F.mhra, cal: F.cal, mine: M.mine(), narrowed: M.narrowed() });
     var scope = M.narrowed() ? 'in your specialities' : 'across the Hub';
     function stat(n, one, many, sub, href, k) {
       var v = n === null || n === undefined ? '<span class="sk w40"></span>' : (n === false ? '<span class="gl-na">Unavailable</span>' : '<b>' + n + '</b>');
@@ -164,8 +164,12 @@
   function keepFocus(fn) {
     var a = document.activeElement, k = a ? (a.getAttribute ? a.getAttribute('data-k') : null) : null;
     fn();
-    if (k) { var b = mount.querySelector('[data-k="' + k + '"]'); if (b) { b.focus(); } }
+    if (!k || document.activeElement === a && document.body.contains(a)) { return; }
+    var b = Array.prototype.filter.call(mount.querySelectorAll('[data-k]'), function (x) { return x.getAttribute('data-k') === k; })[0];
+    if (b) { b.focus(); }
   }
+  M.keepFocus = keepFocus;
+  function focusKey(k) { var el = mount.querySelector('[data-k="' + k + '"]'); if (el) { el.focus(); } }
 
   /* ---------- regions ---------- */
   /* Bookmark prompt, shown once per browser after the first sign-in. */
@@ -315,19 +319,20 @@
       var u = M.L.safeUrl(x.u), ext = /^https?:/.test(u), it = ext ? null : M.byUrl(u);
       return '<li class="srow"><span class="si">' + M.svg(x.k === 'story' ? 'news' : (it ? M.I.forItem(it) : 'file')) + '</span>'
         + '<a href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><b>' + esc(x.t) + '</b><small>' + (x.k === 'story' ? 'Story' : 'Hub page') + '</small></a>'
-        + '<button type="button" class="star" aria-pressed="true" data-unstar="' + esc(x.u) + '" aria-label="Remove ' + esc(x.t) + ' from Saved">' + M.svg('star') + '</button></li>';
+        + '<button type="button" class="star" aria-pressed="true" data-unstar="' + esc(x.u) + '" data-k="unsave-' + esc(x.u) + '" aria-label="Remove ' + esc(x.t) + ' from Saved">' + M.svg('star') + '</button></li>';
     }).join('') + '</ul>';
     if (s.length > 8) { h += '<button type="button" class="more mx-more" data-act="saved-all" data-k="saved-all">' + (M.savedOpen ? 'Show fewer' : 'Show all ' + s.length) + '</button>'; }
     return h;
   }
 
   function briefHtml() {
-    var on = M.acct.state.briefing;
-    return '<span class="bi">' + M.svg('mail') + '</span><h2 id="mx-br-t">Your Monday briefing<span class="soon">' + (on ? 'On' : 'Off') + '</span></h2>'
+    var unsaved = M.acct.where === 'browser', on = M.acct.state.briefing && !unsaved;
+    return '<span class="bi">' + M.svg('mail') + '</span><h2 id="mx-br-t">Your Monday briefing<span class="soon">' + (on ? 'On' : (unsaved && M.acct.state.briefing ? 'Not confirmed' : 'Off')) + '</span></h2>'
       + '<p>One email on Monday morning with what changed in your specialities and companies. No email in a week with nothing new.</p>'
       + '<ul><li>' + M.svg('check') + 'New stories from your specialities</li><li>' + M.svg('check') + 'Every device and patient safety alert</li>'
       + '<li>' + M.svg('check') + 'Tenders and events in the next fortnight</li></ul>'
-      + (on ? '<div class="ok mx-on" role="status">' + M.svg('check') + 'Switched on. Change your specialities and it follows.</div>'
+      + (unsaved && M.acct.state.briefing ? '<p class="mx-unsaved" role="status">Your account could not be reached, so this choice is not confirmed. Reload the page to check it.</p>'
+        : on ? '<div class="ok mx-on" role="status">' + M.svg('check') + 'Switched on. Change your specialities and it follows.</div>'
         : '<button type="button" class="btn brass" data-open="m-brief" data-k="brief-go">Switch on my briefing</button>');
   }
 
@@ -432,29 +437,36 @@
       if (t.hasAttribute('data-step')) { step(t.getAttribute('data-step')); return; }
       if (t.hasAttribute('data-show')) { showMe(t.getAttribute('data-show')); return; }
       if (t.hasAttribute('data-unstar')) {
-        M.A.unstar(t.getAttribute('data-unstar')).then(function (a) { M.acct = a; refresh(); M.toast('Removed from Saved.'); });
+        M.A.unstar(t.getAttribute('data-unstar')).then(function (a) {
+          M.acct = a; refresh(); M.toast('Removed from Saved.');
+          if (document.activeElement !== document.body) { return; }
+          var next = mount.querySelector('#mx-saved [data-unstar]'), box = document.getElementById('mx-saved');
+          if (next) { next.focus(); } else if (box) { box.setAttribute('tabindex', '-1'); box.focus(); }
+        });
         return;
       }
       if (t.hasAttribute('data-star')) { toggleStory(t); return; }
       var act = t.getAttribute('data-act');
-      if (act === 'bm-dismiss') { try { localStorage.setItem(LS_BM, '1'); } catch (e) {} setHtml('mx-hello', helloHtml()); return; }
+      if (act === 'bm-dismiss') { try { localStorage.setItem(LS_BM, '1'); } catch (e) {} setHtml('mx-hello', helloHtml()); focusKey('hello-tour'); return; }
       if (act === 'tour') { M.ui.startTour(0); return; }
       if (act === 'library') { library(); return; }
       if (act === 'saved') { goTo('mx-saved'); return; }
       if (act === 'saved-all') { M.savedOpen = !M.savedOpen; refresh(); return; }
-      if (act === 'wn-min') { setWn('min'); return; }
+      if (act === 'wn-min') { setWn('min'); focusKey('ib-new'); return; }
       if (act === 'wn-full') {
         if (!unseen().length) { if (!recent().length) { M.toast('Nothing new in the last ' + WN_WINDOW + ' days'); return; } }
-        setWn('full'); mount.querySelector('.mast').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-      if (act === 'wn-ok') { gotIt(); return; }
-      if (act === 'wn-close') { setWn('off'); return; }
+        setWn('full'); mount.querySelector('.mast').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var first = mount.querySelector('.wn .icon-btn'); if (first) { first.focus({ preventScroll: true }); }
+        return; }
+      if (act === 'wn-ok') { gotIt(); focusKey('ib-new'); return; }
+      if (act === 'wn-close') { setWn('off'); focusKey('ib-new'); return; }
       if (act === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     });
   }
 
   /* ---------- start ---------- */
-  function seed() {
-    return getJSON('/wp-json/msh/v1/prefs').then(function (p) { return p; }, function () { return null; }).then(function (p) {
+  function seed(prefs) {
+    return prefs.then(function (p) {
       var out = [];
       function add(id) { if (id) { if (M.byId[id]) { if (out.indexOf(id) === -1) { out.push(id); } } } }
       M.prefsRoute = p ? p.profile_route : null;
@@ -489,12 +501,13 @@
     M.today = M.L.isoDay(new Date());
     rollVisit();
     if (!nonce()) { loggedOut(); return; }
+    var prefs = getJSON('/wp-json/msh/v1/prefs').then(function (p) { return p; }, function () { return null; });
     M.A.load().then(function (acct) {
       M.acct = acct;
       M.pins = acct.pins.slice();
       M.seeded = false;
-      if (!acct.pinsSaved) { if (!M.pins.length) { return seed(); } }
-      return getJSON('/wp-json/msh/v1/prefs').then(function (p) { M.prefsRoute = p ? p.profile_route : null; }, function () {});
+      if (!acct.pinsSaved) { if (!M.pins.length) { return seed(prefs); } }
+      return prefs.then(function (p) { M.prefsRoute = p ? p.profile_route : null; });
     }).then(function () {
       M.wnView = 'off';   // refresh() picks box, pill or nothing (F10)
       mount.innerHTML = shell();

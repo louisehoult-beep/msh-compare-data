@@ -46,7 +46,7 @@
 
   function card(s, title, sub, body, link) {
     return '<section class="card panel mx-pinned" aria-label="' + esc(title) + '"><div class="ph"><span class="pi">' + M.svg('star') + '</span><h3>' + esc(title) + '</h3>'
-      + '<button type="button" class="star" aria-pressed="true" data-unstar="' + esc(s.u) + '" aria-label="Unpin ' + esc(title) + ' from My Hub">' + M.svg('star') + '</button></div>'
+      + '<button type="button" class="star" aria-pressed="true" data-unstar="' + esc(s.u) + '" data-k="unpin-' + esc(s.u) + '" aria-label="Unpin ' + esc(title) + ' from My Hub">' + M.svg('star') + '</button></div>'
       + (sub ? '<p class="note">' + esc(sub) + '</p>' : '') + body
       + '<a class="foot" href="' + esc(M.L.safeUrl(link)) + '">Open on ' + esc(nameOf(P.parsePanelKey(s.u).slug)) + ' page' + M.svg('right') + '</a></section>';
   }
