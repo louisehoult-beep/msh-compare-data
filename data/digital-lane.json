@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "07/12/2026",
- "generated": "2026-12-07",
+ "dataAsOf": "08/12/2026",
+ "generated": "2026-12-08",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,27 +22,84 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-11-29",
-   "to": "2026-12-07",
+   "from": "2026-11-30",
+   "to": "2026-12-08",
    "days": 8,
-   "run": "2026-12-07"
+   "run": "2026-12-08"
   },
   "notes": [
-   "Find a Tender (tender stage): 7 digital lane notice(s) from 3002 release(s) over 31 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-29",
-   "Find a Tender (planning stage): 10 digital lane notice(s) from 3002 release(s) over 31 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-29"
+   "Find a Tender (tender stage): 7 digital lane notice(s) from 3506 release(s) over 36 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-30",
+   "Find a Tender (planning stage): 10 digital lane notice(s) from 3506 release(s) over 36 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-30"
   ]
  },
  "counts": {
-  "awards": 475,
+  "awards": 478,
   "awardsClinical": 60,
   "openNotices": 31,
   "openNoticesClinical": 5,
-  "marketEngagement": 2,
-  "marketEngagementClinical": 0
+  "marketEngagement": 6,
+  "marketEngagementClinical": 2
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Digital Tail End Spend Solution",
+   "buyer": "NHS Wales Shared Services Partnership-Procurement Services (hosted by Velindre University NHS Trust)",
+   "published": "2026-12-08",
+   "suppliers": [
+    "PROBRAND LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": 6000000,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/116232-2026",
+   "ocid": "ocds-h6vhtk-04b08e"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "BCU-FTS-63584 YGC CHILLIER REPLACEMENT",
+   "buyer": "Betsi Cadwaladr University Health Board",
+   "published": "2026-12-08",
+   "suppliers": [
+    "JRS Mechanical Services Ltd "
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/116201-2026",
+   "ocid": "ocds-h6vhtk-06f82d"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "BE26/007 David Beevers Distribution Board Replacement ",
+   "buyer": "Leeds Teaching Hospitals NHS Trust",
+   "published": "2026-12-08",
+   "suppliers": [
+    "DSSR"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-06-25",
+   "value": 11997.0,
+   "digitalCpv": [
+    "72224000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/116002-2026",
+   "ocid": "ocds-h6vhtk-07cd25"
+  },
   {
    "lane": "digital",
    "clinical": false,
@@ -9746,6 +9803,48 @@
    "labels": [
     "pre_market_engagement"
    ],
+   "title": "Cyber Supplier and Third Party Risk Management capability - Market Engagement",
+   "authority": "NHS England",
+   "category": "Software package and information systems",
+   "opens": "2026-12-02",
+   "deadline": "2026-12-21",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491809",
+   "ref": "C491809"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "title": "ROH Patient Information System - PME",
+   "authority": "The Royal Orthopaedic Hospital NHS Foundation Trust",
+   "category": "Information technology services",
+   "opens": "2026-12-04",
+   "deadline": "2027-01-08",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495817",
+   "ref": "C495817"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "title": "Preliminary Market Engagement: Ambient Voice Technology (AVT)",
+   "authority": "NHS England",
+   "category": "Health services",
+   "opens": "2026-12-03",
+   "deadline": "2027-01-15",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495461",
+   "ref": "C495461"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "labels": [
+    "pre_market_engagement"
+   ],
    "title": "Prior Information Notice for Digital Care Services Cloud Telephony Framework",
    "authority": "NHS England",
    "category": "Computer software licensing rental or leasing service",
@@ -9767,6 +9866,20 @@
    "deadline": "2027-07-25",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C357296",
    "ref": "C357296"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "title": "Future NHS FDP - Market Engagement",
+   "authority": "NHS England",
+   "category": "IT software package",
+   "opens": "2026-12-01",
+   "deadline": "2027-07-30",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494605",
+   "ref": "C494605"
   }
  ],
  "windows": [
@@ -10039,6 +10152,12 @@
    "to": "2026-12-07",
    "days": 8,
    "run": "2026-12-07"
+  },
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-08",
+   "days": 8,
+   "run": "2026-12-08"
   }
  ]
 }

@@ -11,8 +11,8 @@
   "contact": "contact@elevateandthrive.uk"
  },
  "lane": "digital",
- "dataAsOf": "07/12/2026",
- "generated": "2026-12-07",
+ "dataAsOf": "08/12/2026",
+ "generated": "2026-12-08",
  "source": "Find a Tender and Contracts Finder award notices in the Hub's digital lane (data/digital-lane.json), Open Government Licence v3.",
  "sectionRule": "Software and IT notices only. Each row is one supplier named on one Find a Tender or Contracts Finder award notice that an NHS buyer classified under a Common Procurement Vocabulary (CPV) code beginning 48 (software packages and information systems) or 72 (IT services). Those codes cover payroll, finance and office systems as much as clinical ones, so a row is not a claim of health technology. A row is counted as clinical only where the notice title names a clinical system. Medical device awards (CPV division 33) appear in the award sections above and are never repeated here.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
@@ -24,23 +24,23 @@
   "laneCoverage": {
    "complete": true,
    "window": {
-    "from": "2026-11-29",
-    "to": "2026-12-07",
+    "from": "2026-11-30",
+    "to": "2026-12-08",
     "days": 8,
-    "run": "2026-12-07"
+    "run": "2026-12-08"
    },
    "notes": [
-    "Find a Tender (tender stage): 7 digital lane notice(s) from 3002 release(s) over 31 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-29",
-    "Find a Tender (planning stage): 10 digital lane notice(s) from 3002 release(s) over 31 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-29"
+    "Find a Tender (tender stage): 7 digital lane notice(s) from 3506 release(s) over 36 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-30",
+    "Find a Tender (planning stage): 10 digital lane notice(s) from 3506 release(s) over 36 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-11-30"
    ]
   }
  },
  "counts": {
   "companies": 54,
   "awardRows": 126,
-  "unmatched": 283,
+  "unmatched": 286,
   "ambiguous": 0,
   "alreadyInMedicalFeed": 0
  },
@@ -2968,6 +2968,66 @@
   ]
  },
  "unmatched": [
+  {
+   "title": "Digital Tail End Spend Solution",
+   "buyer": "NHS Wales Shared Services Partnership-Procurement Services (hosted by Velindre University NHS Trust)",
+   "date": "2026-12-08",
+   "url": "https://www.find-tender.service.gov.uk/Notice/116232-2026",
+   "ocid": "ocds-h6vhtk-04b08e",
+   "source": "Find a Tender",
+   "valueAmount": 6000000,
+   "valueCurrency": "GBP",
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "PROBRAND LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"probrand\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "BCU-FTS-63584 YGC CHILLIER REPLACEMENT",
+   "buyer": "Betsi Cadwaladr University Health Board",
+   "date": "2026-12-08",
+   "url": "https://www.find-tender.service.gov.uk/Notice/116201-2026",
+   "ocid": "ocds-h6vhtk-06f82d",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "JRS Mechanical Services Ltd ",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"jrs mechanical services\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "BE26/007 David Beevers Distribution Board Replacement ",
+   "buyer": "Leeds Teaching Hospitals NHS Trust",
+   "date": "2026-12-08",
+   "url": "https://www.find-tender.service.gov.uk/Notice/116002-2026",
+   "ocid": "ocds-h6vhtk-07cd25",
+   "source": "Find a Tender",
+   "valueAmount": 11997.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2027-06-25",
+   "isFramework": false,
+   "digitalCpv": [
+    "72224000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "DSSR",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"dssr\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
   {
    "title": "Employee Relations Casework System for a 2 year term wef 01.11.2026",
    "buyer": "HUMBER TEACHING NHS FOUNDATION TRUST",
