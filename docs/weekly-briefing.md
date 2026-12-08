@@ -6,6 +6,7 @@ Aneeka Hussain's request: one Monday email telling a member what changed in THEI
 - Weekly briefing (this): personal, from My Hub choices. `scripts/weekly_briefing.py`, tested by `test_weekly_briefing.py`.
 - Opt-in: My Hub "Weekly briefing" box saves `state.briefing` (user meta `msh_hub_state`). On or off, any time.
 - Send rule: needs at least one change item (news, awards, safety, company activity) in the last 7 days; otherwise nothing is built.
+- Integrated Care Board band: several documents newly listed on one list show as one line with a count, so they cannot crowd out other board changes.
 - MailerLite: one group per distinct speciality set, `Hub briefing - <slug>+<slug>`, one member in one group.
 
 ## Shadow run (04/11/2026)

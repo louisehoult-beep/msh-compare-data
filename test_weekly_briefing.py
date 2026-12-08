@@ -101,6 +101,9 @@ check("one group per member", p["groups"] == {"Hub briefing - dermatology": ["m1
 check("no doubled supplier wording", "Supplier: Supplier" not in wb.render_html(wb.build(M, TODAY, Fake(awards=[
     {"title": "A", "url": "https://example.org/a", "date": "2026-10-23", "buyer": "B"}]))))
 check("formulary page churn stays out", wb.build(M, TODAY, Fake(news=[NEWS_IN], icb=[dict(ICB, headline="X formulary: page text changed")]))["icb"] == [])
+_docs = [dict(ICB, headline="X log: new revisions log listed: %d.pdf" % n) for n in range(9)]
+_merged = wb.build(M, TODAY, Fake(news=[NEWS_IN], icb=_docs + [dict(ICB, headline="Chair changed")]))["icb"]
+check("one line per document list", [e["headline"] for e in _merged] == ["X log: 9 documents newly listed", "Chair changed"], str(_merged))
 
 real = wb.Data()
 for a in real.alerts:
