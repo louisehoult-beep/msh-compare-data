@@ -18,6 +18,10 @@ import urllib.parse
 import urllib.request
 
 EMAIL = "review@elevateandthrive.uk"
+# Second App Review account (review notes, 07/11/2026): its Live Desk subscription has
+# ended, so reviewers can see the plans and buy (Hub Monthly/Annual from 1.2.1). Apple
+# rejected 1.2.1 on 09/12/2026 for a sign-in error; this account was never checked.
+EXPIRED_EMAIL = "review-expired@elevateandthrive.uk"
 MIN_ACCESS_DAYS = 14
 
 
@@ -38,6 +42,23 @@ def faults_for(user, access, member, now):
         out.append(f"Live Desk access ends {until.date()}, under {MIN_ACCESS_DAYS} days away")
     if (member or {}).get("status") != "approved":
         out.append("no approved Industry Nurses membership")
+    return out
+
+
+def expired_faults_for(user, access, now):
+    """The reasons the expired-subscription reviewer account could not get in, or would
+    not reach the plans screen. Empty list = fit for review."""
+    if not user:
+        return ["expired account does not exist"]
+    out = []
+    if not user.get("email_confirmed_at"):
+        out.append("expired account email not confirmed: password sign-in fails")
+    banned = parse(user.get("banned_until"))
+    if banned and banned > now:
+        out.append("expired account is banned")
+    until = parse((access or {}).get("store_expires_at"))
+    if until and until > now:
+        out.append(f"expired account has Live Desk access to {until.date()}: reviewers will not see the plans")
     return out
 
 
@@ -73,7 +94,13 @@ def main():
         if code != 200:
             print(f"NOT CHECKED: admin users returned {code}")
             return 2
-        user = next((u for u in page.get("users", []) if (u.get("email") or "").lower() == EMAIL), None)
+        users = page.get("users", [])
+        user = next((u for u in users if (u.get("email") or "").lower() == EMAIL), None)
+        expired = next((u for u in users if (u.get("email") or "").lower() == EXPIRED_EMAIL), None)
+        expired_access = None
+        if expired:
+            _, rows = call(f"{base}/rest/v1/livedesk_access?select=store_expires_at&user_id=eq.{urllib.parse.quote(expired['id'])}", h)
+            expired_access = rows[0] if rows else None
         access = member = None
         if user:
             q = urllib.parse.quote(user["id"])
@@ -85,8 +112,18 @@ def main():
         print(f"NOT CHECKED: {type(e).__name__}")
         return 2
 
-    faults = faults_for(user, access, member, dt.datetime.now(dt.timezone.utc))
+    now = dt.datetime.now(dt.timezone.utc)
+    faults = faults_for(user, access, member, now) + expired_faults_for(expired, expired_access, now)
     anon, pw = os.environ.get("SUPABASE_ANON_KEY", ""), os.environ.get("LIVEDESK_REVIEWER_PASSWORD", "")
+    epw = os.environ.get("LIVEDESK_REVIEWER_EXPIRED_PASSWORD", "")
+    if anon and epw:
+        code, res = call(f"{base}/auth/v1/token?grant_type=password", {"apikey": anon}, {"email": EXPIRED_EMAIL, "password": epw})
+        if code != 200:
+            faults.append(f"expired account real password sign-in failed: {(res or {}).get('error_code', code)}")
+        else:
+            print("expired account real password sign-in: ok")
+    else:
+        print("expired account real password sign-in: not checked (secret not set)")
     if anon and pw:
         code, res = call(f"{base}/auth/v1/token?grant_type=password", {"apikey": anon}, {"email": EMAIL, "password": pw})
         if code != 200:
