@@ -56,7 +56,7 @@ html.msh-in-app #wpadminbar{display:none!important}
 html.msh-in-app .msh-hdr{display:none!important}
 html.msh-in-app iframe[src*="stripe"]{display:none!important}
 html.msh-in-app .cky-consent-container,html.msh-in-app .cky-overlay,html.msh-in-app .cky-modal,html.msh-in-app .cky-btn-revisit-wrapper{display:none!important}
-html.msh-in-app a[href*="join-the-hub"],html.msh-in-app a[href*="/register"],html.msh-in-app a[href*="/checkout"],html.msh-in-app a[href*="/cart"],html.msh-in-app a[href*="/shop"],html.msh-in-app a[href*="affiliate"],html.msh-in-app a[href*="/my-account"],html.msh-in-app a[href*="/account/"],html.msh-in-app a[href*="buy.stripe"],html.msh-in-app a[href*="membership-options"],html.msh-in-app a[href*="pricing"],html.msh-in-app a[href*="subscribe"],html.msh-in-app a[href*="upgrade"],html.msh-in-app .msh-inapp-hide{display:none!important}
+html.msh-in-app a[href*="join-the-hub"],html.msh-in-app a[href*="/register"],html.msh-in-app a[href*="/checkout"],html.msh-in-app a[href*="/cart"],html.msh-in-app a[href*="/shop"],html.msh-in-app a[href*="affiliate"],html.msh-in-app a[href*="association-for-industry-professional-nurses"],html.msh-in-app a[href*="/my-account"],html.msh-in-app a[href*="/account/"],html.msh-in-app a[href*="buy.stripe"],html.msh-in-app a[href*="membership-options"],html.msh-in-app a[href*="pricing"],html.msh-in-app a[href*="subscribe"],html.msh-in-app a[href*="upgrade"],html.msh-in-app .msh-inapp-hide{display:none!important}
 </style>
 <script id="msh-in-app-mode">
 (function(){
@@ -71,7 +71,7 @@ var P=location.pathname;
 var go=IDS.indexOf(PID)!==-1||PATHS.test(P);
 if(LI){if(/^\/login(\/|$)/i.test(P)){go=true;}}
 if(go){if(P!==DEST){location.replace(DEST);return;}}
-var HREF=/(join-the-hub|\/register|\/join(\/|\?|#|$)|pricing|checkout|\/cart|\/shop|subscribe|upgrade|membership-options|\/my-account|\/account\/|buy\.stripe|affiliate)/i;
+var HREF=/(join-the-hub|\/register|\/join(\/|\?|#|$)|pricing|checkout|\/cart|\/shop|subscribe|upgrade|membership-options|\/my-account|\/account\/|buy\.stripe|affiliate|association-for-industry-professional-nurses)/i;
 var TEXT=/^(join|join now|join the hub|join today|become a member|subscribe|subscribe now|pricing|see pricing|prices|plans and pricing|upgrade|upgrade now|upgrade your plan|shop|cart|basket|checkout|buy now|see membership options|membership options|start (your )?(free )?trial|affiliate|affiliate programme|affiliates|register|register free|nhs clinician\? register free)\W*$/i;
 var PRINT=/^\s*(print|print this page|print page|print \/ save as pdf|print or save)\b/i;
 function sweep(){
