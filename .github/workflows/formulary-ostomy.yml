@@ -1,0 +1,93 @@
+name: Formulary directory — ostomy and continence (weekly)
+
+# WHY THIS WORKFLOW EXISTS (added 09/12/2026)
+#
+# data/formulary-positions-ostomy.json is the Hub's area-level directory of stoma
+# and continence appliance formularies (scripts/build_formulary_positions_ostomy.py
+# holds the rows and the rules). The documents themselves are research: every row was
+# opened and read by hand on its `verified` date, and a scheduled job must NEVER
+# re-stamp that date. What does go stale without a human is:
+#   1. `status`, derived from each document's PRINTED review date against today — a
+#      "Current" row turns "Past review date" the day its review month ends;
+#   2. `partIX`, the cross-reference into data/drug-tariff-part-ix.json, which
+#      drug-tariff.yml replaces every month;
+#   3. the links themselves.
+#
+# CADENCE: weekly. Appliance formularies are reviewed every one to three years and
+# review dates are printed to the month, so weekly re-derivation is never more than a
+# week late; Part IX changes monthly. Daily would commit nothing new on six days in seven.
+# Monday 06:40 UTC, clear of drug-tariff (07:15 daily) and the 06:00 framework-awards run.
+#
+# LINK CHECK IS A REPORT, NOT A GATE. NHS formulary hosts block or throttle GitHub's
+# IP ranges unpredictably (the diabetes file keeps two rows on SiteGround captchas), so
+# a red here would be noise. The run summary lists every URL not answering 200; a dead
+# link is fixed by a human re-reading the source, never by this job dropping the row.
+#
+# Push: shared-branch retry pattern from weekly-refresh.yml — rebase, RE-RUN THE GATE,
+# retry up to 5 times, fail loudly rather than drop the work.
+
+on:
+  schedule:
+    - cron: "40 6 * * 1"
+  workflow_dispatch: {}
+
+concurrency:
+  group: msh-compare-data-writer
+  cancel-in-progress: false
+permissions:
+  contents: write
+
+jobs:
+  formulary-ostomy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild (re-derive status and the Part IX cross-reference)
+        run: python3 scripts/build_formulary_positions_ostomy.py
+
+      - name: Link report (does not fail the run)
+        continue-on-error: true
+        run: |
+          python3 scripts/build_formulary_positions_ostomy.py --check-links | tee links.txt
+          { echo "### Ostomy and continence formulary links"; echo '```'; grep -v '^200 ' links.txt || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Re-stamp the ownership notice and data markers
+        run: python3 scripts/stamp_notice.py
+
+      - name: Unit test for this file
+        run: python3 test_formulary_positions_ostomy.py
+
+      - name: Publish gate — nothing commits until this passes
+        run: bash scripts/gate.sh
+
+      - name: Commit updates
+        run: |
+          git config user.name "hub-bot"
+          git config user.email "contact@elevateandthrive.uk"
+          git add data/formulary-positions-ostomy.json
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "formulary-ostomy: weekly status + Part IX re-derive $(date -u +'%F')"
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "pushed on attempt $attempt"
+              pushed=1
+              break
+            fi
+            echo "push rejected (another writer landed first). Rebasing and re-running the gate, attempt $attempt of 5."
+            git pull --rebase -X theirs --autostash
+            bash scripts/gate.sh || { echo "GATE FAILED after rebase - refusing to push"; exit 1; }
+            sleep 5
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "could not push after 5 attempts - failing loudly rather than dropping the work"
+            exit 1
+          fi
