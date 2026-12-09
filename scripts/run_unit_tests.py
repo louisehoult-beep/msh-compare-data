@@ -72,6 +72,7 @@ ELSEWHERE = {
     # verify.yml's own selftest job, which is where a check that the Hub's
     # search still finds Molnlycke belongs.
     "test_ascii_folding.py":              "verify.yml (selftest job), search-index.yml",
+    "test_formulary_positions_wound.py":  "formulary-wound.yml",  # 09/12/2026
 }
 
 # Green on clean main, 18/09/2026. Total runtime ~45s, nearly all of it

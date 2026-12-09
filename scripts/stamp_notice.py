@@ -206,6 +206,8 @@ REFS = {
     "speciality-panels/stroke.json": "ETH-DFEBB3ED6",
     "speciality-panels/theatres-and-surgical.json": "ETH-DFD9DFDE8",
     "speciality-panels/tissue-viability-and-wound-care.json": "ETH-DCAF55138",
+    # Added 09/12/2026: wound care formulary directory (build_formulary_positions_wound.py).
+    "formulary-positions-wound.json": "ETH-DB088C0DB",
     "speciality-panels/urology.json": "ETH-DBA511983",
     "speciality-panels/vascular-access-and-iv-therapy.json": "ETH-D5B68A39E",
     "speciality-panels/vascular-surgery-and-pad.json": "ETH-DE417B27A",
