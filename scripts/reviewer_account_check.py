@@ -63,6 +63,30 @@ def expired_faults_for(user, access, now):
     return out
 
 
+def hub_login_reason(pw):
+    """WordPress's own login page names why a login fails (wrong password, unconfirmed
+    account, captcha...). Returns that text with the email removed; never the password."""
+    import html, re, http.cookiejar
+    jar = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    op.addheaders = [("User-Agent", "MSH-reviewer-check")]
+    base = "https://medsalesintelligencehub.co.uk/wp-login.php"
+    try:
+        op.open(base, timeout=30).read()
+        data = urllib.parse.urlencode({"log": EMAIL, "pwd": pw, "wp-submit": "Log In", "testcookie": "1"}).encode()
+        r = op.open(base, data=data, timeout=30)
+        page, final = r.read().decode("utf-8", "replace"), r.geturl()
+    except urllib.error.HTTPError as e:
+        return f"HTTP {e.code}"
+    except (urllib.error.URLError, TimeoutError) as e:
+        return type(e).__name__
+    if "wp-admin" in final or "wordpress_logged_in_" in str([c.name for c in jar]):
+        return "logged in (wp-login.php accepts the password)"
+    m = re.search(r'id="login_error"[^>]*>(.*?)</div>', page, re.S)
+    text = re.sub(r"<[^>]+>", " ", html.unescape(m.group(1))) if m else "no error shown; final page " + final.split("?")[0]
+    return " ".join(text.replace(EMAIL, "<email>").replace(pw, "<pw>").split())[:300]
+
+
 def parse(value):
     if not value:
         return None
@@ -126,6 +150,7 @@ def main():
         else:
             faults.append(f"Hub website login (Hub tab) failed: {(res or {}).get('code', code)}; "
                           "set the WordPress password of user appreview to the review notes password")
+            print("Hub wp-login.php says:", hub_login_reason(pw))
     epw = os.environ.get("LIVEDESK_REVIEWER_EXPIRED_PASSWORD", "")
     if anon and epw:
         code, res = call(f"{base}/auth/v1/token?grant_type=password", {"apikey": anon}, {"email": EXPIRED_EMAIL, "password": epw})
