@@ -10,7 +10,7 @@ name: Formulary directory (dermatology and emollients)
 # bytes have changed since it was read (a person re-reads it and updates the record). Rules:
 # the builder's docstring. Process: Process flows for all brands/hub-formulary-directory.md.
 #
-# CADENCE: weekly, Monday 06:40 UTC. netFormulary sites are edited after each formulary or
+# CADENCE: weekly, Monday 13:40 UTC (clear of every other writer in the shared group). netFormulary sites are edited after each formulary or
 # APC meeting, which are monthly at most, and change without notice; weekly catches a change
 # within days without re-reading 80 sources every day. PDF guidelines change less often
 # (printed review dates are one to three years apart), and the weekly hash check catches a
@@ -22,7 +22,7 @@ name: Formulary directory (dermatology and emollients)
 
 on:
   schedule:
-    - cron: "40 6 * * 1"
+    - cron: "40 13 * * 1"   # Mon 13:40 UTC: no other msh-compare-data-writer within an hour (ostomy holds Mon 06:40)
   workflow_dispatch: {}
 
 concurrency:
