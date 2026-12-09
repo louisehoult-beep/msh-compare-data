@@ -34,7 +34,7 @@ THE VERIFICATION RULE (state the rule in the file)
       - "Publisher abolished 01/04/2026 — document still published"  the ICB
         PRINTED as publisher was abolished on 01/04/2026 (ODS change summary,
         ICB_MERGER_SOURCE). Follows the printed publisher, not the geography.
-      - "Publisher was a CCG (replaced by ICBs from 01/07/2022) — ..."  the
+      - "Publisher was a clinical commissioning group (CCG), replaced by ICBs from 01/07/2022 — ..."  the
         body PRINTED as publisher is a clinical commissioning group. Source:
         CCG_SOURCE (SI 2022/734, which names each CCG's "successor integrated
         care board" and dates the change "immediately before 1st July 2022").
@@ -145,7 +145,7 @@ def derive_status(r, today=None, failing=()):
     if r.get("abolishedPublisher"):
         return "Publisher abolished 01/04/2026 — document still published"
     if r.get("ccgPublisher"):
-        return "Publisher was a CCG (replaced by ICBs from 01/07/2022) — document still published"
+        return "Publisher was a clinical commissioning group (CCG), replaced by ICBs from 01/07/2022 — document still published"
     parsed = _parse_review(r.get("reviewDate"))
     if parsed is None:
         return "No review date printed"
@@ -178,6 +178,20 @@ def client_index(rows, brands):
             "rowsByBrandName": by_brand,
         }
     return out
+
+
+def scope_text(rows, not_found):
+    """What the file covers, plus the places inside covered ICBs with no document."""
+    cov = icb_coverage(rows, not_found)
+    whole = {x["icb"].lower() for x in cov["withNone"]}
+    inner = [x["body"] for x in not_found
+             if not any(x["body"].lower().startswith(w) for w in whole)]
+    t = ("Dressings and wound management products, plus compression only where the "
+         "formulary document itself groups it with wound care.")
+    if inner:
+        t += (" Inside ICBs that do have a document here, no wound formulary could be "
+              "read for: " + "; ".join(inner) + ".")
+    return t
 
 
 def icb_coverage(rows, not_found):
@@ -232,12 +246,7 @@ def build(today=None, write=True):
             "link is flagged on its row and never re-stamps the read date. ICBs with no "
             "findable wound formulary are listed by name in 'notFound' with the reason."
         ),
-        "scope": (
-            "Wound care only: dressings and wound management products, plus compression "
-            "only where the formulary document itself groups it with wound care. Not a "
-            "multi-therapy-area directory; dermatology and ostomy/continence are separate "
-            "files."
-        ),
+        "scope": scope_text(rows, not_found),
         "clientFilterRule": (
             "clientInterest indexes rows for HARTMANN and Urgo by the supplier text the "
             "document prints, or by a brand name read on that company's own UK website "
@@ -254,6 +263,10 @@ def build(today=None, write=True):
         "clientInterest": client_index(rows, rec.get("brands") or {}),
         "icbCoverage": icb_coverage(rows, not_found),
     }
+    # The Formulary tab's gaps panel reads this key first and heads it "N ICBs
+    # where no formulary could be found or opened", so it holds whole ICBs only.
+    # Gaps for places inside covered ICBs are named in `scope` instead.
+    doc["icbsWithNoVerifiedFormulary"] = doc["icbCoverage"]["withNone"]
     if write:
         OUT.parent.mkdir(parents=True, exist_ok=True)
         # Keep an existing _notice first so stamp_notice.py has nothing to move.

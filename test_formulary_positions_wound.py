@@ -28,7 +28,7 @@ ICBS = sorted({t["icbName"] for t in json.load(open(os.path.join(HERE, "data", "
 STATUS_OK = re.compile(
     r"^(Current|Past review date|No review date printed|Expired — publisher says so|"
     r"Publisher abolished 01/04/2026 — document still published|"
-    r"Publisher was a CCG \(replaced by ICBs from 01/07/2022\) — document still published|"
+    r"Publisher was a clinical commissioning group \(CCG\), replaced by ICBs from 01/07/2022 — document still published|"
     r"Link failed at the last monthly check — content as last read on \d{4}-\d{2}-\d{2})$")
 
 
