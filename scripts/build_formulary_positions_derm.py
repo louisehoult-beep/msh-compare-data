@@ -383,12 +383,17 @@ STATIC = [
          devices="",
          url="https://www.sussexformulary.nhs.uk/therapeutic-sections/13-skin/131-dry-and-scaling-skin-disorders/",
          mustContain="Zerodouble"),
-    # Read and found NOT to hold a position today. Rows appear, saying so.
+    # Unreachable (HTTP 503) on the first read of 09/12/2026; answered HTTP 200 on the
+    # re-read the same afternoon and was transcribed then.
     dict(seed="derm-bnssg", icb=["QUY"], body="Bristol, North Somerset & South Gloucestershire",
-         level="ICB (APMOC)", publisher="BNSSG Remedy (remedy.bnssg.icb.nhs.uk)",
-         doc="Emollients table (v22, 2025)", unverified=True,
-         reason="The Remedy site answered HTTP 503 to every request on 09/12/2026, the emollient table included. Unavailable, not withdrawn: re-read when it answers.",
-         url="https://remedy.bnssg.icb.nhs.uk/media/gg3mw21j/emollients-table-2025-v22-final.pdf"),
+         level="ICB (APMOC)", publisher="BNSSG Medicines Optimisation Team, published on Remedy",
+         doc="BNSSG Formulary Emollient Products for Adults and Children (Version 2.2 FINAL)",
+         statusNote="“Approved by: BNSSG APMOC Oct 2025 Review Date: Oct 2028 Version 2.2 FINAL.” Printed key: “Green – First line. Any AHP to prescribe.” “Blue – Second line. Any AHP to prescribe.” “Clinicians should use the clinically appropriate emollient with the lowest acquisition cost first line.” Bath and shower products: “Not recommended for use.” Epimax Ointment, Epimax Paraffin-Free Ointment and Epimax Original Cream are marked with the MHRA warning not to use on the face.",
+         reviewDate="October 2028",
+         devices="TLS Green (first line): White soft paraffin in liquid paraffin (50:50); Epimax ointment; Aproderm ointment; Epimax original cream; Epimax excetra cream; Epimax isomol gel; Cetraben lotion; Epimax oatmeal cream; Dermol 500 lotion (“ACUTE PRESCRIPTIONS ONLY”); Menthoderm; Imuderm emollient. TLS Blue (second line): Zeroderm ointment; Epimax paraffin-free ointment; Exocream; Aproderm emollient cream; Aproderm gel; Adex gel; Doublebase once gel; E45 lotion; Miclaro cream; Emollin; Allpresan diabetic intensive foam cream; Balneum Plus Cream; Hydromol intensive cream; Dermatonics once heel balm. TLS Red: Udderly smooth cream.",
+         url="https://remedy.bnssg.icb.nhs.uk/media/gg3mw21j/emollients-table-2025-v22-final.pdf",
+         sha256="7d1e4b5398e626f115aea417ae37fa7753c696aa023e4db0119284ca6f6bf5b8"),
+    # Read and found NOT to hold a position today. Rows appear, saying so.
     dict(seed="derm-hwe", icb=["S1Y5D", "D7T5G"], body="Central East / Essex (formerly Hertfordshire & West Essex)",
          level="ICB", publisher="NHS Central East ICB (successor site)",
          doc="Hertfordshire and West Essex emollient guidance", unverified=True,
@@ -397,7 +402,7 @@ STATIC = [
     dict(seed=None, icb=["QJ2"], body="Derby & Derbyshire",
          level="Joint Area Prescribing Committee", publisher="Derbyshire Medicines Management (JAPC)",
          doc="Emollient prescribing; Chapter 13 Skin", unverified=True,
-         reason="Both documents are published only on app.derbyshiremedicinesmanagement.nhs.uk, which presented a self-signed TLS certificate on 09/12/2026, so they could not be opened safely. The certificate fault is the site's, not a withdrawal.",
+         reason="Both documents are published only on app.derbyshiremedicinesmanagement.nhs.uk, whose TLS certificate had expired when checked on 09/12/2026 (re-checked the same afternoon), so they could not be opened safely. The certificate fault is the site's, not a withdrawal.",
          url="https://app.derbyshiremedicinesmanagement.nhs.uk/assets/Clinical_Guidelines/Formulary_by_BNF_chapter_prescribing_guidelines/BNF_chapter_13/Emollient_prescribing.pdf"),
 ]
 
