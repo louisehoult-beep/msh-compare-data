@@ -23,6 +23,7 @@ EMAIL = "review@elevateandthrive.uk"
 # rejected 1.2.1 on 09/12/2026 for a sign-in error; this account was never checked.
 EXPIRED_EMAIL = "review-expired@elevateandthrive.uk"
 MIN_ACCESS_DAYS = 14
+HUB_VERIFY = "https://medsalesintelligencehub.co.uk/wp-json/msh-login/v1/verify"
 
 
 def faults_for(user, access, member, now):
@@ -115,6 +116,16 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     faults = faults_for(user, access, member, now) + expired_faults_for(expired, expired_access, now)
     anon, pw = os.environ.get("SUPABASE_ANON_KEY", ""), os.environ.get("LIVEDESK_REVIEWER_PASSWORD", "")
+    if pw:
+        # The Hub tab (1.2.0+) logs in to the Hub website with the same email and password.
+        # Apple rejected 1.2.1 on 09/12/2026 at this login ("Check your details and try again.").
+        code, res = call(HUB_VERIFY, {"User-Agent": "MSH-reviewer-check"},
+                         {"email": EMAIL, "password": pw, "redirect_to": "https://medsalesintelligencehub.co.uk/"})
+        if code == 200 and (res or {}).get("redirect"):
+            print("Hub website login (Hub tab): ok")
+        else:
+            faults.append(f"Hub website login (Hub tab) failed: {(res or {}).get('code', code)}; "
+                          "set the WordPress password of user appreview to the review notes password")
     epw = os.environ.get("LIVEDESK_REVIEWER_EXPIRED_PASSWORD", "")
     if anon and epw:
         code, res = call(f"{base}/auth/v1/token?grant_type=password", {"apikey": anon}, {"email": EXPIRED_EMAIL, "password": epw})
