@@ -12,16 +12,16 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-08T11:30:01+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-08 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-09T11:59:52+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-09 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "open_opportunities": 174,
-  "held_in_full_archive": 5604,
+  "open_opportunities": 177,
+  "held_in_full_archive": 5612,
   "pre_market_engagement": 21,
-  "framework_further_competition": 18,
-  "distinct_authorities": 91
+  "framework_further_competition": 20,
+  "distinct_authorities": 90
  },
  "opportunities": [
   {
@@ -36,20 +36,6 @@
    "first_seen": "2026-08-28"
   },
   {
-   "ref": "C493697",
-   "name": "Independent Evaluation of the FIND Programme",
-   "authority": "Barts Health NHS Trust",
-   "description": "The FIND tender is for an independent evaluation of the FIND Programme across North East London. The programme uses a data-driven algorithm to identify patients at risk of kidney failure (and later other conditions) so they can receive earlier intervention and treatment. The procurement is seeking an external organisation to assess the programme's impact, outcomes, implementation and value for money over a three-year period",
-   "category": "Computer Software Licences",
-   "opens": "2027-01-12",
-   "deadline": "2027-01-04",
-   "labels": [
-    "digital"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493697",
-   "first_seen": "2026-12-01"
-  },
-  {
    "ref": "C487879",
    "name": "Minor Works Maintenance and Repairs Tender",
    "authority": "Queen Victoria Hospital NHS Foundation Trust",
@@ -62,19 +48,87 @@
    "first_seen": "2026-11-06"
   },
   {
+   "ref": "C497070",
+   "name": "Leeds Children and Young People’s Neurodivergence Needs-Led Support - 26.27.61",
+   "authority": "NHS West Yorkshire Integrated Care Board",
+   "description": "Leeds Children and Young People’s Neurodivergence needs-led support",
+   "category": "Purchased Healthcare",
+   "procurement_route": "PSR Competitive Process",
+   "opens": "2026-12-09",
+   "deadline": "2026-12-23",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497070",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C496108",
+   "name": "Teledermatology, Advice & Guidance & eTriage Services",
+   "authority": "University Hospitals of Leicester NHS Trust",
+   "description": "Provision of Teledermatology, advice & guidance & eTriage services.",
+   "category": "Part of care pathway Medical and Associated services - Dermatology",
+   "procurement_route": "PSR Competitive Process",
+   "opens": "2026-12-09",
+   "deadline": "2027-01-20",
+   "labels": [
+    "digital",
+    "digital_clinical"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496108",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C487492",
+   "name": "Maternity and Neonatal Voices Partnership (MNVP) Service",
+   "authority": "NHS Dorset Integrated Care Board",
+   "description": "NHS Somerset Integrated Care Board (ICB), NHS Bath and North East Somerset, Swindon and Wiltshire (BSW) ICB and NHS Dorset ICB are seeking to engage with the market to inform the future commissioning of a Maternity and Neonatal Voices Partnership (MNVP) service across the three ICB areas.\r\nThe MNVP service plays a key role in ensuring the voices and experiences of women, birthing people, families and carers are actively represented within local maternity and neonatal services, supporting co-production, service improvement and the delivery of safe, equitable and person-centred care.\r\nThe Commissioners are considering a service model covering Somerset, BSW and Dorset and wish to better understand market capability, capacity and interest prior to determining the final procurement and contracting approach.",
+   "category": "Support Services",
+   "opens": "2026-12-09",
+   "deadline": "2026-12-31",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487492",
+   "first_seen": "2026-12-09"
+  },
+  {
    "ref": "C496449",
    "name": "STH - e-Consent",
    "authority": "Sheffield Teaching Hospitals NHS Foundation Trust",
    "description": "Digitise patient consent moving away from paper consent",
    "category": "Computer Software Licences",
    "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
-   "opens": "2026-12-22",
+   "opens": "2026-12-08",
    "deadline": "2026-12-22",
    "labels": [
     "digital"
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496449",
    "first_seen": "2026-12-08"
+  },
+  {
+   "ref": "C496448",
+   "name": "NHSR_299 Couriers",
+   "authority": "NHS Resolution",
+   "description": "NHS Resolution seeks to award a contract for the provision of Courier Services.  This call-off is made under RM3654 Courier, Distribution, Storage and Specialist Solutions Framework, Lot 3a.  Only suppliers party to this lot under the framework are eligible to participate.  Any submissions made by suppliers not party to the framework will not be considered by the Contracting Authority.",
+   "category": "Courier Services",
+   "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-11",
+   "labels": [
+    "framework_further_competition"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496448",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C496185",
+   "name": "Clinical Room Refurbishment",
+   "authority": "South London and Maudsley NHS Trust",
+   "description": "Clinical room refurbishment at SLaM. this was originally part of the Maudsley refurbishment before the requirement reduced.",
+   "procurement_route": "PCR 2015 Framework - Further Competition",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-08",
+   "labels": [
+    "framework_further_competition"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496185",
+   "first_seen": "2026-12-09"
   },
   {
    "ref": "C496170",
@@ -91,6 +145,44 @@
    "first_seen": "2026-12-08"
   },
   {
+   "ref": "C495532",
+   "name": "Market Engagement -Medicines Optimisation and Prescribing Cost Efficiencies",
+   "authority": "NHS Shropshire Telford and Wrekin Integrated Care Board",
+   "description": "NHS Shropshire, Telford and Wrekin ICB is undertaking market engagement to explore the potential commissioning of a third-party Medicines Optimisation and Prescribing Cost Efficiencies Service. This notice is issued for market engagement purposes only to inform future commissioning intentions and assess market interest in the provision of this service.\r\n\r\nThis market engagement exercise is being conducted under the Provider Selection Regime (PSR) (Health Care Services (Provider Selection Regime) Regulations 2023).\r\n\r\nThe proposed service aims to provide targeted clinical and operational support to GP practices across Shropshire, Telford and Wrekin that lack the capacity to deliver the prescribing cost improvement plan independently.\r\n\r\nThe service would provide additional clinical pharmacy expertise and capacity to identify, review and implement opportunities to reduce avoidable medicines expenditure, while maintaining patient safety, clinical effectiveness and patient experience.\r\n\r\nIt would support the consistent implementation of national guidance and local formulary recommendations, reduce unwarranted variation in prescribing and help practices deliver agreed prescribing cost i",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-06",
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495532",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C495007",
+   "name": "PRJ4042 - Project Smith - Lambeth",
+   "authority": "NHS South East London Integrated Care Board",
+   "description": "Project Smith supports community development for empowerment of local residents, leading to improved health and wellbeing. It recognises that the community and people are assets and have connections that can improve health and well-being at local level.",
+   "category": "Healthcare",
+   "opens": "2026-12-08",
+   "deadline": "2026-12-29",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495007",
+   "first_seen": "2026-12-01"
+  },
+  {
+   "ref": "C493697",
+   "name": "Independent Evaluation of the FIND Programme",
+   "authority": "Barts Health NHS Trust",
+   "description": "The FIND tender is for an independent evaluation of the FIND Programme across North East London. The programme uses a data-driven algorithm to identify patients at risk of kidney failure (and later other conditions) so they can receive earlier intervention and treatment. The procurement is seeking an external organisation to assess the programme's impact, outcomes, implementation and value for money over a three-year period",
+   "category": "Computer Software Licences",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-11",
+   "labels": [
+    "digital"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493697",
+   "first_seen": "2026-12-01"
+  },
+  {
    "ref": "C488489",
    "name": "SWAST-5151-E Maintenance of EV Chargers (PPM)",
    "authority": "South Western Ambulance Service NHS Foundation Trust",
@@ -100,6 +192,28 @@
    "deadline": "2027-01-08",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488489",
    "first_seen": "2026-12-08"
+  },
+  {
+   "ref": "C487173",
+   "name": "Net-Zero Carbon Delivery (NZCD) 2027 Framework",
+   "authority": "Guy's and St Thomas' NHS Foundation Trust",
+   "description": "new Net-Zero Carbon Delivery (NZCD) 2027 Framework setup",
+   "category": "Alternative Energy",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-12",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487173",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C456775",
+   "name": "The Provision of a ULT offsite Storage for UKSCB",
+   "authority": "Medicines and Healthcare Products Regulatory Agency",
+   "description": "Requirement for ULT offsite Storage for UKSCB for the South Mimms Site",
+   "category": "Storage Services",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-14",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C456775",
+   "first_seen": "2026-12-09"
   },
   {
    "ref": "C496259",
@@ -196,8 +310,19 @@
    "description": "External Audit",
    "category": "Internal audit services",
    "opens": "2026-12-07",
-   "deadline": "2026-12-18",
+   "deadline": "2027-01-15",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495369",
+   "first_seen": "2026-12-07"
+  },
+  {
+   "ref": "C488647",
+   "name": "Provision of Clinical Coding Encoder and Audit Software",
+   "authority": "Somerset NHS Foundation Trust",
+   "description": "xx",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-07",
+   "deadline": "2027-01-08",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488647",
    "first_seen": "2026-12-07"
   },
   {
@@ -857,17 +982,6 @@
    "first_seen": "2026-11-25"
   },
   {
-   "ref": "C487989",
-   "name": "Bereavement By Suicide",
-   "authority": "NHS Surrey and Sussex Integrated Care Board",
-   "description": "This is a Most Suitable Provider tender for Bereavement By Suicide service.",
-   "category": "Health services",
-   "opens": "2026-11-24",
-   "deadline": "2026-12-08",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487989",
-   "first_seen": "2026-11-24"
-  },
-  {
    "ref": "C486864",
    "name": "R/WP – 26/27 – LTH and ELHT Confidential Waste",
    "authority": "East Lancashire Hospitals NHS Trust",
@@ -1097,7 +1211,7 @@
    "category": "Patient-monitoring system",
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-17",
-   "deadline": "2026-12-14",
+   "deadline": "2027-01-08",
    "labels": [
     "digital",
     "digital_clinical"
@@ -1256,18 +1370,6 @@
    "first_seen": "2026-11-14"
   },
   {
-   "ref": "C491408",
-   "name": "KRFT - Energy Performance Centre (EPC)",
-   "authority": "Kingston and Richmond Hospital NHS Foundation Trust",
-   "description": "Energy Performance Centre - Boiler and Ancillary Equipment Services",
-   "category": "Energy Management Services",
-   "procurement_route": "PA23 Open Procedure",
-   "opens": "2026-11-12",
-   "deadline": "2026-12-08",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491408",
-   "first_seen": "2026-11-13"
-  },
-  {
    "ref": "C487596",
    "name": "Provision - Senior GP Clinical Leadership to support delivery - EK Virtual Wards",
    "authority": "Kent Community Health NHS Foundation Trust",
@@ -1332,17 +1434,6 @@
    "first_seen": "2026-11-12"
   },
   {
-   "ref": "C390238",
-   "name": "Provision of Recovery House Services",
-   "authority": "South London and Maudsley NHS Trust",
-   "description": "South London and Maudsley NHS Foundation Trust (SLaM) intends to follow the Most Suitable Provider Process to award Waythrough the contract to deliver the “Waythrough/SLaM Crisis House” project. This contract involves the operation of a six-bed, 24/7 adult recovery house, providing a therapeutic alternative to Emergency Department attendance or inpatient admission for adults in crisis across Croydon, Lambeth, Southwark, and Lewisham.",
-   "category": "Healthcare Services from Voluntary Sector",
-   "opens": "2026-11-11",
-   "deadline": "2026-12-08",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C390238",
-   "first_seen": "2026-11-12"
-  },
-  {
    "ref": "C489765",
    "name": "Exposure assessment tool (EAT) and additional services",
    "authority": "Food Standards Agency",
@@ -1375,26 +1466,12 @@
    "category": "IT software package",
    "procurement_route": "PA23 Light Touch Regime",
    "opens": "2026-11-10",
-   "deadline": "2026-12-09",
+   "deadline": "2026-12-10",
    "labels": [
     "digital"
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487797",
    "first_seen": "2026-11-11"
-  },
-  {
-   "ref": "C488970",
-   "name": "Market Engagement Stoma Care Nurse Sponsorship",
-   "authority": "East of England Collaborative Procurement Hub",
-   "description": "EoECPH currently own a Stoma Care Nurse Sponsorship framework that launched in 2023 and is due to expire on 30th April 2027. The framework was set up following research on the East of England region's stoma care services, outlined in the StoMap Baseline Report. The framework aims to enhance patient-focused services, improve patient care, and achieve cost savings by reducing waste. It provides a standardised and transparent approach for procuring Stoma Care Nurse sponsorship agreements, offering consistency in both primary and secondary care environments, covering pre- and post-operative patient care.",
-   "category": "Medical equipments pharmaceuticals and personal care products",
-   "opens": "2026-11-09",
-   "deadline": "2026-12-08",
-   "labels": [
-    "pre_market_engagement"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488970",
-   "first_seen": "2026-11-10"
   },
   {
    "ref": "C488949",
@@ -1405,21 +1482,6 @@
    "opens": "2026-11-09",
    "deadline": "2026-12-18",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488949",
-   "first_seen": "2026-11-10"
-  },
-  {
-   "ref": "C475480",
-   "name": "NENC081 Clinical Support Information Pathway (Clinical Portal Management) ITT",
-   "authority": "NHS North East and North Cumbria Integrated Care Board",
-   "description": "This is a Procurement Act 2023 Open Procedure tender opportunity for NHS North East and North Cumbria Integrated Care Board to secure services for the management/maintenance of the NENC ICB established/existing Agilio TeamNet clinical portal, specifically, a service for the clinical support information and pathway implementation for the North Area Integrated Care Partnership.\r\n\r\nFor clarity, this tender is for management/maintenance/development of content on the existing portal. NENC ICB is NOT seeking an alternative hardware/software solution.\r\n\r\nThe Integrated Care Systems (ICS) clinical conditions strategy requires networks and workstreams to support the delivery of high-quality care. Their work will include use of nationally recognised best practice guidance and the tools to enable all parts of the NENC ICB to provide high quality care.\r\n\r\nGuidance and pathways need to be collated, reviewed and adopted across the region, with access enabled across the system for all clinicians to enable the right care to be given at the right time in the right place within the Agilio TeamNet clinical portal. This tender is for management/maintenance of the portal and is not seeking an alternati",
-   "category": "Software application administration service",
-   "procurement_route": "PA23 Open Procedure",
-   "opens": "2026-11-09",
-   "deadline": "2026-12-08",
-   "labels": [
-    "digital"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C475480",
    "first_seen": "2026-11-10"
   },
   {
@@ -1519,18 +1581,6 @@
    "deadline": "2026-12-11",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487362",
    "first_seen": "2026-11-05"
-  },
-  {
-   "ref": "C484988",
-   "name": "WUTH-ITT-C484988 Minor, Small & Medium Works",
-   "authority": "Wirral University Teaching Hospital NHS Foundation Trust",
-   "description": "Establishment of a Framework for Minor,  Small & Medium Works",
-   "category": "Minor Works",
-   "procurement_route": "PA23 Open or Competitive Flexible Procedure - New Framework",
-   "opens": "2026-11-02",
-   "deadline": "2026-12-08",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C484988",
-   "first_seen": "2026-11-03"
   },
   {
    "ref": "C487114",
@@ -2220,16 +2270,6 @@
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C25811",
    "first_seen": "2026-08-28"
-  },
-  {
-   "ref": "C495007",
-   "name": "PRJ4042 - Project Smith - Lambeth",
-   "authority": "NHS South East London Integrated Care Board",
-   "description": "Project Smith supports community development for empowerment of local residents, leading to improved health and wellbeing. It recognises that the community and people are assets and have connections that can improve health and well-being at local level.",
-   "category": "Healthcare",
-   "deadline": "2026-12-29",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495007",
-   "first_seen": "2026-12-01"
   }
  ]
 }

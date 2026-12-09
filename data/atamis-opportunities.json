@@ -12,17 +12,17 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-08T11:30:01+00:00",
+ "generated": "2026-12-09T11:59:52+00:00",
  "access_note": "One request per day. The endpoint returns the whole result set in a single response, so this is the least burdensome access pattern available. See the script docstring for the robots.txt / OGL position.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "total_held": 5604,
-  "live_on_last_run": 5576,
-  "new_this_run": 12,
+  "total_held": 5612,
+  "live_on_last_run": 5584,
+  "new_this_run": 8,
   "newly_delisted_this_run": 0,
-  "pre_market_engagement": 918,
-  "framework_further_competition": 307,
+  "pre_market_engagement": 919,
+  "framework_further_competition": 309,
   "distinct_authorities": 285,
   "broken_rows_skipped": 314
  },
@@ -42,22 +42,6 @@
    "first_seen": "2026-08-28"
   },
   {
-   "ref": "C493697",
-   "name": "Independent Evaluation of the FIND Programme",
-   "authority": "Barts Health NHS Trust",
-   "description": "The FIND tender is for an independent evaluation of the FIND Programme across North East London. The programme uses a data-driven algorithm to identify patients at risk of kidney failure (and later other conditions) so they can receive earlier intervention and treatment. The procurement is seeking an external organisation to assess the programme's impact, outcomes, implementation and value for money over a three-year period",
-   "category": "Computer Software Licences",
-   "procurement_route": "",
-   "opens": "2027-01-12",
-   "deadline": "2027-01-04",
-   "time_remaining": "< 1 month",
-   "labels": [
-    "digital"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493697",
-   "first_seen": "2026-12-01"
-  },
-  {
    "ref": "C487879",
    "name": "Minor Works Maintenance and Repairs Tender",
    "authority": "Queen Victoria Hospital NHS Foundation Trust",
@@ -72,20 +56,97 @@
    "first_seen": "2026-11-06"
   },
   {
+   "ref": "C497070",
+   "name": "Leeds Children and Young People’s Neurodivergence Needs-Led Support - 26.27.61",
+   "authority": "NHS West Yorkshire Integrated Care Board",
+   "description": "Leeds Children and Young People’s Neurodivergence needs-led support",
+   "category": "Purchased Healthcare",
+   "procurement_route": "PSR Competitive Process",
+   "opens": "2026-12-09",
+   "deadline": "2026-12-23",
+   "time_remaining": "< 1 month",
+   "labels": [],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497070",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C496108",
+   "name": "Teledermatology, Advice & Guidance & eTriage Services",
+   "authority": "University Hospitals of Leicester NHS Trust",
+   "description": "Provision of Teledermatology, advice & guidance & eTriage services.",
+   "category": "Part of care pathway Medical and Associated services - Dermatology",
+   "procurement_route": "PSR Competitive Process",
+   "opens": "2026-12-09",
+   "deadline": "2027-01-20",
+   "time_remaining": "> 1 month",
+   "labels": [
+    "digital",
+    "digital_clinical"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496108",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C487492",
+   "name": "Maternity and Neonatal Voices Partnership (MNVP) Service",
+   "authority": "NHS Dorset Integrated Care Board",
+   "description": "NHS Somerset Integrated Care Board (ICB), NHS Bath and North East Somerset, Swindon and Wiltshire (BSW) ICB and NHS Dorset ICB are seeking to engage with the market to inform the future commissioning of a Maternity and Neonatal Voices Partnership (MNVP) service across the three ICB areas.\r\nThe MNVP service plays a key role in ensuring the voices and experiences of women, birthing people, families and carers are actively represented within local maternity and neonatal services, supporting co-production, service improvement and the delivery of safe, equitable and person-centred care.\r\nThe Commissioners are considering a service model covering Somerset, BSW and Dorset and wish to better understand market capability, capacity and interest prior to determining the final procurement and contracting approach.",
+   "category": "Support Services",
+   "procurement_route": "",
+   "opens": "2026-12-09",
+   "deadline": "2026-12-31",
+   "time_remaining": "< 1 month",
+   "labels": [],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487492",
+   "first_seen": "2026-12-09"
+  },
+  {
    "ref": "C496449",
    "name": "STH - e-Consent",
    "authority": "Sheffield Teaching Hospitals NHS Foundation Trust",
    "description": "Digitise patient consent moving away from paper consent",
    "category": "Computer Software Licences",
    "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
-   "opens": "2026-12-22",
+   "opens": "2026-12-08",
    "deadline": "2026-12-22",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [
     "digital"
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496449",
    "first_seen": "2026-12-08"
+  },
+  {
+   "ref": "C496448",
+   "name": "NHSR_299 Couriers",
+   "authority": "NHS Resolution",
+   "description": "NHS Resolution seeks to award a contract for the provision of Courier Services.  This call-off is made under RM3654 Courier, Distribution, Storage and Specialist Solutions Framework, Lot 3a.  Only suppliers party to this lot under the framework are eligible to participate.  Any submissions made by suppliers not party to the framework will not be considered by the Contracting Authority.",
+   "category": "Courier Services",
+   "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-11",
+   "time_remaining": "> 1 month",
+   "labels": [
+    "framework_further_competition"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496448",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C496185",
+   "name": "Clinical Room Refurbishment",
+   "authority": "South London and Maudsley NHS Trust",
+   "description": "Clinical room refurbishment at SLaM. this was originally part of the Maudsley refurbishment before the requirement reduced.",
+   "category": "",
+   "procurement_route": "PCR 2015 Framework - Further Competition",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-08",
+   "time_remaining": "> 1 month",
+   "labels": [
+    "framework_further_competition"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496185",
+   "first_seen": "2026-12-09"
   },
   {
    "ref": "C496170",
@@ -96,12 +157,58 @@
    "procurement_route": "",
    "opens": "2026-12-08",
    "deadline": "2026-12-22",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [
     "digital"
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496170",
    "first_seen": "2026-12-08"
+  },
+  {
+   "ref": "C495532",
+   "name": "Market Engagement -Medicines Optimisation and Prescribing Cost Efficiencies",
+   "authority": "NHS Shropshire Telford and Wrekin Integrated Care Board",
+   "description": "NHS Shropshire, Telford and Wrekin ICB is undertaking market engagement to explore the potential commissioning of a third-party Medicines Optimisation and Prescribing Cost Efficiencies Service. This notice is issued for market engagement purposes only to inform future commissioning intentions and assess market interest in the provision of this service.\r\n\r\nThis market engagement exercise is being conducted under the Provider Selection Regime (PSR) (Health Care Services (Provider Selection Regime) Regulations 2023).\r\n\r\nThe proposed service aims to provide targeted clinical and operational support to GP practices across Shropshire, Telford and Wrekin that lack the capacity to deliver the prescribing cost improvement plan independently.\r\n\r\nThe service would provide additional clinical pharmacy expertise and capacity to identify, review and implement opportunities to reduce avoidable medicines expenditure, while maintaining patient safety, clinical effectiveness and patient experience.\r\n\r\nIt would support the consistent implementation of national guidance and local formulary recommendations, reduce unwarranted variation in prescribing and help practices deliver agreed prescribing cost i",
+   "category": "",
+   "procurement_route": "",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-06",
+   "time_remaining": "< 1 month",
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495532",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C495007",
+   "name": "PRJ4042 - Project Smith - Lambeth",
+   "authority": "NHS South East London Integrated Care Board",
+   "description": "Project Smith supports community development for empowerment of local residents, leading to improved health and wellbeing. It recognises that the community and people are assets and have connections that can improve health and well-being at local level.",
+   "category": "Healthcare",
+   "procurement_route": "",
+   "opens": "2026-12-08",
+   "deadline": "2026-12-29",
+   "time_remaining": "< 1 month",
+   "labels": [],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495007",
+   "first_seen": "2026-12-01"
+  },
+  {
+   "ref": "C493697",
+   "name": "Independent Evaluation of the FIND Programme",
+   "authority": "Barts Health NHS Trust",
+   "description": "The FIND tender is for an independent evaluation of the FIND Programme across North East London. The programme uses a data-driven algorithm to identify patients at risk of kidney failure (and later other conditions) so they can receive earlier intervention and treatment. The procurement is seeking an external organisation to assess the programme's impact, outcomes, implementation and value for money over a three-year period",
+   "category": "Computer Software Licences",
+   "procurement_route": "",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-11",
+   "time_remaining": "> 1 month",
+   "labels": [
+    "digital"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493697",
+   "first_seen": "2026-12-01"
   },
   {
    "ref": "C488489",
@@ -116,6 +223,34 @@
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488489",
    "first_seen": "2026-12-08"
+  },
+  {
+   "ref": "C487173",
+   "name": "Net-Zero Carbon Delivery (NZCD) 2027 Framework",
+   "authority": "Guy's and St Thomas' NHS Foundation Trust",
+   "description": "new Net-Zero Carbon Delivery (NZCD) 2027 Framework setup",
+   "category": "Alternative Energy",
+   "procurement_route": "",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-12",
+   "time_remaining": "> 1 month",
+   "labels": [],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487173",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C456775",
+   "name": "The Provision of a ULT offsite Storage for UKSCB",
+   "authority": "Medicines and Healthcare Products Regulatory Agency",
+   "description": "Requirement for ULT offsite Storage for UKSCB for the South Mimms Site",
+   "category": "Storage Services",
+   "procurement_route": "",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-14",
+   "time_remaining": "> 1 month",
+   "labels": [],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C456775",
+   "first_seen": "2026-12-09"
   },
   {
    "ref": "C496259",
@@ -229,8 +364,8 @@
    "category": "Internal audit services",
    "procurement_route": "",
    "opens": "2026-12-07",
-   "deadline": "2026-12-18",
-   "time_remaining": "< 2 weeks",
+   "deadline": "2027-01-15",
+   "time_remaining": "> 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495369",
    "first_seen": "2026-12-07"
@@ -243,8 +378,8 @@
    "category": "",
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-12-07",
-   "deadline": "2024-05-24",
-   "time_remaining": "Closed",
+   "deadline": "2027-01-08",
+   "time_remaining": "> 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488647",
    "first_seen": "2026-12-07"
@@ -333,7 +468,7 @@
    "procurement_route": "",
    "opens": "2026-12-04",
    "deadline": "2027-01-07",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495770",
    "first_seen": "2026-12-04"
@@ -377,7 +512,7 @@
    "procurement_route": "",
    "opens": "2026-12-03",
    "deadline": "2027-01-07",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495756",
    "first_seen": "2026-12-04"
@@ -861,7 +996,7 @@
    "procurement_route": "",
    "opens": "2026-11-27",
    "deadline": "2026-12-09",
-   "time_remaining": "< 2 days",
+   "time_remaining": "Closing imminently",
    "labels": [
     "pre_market_engagement"
    ],
@@ -935,7 +1070,7 @@
    "procurement_route": "PA23 Light Touch Regime",
    "opens": "2026-11-25",
    "deadline": "2026-12-10",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493268",
    "first_seen": "2026-11-26"
@@ -1009,7 +1144,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-25",
    "deadline": "2026-12-22",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488250",
    "first_seen": "2026-11-26"
@@ -1023,7 +1158,7 @@
    "procurement_route": "",
    "opens": "2026-11-24",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [
     "pre_market_engagement"
    ],
@@ -1039,7 +1174,7 @@
    "procurement_route": "",
    "opens": "2026-11-24",
    "deadline": "2026-12-08",
-   "time_remaining": "Closing imminently",
+   "time_remaining": "Closed",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487989",
    "first_seen": "2026-11-24"
@@ -1155,7 +1290,7 @@
    "procurement_route": "PA23 Below Threshold - open competition",
    "opens": "2026-11-23",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493072",
    "first_seen": "2026-11-24"
@@ -1239,7 +1374,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-20",
    "deadline": "2026-12-15",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488335",
    "first_seen": "2026-11-21"
@@ -1411,8 +1546,8 @@
    "category": "Patient-monitoring system",
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-17",
-   "deadline": "2026-12-14",
-   "time_remaining": "< 1 week",
+   "deadline": "2027-01-08",
+   "time_remaining": "> 1 month",
    "labels": [
     "digital",
     "digital_clinical"
@@ -1685,7 +1820,7 @@
    "procurement_route": "PA23 Light Touch Regime",
    "opens": "2026-11-13",
    "deadline": "2026-12-15",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491634",
    "first_seen": "2026-11-14"
@@ -1771,7 +1906,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-12",
    "deadline": "2026-12-08",
-   "time_remaining": "Closing imminently",
+   "time_remaining": "Closed",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491408",
    "first_seen": "2026-11-13"
@@ -1843,7 +1978,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-11-12",
    "deadline": "2026-12-09",
-   "time_remaining": "< 2 days",
+   "time_remaining": "< 6 hours",
    "labels": [
     "digital",
     "digital_clinical"
@@ -2006,7 +2141,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-11-11",
    "deadline": "2026-12-15",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488468",
    "first_seen": "2026-11-12"
@@ -2038,7 +2173,7 @@
    "procurement_route": "",
    "opens": "2026-11-11",
    "deadline": "2026-12-08",
-   "time_remaining": "< 1 day",
+   "time_remaining": "Closed",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C390238",
    "first_seen": "2026-11-12"
@@ -2052,7 +2187,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-10",
    "deadline": "2026-12-10",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [
     "digital"
    ],
@@ -2095,7 +2230,7 @@
    "category": "IT software package",
    "procurement_route": "PA23 Light Touch Regime",
    "opens": "2026-11-10",
-   "deadline": "2026-12-09",
+   "deadline": "2026-12-10",
    "time_remaining": "< 2 days",
    "labels": [
     "digital"
@@ -2140,7 +2275,7 @@
    "procurement_route": "",
    "opens": "2026-11-09",
    "deadline": "2026-12-08",
-   "time_remaining": "Closing imminently",
+   "time_remaining": "Closed",
    "labels": [
     "pre_market_engagement"
    ],
@@ -2229,7 +2364,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-09",
    "deadline": "2026-12-08",
-   "time_remaining": "Closing imminently",
+   "time_remaining": "Closed",
    "labels": [
     "digital"
    ],
@@ -2245,7 +2380,7 @@
    "procurement_route": "",
    "opens": "2026-11-09",
    "deadline": "2026-12-10",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C433842",
    "first_seen": "2026-11-10"
@@ -2419,7 +2554,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-11-05",
    "deadline": "2026-12-10",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C468739",
    "first_seen": "2026-11-06"
@@ -2489,7 +2624,7 @@
    "procurement_route": "PSR Framework - Further Competition",
    "opens": "2026-11-04",
    "deadline": "2026-12-15",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [
     "framework_further_competition"
    ],
@@ -2706,7 +2841,7 @@
    "procurement_route": "PA23 Open or Competitive Flexible Procedure - New Framework",
    "opens": "2026-11-02",
    "deadline": "2026-12-08",
-   "time_remaining": "Closing imminently",
+   "time_remaining": "Closed",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C484988",
    "first_seen": "2026-11-03"
@@ -2912,7 +3047,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-10-29",
    "deadline": "2026-12-09",
-   "time_remaining": "< 2 days",
+   "time_remaining": "Closing imminently",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C483140",
    "first_seen": "2026-10-30"
@@ -3182,7 +3317,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-10-26",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [
     "pre_market_engagement"
    ],
@@ -81105,20 +81240,6 @@
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495438",
    "first_seen": "2026-12-02"
-  },
-  {
-   "ref": "C495007",
-   "name": "PRJ4042 - Project Smith - Lambeth",
-   "authority": "NHS South East London Integrated Care Board",
-   "description": "Project Smith supports community development for empowerment of local residents, leading to improved health and wellbeing. It recognises that the community and people are assets and have connections that can improve health and well-being at local level.",
-   "category": "Healthcare",
-   "procurement_route": "",
-   "opens": null,
-   "deadline": "2026-12-29",
-   "time_remaining": "< 1 month",
-   "labels": [],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495007",
-   "first_seen": "2026-12-01"
   },
   {
    "ref": "C491803",
