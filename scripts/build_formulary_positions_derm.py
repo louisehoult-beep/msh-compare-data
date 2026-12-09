@@ -134,7 +134,8 @@ NETFORMULARY = [
     dict(seed="derm-gm", icb=["QOP"], body="Greater Manchester",
          level="Area formulary (GMMMG)", base="https://www.greatermanchesterformulary.nhs.uk/"),
     dict(seed="derm-hny", icb=["QOQ"], body="Humber & North Yorkshire",
-         level="ICS formulary", base="https://www.humberandnorthyorkshireformulary.nhs.uk/"),
+         level="ICS formulary", base="https://www.humberandnorthyorkshireformulary.nhs.uk/",
+         session=True),
     dict(seed="derm-nenc", icb=["QHM"], body="North East & North Cumbria",
          level="ICB formulary", base="https://www.northeastnorthcumbriaformulary.nhs.uk/"),
     dict(seed="derm-cm", icb=["QYG"], body="Cheshire & Merseyside",
@@ -402,7 +403,7 @@ STATIC = [
     dict(seed=None, icb=["QJ2"], body="Derby & Derbyshire",
          level="Joint Area Prescribing Committee", publisher="Derbyshire Medicines Management (JAPC)",
          doc="Emollient prescribing; Chapter 13 Skin", unverified=True,
-         reason="Both documents are published only on app.derbyshiremedicinesmanagement.nhs.uk, whose TLS certificate had expired when checked on 09/12/2026 (re-checked the same afternoon), so they could not be opened safely. The certificate fault is the site's, not a withdrawal.",
+         reason="Both documents are published only on app.derbyshiremedicinesmanagement.nhs.uk, which on 09/12/2026 presented a TLS certificate issued to a different domain (acecadsoftware.com) that expired on 10/07/2026; plain http returns 404. The documents could not be opened from a source that proves it is Derbyshire's. The certificate fault is the site's, not a withdrawal.",
          url="https://app.derbyshiremedicinesmanagement.nhs.uk/assets/Clinical_Guidelines/Formulary_by_BNF_chapter_prescribing_guidelines/BNF_chapter_13/Emollient_prescribing.pdf"),
 ]
 
@@ -416,16 +417,23 @@ SEED_NOT_CARRIED = {
 # ---------------------------------------------------------------------------
 # Fetching
 # ---------------------------------------------------------------------------
-def fetch(url, timeout=60, tries=2):
+def fetch(url, timeout=60, tries=2, opener=None, referer=None):
     """(code, final_url, bytes). code is an int, or 'ERR <type>' on failure.
-    Retries once (twice for BNF) on anything but 200/404, with a pause."""
+    Retries once (twice for BNF) on anything but 200/404, with a pause.
+    `opener` carries a cookie jar for sites that need a browsing session;
+    `referer` is sent as the page the request was reached from."""
     import time
     out = None
     for n in range(tries):
-        req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "*/*",
-                                                   "Accept-Language": "en-GB,en;q=0.9"})
+        hdrs = {"User-Agent": BROWSER_UA, "Accept": "*/*", "Accept-Language": "en-GB,en;q=0.9"}
+        if referer:
+            hdrs["Referer"] = referer
+        req = urllib.request.Request(url, headers=hdrs)
         try:
-            with urllib.request.urlopen(req, timeout=timeout, context=ssl.create_default_context()) as r:
+            ctx = ssl.create_default_context()
+            op = (lambda q: opener.open(q, timeout=timeout)) if opener else \
+                 (lambda q: urllib.request.urlopen(q, timeout=timeout, context=ctx))
+            with op(req) as r:
                 out = (r.getcode(), r.geturl(), r.read())
         except urllib.error.HTTPError as e:
             out = (e.code, url, b"")
@@ -702,15 +710,30 @@ def summarise_items(items, cap=45):
 def build_live(prev, bnf, bnf_hits):
     rows = []
     for s in NETFORMULARY:
+        opener = referer = None
+        if s.get("session"):
+            # This site answers a chapter page only inside a browsing session reached
+            # through its own menus (home, chapter list, chapter 13); a cold request is
+            # redirected to error.asp. Walk the menus once, keeping the cookies.
+            import http.cookiejar
+            opener = urllib.request.build_opener(
+                urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
+                urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+            prev_page = None
+            for step in ("", "chapters.asp", "chaptersSub.asp?FormularySectionID=13"):
+                fetch(s["base"] + step, opener=opener, referer=prev_page)
+                prev_page = s["base"] + step
+            referer = prev_page
         for ref, label in CHAPTERS:
             if ref == "13.02.01" and s.get("emollientRef"):
                 ref = s["emollientRef"]
-            url = "%schaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=%s&SubSectionID=A100" % (s["base"], ref)
+            url = "%schaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=%s&SubSectionID=A100" % (
+                s["base"], ref.replace(".", "%2E") if s.get("session") else ref)
             key = "%s|%s" % (s["seed"], ref)
             base = dict(body=s["body"], level=s["level"] + " — netFormulary chapter " + ref,
                         publisher=s["base"].split("//")[1].strip("/"),
                         doc="%s (chapter %s)" % (label, ref), url=url)
-            code, final, body = fetch(url)
+            code, final, body = fetch(url, opener=opener, referer=referer)
             meta = dict(key=key, icb=s["icb"], seed=s["seed"], kind="live", chapter=ref)
             page = decode_page(body) if body else ""
             if code != 200 or "error.asp" in final or "SubChapter Title Row" not in page:
