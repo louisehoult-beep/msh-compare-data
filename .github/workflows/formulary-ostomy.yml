@@ -16,7 +16,9 @@ name: Formulary directory — ostomy and continence (weekly)
 # CADENCE: weekly. Appliance formularies are reviewed every one to three years and
 # review dates are printed to the month, so weekly re-derivation is never more than a
 # week late; Part IX changes monthly. Daily would commit nothing new on six days in seven.
-# Monday 06:40 UTC, clear of drug-tariff (07:15 daily) and the 06:00 framework-awards run.
+# Tuesday 04:50 UTC: a slot no other writer uses (moved 09/12/2026 off Monday 06:40, which
+# formulary-derm.yml also took; the shared writer group keeps only one pending run, so two
+# writers on one minute cancel each other). icb-watch is 04:25, differentiator 05:00.
 #
 # LINK CHECK IS A REPORT, NOT A GATE. NHS formulary hosts block or throttle GitHub's
 # IP ranges unpredictably (the diabetes file keeps two rows on SiteGround captchas), so
@@ -28,7 +30,7 @@ name: Formulary directory — ostomy and continence (weekly)
 
 on:
   schedule:
-    - cron: "40 6 * * 1"
+    - cron: "50 4 * * 2"
   workflow_dispatch: {}
 
 concurrency:
