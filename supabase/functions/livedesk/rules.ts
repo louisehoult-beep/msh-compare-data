@@ -94,6 +94,11 @@ export function fromRevenueCat(ev: Record<string, unknown>):
 // "Delete account"; deleting this login makes every later review fail with a sign-in
 // error, so the action clears its devices and keeps the login. Added 04/11/2026.
 export const REVIEWER_EMAIL = "review@elevateandthrive.uk";
+// The second review account (expired subscription, shows the plans) is protected the
+// same way: added 09/12/2026 after Apple rejected 1.2.1 for a sign-in error.
+export const REVIEWER_EXPIRED_EMAIL = "review-expired@elevateandthrive.uk";
 export function isReviewerAccount(email: unknown): boolean {
-  return typeof email === "string" && email.trim().toLowerCase() === REVIEWER_EMAIL;
+  if (typeof email !== "string") return false;
+  const e = email.trim().toLowerCase();
+  return e === REVIEWER_EMAIL || e === REVIEWER_EXPIRED_EMAIL;
 }
