@@ -97,6 +97,7 @@ REFS = {
     "frameworks.json":         "ETH-DB4D6B772",
     "framework-directory-extra.json": "ETH-D332ABFEE",
     "formulary-positions.json":         "ETH-D4BDA1D46",
+    "formulary-positions-derm.json":    "ETH-D424743D0",
     "hub-calendar.json":                "ETH-DB8887BA0",
     "innovator-report.json":                                           "ETH-DCC876B19",
     "hub-search-index.json":   "ETH-D50A4C4E3",

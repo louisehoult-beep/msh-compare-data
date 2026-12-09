@@ -1,0 +1,106 @@
+name: Formulary directory (dermatology and emollients)
+
+# WHY THIS WORKFLOW EXISTS (added 09/12/2026, Lou's Hub check: the Formulary tab covered
+# diabetes technology only; dermatology is one of three new therapy areas).
+#
+# Rebuilds data/formulary-positions-derm.json with scripts/build_formulary_positions_derm.py.
+# The builder re-reads the netFormulary chapter pages (13.2.1 emollients, 13.2.2 barrier
+# preparations, 13.4 topical corticosteroids) for 20 formulary sites and transcribes what they
+# print; it re-fetches every PDF guideline and withholds a row to "Not verified" if the PDF's
+# bytes have changed since it was read (a person re-reads it and updates the record). Rules:
+# the builder's docstring. Process: Process flows for all brands/hub-formulary-directory.md.
+#
+# CADENCE: weekly, Monday 06:40 UTC. netFormulary sites are edited after each formulary or
+# APC meeting, which are monthly at most, and change without notice; weekly catches a change
+# within days without re-reading 80 sources every day. PDF guidelines change less often
+# (printed review dates are one to three years apart), and the weekly hash check catches a
+# republish. Measured 09/12/2026: a full build takes about 30 seconds.
+#
+# GUARDS. test_formulary_positions_derm.py, then a drop guard (a run that verifies far fewer rows
+# than the committed file is more likely a runner being blocked than 20 formularies vanishing,
+# so it fails loudly instead of committing), then the shared publish gate.
+
+on:
+  schedule:
+    - cron: "40 6 * * 1"
+  workflow_dispatch: {}
+
+concurrency:
+  group: msh-compare-data-writer
+  cancel-in-progress: false
+permissions:
+  contents: write
+
+jobs:
+  formulary-derm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Keep the committed counts for the drop guard
+        run: |
+          python3 -c "import json;d=json.load(open('data/formulary-positions-derm.json'));print(d['verifiedRowCount'])" > /tmp/verified_before.txt
+          cat /tmp/verified_before.txt
+
+      - name: Build the dermatology formulary directory
+        run: python3 scripts/build_formulary_positions_derm.py
+
+      - name: Re-stamp the ownership notice and data markers
+        run: python3 scripts/stamp_notice.py
+
+      - name: Dermatology formulary check
+        run: python3 test_formulary_positions_derm.py
+
+      - name: Drop guard
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          before = int(open("/tmp/verified_before.txt").read().strip())
+          after = json.load(open("data/formulary-positions-derm.json"))["verifiedRowCount"]
+          print("verified rows: %d before, %d after" % (before, after))
+          if after < before * 0.75:
+              sys.exit("REFUSING TO COMMIT: verified rows fell from %d to %d. Read the build log above: "
+                       "a run of HTTP 403/503 across many sites means the runner is being blocked, "
+                       "not that the formularies were withdrawn. Rows already carry their last read "
+                       "for 45 days, so nothing is lost by not committing this run." % (before, after))
+          EOF
+
+      - name: Publish gate, the same one every other writer runs
+        run: bash scripts/gate.sh
+
+      - name: Commit and push
+        run: |
+          git config user.name "hub-bot"
+          git config user.email "contact@elevateandthrive.uk"
+          git add data/formulary-positions-derm.json
+          if git diff --cached --quiet; then
+            echo "no change to commit"
+            exit 0
+          fi
+          git commit -m "Formulary directory, dermatology: weekly re-read $(date -u +%F)"
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "pushed on attempt $attempt"
+              pushed=1
+              break
+            fi
+            echo "push rejected (another writer landed first). Rebasing and re-running the gate, attempt $attempt of 5."
+            # -X theirs: during a rebase this means this run's regenerated file wins a conflicting
+            # hunk, while the other writer's non-conflicting changes are kept (weekly-refresh.yml).
+            git pull --rebase -X theirs --autostash
+            bash scripts/gate.sh || { echo "GATE FAILED after rebase - refusing to push"; exit 1; }
+            sleep 5
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "could not push after 5 attempts - failing loudly rather than dropping the work"
+            exit 1
+          fi

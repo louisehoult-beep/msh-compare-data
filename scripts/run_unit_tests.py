@@ -65,6 +65,7 @@ ELSEWHERE = {
     "test_icc_matrix.py":                 "icc-and-ccf.yml",
     "test_orphaned_product_categories.py": "company-intelligence.yml",
     "test_prune_calendar.py":             "calendar-prune.yml",
+    "test_formulary_positions_derm.py":   "formulary-derm.yml",
     # Added 19/09/2026 with the ASCII-folding fix, and registered here the same
     # day because it arrived unregistered and stopped this job dead (three red
     # pushes, publish gate green throughout). It runs on every push in

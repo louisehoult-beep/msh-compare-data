@@ -1,0 +1,2184 @@
+{
+ "_notice": {
+  "owner": "Elevate and Thrive Ltd, company number 17154474, England and Wales",
+  "copyright": "© Elevate and Thrive Ltd 2026. All rights reserved.",
+  "databaseRight": "Database right asserted. Elevate and Thrive Ltd has made, and continues to make, substantial investment in obtaining, verifying and presenting these records.",
+  "published": "Published solely to serve the Medical Sales Intelligence Hub. Public accessibility of this file is a technical consequence of how the Hub loads it and is not a licence to use it.",
+  "prohibited": "Extraction or re-utilisation of all or a substantial part of this dataset; repeated or systematic extraction of insubstantial parts; redistribution, resale or syndication; use as training, fine-tuning, evaluation or retrieval data for any AI or machine-learning system; and use to design, build, populate, benchmark, launch, operate or improve any competing product or service.",
+  "terms": "https://medsalesintelligencehub.co.uk/terms/",
+  "traceability": "This file carries identifying characteristics that establish the origin of any copy. They must not be detected, altered, stripped or defeated.",
+  "ref": "ETH-D424743D0",
+  "contact": "contact@elevateandthrive.uk"
+ },
+ "dataAsOf": "2026-12-09",
+ "therapyArea": "Dermatology and emollients — emollients (13.2.1), barrier preparations (13.2.2) and topical corticosteroids (13.4)",
+ "icbMergerSource": "https://digital.nhs.uk/services/organisation-data-service/upcoming-code-changes/icb-mergers-2026-change-summary",
+ "method": "One row per published formulary document or live formulary chapter, naming the body that published it at the level it publishes at. netFormulary chapter pages are re-read on every run and their product names and printed statuses transcribed by the builder; PDF guidelines were read in full on 2026-12-09 and transcribed, and every run re-fetches them and withholds a row to 'Not verified' if the document's bytes have changed. 'status' is the only derived field, from the review date printed on the document; a row we could not read carries no position, no products and no date. Products are listed as the document lists them; prices are left out. Where a formulary prints a topical corticosteroid potency, it is checked against the BNF potency table read the same day, and any difference is noted on the row without changing the formulary's wording.",
+ "scope": "Dermatology and emollients in England, by the 36 ICBs of April 2026: emollients, barrier preparations and topical corticosteroids. Other dermatology chapters (acne, psoriasis specialist treatments, antimicrobials) are not covered. Scotland, Wales and Northern Ireland emollient formularies are in data/speciality-local-intel.json (group 'nations') and are not repeated here.",
+ "relatedFiles": {
+  "data/speciality-local-intel.json": "Seed list of emollient formulary documents (items derm-*); this file is built from it and adds chapters 13.2.2 and 13.4.",
+  "data/discontinued-on-formulary.json": "Formulary lines naming dm+d-discontinued products; points at speciality-local-intel items, not repeated here.",
+  "data/icb-pack/dermatology/ and data/derm-icb-context/context.json": "What is prescribed (NHSBSA items, brand share, RTT, deprivation) by the same 36 ICB codes; this file is what formularies recommend."
+ },
+ "bnfChecks": {
+  "source": {
+   "page": "https://bnf.nice.org.uk/treatment-summaries/topical-corticosteroids/",
+   "title": "Topical corticosteroids (BNF treatment summary), table 'Topical corticosteroid potencies'",
+   "readOn": "2026-12-09",
+   "rule": "Potency of a topical corticosteroid preparation (including compound preparations) is based solely on the corticosteroid component, irrespective of the formulation and strength.",
+   "potencyTable": {
+    "hydrocortisone": "mild",
+    "alclometasone dipropionate": "moderate",
+    "clobetasone butyrate": "moderate",
+    "hydrocortisone butyrate": "moderate",
+    "beclometasone dipropionate": "potent",
+    "betamethasone": "potent",
+    "fludroxycortide": "potent",
+    "fluocinolone acetonide": "potent",
+    "fluocinonide": "potent",
+    "fluticasone": "potent",
+    "mometasone furoate": "potent",
+    "clobetasol propionate": "very potent"
+   },
+   "result": "read; 12 molecules classed"
+  },
+  "rowsWithDifferences": [
+   {
+    "key": "derm-leeds|13.04",
+    "notes": [
+     "Betamethasone 0.025% (Betnovate RD) - first line moderate topical steroid in primary care is printed as moderate; BNF classes betamethasone as potent (potency is set by the corticosteroid alone, irrespective of formulation and strength).",
+     "Hydrocortisone butyrate 0.1% (Locoid® ): first line potent steroid in primary care (topica is printed as potent; BNF classes hydrocortisone butyrate as moderate (potency is set by the corticosteroid alone, irrespective of formulation and strength)."
+    ]
+   },
+   {
+    "key": "Northamptonshire|static",
+    "notes": [
+     "Betamethasone 0.025% (Betnovate RD) is printed as moderate; BNF classes betamethasone as potent (potency is set by the corticosteroid alone, irrespective of formulation and strength)."
+    ]
+   }
+  ],
+  "emollientsSummary": {
+   "page": "https://bnf.nice.org.uk/treatment-summaries/emollient-and-barrier-preparations/",
+   "use": "Reference for chapter naming (emollient and barrier preparations); no fact from it is restated."
+  }
+ },
+ "bodyCount": 44,
+ "rowCount": 84,
+ "verifiedRowCount": 77,
+ "icbCoverage": {
+  "QOX": {
+   "name": "NHS Bath and North East Somerset, Swindon and Wiltshire",
+   "rows": [
+    57,
+    58,
+    59
+   ],
+   "verifiedRows": 3
+  },
+  "QHL": {
+   "name": "NHS Birmingham and Solihull",
+   "rows": [
+    21,
+    22,
+    23
+   ],
+   "verifiedRows": 3
+  },
+  "QUA": {
+   "name": "NHS Black Country",
+   "rows": [
+    24,
+    25,
+    26
+   ],
+   "verifiedRows": 3
+  },
+  "QUY": {
+   "name": "NHS Bristol, North Somerset and South Gloucestershire",
+   "rows": [
+    81
+   ],
+   "verifiedRows": 0
+  },
+  "S1Y5D": {
+   "name": "NHS Central East",
+   "rows": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    82
+   ],
+   "verifiedRows": 6
+  },
+  "QYG": {
+   "name": "NHS Cheshire and Merseyside",
+   "rows": [
+    9,
+    10,
+    11
+   ],
+   "verifiedRows": 3
+  },
+  "QT6": {
+   "name": "NHS Cornwall and the Isles of Scilly",
+   "rows": [
+    76
+   ],
+   "verifiedRows": 1
+  },
+  "QWU": {
+   "name": "NHS Coventry and Warwickshire",
+   "rows": [
+    60
+   ],
+   "verifiedRows": 1
+  },
+  "QJ2": {
+   "name": "NHS Derby and Derbyshire",
+   "rows": [
+    83
+   ],
+   "verifiedRows": 0
+  },
+  "QJK": {
+   "name": "NHS Devon",
+   "rows": [
+    79
+   ],
+   "verifiedRows": 1
+  },
+  "QVV": {
+   "name": "NHS Dorset",
+   "rows": [
+    54,
+    55,
+    56
+   ],
+   "verifiedRows": 3
+  },
+  "D7T5G": {
+   "name": "NHS Essex",
+   "rows": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    82
+   ],
+   "verifiedRows": 6
+  },
+  "QR1": {
+   "name": "NHS Gloucestershire",
+   "rows": [
+    77
+   ],
+   "verifiedRows": 1
+  },
+  "QOP": {
+   "name": "NHS Greater Manchester",
+   "rows": [
+    0,
+    1,
+    2
+   ],
+   "verifiedRows": 3
+  },
+  "QRL": {
+   "name": "NHS Hampshire and Isle of Wight",
+   "rows": [
+    51,
+    52,
+    53
+   ],
+   "verifiedRows": 3
+  },
+  "QGH": {
+   "name": "NHS Herefordshire and Worcestershire",
+   "rows": [
+    69
+   ],
+   "verifiedRows": 1
+  },
+  "QOQ": {
+   "name": "NHS Humber and North Yorkshire",
+   "rows": [
+    3,
+    4,
+    5
+   ],
+   "verifiedRows": 0
+  },
+  "QKS": {
+   "name": "NHS Kent and Medway",
+   "rows": [
+    73
+   ],
+   "verifiedRows": 1
+  },
+  "QE1": {
+   "name": "NHS Lancashire and South Cumbria",
+   "rows": [
+    12,
+    13,
+    14
+   ],
+   "verifiedRows": 3
+  },
+  "QK1": {
+   "name": "NHS Leicester, Leicestershire and Rutland",
+   "rows": [
+    18,
+    19,
+    20
+   ],
+   "verifiedRows": 3
+  },
+  "QJM": {
+   "name": "NHS Lincolnshire",
+   "rows": [
+    68
+   ],
+   "verifiedRows": 1
+  },
+  "T6Y0W": {
+   "name": "NHS Norfolk and Suffolk",
+   "rows": [
+    39,
+    40,
+    41,
+    71
+   ],
+   "verifiedRows": 4
+  },
+  "QMF": {
+   "name": "NHS North East London",
+   "rows": [
+    65
+   ],
+   "verifiedRows": 1
+  },
+  "QHM": {
+   "name": "NHS North East and North Cumbria",
+   "rows": [
+    6,
+    7,
+    8
+   ],
+   "verifiedRows": 3
+  },
+  "QPM": {
+   "name": "NHS Northamptonshire",
+   "rows": [
+    78
+   ],
+   "verifiedRows": 1
+  },
+  "QT1": {
+   "name": "NHS Nottingham and Nottinghamshire",
+   "rows": [
+    67
+   ],
+   "verifiedRows": 1
+  },
+  "QOC": {
+   "name": "NHS Shropshire, Telford and Wrekin",
+   "rows": [
+    27,
+    28,
+    29
+   ],
+   "verifiedRows": 3
+  },
+  "QSL": {
+   "name": "NHS Somerset",
+   "rows": [
+    75
+   ],
+   "verifiedRows": 1
+  },
+  "QKK": {
+   "name": "NHS South East London",
+   "rows": [
+    72
+   ],
+   "verifiedRows": 1
+  },
+  "QWE": {
+   "name": "NHS South West London",
+   "rows": [
+    45,
+    46,
+    47
+   ],
+   "verifiedRows": 3
+  },
+  "QF7": {
+   "name": "NHS South Yorkshire",
+   "rows": [
+    62,
+    63,
+    64
+   ],
+   "verifiedRows": 3
+  },
+  "QNC": {
+   "name": "NHS Staffordshire and Stoke-on-trent",
+   "rows": [
+    70
+   ],
+   "verifiedRows": 1
+  },
+  "S9B9J": {
+   "name": "NHS Surrey and Sussex",
+   "rows": [
+    48,
+    49,
+    50,
+    74,
+    80
+   ],
+   "verifiedRows": 5
+  },
+  "S0E4D": {
+   "name": "NHS Thames Valley",
+   "rows": [
+    48,
+    49,
+    50,
+    61
+   ],
+   "verifiedRows": 4
+  },
+  "QWO": {
+   "name": "NHS West Yorkshire",
+   "rows": [
+    15,
+    16,
+    17,
+    66
+   ],
+   "verifiedRows": 3
+  },
+  "Z9B2Z": {
+   "name": "NHS West and North London",
+   "rows": [
+    42,
+    43,
+    44
+   ],
+   "verifiedRows": 3
+  }
+ },
+ "icbsWithNoVerifiedFormulary": [
+  {
+   "code": "QUY",
+   "name": "NHS Bristol, North Somerset and South Gloucestershire",
+   "why": [
+    "Not verified. The Remedy site answered HTTP 503 to every request on 09/12/2026, the emollient table included. Unavailable, not withdrawn: re-read when it answers."
+   ]
+  },
+  {
+   "code": "QJ2",
+   "name": "NHS Derby and Derbyshire",
+   "why": [
+    "Not verified. Both documents are published only on app.derbyshiremedicinesmanagement.nhs.uk, which presented a self-signed TLS certificate on 09/12/2026, so they could not be opened safely. The certificate fault is the site's, not a withdrawal."
+   ]
+  },
+  {
+   "code": "QOQ",
+   "name": "NHS Humber and North Yorkshire",
+   "why": [
+    "Not verified. the page redirected to the site's error page"
+   ]
+  }
+ ],
+ "schema": [
+  "body",
+  "level",
+  "publisher",
+  "doc",
+  "status",
+  "statusNote",
+  "reviewDate",
+  "devices",
+  "url",
+  "verified"
+ ],
+ "rows": [
+  [
+   "Greater Manchester",
+   "Area formulary (GMMMG) — netFormulary chapter 13.02.01",
+   "Greater Manchester Formulary",
+   "Greater Manchester Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints:  5, Alternatives 1, First Choice 1, Formulary 6.",
+   "",
+   "First Choice: Imuderm® cream. Formulary: Light emollients; Creamy emollients; Creamy emollients with colloidal oatmeal; Greasy emollients; Very greasy emollients; Dermatonics Once Heel Balm®. (no status printed): Bio-oil®; Lanolin cream; Mild dry skin or irritant dermatitis; Emollient bath additive with antimicrobials; Emollient bath and shower preparations without antimicrobials. Alternatives: Balneum® Plus cream.",
+   "https://www.greatermanchesterformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Greater Manchester",
+   "Area formulary (GMMMG) — netFormulary chapter 13.02.02",
+   "Greater Manchester Formulary",
+   "Greater Manchester Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints:  1, Formulary 3.",
+   "",
+   "Formulary: Zinc and castor oil; Dimeticone / benzalkonium chloride (Conotrane® ); Cetrimide / benzalkonium chloride (Drapolene® ). (no status printed): Nappy rash.",
+   "https://www.greatermanchesterformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Greater Manchester",
+   "Area formulary (GMMMG) — netFormulary chapter 13.04",
+   "Greater Manchester Formulary",
+   "Greater Manchester Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints:  2, Formulary 8.",
+   "",
+   "Formulary: MILD potency topical corticosteroids; MILD potency topical corticosteroids with antimicrobials; MODERATE potency topical corticosteroids; MODERATE potency topical corticosteroids with antimicrobials; POTENT topical corticosteroids; POTENT topical corticosteroids with antimicrobials; POTENT topical corticosteroids with salicylic acid; VERY POTENT topical corticosteroids. (no status printed): Hydrocortisone (0.5% & 2.5% cream & ointment); Mild irritant dermatitis.",
+   "https://www.greatermanchesterformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Humber & North Yorkshire",
+   "ICS formulary — netFormulary chapter 13.02.01",
+   "www.humberandnorthyorkshireformulary.nhs.uk",
+   "Emollients (chapter 13.02.01)",
+   "Not verified",
+   "Not verified. the page redirected to the site's error page",
+   "",
+   "",
+   "https://www.humberandnorthyorkshireformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Humber & North Yorkshire",
+   "ICS formulary — netFormulary chapter 13.02.02",
+   "www.humberandnorthyorkshireformulary.nhs.uk",
+   "Barrier preparations (chapter 13.02.02)",
+   "Not verified",
+   "Not verified. the page redirected to the site's error page",
+   "",
+   "",
+   "https://www.humberandnorthyorkshireformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Humber & North Yorkshire",
+   "ICS formulary — netFormulary chapter 13.04",
+   "www.humberandnorthyorkshireformulary.nhs.uk",
+   "Topical corticosteroids (chapter 13.04)",
+   "Not verified",
+   "Not verified. the page redirected to the site's error page",
+   "",
+   "",
+   "https://www.humberandnorthyorkshireformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "North East & North Cumbria",
+   "ICB formulary — netFormulary chapter 13.02.01",
+   "North East and North Cumbria Formulary",
+   "North East and North Cumbria Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 28; 1 under Non Formulary Items.",
+   "",
+   "Formulary: Aproderm® Colloidal Oat Cream; Aproderm® cream; Aproderm® ointment; Aquamax®; Cetraben® (Cream and ointment); Emollin® spray; Emulsifying Ointment BP; Epimax® Isomol Gel; Epimax® Oatmeal cream; Epimax®; Hydromol® cream; Hydromol® Intensive; Hydromol® ointment; Liquid and White Soft Paraffin Ointment (50:50); QV® cream; QV® Intensive ointment; Zerobase®; Zerocream®; Zeroderm® ointment; Zerodouble® Gel; Zeroveen® cream; White Soft Paraffin BP; AquaGel lubricating jelly (oil-free); Balneum® Plus cream (Emollient preparation containing Urea); Dermol®; Dermol® 500 Lotion; Bath and shower preparations for dry and pruritic skin conditions; Hydromol® bath and shower.",
+   "https://www.northeastnorthcumbriaformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "North East & North Cumbria",
+   "ICB formulary — netFormulary chapter 13.02.02",
+   "North East and North Cumbria Formulary",
+   "North East and North Cumbria Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 6, Unlicensed 2.",
+   "",
+   "Formulary: Barrier preparation (Cavilon® Film); Dimeticone (Siopel® ); Drapolene®; Medi Derma-Pro Foam & Spray Skin Cleanser And Skin Protectant Ointment (Medi Derma-Pro Foam & Spray Skin Cleanser®); Medi Derma-S barrier film (Medi Derma-S®barrier film); Sorbaderm® cream. Unlicensed: Deegan's ointment; Sucralfate 4% in emulsifying ointment.",
+   "https://www.northeastnorthcumbriaformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "North East & North Cumbria",
+   "ICB formulary — netFormulary chapter 13.04",
+   "North East and North Cumbria Formulary",
+   "North East and North Cumbria Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 21, Unlicensed 2.",
+   "",
+   "Formulary: Hydrocortisone 1%; Hydrocortisone 1% with Clotrimazole 1% (Canesten HC® ); Hydrocortisone 1%, Oxytetracycline 3% (Terra-Cortril®); Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H® ); Nystatin 100,000 I.U./g, Chlorhexidine acetate 1.0% w/w, Hydrocortisone 0.5% w/w (Nystaform-HC cream® ); Nystatin 100,000 I.U./g, Chlorhexidine acetate 1.0% w/w, Hydrocortisone 1.0% w/w (Nystaform-HC ointment® ); Timodine®; Clobetasone Butyrate 0.05% (Eumovate® ); Clobetasone butyrate with nystatin and oxytetracycline (Trimovate® ); Hydrocortisone Butyrate 0.1% cream (Locoid® ); Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 3% (Diprosalic® ); Betamethasone (as Valerate) 0.025% (Betnovate-RD® ); Betamethasone (as Valerate) 0.1%; Betamethasone (as Valerate) 0.1% with Clioquinol 3% (Betnovate C® ); Betamethasone (as Valerate) 0.1% with Fucidic Acid 2% (Fucibet® ); Betamethasone (as valerate) medicated plasters (Betesil® ); Fludroxycortide (Haelan® ) (Tape); Fluocinolone Acetonide 0.025% (Synalar® ); Mometasone Furoate 0.1% (Elocon® ); Clobetasol Propionate 0.05% (Dermovate® ); Clobetasol Propionate with neomycin and nystatin (Dermovate-NN® ). Unlicensed: Propylene glycol 40% in Dermovate (clobetasol propionate 0.05%) cream; Beclometasone dipropionate 0.0025% in WSP ointment.",
+   "https://www.northeastnorthcumbriaformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Cheshire & Merseyside",
+   "ICB formulary — netFormulary chapter 13.02.01",
+   "Cheshire and Merseyside Formulary",
+   "Cheshire and Merseyside Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 12.",
+   "",
+   "Formulary: Emollient lotion (Light); Emollient cream, paraffin-containing (Medium); Emollient cream, colloidal oatmeal-containing (Medium); Emollient gel, paraffin-containing (Greasy); Emollient ointment, paraffin-containing (Very Greasy); Emollient ointment, paraffin-free (Very Greasy); Emollient spray, paraffin containing (Light); Emollient products, antimicrobial-containing; Emollients products, urea-containing (Medium); Aqueous cream BP; Emollient bath and shower products; Emollient bath and shower products, antimicrobial-containing.",
+   "https://www.cheshireandmerseysideformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Cheshire & Merseyside",
+   "ICB formulary — netFormulary chapter 13.02.02",
+   "Cheshire and Merseyside Formulary",
+   "Cheshire and Merseyside Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 6.",
+   "",
+   "Formulary: Cavilon; Conotrane; Medi Derma-Pro; Medi Derma-S; Proshield Plus Skin Protectant; Zerolon.",
+   "https://www.cheshireandmerseysideformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Cheshire & Merseyside",
+   "ICB formulary — netFormulary chapter 13.04",
+   "Cheshire and Merseyside Formulary",
+   "Cheshire and Merseyside Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 24.",
+   "",
+   "Formulary: Topical corticosteroid scalp products; Hydrocortisone; Betamethasone valerate; Clobetasone butyrate; Fludroxycortide; Fluocinolone acetonide; Betamethasone dipropionate; Betamethasone valerate; Fluocinolone acetonide; Hydrocortisone butyrate; Mometasone furoate; Clobetasol propionate; Hydrocortisone 1% with Clotrimazole 1%; Hydrocortisone 1% with Miconazole 2%; Hydrocortisone 1% with Fusidic Acid 2%; Hydrocortisone 1% with Oxytetracycline 3%; Hydrocortisone with Nystatin 100,000 units/g and Chlorhexidine Hydrochloride 1%; Hydrocortisone 0.5% with Nystatin 100,000 units/g, Benzalkonium chloride solution 0.2% and Dimeticone '350' 10%; Clobetasone butyrate 0.05% with Nystatin 100,000 units/g and Oxytetracycline 3%; Betamethasone dipropionate 0.064% (≡ betamethasone 0.05%) with Clotrimazole 1%; Betamethasone valerate 0.1% with Fucidic Acid 2%; Fluocinolone acetonide 0.025% with Clioquinol 3%; Clobetasol Propionate 0.05% with Neomycin 0.5% and Nystatin 100,000 units/g; Betamethasone dipropionate 0.05% with Salicylic acid.",
+   "https://www.cheshireandmerseysideformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Lancashire & South Cumbria",
+   "ICB formulary — netFormulary chapter 13.02.01",
+   "Lancashire and South Cumbria Formulary",
+   "Lancashire and South Cumbria Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 10.",
+   "",
+   "Formulary: Emulsifying Ointment BP; Epimax®; Hydromol; Liquid and White Soft Paraffin Ointment (50:50); Oilatum®; ZeroAQS®; Dermol®; Balneum® plus; Emollients containing urea; ImuDERM®.",
+   "https://www.lancashireandsouthcumbriaformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Lancashire & South Cumbria",
+   "ICB formulary — netFormulary chapter 13.02.02",
+   "Lancashire and South Cumbria Formulary",
+   "Lancashire and South Cumbria Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 6.",
+   "",
+   "Formulary: Conotrane®; Medi Derma-S; Metanium®; Proshield Plus®; Sorbaderm®; Sudocrem®.",
+   "https://www.lancashireandsouthcumbriaformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Lancashire & South Cumbria",
+   "ICB formulary — netFormulary chapter 13.04",
+   "Lancashire and South Cumbria Formulary",
+   "Lancashire and South Cumbria Formulary — 13.04 Topical corticosteroids.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteroids.”, read 2026-12-09. Entries by the status the page prints: Formulary 16.",
+   "",
+   "Formulary: Hydrocortisone; Hydrocortisone with clotrimazole (Canesten HC® ); Hydrocortisone with fusidic acid (Fucidin H® ); Hydrocortisone with benzalkonium chloride, dimeticone and nystatin (Timodine® ); Hydrocortisone butyrate (Locoid® ); Clobetasone Butyrate; Clobetasone butyrate with nystatin and oxytetracycline (Trimovate® ); Betamethasone Valerate; Betamethasone dipropionate with salicylic acid (Diprosalic® ); Betamethasone valerate with fusidic acid; Betamethasone dipropionate with clotrimazole (Lotriderm® ); Flucinolone Acetonide; Fludroxycortide; Mometasone Furoate; Clobetasol Propionate; Betamethasone dipropionate (Diprosone® ).",
+   "https://www.lancashireandsouthcumbriaformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "West Yorkshire (Leeds place)",
+   "Place formulary — netFormulary chapter 13.02.01",
+   "Leeds Formulary Formulary",
+   "Leeds Formulary Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Fifth Choice 2, First Choice 4, Formulary 13, Fourth Choice 2, Restricted 3, Second Choice 1, Sixth Choice 2, Third Choice 2; 3 under Non Formulary Items.",
+   "",
+   "First Choice: Emollient preparation (Epimax® ointment) (Greasy type); Emollient preparation (Fifty:50® ointment) (Greasy type); Emollient preparation (Epimax® Original Cream) (Less greasy type); Emollient preparation containing Urea (ImuDerm® emollient) (Less greasy type). Formulary: Emollient preparation (QV Intensive® ointment) (Greasy type); Emollient preparation (Cetraben® ) (Less Greasy type); Emollient preparation (E45® cream) (Less Greasy type); Emollient preparation (Aproderm® ointment) (Greasy type); Emollient preparation (Aproderm® Colloidal Oat Cream) (Less greasy type); Emollient preparation (E45® Lotion) (Light type); Emollient preparation (Epaderm® Junior cream and ointment); Emollient preparation (Epimax® Excetra Ceam); Emollient preparation (Epimax® Isomol Gel) (Less greasy type); Emollient preparation (Epimax® Paraffin- Free Ointment) (Paraffin free product); Emollient preparation Oatmeal cream (Epimax® Oatmeal) (Less greasy type); Emollient preparation with antiseptic/antimicrobial (Dermol® 500 Lotion) (Light type); Emollient preparation: Soap Substitute (ZeroAQS® ). Fifth Choice: Emollient preparation (Hydromol® ointment) (Greasy type); Emollient preparation (Oilatum® cream) (Less greasy type). Fourth Choice: Emollient preparation (Zerobase® cream) (Less greasy type); Emollient preparation (Zeroderm® ointment) (Greasy type). Restricted: Emollient creams with antiseptic/antimicrobial (Dermol® cream); Urea containing heel balms (e.g. Flexitol® , Dermatonics® , Once heel balm® ); Aqueous cream. Second Choice: Emollient preparation (Zerocream® ) (Less greasy type). Sixth Choice: Emollient preparation (Epaderm® ointment) (Greasy type); Emollient preparation (DoubleBase® gel) (Less greasy type). Third Choice: Emollient preparation (Emulsifying ointment) (Greasy type); Emollient preparation (Zerodouble® gel) (Less greasy type).",
+   "https://www.leedsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "West Yorkshire (Leeds place)",
+   "Place formulary — netFormulary chapter 13.02.02",
+   "www.leedsformulary.nhs.uk",
+   "Barrier preparations (chapter 13.02.02)",
+   "Not verified",
+   "Not verified. the page carried no formulary entries",
+   "",
+   "",
+   "https://www.leedsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "West Yorkshire (Leeds place)",
+   "Place formulary — netFormulary chapter 13.04",
+   "Leeds Formulary Formulary",
+   "Leeds Formulary Formulary — 13.04 Topical corticosteroids.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteroids.”, read 2026-12-09. Entries by the status the page prints: First Choice 15, Formulary 4; 1 under Non Formulary Items. BNF check: Betamethasone 0.025% (Betnovate RD) - first line moderate topical steroid in primary care is printed as moderate; BNF classes betamethasone as potent (potency is set by the corticosteroid alone, irrespective of formulation and strength). Hydrocortisone butyrate 0.1% (Locoid® ): first line potent steroid in primary care (topica is printed as potent; BNF classes hydrocortisone butyrate as moderate (potency is set by the corticosteroid alone, irrespective of formulation and strength).",
+   "",
+   "First Choice: Betamethasone; Betamethasone (as Valerate) 0.1% with Fucidic Acid 2% (Fucibet® cream); Betamethasone with calcipotriol (vitamin D) (Dovobet® , Enstilar® Wynzora® ) (ointment, gel, foam - for psoriasis only); Betamethasone with salicylic acid (Diprosalic); Clobetasol (cream, ointment, scalp application, foam) (e.g. Dermovate® , Clarelux® , Etrivex® ); Clobetasone (e.g. Eumovate® ); Fludroxycortide (cream, tape); Fluocinolone (e.g. Synalar® ); Hydrocortisone; Hydrocortisone 0.5%, nystation 100,000 units/g Benzalkonium Chloride Solution 0.2%, Dimeticone 350 10% (Timodine® ) (cream); Hydrocortisone 1% with Clotrimazole 1% (Canesten HC® ); Hydrocortisone 1%, Nystatin 100,000 units/g and Chlorhexidine Acetate 1% (Nystaform-HC® cream, ointment); Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H® ) (cream); Hydrocortisone with crotamiton (Eurax HC); Mometasone (cream, ointment, scalp application). Formulary: Betamethasone (Betesil® medicated plasters); Fluocinonide; Fluticasone Propionate (Cutivate® ) (ointment); Betamethasone 0.05% & Clotrimazole 1% cream (Lotriderm® ).",
+   "https://www.leedsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Leicester, Leicestershire & Rutland",
+   "ICB formulary — netFormulary chapter 13.02.01",
+   "Leicester, Leicestershire and Rutland Area Prescribing Committee Formulary",
+   "Leicester, Leicestershire and Rutland Area Prescribing Committee Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: First Choice 3, Restricted 2.",
+   "",
+   "First Choice: Zeroderm®; Epimax Cream®; Isomol gel®. Restricted: Colloidal Oat Cream (Zeroveen® , AproDerm oat cream® , Aveeno® ); Dermol®.",
+   "https://www.leicestershireformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Leicester, Leicestershire & Rutland",
+   "ICB formulary — netFormulary chapter 13.02.02",
+   "Leicester, Leicestershire and Rutland Area Prescribing Committee Formulary",
+   "Leicester, Leicestershire and Rutland Area Prescribing Committee Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: First Choice 1, Second Choice 1.",
+   "",
+   "First Choice: Metanium® Ointment. Second Choice: Sudocrem®.",
+   "https://www.leicestershireformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Leicester, Leicestershire & Rutland",
+   "ICB formulary — netFormulary chapter 13.04",
+   "Leicester, Leicestershire and Rutland Area Prescribing Committee Formulary",
+   "Leicester, Leicestershire and Rutland Area Prescribing Committee Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: First Choice 4, Formulary 2, Restricted 1, Second Choice 6; 3 under Non Formulary Items.",
+   "",
+   "First Choice: Hydrocortisone 1%; Clobetasone Butyrate 0.05% (Eumovate® ); Betamethasone (as Valerate) 0.1%; Clobetasol Propionate 0.05% (Dermovate® ). Formulary: Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 3% (Diprosalic); Hydrocortisone 1% with Miconazole 2% (Daktacort). Restricted: Clobetasone butyrate, Nystatin, & Oxytetracycline calcium (Trimovate Cream® ). Second Choice: Hydrocortisone 0.5%, 2.5%; Betamethasone Esters 0.025% (Betnovate-RD® ); Fluocinolone Acetonide 0.00625% (Synalar 1 in 4 Dilution® ); Fluocinolone acetonide 0.025% (Synalar); Fluocinonide 0.05% (Metosyn® ); Hydrocortisone Butyrate 0.1% (Locoid® ).",
+   "https://www.leicestershireformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Birmingham & Solihull",
+   "Area formulary (Birmingham and surrounds) — netFormulary chapter 13.02.01",
+   "Birmingham and Solihull IMOC formulary Incorporating the BSSE APC Formulary",
+   "Birmingham and Solihull IMOC formulary Incorporating the BSSE APC Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 31; 50 under Non Formulary Items.",
+   "",
+   "Formulary: Aproderm® colloidal oat cream; Aproderm® emollient cream; Aproderm® gel; Aproderm® ointment; Emulsifying Ointment BP; Epaderm® ointment; Epimax® Excetra cream; Epimax® Isomel gel; Epimax® Moisturising cream; Epimax® ointment; Epimax® Original cream; Epimax® paraffin-free ointment; Epimax® Oatmeal cream; Hydromol Cream®; Hydromol ointment®; Hydrous ointment BP; Liquid and White Soft Paraffin Ointment (50:50); White Soft Paraffin BP; ZeroAQS®; Zerobase®; Zerocream®; Zeroderm Ointment®; Zerodouble® Gel; Zeroguent®; Zeroveen®; Aquadrate® 10% urea; Balneum® Plus cream; Dermatonics Once Heel Balm® 25% urea; Flexitol 25% Urea Heel Balm; Eucerin® Intensive lotion 10%urea; Dermol 500 lotion®.",
+   "https://www.birminghamandsurroundsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Birmingham & Solihull",
+   "Area formulary (Birmingham and surrounds) — netFormulary chapter 13.02.02",
+   "Birmingham and Solihull IMOC formulary Incorporating the BSSE APC Formulary",
+   "Birmingham and Solihull IMOC formulary Incorporating the BSSE APC Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 4; 10 under Non Formulary Items.",
+   "",
+   "Formulary: Conotrane®; Metanium®; Sudocrem®; Zinc and Castor Oil Ointment BP.",
+   "https://www.birminghamandsurroundsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Birmingham & Solihull",
+   "Area formulary (Birmingham and surrounds) — netFormulary chapter 13.04",
+   "Birmingham and Solihull IMOC formulary Incorporating the BSSE APC Formulary",
+   "Birmingham and Solihull IMOC formulary Incorporating the BSSE APC Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 23; 28 under Non Formulary Items.",
+   "",
+   "Formulary: Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 2% (Diprosalic Scalp Application® ); Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 3% (Diprosalic Ointment® ); Betamethasone (as Valerate) 0.025% (Betnovate-RD Cream® ); Betamethasone (as Valerate) 0.025% (Betnovate-RD Ointment® ); Betamethasone (as Valerate) 0.1% (Betnovate® ); Betamethasone (as Valerate) 0.1% with Fucidic Acid 2% (Fucibet cream® ); Betamethasone Dipropionate 0.064% with Clotrimazole 1% (Lotriderm® ); Betamethasone valerate medicated plaster (Betesil® ); Clobetasol Propionate 0.05% (Dermovate® ); Clobetasone Butyrate 0.05% cream (Eumovate® ); Clobetasone Butyrate 0.05% ointment (Eumovate® ); Flucinolone Acetonide 0.025% (Synalar Gel® ); Fludroxycortide tape (previously known as Haelan® ); Hydrocortisone; Hydrocortisone 0.25% Crotamiton 10% (Eurax-Hydrocortisone® ); Hydrocortisone 0.5% ,chlorhexidine HCl 1% & nystatin (Nystaform-HC® ); Hydrocortisone 1% and oxytetracycline 3% (Terra-Cortril® ointment); Hydrocortisone 1% with Clotrimazole 1% (Canesten HC® ); Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H Cream® ); Hydrocortisone Butyrate (Locoid® ); Mometasone Furoate 0.1%; Timodine®; Trimovate®.",
+   "https://www.birminghamandsurroundsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Black Country",
+   "ICB formulary — netFormulary chapter 13.02.01",
+   "Black Country Formulary Formulary",
+   "Black Country Formulary Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 15; 12 under Non Formulary Items.",
+   "",
+   "Formulary: Cetraben (Cream); Epimax (Cream); ZeroAQS (cream); Zerobase; Zerocream; Zeroderm; Zerodouble (Gel); Zeroguent; Zeroveen; Dermol® 500 (Lotion); Aquadrate (10% Cream); Dermatonics Once Heel Balm; E45® Itch Relief Cream; Emollient Bath Additive (Zerozole®); Zeroneum.",
+   "https://www.blackcountryformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Black Country",
+   "ICB formulary — netFormulary chapter 13.02.02",
+   "Black Country Formulary Formulary",
+   "Black Country Formulary Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 3; 2 under Non Formulary Items.",
+   "",
+   "Formulary: Metanium; Sudocrem; Zinc and Castor Oil Ointment BP.",
+   "https://www.blackcountryformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Black Country",
+   "ICB formulary — netFormulary chapter 13.04",
+   "Black Country Formulary Formulary",
+   "Black Country Formulary Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 29, Restricted 1; 6 under Non Formulary Items.",
+   "",
+   "Formulary: Beatmethasone Dipropionate 0.064% / Clotrimazole 1% (Lotriderm); Clobetasone Butyrate 0.05% (Eumovate); Dermovate Scalp Application; Diflucortolone valerate 0.3% oily cream; Hydrocortisone 0.25% Crotamiton 10% (Eurax-Hydrocortisone®); Hydrocortisone 0.5% (Cream & Ointment); Hydrocortisone 1% (Cream & Ointment); Hydrocortisone 1% with Clotrimazole 1% (Canesten HC Cream®)); Hydrocortisone 1% with Miconazole Nitrate 2%; Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H); Trimovate (cream); Betamethasone (as Dipropionate) 0.05% (Diprosone® ); Betamethasone (As Dipropionate) 0.05% / Salicylic Acid 3% (Diprosalic®); Betamethasone (as Valerate) 0.025% (Betnovate-RD® ); Betamethasone (as Valerate) 0.1% (Betnovate); Betamethasone Esters (Betacap); Betamethasone Esters (Bettamousse); Betnovate Scalp Application; Elocon Scalp Application; Fludroxycortide 4micrograms/square cm tape 7.5cm (Impregnated dressing); Fluocinolone Acetonide 0.025% (Synalar Cream); Fluocinolone acetonide 0.00625% (Synalar 1 in 4 Dilution) (ointment); Fluocinolone Acetonide 0.025% (Synalar Gel); Fluocinonide 0.05% (Metosyn); Fluticasone Propionate 0.005% (Cutivate® ) (ointment); Mometasone Furoate 0.1%; Mometasone Furoate 0.1% (Elocon®); Clobetasol Propionate 0.05% (ClobaDerm); Clobetasol Propionate 0.05% (Dermovate). Restricted: Betamethasone (as Valerate) 0.1% with Fucidic Acid 2% (Fucibet® ).",
+   "https://www.blackcountryformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Shropshire, Telford & Wrekin",
+   "Joint formulary — netFormulary chapter 13.02.01",
+   "Formulary",
+   "Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: First Choice 13, Formulary 3, Second Choice 4; 4 under Non Formulary Items.",
+   "",
+   "First Choice: Epimax excetra® (Cream ); Epimax original® Cream; Epimax® moisturising cream; AproDerm® Emollient cream; Epimax isomol® Gel; AproDerm® Gel; AproDerm® ointment (spatulas included); E45 Lotion; Epimax® Oatmeal cream; AproDerm® Colloidal Oat cream; Dermol® lotion (Short term use as wash for infected eczema only); Balneum® Plus cream; GlucoRx Allpresan® diabetic foot foam cream. Formulary: QV skin lotion (ONLY FOR USE IF lanolin free lotion is needed.); Adex Gel (anti-itch & anti-inflammatory properties); AproDerm® Starter pack (one off issue only for patient to trial & test to find a suitable emollient. NOT for repeat). Second Choice: Zerocream®; Zerodouble® Gel; Zeroderm® ointment; Zeroveen® cream (Contains natural oatmeal).",
+   "https://www.shropshireandtelfordformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Shropshire, Telford & Wrekin",
+   "Joint formulary — netFormulary chapter 13.02.02",
+   "Formulary",
+   "Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: First Choice 2; 2 under Non Formulary Items.",
+   "",
+   "First Choice: Aproderm® barrier cream; Medi-Derma®-S barrier cream.",
+   "https://www.shropshireandtelfordformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Shropshire, Telford & Wrekin",
+   "Joint formulary — netFormulary chapter 13.04",
+   "Formulary",
+   "Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 14.",
+   "",
+   "Formulary: Hydrocortisone 1% cream (skin); Hydrocortisone 1% with Clotrimazole 1%; Timodine®; Betamethasone (as Valerate) 0.025% (Betnovate-RD® ); Clobetasone Butyrate 0.05% (Eumovate® ); Fludroxycortide Tape; Trimovate®; Betamethasone (as Valerate) 0.1% (Betnovate® ); Betamethasone (as Valerate) 0.1% with Fucidic Acid 2% (Fucibet® ); Betamethasone Dipropionate 0.064% with Clotrimazole 1% (Lotriderm® ); Flucinolone Acetonide 0.025% Gel (Synalar® ); Mometasone Furoate 0.1% (Elocon® ); Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 3% (Diprosalic® ); Clobetasol Propionate 0.05% (Dermovate® ).",
+   "https://www.shropshireandtelfordformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Central East (Bedfordshire & Luton)",
+   "Joint formulary (legacy BLMK area) — netFormulary chapter 13.02.01",
+   "Bedfordshire and Luton Joint Formulary Formulary",
+   "Bedfordshire and Luton Joint Formulary Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: First Choice 5, Formulary 13, Restricted 4; 34 under Non Formulary Items.",
+   "",
+   "First Choice: Epimax® creams; Zerobase® cream; Zerocream® (Cream); Epimax ointment; Zeroderm® (Ointment). Formulary: Cetraben® Cream; ZeroAQS® cream; Cetraben® Ointment; Emulsifying Ointment BP; Hydromol® (Ointment); Liquid and White Soft Paraffin (50:50) (Ointment); White Soft Paraffin BP; Epimax Isomol Gel; Zerodouble® Gel; Adex gel®; Cetraben® Lotion; Epimax Oatmeal Cream; Zeroveen (Cream). Restricted: Dermol Cream®; Dermol 500 Lotion®; Flexitol 10% urea Cream; Flexitol 25% urea Heel balm®.",
+   "https://www.bedsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Central East (Bedfordshire & Luton)",
+   "Joint formulary (legacy BLMK area) — netFormulary chapter 13.02.02",
+   "Bedfordshire and Luton Joint Formulary Formulary",
+   "Bedfordshire and Luton Joint Formulary Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 4; 11 under Non Formulary Items.",
+   "",
+   "Formulary: Metanium® (Ointment); Sorbaderm®; Sudocrem®; Zinc and Castor Oil Ointment BP (Ointment ).",
+   "https://www.bedsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Central East (Bedfordshire & Luton)",
+   "Joint formulary (legacy BLMK area) — netFormulary chapter 13.04",
+   "Bedfordshire and Luton Joint Formulary Formulary",
+   "Bedfordshire and Luton Joint Formulary Formulary — 13.04 Topical corticosteroids",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteroids”, read 2026-12-09. Entries by the status the page prints: First Choice 3, Formulary 17, Restricted 2; 22 under Non Formulary Items.",
+   "",
+   "First Choice: Betamethasone (as Valerate) 0.025% (Cream & ointment); Betamethasone (as Valerate) 0.1% (Betnovate® ) (Cream, ointment & lotion); Clobetasone Butyrate 0.05% (Eumovate®® ) (Cream & ointment). Formulary: Beclomethasone Dipropionate 0.0025% w/w in WSP BP (ointment and cream); Betamethasone (as Dipropionate) with Salicylic Acid (Diprosalic® ); Betamethasone (as Valerate) 0.1% with Clioquinol (Generic) (Cream & ointment); Betamethasone scalp application (Betacap®, Betnovate®); Clobetasol Propionate 0.05% (Dermovate® ) (Cream & ointment); Clobetasol propionate shampoo (Etrivex® ); Clobetasone butyrate with nystatin & oxytetracycline (Trimovate® ) (Cream); Fludroxycortide 4 micrograms per square centimeter (Tape); Fluocinolone Acetonide 0.0025% (Synalar 1 in 10 Dilution® ) (Cream & ointment); Fluocinolone Acetonide 0.00625% (Synalar 1 in 4 Dilution® ) (Cream & ointment); Fluocinolone Acetonide 0.025% (Synalar® ) (Cream & ointment); Hydrocortisone 0.5% / chlorhexidine 1%/ Nystatin (Generic) (Cream); Hydrocortisone 0.5%, 1% (Cream & ointment); Hydrocortisone 1% with Clotrimazole 1% (Canesten HC® ) (Cream); Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H® ) (Cream); Mometasone Furoate 0.1% (generic) (Cream & ointment); Timodine® (Cream). Restricted: Betamethasone (as Valerate) 0.1% with Fucidic Acid 2% (Fucibet® ) (Cream); Clobetasol Propionate with neomycin and nystatin (Dermovate-NN® ) (Cream & ointment).",
+   "https://www.bedsformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Central East (Cambridgeshire & Peterborough)",
+   "Joint formulary (legacy C&P area) — netFormulary chapter 13.02",
+   "Cambridgeshire and Peterborough Formulary",
+   "Cambridgeshire and Peterborough Formulary — 13.02 Emollient and barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02 Emollient and barrier preparations”, read 2026-12-09. Entries by the status the page prints: First Choice 1, Formulary 24, Restricted 5; 38 under Non Formulary Items.",
+   "",
+   "First Choice: Conotrane® (Barrier preparation, cream). Formulary: Aqueous Cream BP (Cream); Cetraben®; Zerocream®; Zeroderm®; Zerodouble Gel®; Oilatum®; Unguentum M®; Emulsifying Ointment BP; Liquid and White Soft Paraffin Ointment (50:50); Hydrous Ointment, BP; White Soft Paraffin BP; Yellow Soft Parrafin BP; Epimax® Original (previously Epimax) (Cream); DoubleBase® (Gel); Hydromol® (Cream, Ointment); Balneum® Plus cream (Emollient preparation containing Urea); Nutraplus® (Emollient preparation containing Urea); Dermol® (Emollient preparation with antimicrobials); Sudocrem® (Barrier preparation, cream); Zinc and Caster Oil Ointment BP; Drapolene® Cream (Emollient preparation); Sprilon® (Barrier preparation, spray application); Zinc Cream BP; Zinc Ointment BP. Restricted: Neutrogena Dermatological Cream® (Cream); Epaderm®; Aquadrate® (Emollient preparation containing Urea, cream); Metanium® (Barrier preparation, ointment); Siopel® (Barrier preparation).",
+   "https://www.cambridgeshireandpeterboroughformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Central East (Cambridgeshire & Peterborough)",
+   "Joint formulary (legacy C&P area) — netFormulary chapter 13.02.02",
+   "Cambridgeshire and Peterborough Formulary",
+   "Cambridgeshire and Peterborough Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: First Choice 1, Formulary 6, Restricted 2; 3 under Non Formulary Items.",
+   "",
+   "First Choice: Conotrane® (Barrier preparation, cream). Formulary: Sudocrem® (Barrier preparation, cream); Zinc and Caster Oil Ointment BP; Drapolene® Cream (Emollient preparation); Sprilon® (Barrier preparation, spray application); Zinc Cream BP; Zinc Ointment BP. Restricted: Metanium® (Barrier preparation, ointment); Siopel® (Barrier preparation).",
+   "https://www.cambridgeshireandpeterboroughformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Central East (Cambridgeshire & Peterborough)",
+   "Joint formulary (legacy C&P area) — netFormulary chapter 13.04",
+   "Cambridgeshire and Peterborough Formulary",
+   "Cambridgeshire and Peterborough Formulary — 13.04 Topical corticosteroids.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteroids.”, read 2026-12-09. Entries by the status the page prints: Formulary 21, Restricted 3; 22 under Non Formulary Items.",
+   "",
+   "Formulary: Hydrocortisone (Cream, Ointment); Hydrocortisone (Cream, Ointment); Hydrocortisone 1% with Clotrimazole 1% (Canesten HC® ) (Cream); Hydrocortisone 1% with Miconazole Nitrate 2% (Daktacort® ) (Cream); Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H® ) (Cream); Nystaform-HC® (Cream, Ointment); Timodine® (Cream); Betamethasone (as Valerate) 0.025% (Cream, Ointment); Clobetasone Butyrate 0.05% (Cream, Ointment); Clobetasone Butyrate 0.05%, Oxytetracycline 3%, Nystatin 100 000 units/g (Trimovate® ) (Cream); Flucinolone Acetonide 0.00625% (Synalar 1 in 4 Dilution® ) (Cream, Ointment); Fludroxycortide 0.0125% (Haelan® ) (Cream, Ointment, Tape); Betamethasone (as Valerate) 0.1% with Fucidic Acid 2% (Fucibet® ); Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 3% (Diprosalic® ) (Ointment, Scalp application); Betamethasone (as Valerate) 0.1%; Betamethasone Dipropionate 0.064% with Clotrimazole 1% (Lotriderm® ); Flucinolone Acetonide 0.025% (Synalar® ); Flucinolone Acetonide 0.025% with Neomycin Sulphate 0.5% (Synalar N® ); Hydrocortisone Butyrate (Locoid® ); Mometasone Furoate 0.1% (Elocon® ); Triamcinolone Acetonide 0.1% with Chlortetracycline Hydrochloride 3% (Aureocort® ). Restricted: Flucinolone Acetonide 0.0025% (Synalar 1 in 10 Dilution® ) (Cream); Clobetasol propionate 0.05% (Clarelux® ); Clobetasol Propionate 0.05% (Dermovate® ).",
+   "https://www.cambridgeshireandpeterboroughformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Essex (Mid & South Essex)",
+   "Joint formulary (legacy MSE area) — netFormulary chapter 13.02.01",
+   "Mid and South Essex Formulary",
+   "Mid and South Essex Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 18; 91 under Non Formulary Items.",
+   "",
+   "Formulary: AproDerm® (Paraffin-containing emollient); AquaDerm LP 50% in WSP (AquaDerm® LP 50% in WSP) (Paraffin-containing emollient); AquaSoothe® (Emollient containing menthol); Dermol® (Emollient preparation with antimicrobials); Dermol® 500 lotion (Emollient containing antimicrobial); Emelpin (Emelpin® ) (Paraffin-containing emollient); Emollient preparation with antimicrobials (Eczmol 1%® ); Emollin® aerosol spray (Paraffin-containing emollient); EmulsifEss® (Paraffin-containing emollient); Epimax® (Paraffin-containing emollient); Exmabase® gel (Paraffin-containing emollient); ExmaQS (ExmaQS® ) (Paraffin-containing emollient); Flexitol 10% urea cream (Emollient containing urea); Hydromol® (Ointment); imuDERM® (Emollient containing urea); KreaMoint 50:50 (KreaMoint® 50:50) (Paraffin-containing emollient); ZeroAQS (ZeroAQS® ) (Paraffin-containing emollient); Zeroderm® (Paraffin-containing emollient).",
+   "https://www.midandsouthessexformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Essex (Mid & South Essex)",
+   "Joint formulary (legacy MSE area) — netFormulary chapter 13.02.02",
+   "Mid and South Essex Formulary",
+   "Mid and South Essex Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 3; 18 under Non Formulary Items.",
+   "",
+   "Formulary: Cavilon® Film; Medi Derma-S®; Metanium®.",
+   "https://www.midandsouthessexformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Essex (Mid & South Essex)",
+   "Joint formulary (legacy MSE area) — netFormulary chapter 13.04",
+   "Mid and South Essex Formulary",
+   "Mid and South Essex Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 15, Restricted 1; 19 under Non Formulary Items.",
+   "",
+   "Formulary: Betamethasone (as Dipropionate) with Salicylic Acid; Betamethasone (as Valerate) 0.1% with Clioquinol; Betamethasone (as Valerate) 0.1% with Fucidic Acid 2%; Betamethasone valerate (Betnovate® ); Clobetasol Propionate 0.05% (Cream, ointment & scalp application); Clobetasol Propionate with neomycin and nystatin; Clobetasone Butyrate 0.05%; Clobetasone butyrate with nystatin and oxytetracycline (Trimovate® ); Fludroxycortide; Fluocinonide 0.05%; Hydrocortisone 1% with Clotrimazole 1%; Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H® ); Hydrocortisone Butyrate; Hydrocortisone with benzalkonium chloride, dimeticone and nystatin (Timodine® ); Mometasone. Restricted: Diflucortolone 0.3% (Nerisone Forte® ).",
+   "https://www.midandsouthessexformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Norfolk & Suffolk / Essex (Ipswich & East Suffolk)",
+   "Joint formulary (legacy SNEE area) — netFormulary chapter 13.02.01",
+   "Suffolk and North East Essex ICB Formulary",
+   "Suffolk and North East Essex ICB Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: First Choice 5, Formulary 11, Restricted 2, Second Choice 4, Third Choice 1; 76 under Non Formulary Items.",
+   "",
+   "First Choice: Epimax® Original cream; Epimax Isomol® Gel (Gel); Epimax Oatmeal® cream; Epimax ointment (Tub only); Epimax ointment paraffin-free. Formulary: Liquid and White Soft Paraffin Ointment (50:50); Emollin® spray (Special consideration); Dermol® (cream); Aproderm® Colloidal Oat cream (Special consideration); Hydromol® cream (Special consideration); Imuderm® (Special consideration); Balneum® Plus cream (Emollient preparation containing Urea); Dermatonics Dry Skin Balm 10%® (Urea 10%); Dermatonics Heel Balm® (Urea 25%); Dermol® 500 lotion (Special consideration); Soap substitutes. Restricted: Cetraben® cream (Restricted use – 3rd Line Option); Sunflower Oil (Unlicensed product). Second Choice: Zeroderm® Ointment (Lanolin free); Zerobase® cream (Contains a higher liquid paraffin content (11%)); Zerodouble® Gel (Gel); Zeroveen cream (Sodium Lauryl Sulphate, fragrance and paraben free). Third Choice: Hydromol® ointment (Sodium Lauryl Sulphate free).",
+   "https://www.ipswichandeastsuffolkformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Norfolk & Suffolk / Essex (Ipswich & East Suffolk)",
+   "Joint formulary (legacy SNEE area) — netFormulary chapter 13.02.02",
+   "Suffolk and North East Essex ICB Formulary",
+   "Suffolk and North East Essex ICB Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 9, Restricted 3; 14 under Non Formulary Items.",
+   "",
+   "Formulary: Conotrane; Medi Derma-S® Barrier Cream; Medi Derma Barrier Film® applicators; Medi Derma-Pro® Foam & Spray Incontinence Cleanser; Medi Derma-Pro® Skin Protectant® Ointment; LBF (Barrier cream 2g sachet ); LBF (Barrier film applicators ); LBF (Barrier film spray 30ml ); Proshield Plus (cream & spray). Restricted: Cavilon Film; Medihoney® barrier cream; Zinc and Caster Oil Ointment BP.",
+   "https://www.ipswichandeastsuffolkformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Norfolk & Suffolk / Essex (Ipswich & East Suffolk)",
+   "Joint formulary (legacy SNEE area) — netFormulary chapter 13.04",
+   "Suffolk and North East Essex ICB Formulary",
+   "Suffolk and North East Essex ICB Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: First Choice 3, Formulary 14, Restricted 9; 23 under Non Formulary Items.",
+   "",
+   "First Choice: Hydrocortisone (1% cream and ointment); Betamethasone 0.025% (cream and ointment); Mometasone Furoate 0.1% (cream, ointment and scalp lotion). Formulary: Hydrocortisone (0.5% cream); Clobetasone Butyrate 0.05% (cream and ointment); Flucinolone Acetonide 0.00625% (Synalar 1 in 4 Dilution® ); Fludroxycortide (Haelan® tape); Betamethasone Valerate 0.1% (cream, ointment and scalp application ); Clobetasol Propionate 0.05% (cream, ointment and scalp application, shampoo); Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 3% (Diprosalic® ); Hydrocortisone 1% with Clotrimazole 1% (Canesten HC cream® ); Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H® cream); Hydrocortisone 1% with Miconazole Nitrate 2% (Daktacort® cream/ointment); Clobetasone 0.05% with oxytetracycline 3% and nystatin (Trimovate cream® ); Betamethasone (as Valerate) 0.1% with Fucidic Acid 2% (Fucibet® cream); Betamethasone Dipropionate 0.064% with Clotrimazole 1% (Lotriderm® cream); Clobetasol Propionate with neomycin and nystatin (Dermovate-NN® ). Restricted: Hydrocortisone (0.5% ointment); Betamethasone (as Dipropionate) 0.05% (Diprosone® ); Fluocinolone acetonide 0.025% ((Synalar) cream, gel, ointment); Hydrocortisone Butyrate (Locoid Crelo® ) (Topical emulsion); Hydrocortisone Butyrate (Locoid® ) (Lipocream); Hydrocortisone 0.5% with benzalkonium chloride, dimeticone and nystatin (Timodine cream® ); Hydrocortisone with chlorhexidine and Nystatin (Nystaform-HC cream/oint® ); Betamethasone (as Valerate) 0.1% with Clioquinol (cream, ointment); Betamethasone (as Valerate) 0.1% with Neomycin Sulphate 0.5% (was Betnovate-N® ).",
+   "https://www.ipswichandeastsuffolkformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "West & North London (North Central London)",
+   "Joint formulary (legacy NCL area) — netFormulary chapter 13.02.01",
+   "North Central London Formulary",
+   "North Central London Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 37; 34 under Non Formulary Items.",
+   "",
+   "Formulary: Aveeno® cream; Cetraben® cream; Dermol® cream; Diprobase® cream; Doublebase® gel; Emollin® spray; Emulsifying Ointment, BP; Epaderm® cream/ointment; Epimax®; Epimax® (Epimax Oatmeal®); Hydromol® cream/ointment; Liquid and White Soft Paraffin Ointment (50:50); Oilatum® cream; Paraffin, White Soft, BP; Paraffin, Yellow Soft, BP; Ultrabase® Cream; Unguentum M® cream; Zerobase® cream; Aquadrate® cream (Urea 10%); Balneum® cream (Urea 5%); Balneum® Plus cream (Urea 5%); Calmurid® cream (Urea 10%); Dermatonics Once Heel Balm® (Urea 25%); Eucerin® Intensive cream/lotion (Urea 10%); Flexitol® heel balm (Urea 25%); Hydromol® Intensive cream (Urea 10%) (Preparation containing Urea); Dermol® 500 lotion; Aqueous Cream BP; Aveeno® Bath Oil; Balneum® bath oil; Balneum® Plus bath oil; Cetraben® bath additive; Dermol® bath/shower additive; Emulsiderm® liquid emulsion; Hydromol® bath and shower emollient; Oilatum® bath/shower preparations; Oilatum® Plus bath additive.",
+   "https://www.ncl-jointformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "West & North London (North Central London)",
+   "Joint formulary (legacy NCL area) — netFormulary chapter 13.02.02",
+   "North Central London Formulary",
+   "North Central London Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 7; 7 under Non Formulary Items.",
+   "",
+   "Formulary: Cavilon® barrier film; Derma-S® barrier preparation; Metanium® barrier preparation; Sprilon® barrier preparation; Sudocrem® barrier preparation; Zinc and Caster Oil Ointment BP; Zinc Ointment BP.",
+   "https://www.ncl-jointformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "West & North London (North Central London)",
+   "Joint formulary (legacy NCL area) — netFormulary chapter 13.04",
+   "North Central London Formulary",
+   "North Central London Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 34; 12 under Non Formulary Items.",
+   "",
+   "Formulary: Betamethasone dipropionate 0.05% - Topical (Diprosone® ) (Dermatology); Betamethasone dipropionate 0.05% + Salicylic acid 3% - Topical (Diprosalic® ) (Dermatology); Betamethasone dipropionate 0.064% + Clotrimazole 1% - Topical (Lotriderm® ) (Dermatology); Betamethasone valerate 0.025% - Topical (Dermatology); Betamethasone valerate 0.1% - Topical (Dermatology); Betamethasone valerate 0.1% + Clioquinol 3% - Topical (Dermatology); Betamethasone valerate 0.1% + Fucidic acid 2% - Topical (Dermatology); Betamethasone valerate 0.1% + Neomycin 0.5% - Topical (Dermatology); Clobetasol propionate 0.05% - Topical (Dermatology); Clobetasol propionate 0.05% + Neomycin + Nystatin - Topical (Dermatology); Clobetasol propionate 0.05% shampoo (Etrivex® ) (Dermatology); Clobetasone butyrate 0.05% - Topical (Eumovate® ) (Dermatology); Clobetasone butyrate 0.05% + Oxytetracyline 3% + Nystatin - Topical (Trimovate® ) (Dermatology); Diflucortolone valerat 0.3% - Topical (Nerisone Forte® ) (Dermatology); Diflucortolone valerate 0.1% - Topical (Nerisone® ) (Dermatology); Flucinolone Acetonide 0.0025% - Topical (Synalar 1 in 10 Dilution® ); Fludroxycortide - topical (Haelan® ) (Dermatology); Fluocinolone acetonide 0.00625% - Topical (Synalar 1 in 4 Dilution® ) (Dermatology); Fluocinolone acetonide 0.025% - Topical (Synalar® ) (Dermatology); Fluocinolone acetonide 0.025% + Clioquinol 3%- Topical (Synalar C® ) (Dermatology); Fluocinonide 0.05% - Topical (Metosyn® ) (Dermatology); Fluticasone propionate - Topical (Cutivate® ) (Dermatology); Hydrocortisone - Topical (Dermatology); Hydrocortisone 0.25% + Crotamiton 10% - Topical (Eurax-Hydrocortisone® ); Hydrocortisone 0.5% + Nystatin + Benzalkonium + Dimeticone - Topical (Timodine® ) (Dermatology); Hydrocortisone 1% + Clotrimazole 1% - Topical (Canesten HC® ) (Dermatology); Hydrocortisone 1% + Miconazole 2% - Topical (Daktacort® ) (Dermatology); Hydrocortisone 1% + Nystatin + Chlorhexidine - Topical (Nystaform-HC® ) (Dermatology); Hydrocortisone 1% + Urea 10% - Topical (Alphaderm® ) (Dermatology); Hydrocortisone Acetate 1% + Fusidic Acid 2% - Topical (Fucidin H® ) (Dermatology); Hydrocortisone butyrate - Topical (Locoid® ) (Dermatology); Mometasone furoate 0.1% - Topical (Dermatology); Pigmanorm cream (Dermatology); Triamcinolone acetonide 0.1% + Chlortetracycline 3% - Topical (Aureocort® ) (Dermatology).",
+   "https://www.ncl-jointformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "South West London",
+   "Joint medicines formulary — netFormulary chapter 13.02.01",
+   "South West London Formulary",
+   "South West London Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 16, Restricted 1.",
+   "",
+   "Formulary: Aquamax (Cream); Balneum Plus cream (Emollient preparation containing Urea); Cetraben (Cream); Epimax original (cream); Udrate (Emollient preparation containing Urea) (cream); Zerobase (cream); Zerocream (Cream); Zeroguent (cream); Emulsifying Ointment BP; Epaderm (Ointment); Hydromol (Ointment); Liquid and White Soft Paraffin Ointment (Fifty:50) (Ointment); Zeroderm (ointment); Yellow Soft Paraffin BP; Epimax Isomol (Gel); Dermol 500 (Lotion) (Emollient preparation with antimicrobials). Restricted: Emollin spray.",
+   "https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "South West London",
+   "Joint medicines formulary — netFormulary chapter 13.02.02",
+   "South West London Formulary",
+   "South West London Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 11.",
+   "",
+   "Formulary: Cutimed PROTECT (cream); Medi Derma-Pro Incontinence cleanser (Foam & Spray); Medi Derma-Pro Skin Protectant (ointment); Medi Derma-S (Medi-Derma-S Total Barrier®) (film foam applicator ); Medi-Derma S (cream); Medi-Derma S Non sting Barrier Film (Pump spray); Metanium (Ointment); Zinc and Castor Oil Ointment BP; Cavilon (Film); Cavilon (Cream); Cavilon (Spray).",
+   "https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "South West London",
+   "Joint medicines formulary — netFormulary chapter 13.04",
+   "South West London Formulary",
+   "South West London Formulary — 13.04 Topical corticosteroids.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteroids.”, read 2026-12-09. Entries by the status the page prints: Formulary 26.",
+   "",
+   "Formulary: Hydrocortisone 0.25% Crotamiton 10% (Eurax-Hydrocortisone® ) (Cream); Hydrocortisone 0.5% & 1% (Cream, Ointment); Hydrocortisone 1% and oxytetracycline 3% (Terra cortril® ) (Ointment); Hydrocortisone 1% with Clotrimazole 1% (Canesten HC® ) (Cream); Hydrocortisone 1% with Miconazole 2% (Daktacort® hydrocortisone ) (cream); Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H® ) (Cream); Nystatin 100,000 units/g and Hydrocortisone 0.5% (Timodine®) (Cream); Betamethasone (as Valerate) 0.025% (Betnovate-RD® ) (Cream, Ointment); Clobetasone Butyrate 0.05% (Cream, Ointment); Clobetasone butyrate 0.05%, oxytetracycline 3% and nystatin 100 000 units/g (Cream); Fluocinolone acetonide 0.025% (Synalar® ) (Gel); Hydrocortisone Butyrate 0.1% (Locoid® ) (cream); Mometasone Furoate 0.1% (Ointment , Scalp application ); Betamethasone (as Dipropionate) 0.05% (Diprosone® ) (Cream, Ointment); Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 3% (Diprosalic® ) (Ointment , Scalp application ); Betamethasone (as Valerate) 0.1% (Cream, Ointment, Scalp application ); Betamethasone (as Valerate) 0.1% with Clioquinol (Cream, Ointment); Betamethasone (as Valerate) 0.1% with Fucidic Acid 2% (Fucibet® ) (Cream); Betamethasone Dipropionate 0.064% with Clotrimazole 1% (Lotriderm® ) (Cream); Betamethasone valerate Medicated Plaster (Betesil® ); Clobetasol Propionate 0.05% (Cream, Ointment); Clobetasol Propionate 0.05% (Shampoo (Etrivex® ); Clobetasol propionate 0.05%, neomycin sulphate 0.5% and nystatin 100 000 units/g (Dermovate-NN®) (Cream, Ointment); Diflucortolone valerat 0.3% - Topical (Nerisone Forte cream); Fludroxycortide (Tape/Dressing ); Betamethasone (as valerate) 0.1% Cutaneous Foam (Bettamousse® ).",
+   "https://www.swljointmedicinesformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Thames Valley / Surrey & Sussex (Frimley)",
+   "Trust and system joint formulary (legacy Frimley area) — netFormulary chapter 13.02.01",
+   "Frimley ICS Medicines Optimisation Board Formulary",
+   "Frimley ICS Medicines Optimisation Board Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 19, Restricted 2; 48 under Non Formulary Items.",
+   "",
+   "Formulary: Aquamax® cream; Cetraben® cream; Diprobase Advanced® eczema cream; E45® cream; Epimax paraffin free ointment®; Oilatum® cream; Aveeno® cream; Cetraben® ointment; Emulsifying ointment BP; Epaderm® ointment® ointment\" target=\"_blank\">® ointment\" target=\"_blank\">® ointment\" target=\"_blank\">; Hydromol® ointment; Imuderm cream; Liquid and White Soft Paraffin Ointment (50:50); Unguentum M® cream; Doublebase® gel; White Soft Paraffin BP; Yellow Soft Paraffin BP; Dermol® cream; Dermol® 500 Lotion. Restricted: Flexitol 25%® Urea Heel Balm; Urea 5% with lauromacrogols 3% (Balneum® Plus).",
+   "https://www.frimleyhealthformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Thames Valley / Surrey & Sussex (Frimley)",
+   "Trust and system joint formulary (legacy Frimley area) — netFormulary chapter 13.02.02",
+   "Frimley ICS Medicines Optimisation Board Formulary",
+   "Frimley ICS Medicines Optimisation Board Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: First Choice 1, Formulary 2, Restricted 1; 10 under Non Formulary Items.",
+   "",
+   "First Choice: Conotrane®. Formulary: Cavilon®; Drapolene®. Restricted: Sudocrem®.",
+   "https://www.frimleyhealthformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Thames Valley / Surrey & Sussex (Frimley)",
+   "Trust and system joint formulary (legacy Frimley area) — netFormulary chapter 13.04",
+   "Frimley ICS Medicines Optimisation Board Formulary",
+   "Frimley ICS Medicines Optimisation Board Formulary — 13.04 Topical corticosteroids.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteroids.”, read 2026-12-09. Entries by the status the page prints: Formulary 20; 30 under Non Formulary Items.",
+   "",
+   "Formulary: Hydrocortisone 1%; Hydrocortisone 1% with clotrimazole 1% (e.g. Canesten HC® ); Hydrocortisone 1% with miconazole nitrate 2% (Daktacort® ); Hydrocortisone acetate 1% with fusidic acid 2% (Fucidin H® ); Timodine®; Betamethasone (as valerate) 0.025% (e.g. Betnovate-RD® ); Clobetasone butyrate 0.05% (e.g. Eumovate® ); Fludroxycortide 4 micrograms/cm 2 tape; Trimovate®; Betamethasone (as dipropionate) 0.05% (e.g. Diprosone® ); Betamethasone (as Dipropionate) 0.05% with salicylic acid 3% (e.g. Diprosalic® ); Betamethasone (as dipropionate) 0.064% with clotrimazole 1% (e.g. Lotriderm® ); Betamethasone (as valerate) 0.1% (e.g. Betnovate® ); Betamethasone (as valerate) 0.1% with clioquinol; Betamethasone (as valerate) 0.1% with Fusidic Acid 2% (e.g. Fucibet® ); Fluocinolone acetonide 0.025% (e.g. Synalar® ); Hydrocortisone butyrate (e.g. Locoid® ); Mometasone furoate 0.1% (e.g. Elocon® ); Clobetasol propionate 0.05% (e.g. Dermovate® or Etrivex® ); Clobetasol propionate 0.05% with neomycin 0.5% and nystatin 100,000units/g (e.g. Dermovate-NN® ).",
+   "https://www.frimleyhealthformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Hampshire & Isle of Wight",
+   "ICB formulary — netFormulary chapter 13.02.01",
+   "NHS Hampshire and Isle of Wight Formulary",
+   "NHS Hampshire and Isle of Wight Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 16, Restricted 8; 16 under Non Formulary Items.",
+   "",
+   "Formulary: Adex® (gel); Cetraben® /Epimax ExCetra® (cream/ointment); Colloidal/natural oatmeal (cream); Emulsifying Ointment; Epimax Isomol® / Zerodouble® /Doublebase® (gel); Epimax Moisturising® / Zerocream® (cream); Epimax Original Cream® / Zerobase® (cream); Epimax® /Zeroderm® /Epaderm® (ointment)® /Zeroderm® /Epaderm® \" target=\"_blank\">® /Zeroderm® /Epaderm® \" target=\"_blank\">; Hydromol® (ointment); Liquid paraffin, white soft paraffin 50/50 (ointment); Unguentum M® / Zeroguent® (cream); White Soft Paraffin (ointment); Yellow soft paraffin (ointment); ZeroAQS® (cream)® \" target=\"_blank\">® \" target=\"_blank\">; Urea-containing emollient (cream); Dermol® (500 lotion/cream). Restricted: Aqueous Cream; Doublebase Once® (gel); Emollin® (White Soft and Liquid Paraffin BP aerosol spray); Lactic acid 5% in Hydromol® or Hydrous ointment BP (ointment); Propylene glycol 20%/ 40% (in aqueous cream); Epimax® Paraffin-free (ointment); Urea 25% (Dermatonics Once® ) (Heel Balm); Urea 10% (GlucoRx Allpresan® Intensive Diabetic) (foam cream).",
+   "https://www.hiowformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Hampshire & Isle of Wight",
+   "ICB formulary — netFormulary chapter 13.02.02",
+   "NHS Hampshire and Isle of Wight Formulary",
+   "NHS Hampshire and Isle of Wight Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: First Choice 1, Formulary 3, Restricted 1; 1 under Non Formulary Items.",
+   "",
+   "First Choice: Zinc and Castor Oil (ointment/cream). Formulary: Siopel® (cream); Sudocrem® (cream)® \" target=\"_blank\">® \" target=\"_blank\">® \" target=\"_blank\">; Drapolene® (cream)® \" target=\"_blank\">® \" target=\"_blank\">. Restricted: Silicone sterile barrier (cream).",
+   "https://www.hiowformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Hampshire & Isle of Wight",
+   "ICB formulary — netFormulary chapter 13.04",
+   "NHS Hampshire and Isle of Wight Formulary",
+   "NHS Hampshire and Isle of Wight Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 21, Restricted 4; 5 under Non Formulary Items.",
+   "",
+   "Formulary: Betamethasone dipropionate 0.05% with salicylic acid 2% (Diprosalic® ) (scalp application); Betamethasone dipropionate 0.05% with salicylic acid 3% (Diprosalic® ) (ointment); Betamethasone valerate 0.025% (Betnovate-RD® ) (cream/ointment); Betamethasone valerate 0.1% (cream/ointment); Betamethasone valerate 0.1% (Betacap® ) (scalp application); Betamethasone valerate 0.1% with fusidic acid 2% (Fucibet® ) (cream); Betamethasone valerate 0.1% with neomycin 0.5% (cream/ointment); Betamethasone valerate 2.25mg (Betesil® ) (medicated plasters); Clobetasol propionate 0.05% (cream/ointment/scalp application/shampoo); Clobetasol propionate 0.05% with neomycin and nystatin (cream/ointment); Clobetasone butyrate 0.05% (Eumovate® ) (cream/ointment); Fludroxycortide (tape); Fluocinolone acetonide 0.025%/ 0.00625% (Synalar® /Synalar 1 in 4 dilution® ) (cream/ointment/gel); Fluticasone propionate 0.005% (Cutivate® ) (ointment); Fluticasone propionate 0.05% (Cutivate® ) (cream); Hydrocortisone 0.5% & 1% (cream/ointment); Hydrocortisone 1% with clotrimazole 1% (Canesten HC® ; Canesten Hydrocortisone® ) (cream); Hydrocortisone 1% with fusidic acid 2% (Fucidin H® ) (cream); Hydrocortisone 1% with miconazole 2% (Daktacort® ) (cream/ointment); Hydrocortisone butyrate 0.1% (Locoid® ) (cream/ointment); Mometasone furoate 0.1% (cream/ointment). Restricted: Diflucortolone valerate 0.3% (oily cream); Salicylic acid 5%, with propylene glycol 47.5% in clobetasol propionate 0.05% (Dermovate® ) (cream); Timodine® (cream); Trimovate® (cream).",
+   "https://www.hiowformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Dorset",
+   "ICB formulary — netFormulary chapter 13.02.01",
+   "Dorset Formulary",
+   "Dorset Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: First Choice 6, Formulary 21, Restricted 1; 49 under Non Formulary Items.",
+   "",
+   "First Choice: AproDerm Colloidal Oat Cream®; Isopropyl Myristate 15% w/w, Liquid Paraffin 15% w/w (Epimax Isomol Gel®); Light Liquid Paraffin 63.4% (Oilatum® Cream); White Soft Paraffin 15% w/w and Liquid Paraffin 6% w/w (Epimax®) (Cream); White Soft Paraffin 50% and Liquid Paraffin 50% (The 50:50 Ointment); Zeroderm® (Ointment). Formulary: Cetomacrogol A cream; DoubleBase® Gel; Emulsifying Ointment BP; Epaderm® (Cream, ointment); Hydromol® (Cream and Ointment); Hydrous ointment (oily cream); Liquid and White Soft Paraffin Ointment; Aveeno® (Cream); Cetraben® (Cream and Ointment); Aquadrate® (Cream); Balneum® (Cream); Dermatonics® (Heel balm); Flexitol® (Heel balm); GlucoRx Allpresan® diabetic foam cream (Basic and intensive versions); Dermol® 500 (Lotion); Balneum Plus® bath oil; Balneum® bath oil; Oilatum® Emollient; Dermol 200® (Shower emollient); Dermol 600® (Bath emollient); Emulsiderm® (Emollient). Restricted: Emollin® (Spray).",
+   "https://www.dorsetformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Dorset",
+   "ICB formulary — netFormulary chapter 13.02.02",
+   "Dorset Formulary",
+   "Dorset Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: Formulary 5, Restricted 1; 18 under Non Formulary Items.",
+   "",
+   "Formulary: Medi Derma-S® (Barrier Cream ); Medi Derma-S® (non-sting medical barrier film pump spray ); Medi Derma-S® (non-sting barrier film foam applicator (1ml,3mls); Metanium® (Ointment); Sudocrem® (Cream). Restricted: Revamil® balm (Medical grade honey-based ointment ).",
+   "https://www.dorsetformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Dorset",
+   "ICB formulary — netFormulary chapter 13.04",
+   "Dorset Formulary",
+   "Dorset Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 30; 27 under Non Formulary Items.",
+   "",
+   "Formulary: Synalar® (Cream , gel, ointment); Betacap® (Scalp application); Betamethasone and clioquinol (Non-proprietary) (Cream, ointment); Betamethasone and neomycin (Non-proprietary) (Cream, ointment); Betnovate® (Scalp application); Betnovate® (Non-proprietary) (Cream, ointment); Betnovate-RD® cream; Betnovate-RD® ointment; Canesten HC® (Cream); Daktacort® cream; Dermovate® (Cream, ointment); Dermovate® (Scalp application); Diprosalic® (Scalp application); Diprosalic® (Ointment); Elocon® (Scalp lotion); Etrivex® (Shampoo); Eumovate® (Cream, ointment); Fucibet® (Cream); Fucidin H® (Cream); Hydrocortisone (topical) (Cream, ointment); Locoid® (Cream, ointment); Lotriderm® (Cream); Metosyn® (FAPG cream, ointment); Mometasone 0.1% (Cream, ointment); Synalar 1 in 4 Dilution® (Cream, ointment); Timodine® (Cream); Trimovate® (Cream); Clobetasol with neomycin and nystatin (Non-proprietary) (Cream, ointment); Dermovate 60% and propylene glycol 40%; Haelan® tape (Fludroxycortide ).",
+   "https://www.dorsetformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Bath & North East Somerset, Swindon & Wiltshire",
+   "ICB and trusts joint formulary — netFormulary chapter 13.02.01",
+   "Formulary",
+   "Formulary — 13.02.01 Emollients",
+   "No review date printed",
+   "Live formulary page “13.02.01 Emollients”, read 2026-12-09. Entries by the status the page prints: Formulary 29; 55 under Non Formulary Items.",
+   "",
+   "Formulary: Epimax Isomol® (gel); Epimax® Original (cream); Epimax® ExCetra (cream); Emulsifying Ointment BP; Epimax® (Ointment); Hydromol (ointment); Liquid and White Soft Paraffin Ointment (50:50); Adex® (Gel); Aproderm Colloidal® (Oat Cream); AproDerm® (Emollient Cream); AproDerm® (Gel); Aquamax®; Balneum® Plus cream (Emollient preparation containing Urea); Balneum Intensiv Cream®® \" target=\"_blank\">® \" target=\"_blank\">; Cetraben® (ointment); Dermol® (Cream & Lotion ); E45® (Lotion); Emollin® (Spray); Epimax Paraffin-Free® (Oitment); Epimax® Oatmeal Cream; Eucerin® Intensive 10% (Topical); Hydromol Intensive Cream; QV® (Skin lotion); QV® Cream; QV® Gentle Wash; Ultraveen® Itch Relief (Cream); ZeroAQS® (Cream)® \" target=\"_blank\">® \" target=\"_blank\">; Zerocream®; Dermatonics Heel Balm® (Cream).",
+   "https://bswformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.01&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Bath & North East Somerset, Swindon & Wiltshire",
+   "ICB and trusts joint formulary — netFormulary chapter 13.02.02",
+   "Formulary",
+   "Formulary — 13.02.02 Barrier preparations",
+   "No review date printed",
+   "Live formulary page “13.02.02 Barrier preparations”, read 2026-12-09. Entries by the status the page prints: First Choice 1, Formulary 7; 11 under Non Formulary Items.",
+   "",
+   "First Choice: Barrier preparation (Cavilon®). Formulary: Medi Derma-S® (Barrier Cream); Aproderm® (Barrier cream)® \" target=\"_blank\">® \" target=\"_blank\">; Conotrane® (Barrier cream)® \" target=\"_blank\">® \" target=\"_blank\">; Medihoney® (Barrier Cream); Cavilon Advanced (Barrier Preparation); Proshield Plus skin protective (Barrier Preparation); Proshield foam and spray incontinence cleanser (Topical).",
+   "https://bswformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.02.02&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Bath & North East Somerset, Swindon & Wiltshire",
+   "ICB and trusts joint formulary — netFormulary chapter 13.04",
+   "Formulary",
+   "Formulary — 13.04 Topical corticosteriods.",
+   "No review date printed",
+   "Live formulary page “13.04 Topical corticosteriods.”, read 2026-12-09. Entries by the status the page prints: Formulary 27; 24 under Non Formulary Items.",
+   "",
+   "Formulary: Betamethasone Dipropionate 0.05% w/w plus Salicylic Acid 3.00% w/w (Diprosalic®) (Ointment); Betamethasone (as Dipropionate) 0.05% with Salicylic Acid 2% (Diprosalic® ) (Scalp application); Betamethasone (as Valerate) 0.025% (Betnovate-RD® ); Betamethasone (as Valerate) 0.1% (Betnovate® ); Betamethasone (as Valerate) 0.1% with Clioquinol; Betamethasone (as Valerate) 0.1% with Fucidic Acid 2%; Betamethasone Dipropionate 0.064% with Clotrimazole 1% (Lotriderm® ); Betamethasone Esters (Betacap® ) (scalp application); Betamethasone Esters (Bettamousse® ); Clobetasol propionate (Etrivex® ); Clobetasol Propionate 0.05% (Dermovate® ); Clobetasol Propionate with neomycin and nystatin 0.5mg/5mg/100,000 IU/g (Ointment); Clobetasone Butyrate 0.05% (Eumovate® ); Diflucortolone Valerate (Nerisone Forte® ); Flucinolone Acetonide 0.00625% (Synalar 1 in 4 Dilution® ); Flucinolone Acetonide 0.025% (Synalar® ) (Topical); Fludroxycortide; Hydrocortisone (Topical); Hydrocortisone 1% with Clotrimazole 1% (Canesten HC® ); Hydrocortisone 1% with Miconazole Nitrate 2%; Hydrocortisone Acetate 1% with Fusidic Acid 2% (Fucidin H® ); Hydrocortisone Butyrate (Locoid Lipocream® ); Mometasone Furoate 0.1% (Elocon® ); Nystatin/ Chlorhexidine/ Hydrocortisone (Topical); Oxytetracycline 3% /Hydrocortisone 1% (Terra-Cortil® ) (ointment); Timodine® (cream); Trimovate® (cream).",
+   "https://bswformulary.nhs.uk/chaptersSubDetails.asp?FormularySectionID=13&SubSectionRef=13.04&SubSectionID=A100",
+   "2026-12-09"
+  ],
+  [
+   "Coventry & Warwickshire",
+   "Area prescribing formulary",
+   "Not printed on the document; served from the Coventry and Warwickshire formulary website (covwarkformulary.nhs.uk), chapter 5 documents",
+   "RD005 Emollient preferred product list",
+   "No review date printed",
+   "Printed: “RD005 Republished: April 2022 Version: 4.1”. “This is a preferred list of products to be used first line.” “Recommended products should be prescribed where possible.” Bath or shower products only on specialist advice: “the recommended first-line products would be Hydromol® Bath & Shower, QV® Gentle Wash or Aquamax® Wash.”",
+   "",
+   "Lotions: Cetraben Lotion. Creams: Epimax Original Cream, Epimax ExCetra Cream, Aquamax Cream, QV Cream, Cetraben Cream. Ointments: Epimax Ointment, Hydromol Ointment, Cetraben Ointment. With antimicrobials: Dermol Cream, Dermol 500 Lotion. With urea: ImuDERM. Colloidal oatmeal: Epimax Oatmeal Cream (second line, if other emollients not tolerated).",
+   "https://www.covwarkformulary.nhs.uk/docs/chapter05/RD005-CW%20Emollient%20PPL.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Thames Valley (formerly Buckinghamshire, Oxfordshire & Berkshire West)",
+   "ICB (via Area Prescribing Committee)",
+   "BOB ICB (author: Medicines Optimisation Pharmacist, BOB ICB); approved by BOB APC",
+   "BOB ICB Emollient Guideline",
+   "Publisher abolished 01/04/2026 — document still published",
+   "“Status: Final; Version No: 1.0; Date Approved by BOB APC: January 2024.” “Prescribing of emollients is only indicated for a diagnosed dermatological condition.” “The prescribing of bath and shower preparations is not supported.” Products marked * are printed as the most cost-effective options. NHS Buckinghamshire, Oxfordshire and Berkshire West ICB was abolished on 01/04/2026; its area is now in NHS Thames Valley ICB. The guideline is still published on the Oxford Health formulary site.",
+   "January 2027",
+   "Light: *Epimax Original cream, ZeroAQS emollient cream, QV Skin Lotion. Medium: *Epimax Isomol gel, *Epimax ExCetra cream, Zerobase emollient cream (Zerodouble gel: 2nd line). Heavy/greasy: *Epimax ointment, Zeroderm ointment, *White soft paraffin 50%/Liquid paraffin 50%, *Emulsifying ointment, White Soft Paraffin 100% (Cetraben Ointment: not 1st line). Spray: Emollin spray. Urea: imuDERM emollient, *Hydromol intensive cream.",
+   "https://www.oxfordhealthformulary.nhs.uk/docs/BOB%20ICB%20Emollient%20Guideline.pdf",
+   "2026-12-09"
+  ],
+  [
+   "South Yorkshire (Sheffield place)",
+   "Place (Area Prescribing Group)",
+   "SYICB Sheffield; approved by the Formulary Subgroup and Area Prescribing Group",
+   "Sheffield skin formulary choices: Abbreviated guide to emollients used in primary care",
+   "Past review date",
+   "“Approved by: Formulary Subgroup & Area Prescribing Group, January 2023.” “These choices and prices will be updated annually.” “Do not prescribe bath emollients or additives unless recommended by specialist dermatology services.”",
+   "January 2026",
+   "Creams: 1st Epimax original, 2nd Epimax excetra, 3rd ZeroAQS. Ointments: 1st Fifty:50 ointment, 2nd AproDerm ointment, 3rd Zeroderm. Gels: 1st Epimax isomol gel, 2nd AproDerm gel, 3rd MyriBase gel. Lotions: 1st QV skin lotion, 2nd Cetraben lotion. Colloidal oat: 1st Epimax oatmeal cream, 2nd Miclaro oat cream, 3rd Aproderm colloidal oat cream. Alternatives are listed under each.",
+   "https://mot.southyorkshire.icb.nhs.uk/sheffield/files/Sheffield%20Formulary%20Skin%20-%20Abbreviated%20guide%20to%20emollients.pdf",
+   "2026-12-09"
+  ],
+  [
+   "South Yorkshire (Barnsley place)",
+   "Place (Area Prescribing Committee)",
+   "Barnsley Area Prescribing Committee",
+   "Barnsley emollient formulary choices guidance",
+   "Past review date",
+   "“This guideline was ratified by the Barnsley Area Prescribing Committee on 11th October 2023. Minor Updates October 2024 (November 2024 APC) and September 2025. Review due October 2026.” Bath additives and shower emollients “should not be routinely prescribed in primary care”.",
+   "October 2026",
+   "Ointments: 1st Fifty-50 ointment, 2nd AproDerm ointment. Creams (no line order printed): Epimax original, Epimax moisturising cream, Epimax excetra, Epimax oatmeal cream. Gels: 1st Epimax isomol gel, 2nd Aproderm gel. Lotions: 1st Miclaro oat lotion, 2nd QV skin lotion. Colloidal oat: 1st Epimax oatmeal cream, 2nd Miclaro oat cream. Alternatives are listed under each.",
+   "https://mot.southyorkshire.icb.nhs.uk/barnsley/files/Barnsley%20Guideline%20Emollient%20Formulary%20Choices.pdf",
+   "2026-12-09"
+  ],
+  [
+   "South Yorkshire (Rotherham place)",
+   "Place, written with the acute trust",
+   "TRFT and NHS SY ICB – Rotherham Place",
+   "Rotherham Emollient Formulary",
+   "Past review date",
+   "“Date Updated: March 2023 (V4) – TRFT and NHS SY ICB – Rotherham Place.” No first or second line is printed; products are grouped by type. “Unless patients are diagnosed with a specific skin condition the prescribing of emollients is not supported.” Bath and shower products are not on the formulary.",
+   "March 2025",
+   "Light: Epimax Original Cream, Epimax Isomol gel, Cetraben Lotion, Epimax Oatmeal Cream, Zeroveen. Medium: Oilatum Cream, Cetraben Cream, Epaderm Cream, Ultrabase Cream. Heavy: Emollin Spray, Emulsifying Ointment, Hydromol Ointment, White Soft Paraffin / Liquid Paraffin 50:50. Urea: Balneum Intensiv, Flexitol 10%, Flexitol 25% Heel Balm. Antimicrobial: Dermol Cream, Dermol 500 Lotion. Anti-itch: Balneum plus cream, Menthoderm cream.",
+   "https://mot.southyorkshire.icb.nhs.uk/rotherham/files/Rotherham%20Guideline%20Emollient.pdf",
+   "2026-12-09"
+  ],
+  [
+   "North East London",
+   "ICB (via IMOC)",
+   "NEL Integrated Medicines Optimisation & Prescribing Committee (ratified); developed by the NEL Pharmacy & Medicines Optimisation Team",
+   "North East London Emollient Prescribing Guidelines for Primary Care",
+   "Past review date",
+   "Version 1.1, “Date Ratified 17th December 2024”; v1.1 “Updated to reflect MHRA Drug Safety Alert July 2024 Epimax and Epimax Paraffin-Free Ointment”. “Bath emollient products are non-formulary.” “Aqueous Cream (this is not approved for prescribing).”",
+   "1st September 2026",
+   "First line leave-on: Epimax ointment, EmulsifEss emulsifying ointment, White Soft Paraffin, WSP 50%/LP 50%, Epimax original cream, AproDerm cream, AproDerm ointment, Aquaderm hydrous ointment, Zeroderm ointment, Epimax Isomol gel, AproDerm gel, Epimax moisturising cream, Zero AQS, Zerocream. Second line: Epimax paraffin free ointment, Hydromol ointment, Cetraben Ointment, Hydromol cream (restricted), Zerodouble gel, Doublebase gel, Adex gel, Zerobase cream, QV cream. Urea first line: ImuDERM, Balneum Intensiv. Oat first line: Epimax oatmeal cream, Miclaro oat cream.",
+   "https://primarycare.northeastlondon.icb.nhs.uk/wp-content/uploads/2025/07/NHS-NEL-Emollient-Guidelines-v1.1-December-2024.pdf",
+   "2026-12-09"
+  ],
+  [
+   "West Yorkshire (Calderdale, Kirklees & Wakefield)",
+   "Place partnerships (three medicines groups)",
+   "Calderdale Cares Partnership Medicines Advisory Group; Kirklees Health and Care Partnership Medicines Strategy Group; Wakefield District Health and Care Partnership Medicines Optimisation Group",
+   "Emollient Prescribing Guidelines",
+   "Past review date",
+   "Approved Calderdale 29.02.2024, Kirklees 05.06.2024, Wakefield 23.01.2024. “All bath and shower preparations should no longer be routinely prescribed for dry and pruritic skin conditions.” Products are printed as the locally agreed choices, not labelled first line.",
+   "February 2026",
+   "Creams (mild to moderate): Epimax Original cream, Epimax ExCetra cream, AproDerm cream, Cetraben cream. Ointments (severe): Epimax ointment, Zeroderm ointment, Hydromol ointment. Paraffin-free: Epimax Paraffin-Free Ointment. Oat: Epimax Oatmeal cream. Gel: Epimax Isomol Gel. Urea: ImuDERM, Balneum Intensiv. Antimicrobial: Dermol 500 lotion, Dermol cream.",
+   "https://www.wyicsapc.co.uk/wp-content/uploads/2024/09/Emollient-Prescribing-Guidelines-July-2024-FINAL-v2.0.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Nottingham & Nottinghamshire",
+   "Area Prescribing Committee",
+   "Nottinghamshire Area Prescribing Committee (nottsapc.nhs.uk)",
+   "Nottinghamshire Emollient Formulary",
+   "Current",
+   "“Nottinghamshire Emollient Formulary V5.2: Last reviewed: May 2024. Review date: June 2027 (minor addition Nov 2026).” The document marks “First line - Green, Second line - Blue” in colour, which a text read cannot separate, so products are listed without their line. “Bath additives should NOT be prescribed due to the lack of evidence of efficacy.”",
+   "June 2027",
+   "Listed (first and second line together): Fifty:50, Epimax ointment, Zeroderm ointment, Emulsifying ointment, Hydromol ointment, Epimax Isomol gel, AproDerm gel, Epimax Original cream, Epimax ExCetra cream, Zerobase cream, CeraVe cream, ExoCream, Zerocream, Epimax oatmeal cream, Zeroveen cream, ImuDERM, Flexitol 10%, Balneum Plus, Emollin (restricted), Dermol 500 lotion, Dermol cream.",
+   "https://www.nottsapc.nhs.uk/media/mp0pgkls/emollient-formulary.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Lincolnshire",
+   "ICB and acute trust (PACEF)",
+   "ULHT Dermatology Specialists and Medicines Optimisation Team, Lincolnshire Integrated Care Board; approved at PACEF",
+   "Lincolnshire Emollient formulary",
+   "Current",
+   "“December 2022 – Review date December 2027”; approved at PACEF 18/01/2023, 19/11/25 and 15/7/26 (“Addition of CeraVe cream”). “Bath additives should not be prescribed due to the lack of evidence of efficacy.”",
+   "December 2027",
+   "First line: Epimax Ointment (not on face), Fifty:50, Zeroderm Ointment, Emollin spray, Epimax Isomol gel, Zerodouble gel, Epimax Original cream, Epimax Excetra cream, Cetraben lotion, Epimax oatmeal cream, AproDerm Colloidal Oat cream, Dermol 500 lotion, ImuDERM, Hydromol Intensive, Dermatonics ONCE Heel Balm. Second line: Cetraben ointment, Hydromol ointment, AproDerm gel, Doublebase gel, Zerobase cream, Cetraben cream, CeraVe cream, Zerocream, Zeroveen cream, Dermol Cream, Flexitol 10%, Balneum Plus, Flexitol 25% Heel Balm.",
+   "https://lincolnshire-pacef.nhs.uk/download_file/1484/323",
+   "2026-12-09"
+  ],
+  [
+   "Herefordshire & Worcestershire",
+   "ICB (Medicines Prescribing Committee)",
+   "Herefordshire and Worcestershire (printed as “HW Emollient Prescribing Guidance”; MPC approved)",
+   "Emollient Prescribing Guidelines",
+   "Current",
+   "“HW Emollient Prescribing Guidance v2.2.1”; “MPC approved extension: August 2026. Original HWCCG document approved: August 2020.” Prescribers should “select the emollient with the lowest acquisition cost from the range available in our agreed preferred product list”. Bath additives and wash products are not on the formulary.",
+   "September 2028",
+   "Ranked most cost-effective first. Ointments: Fifty:50, Emulsifying ointment, then Epimax ointment, Zeroderm, Epimax paraffin free, Hydromol, Cetraben, QV Intensive. Creams: Epimax Original, Epimax ExCetra, Epimax Oatmeal, ZeroAQS, AproDerm, Zerobase, Oilatum, QV cream, Ultrabase. Gels: Epimax Isomol, AproDerm gel, Zerodouble, Doublebase Dayleve. Lotions: QV skin lotion, Cetraben lotion. Spray: Emollin. Antimicrobial: Dermol 500 lotion, Dermol cream. Urea: ImuDERM, Balneum Intensiv, Flexitol 10%, Dermatonics Once heel balm.",
+   "https://www.hwics.org.uk/application/files/3117/8643/6982/HW_Emollient_Prescribing_Guidelines_v2.2.1_11082026.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Staffordshire & Stoke-on-Trent",
+   "ICS (IMOG, ratified by the Health and Care Senate), written by an acute trust specialist",
+   "NHS Staffordshire and Stoke-on-Trent Integrated Care System; lead author an Advanced Specialist Pharmacist (Dermatology), University Hospitals of North Midlands NHS Trust",
+   "Emollient Formulary Choices",
+   "No review date printed",
+   "Version 1. “Date approved by Integrated Medicines Optimisation Group (IMOG): September 2025; Date ratified by Health and Care Senate: November 2025.” Review printed as “2 years from ratification” (no calendar date). “Do not prescribe bath and shower preparations for dry and pruritic skin conditions.”",
+   "",
+   "First line (cost-effective, ascending cost): Aquaderm 50:50 ointment, White soft paraffin 50%/Liquid paraffin 50% ointment, Aquaderm hydrous ointment, Emulsifying ointment, Zeroderm ointment, Epimax isomol gel, Myribase gel, Epimax original cream, Myribase cream, ZeroAQS cream, Aquamax cream, Exocream, Zerocream. Second line: Emollin spray, Hydromol ointment, Cetraben ointment, Zeroguent cream, Epimax paraffin free ointment, Zerodouble gel, Zerobase cream, Cetraben cream, QV cream, E45 cream.",
+   "https://www.staffordshireandstokeontrentformulary.nhs.uk/docs/files/Emollient%20Formulary%20Choices%20Guideline%20v1%20November%202025.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Norfolk & Suffolk (formerly Norfolk & Waveney)",
+   "ICB",
+   "Norfolk and Waveney ICB Medicines Optimisation Team; approved by Norfolk & Waveney Prescribing Formulary Group; authorised by Norfolk & Waveney Medicines Optimisation Programme Board",
+   "Norfolk and Waveney Primary Care Emollient Pathway",
+   "Publisher abolished 01/04/2026 — document still published",
+   "“Version 1.4 January 2026”; “Approved by Norfolk & Waveney Prescribing Formulary Group Jan 2026”; “Authorised by Norfolk & Waveney Medicines Optimisation Programme Board March 2026”. “Bath and Shower products are non-formulary.” NHS Norfolk and Waveney ICB was abolished on 01/04/2026; its area is now in NHS Norfolk and Suffolk ICB. The pathway was authorised in March 2026, before the merger, and is still published.",
+   "March 2028",
+   "First line simple creams: Epimax Cream, ExoCream, Zerobase; and/or simple ointments: Epimax ointment (not for the face), EmulsiFess ointment, Fifty:50. Second line humectants: Epimax Isomol Gel, Epimax ExCetra Cream, QV Cream. Antipruritic: Adex Gel, ImuDERM, Menthoderm. Oatmeal alternative: Epimax Oatmeal. Printed as do not routinely prescribe: Hydromol Cream, Diprobase Cream, E45 Cream/Lotion/Itch Relief cream, Dermol Cream, Epaderm Ointment/Cream, Balneum cream/Balneum plus.",
+   "https://nwknowledgenow.nhs.uk/wp-content/uploads/2026/03/Emollient-pathway-v1.4-March-2026.pdf",
+   "2026-12-09"
+  ],
+  [
+   "South East London",
+   "ICS (via IMOC), with named trusts",
+   "South East London Integrated Medicines Optimisation Committee (SEL IMOC): NHS South East London with GSTFT, KCH, SLaM, Oxleas NHS Foundation Trusts and Lewisham & Greenwich NHS Trust",
+   "South East London Emollient Guidance for Adults and Children",
+   "Past review date",
+   "“Approval date: May 2023.” “Review date May 2025 (or sooner if evidence or practice changes).” Products are printed as “Preferred Product”. “Bath and shower products SHOULD NOT be routinely prescribed.”",
+   "May 2025",
+   "Preferred. Ointments: Aproderm, Emulsifying Ointment (Ovelle), Epimax, Hydromol, LP:WSP 50/50, Zeroderm. Creams: Aproderm, Aquamax, Epimax, Epimax Oatmeal, Epimax ExCetra, ZeroAQS, Zerobase, Zerocream. Gels: Epimax isomol, Aproderm, Zerodouble. Lotions: E45, QV. Paraffin-free (exceptional): Aproderm Colloidal Oat Cream, Epimax paraffin-free Ointment.",
+   "https://www.selondonics.org/wp-content/uploads/dlm_uploads/Emollient-Guideline-SEL-FINAL-May-2023-v2.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Kent & Medway",
+   "ICB (via IMOC)",
+   "NHS Kent and Medway; approved by IMOC",
+   "Emollient Prescribing Guidance for Adults and Children",
+   "Past review date",
+   "“Approved by: IMOC”, “Approval Date: October 2023”, “Version: Final”. Products are set out as most, medium and least cost-effective, with *** marking preferred. “Bath and shower products SHOULD NOT BE ROUTINELY PRESCRIBED.”",
+   "October 2025",
+   "Most cost-effective (*** preferred): ***Epimax Original Cream, Epimax Excetra Cream, ExmaQS Cream, Aquamax Cream; ***Epimax Isomol Gel; ***Epimax Ointment, EmulsifEss Ointment, Fifty:50 Ointment; ***Epimax Oatmeal Cream; ImuDERM 5%. Medium and least cost-effective columns are in the document.",
+   "https://www.kentandmedwayformulary.nhs.uk/media/1963/km-emollient-prescribing-guidance-for-adults-children.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Surrey & Sussex (Surrey Heartlands)",
+   "Area Prescribing Committee",
+   "Surrey Heartlands Area Prescribing Committee (Medicines Resources Unit)",
+   "Emollient Prescribing Guidelines",
+   "Current",
+   "“Emollient guidance Update September 2025 – Medicines Resources Unit – Review date August 2028.” Products are set out by cost-effectiveness. “Bath and shower products should not be ROUTINELY prescribed.” “Aqueous cream – not to be prescribed.” The Surrey Heartlands APC was not abolished; NHS Surrey Heartlands ICB merged into NHS Surrey and Sussex ICB on 01/04/2026.",
+   "August 2028",
+   "Most cost-effective: Epimax Isomol gel; Epimax Original cream, Epimax Excetra cream, ExmaQS cream; Aquamax cream; Epimax Ointment, EmulsifEss Ointment, Fifty:50 Ointment; Epimax Oatmeal cream; ImuDERM 5%. Medium and least cost-effective columns are in the document.",
+   "https://surrey.res.services/PAD/Content/Documents/2/PAD/20250909_Emollients%20full%20guideline.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Somerset",
+   "ICB medicines management",
+   "NHS Somerset Medicines Management",
+   "Dermatology Emollient Quick Reference Guide",
+   "No review date printed",
+   "“Updated May 2024.” No first line is printed; the table is headed “Cost effective brands”, and “all other emollients remain on formulary as patient choice is an important factor”. “Bath oils / shower products should not be prescribed.” Barrier preparations: “Derma-S® and Derma Pro® - See the wound formulary for details.”",
+   "",
+   "Cost effective brands. Creams: Epimax Original, Epimax ExCetra, Aquamax, ZeroAQS, AproDerm, ExoCream, Epimax Moisturising, Zerocream. Oatmeal: Epimax Oatmeal Cream, Miclaro Oat Cream, Miclaro Oat Lotion. Gels: Epimax Isomol, AproDerm Gel, MyriBase Gel. Ointments: Emulsifying ointment BP, Epimax ointment, White Soft Paraffin, Fifty:50, AproDerm, Epimax paraffin-free ointment, Dermipar, Zeroderm. Lotions: E45 Lotion.",
+   "https://nhssomerset.nhs.uk/wp-content/uploads/sites/2/Emollient-Guidance-May2024.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Cornwall & the Isles of Scilly",
+   "ICB (Medicine Optimisation Programme Board)",
+   "NHS Kernow; authorised by the medicine optimisation programme board",
+   "Emollient prescribing guidelines",
+   "Current",
+   "“Authorised by medicine optimisation programme board. Updated June 2024. Minor formatting revision April 2026. Review date: December 2027.” Footers print Version 10.2 (and 10.1 on the last page). “Do not prescribe emollient bath additives, offer an emollient soap substitute” (adults and children aged 1 or older).",
+   "December 2027",
+   "Moderately dry: “Epimax cream is first line or Zerobase cream”. Very dry: “Epimax ointment is first line or Zeroderm Ointment”; Epimax Isogel or Doublebase gel if alternatives not effective. Formulary also lists Hydromol, Epimax Paraffin Free, WSP in LP 50:50, Emulsifying ointment, Epimax ExCetra, Zerocream, Cetraben, Epimax Oatmeal Cream, Adex gel, Hydromol Intensive, Flexitol, Dermol. Children 0 to 1: Hydromol bath and shower emollient, Zerolatum.",
+   "https://www.eclipsesolutions.org/UploadedFiles/902_Emollient%20prescribing%20guidelines%20V10.3.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Gloucestershire",
+   "Acute trust website (no publishing body printed)",
+   "Not printed on the document; served from the Gloucestershire Hospitals NHS Foundation Trust website",
+   "Emollient Formulary",
+   "Current",
+   "“Updated: November 2025.” No line order is printed; products are grouped light, medium and heavy. “The prescribing of bath and shower preparations is not supported.” Items marked * are “only available in tubs; therefore not suitable for use in residential care settings”.",
+   "November 2028",
+   "Light: Epimax Original cream, ZeroAQS*. Medium: Epimax Isomol gel, Zerodouble gel, Epimax ExCetra cream, Zerobase cream. Heavy: Liquid Paraffin/White Soft Paraffin*, Aproderm ointment, Zeroderm ointment*. Spray: Emollin. Antimicrobial: Dermol 500 lotion, Dermol cream, Eczmol cream. Urea: Balneum cream, Balneum Plus cream, Hydromol intensive cream, Flexitol 10%, Flexitol Heel balm. No paraffin: Aproderm colloidal oat cream, Epimax paraffin free ointment*. Excipient-free: Diprobase ointment. Severe itching: Dermacool, Ultraveen Itch Relief cream.",
+   "https://www.gloshospitals.nhs.uk/documents/8335/Emollient_Formulary..pdf",
+   "2026-12-09"
+  ],
+  [
+   "Northamptonshire",
+   "ICB primary care formulary (copy served by the local pharmaceutical committee)",
+   "NHS Northamptonshire ICB (named in the PDF's author field, not printed on the page); served by Community Pharmacy BLMK & Northants",
+   "NHS Northamptonshire ICB Formulary, BNF Chapter 13 Skin (13.2 Emollient and Barrier Preparations; 13.4 Topical Corticosteroids)",
+   "No review date printed",
+   "The PDF prints no version or approval date; it was created 16/05/2024. Emollients: “‘Zero®’ products from Thornton and Ross provide cost effective equivalents ... These should be first choice.” Bath and shower preparations “are not recommended due to lack of evidence of efficacy”, with Balneum Plus bath oil and Dermol 600 as exceptions. Topical corticosteroids are listed by the potency the formulary prints. BNF check: Betamethasone 0.025% (Betnovate RD) is printed as moderate; BNF classes betamethasone as potent (potency is set by the corticosteroid alone, irrespective of formulation and strength).",
+   "",
+   "Emollients (mild dry skin): Epimax Moisturising Cream, Zerocream, Epimax Oatmeal Cream, Zeroveen, Zeroguent. Moderately dry: Epimax Original Cream, Zerobase, Epimax Excetra, Epimax Isomol Gel, Zerodouble Gel, ImuDERM. Severe: Epimax Ointment, Zeroderm Ointment, Balneum Plus Cream, Emollin Spray. Antibacterial: Dermol 500 lotion, Dermol cream. Paraffin free: Epimax Paraffin Free Ointment. Topical corticosteroids as printed: mild hydrocortisone 1% and 0.5%; moderate betamethasone 0.025% (Betnovate RD), clobetasone butyrate 0.05% (Eumovate); potent betamethasone 0.1% (Betnovate); very potent clobetasol propionate 0.05% (Dermovate).",
+   "https://blmk-n.communitypharmacy.org.uk/wp-content/uploads/sites/102/2024/05/NHS-Northamptonshire-ICB-Formulary.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Devon",
+   "ICB formulary (North & East Devon section)",
+   "Devon Formulary and Referral Website; “Website content maintained by the NHS Devon Clinical Effectiveness team and Devon Referral Support Services”",
+   "13.2.1 Emollients - North & East",
+   "No review date printed",
+   "Live formulary page; no version or review date printed. The page legend marks products First Line or Second Line by colour, which a text read cannot separate, so products are listed without their line. “Prescribers should not initiate bath and shower preparations ... for any new patient.” Epimax Ointment and Epimax Paraffin-Free Ointment are printed as non-formulary.",
+   "",
+   "Listed: Zeroderm, Hydromol, Cetraben, White soft paraffin BP, Liquid and white soft paraffin 50/50 (ointments); Epimax Isomol, Zerodouble, Doublebase, Doublebase Dayleve (gels); Epimax Original, Zerocream, Zerobase, Cetraben (creams); Epimax Oatmeal, AproDerm Colloidal Oat; imuDERM, Hydromol Intensive 10%, Flexitol 10%, Dermatonics Once Heel Balm, Flexitol 25%; Dermol Cream, Dermol 500 Lotion; E45 Lotion, Emollin.",
+   "https://northeast.devonformularyguidance.nhs.uk/formulary/chapters/13-skin/13-2-emollient-and-barrier-preparations/13-2-1-emollients",
+   "2026-12-09"
+  ],
+  [
+   "Surrey & Sussex (Sussex)",
+   "System formulary (Sussex Area Prescribing Committee)",
+   "Sussex Formulary",
+   "Sussex Formulary 13.1 Dry and scaling skin disorders: Emollient prescribing guidelines and summary",
+   "No review date printed",
+   "Live formulary page; no version or review date printed. First, second and third line are shown by colour, which a text read cannot separate, so no line order is transcribed. Printed against products: Zerodouble “Preferred alternative to Doublebase®”; Zerobase “Preferred alternative to Diprobase”; ZeroAQS “2nd line preferred option to aqueous cream”; Balneum Plus “Only for use in East Sussex. Not commissioned for use in West Sussex or Brighton & Hove.”",
+   "",
+   "",
+   "https://www.sussexformulary.nhs.uk/therapeutic-sections/13-skin/131-dry-and-scaling-skin-disorders/",
+   "2026-12-09"
+  ],
+  [
+   "Bristol, North Somerset & South Gloucestershire",
+   "ICB (APMOC)",
+   "BNSSG Remedy (remedy.bnssg.icb.nhs.uk)",
+   "Emollients table (v22, 2025)",
+   "Not verified",
+   "Not verified. The Remedy site answered HTTP 503 to every request on 09/12/2026, the emollient table included. Unavailable, not withdrawn: re-read when it answers.",
+   "",
+   "",
+   "https://remedy.bnssg.icb.nhs.uk/media/gg3mw21j/emollients-table-2025-v22-final.pdf",
+   "2026-12-09"
+  ],
+  [
+   "Central East / Essex (formerly Hertfordshire & West Essex)",
+   "ICB",
+   "NHS Central East ICB (successor site)",
+   "Hertfordshire and West Essex emollient guidance",
+   "Not verified",
+   "Not verified. The Hertfordshire and West Essex emollient download now redirects to NHS Central East ICB's general “Prescribing Guidance and Formulary” page, which does not carry the document and says “Hertfordshire content remains under review”. No current Hertfordshire or West Essex emollient position could be opened.",
+   "",
+   "",
+   "https://www.centraleast.icb.nhs.uk/health-care-professionals/prescribing-guidance-policies/",
+   "2026-12-09"
+  ],
+  [
+   "Derby & Derbyshire",
+   "Joint Area Prescribing Committee",
+   "Derbyshire Medicines Management (JAPC)",
+   "Emollient prescribing; Chapter 13 Skin",
+   "Not verified",
+   "Not verified. Both documents are published only on app.derbyshiremedicinesmanagement.nhs.uk, which presented a self-signed TLS certificate on 09/12/2026, so they could not be opened safely. The certificate fault is the site's, not a withdrawal.",
+   "",
+   "",
+   "https://app.derbyshiremedicinesmanagement.nhs.uk/assets/Clinical_Guidelines/Formulary_by_BNF_chapter_prescribing_guidelines/BNF_chapter_13/Emollient_prescribing.pdf",
+   "2026-12-09"
+  ]
+ ],
+ "rowMeta": [
+  {
+   "key": "derm-gm|13.02.01",
+   "icb": [
+    "QOP"
+   ],
+   "seed": "derm-gm",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-gm|13.02.02",
+   "icb": [
+    "QOP"
+   ],
+   "seed": "derm-gm",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-gm|13.04",
+   "icb": [
+    "QOP"
+   ],
+   "seed": "derm-gm",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-hny|13.02.01",
+   "icb": [
+    "QOQ"
+   ],
+   "seed": "derm-hny",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-hny|13.02.02",
+   "icb": [
+    "QOQ"
+   ],
+   "seed": "derm-hny",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-hny|13.04",
+   "icb": [
+    "QOQ"
+   ],
+   "seed": "derm-hny",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-nenc|13.02.01",
+   "icb": [
+    "QHM"
+   ],
+   "seed": "derm-nenc",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-nenc|13.02.02",
+   "icb": [
+    "QHM"
+   ],
+   "seed": "derm-nenc",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-nenc|13.04",
+   "icb": [
+    "QHM"
+   ],
+   "seed": "derm-nenc",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-cm|13.02.01",
+   "icb": [
+    "QYG"
+   ],
+   "seed": "derm-cm",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-cm|13.02.02",
+   "icb": [
+    "QYG"
+   ],
+   "seed": "derm-cm",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-cm|13.04",
+   "icb": [
+    "QYG"
+   ],
+   "seed": "derm-cm",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-lsc|13.02.01",
+   "icb": [
+    "QE1"
+   ],
+   "seed": "derm-lsc",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-lsc|13.02.02",
+   "icb": [
+    "QE1"
+   ],
+   "seed": "derm-lsc",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-lsc|13.04",
+   "icb": [
+    "QE1"
+   ],
+   "seed": "derm-lsc",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-leeds|13.02.01",
+   "icb": [
+    "QWO"
+   ],
+   "seed": "derm-leeds",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-leeds|13.02.02",
+   "icb": [
+    "QWO"
+   ],
+   "seed": "derm-leeds",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-leeds|13.04",
+   "icb": [
+    "QWO"
+   ],
+   "seed": "derm-leeds",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-llr|13.02.01",
+   "icb": [
+    "QK1"
+   ],
+   "seed": "derm-llr",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-llr|13.02.02",
+   "icb": [
+    "QK1"
+   ],
+   "seed": "derm-llr",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-llr|13.04",
+   "icb": [
+    "QK1"
+   ],
+   "seed": "derm-llr",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-bsol|13.02.01",
+   "icb": [
+    "QHL"
+   ],
+   "seed": "derm-bsol",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-bsol|13.02.02",
+   "icb": [
+    "QHL"
+   ],
+   "seed": "derm-bsol",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-bsol|13.04",
+   "icb": [
+    "QHL"
+   ],
+   "seed": "derm-bsol",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-bc|13.02.01",
+   "icb": [
+    "QUA"
+   ],
+   "seed": "derm-bc",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-bc|13.02.02",
+   "icb": [
+    "QUA"
+   ],
+   "seed": "derm-bc",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-bc|13.04",
+   "icb": [
+    "QUA"
+   ],
+   "seed": "derm-bc",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-stw|13.02.01",
+   "icb": [
+    "QOC"
+   ],
+   "seed": "derm-stw",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-stw|13.02.02",
+   "icb": [
+    "QOC"
+   ],
+   "seed": "derm-stw",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-stw|13.04",
+   "icb": [
+    "QOC"
+   ],
+   "seed": "derm-stw",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-blmk|13.02.01",
+   "icb": [
+    "S1Y5D"
+   ],
+   "seed": "derm-blmk",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-blmk|13.02.02",
+   "icb": [
+    "S1Y5D"
+   ],
+   "seed": "derm-blmk",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-blmk|13.04",
+   "icb": [
+    "S1Y5D"
+   ],
+   "seed": "derm-blmk",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-cp|13.02",
+   "icb": [
+    "S1Y5D"
+   ],
+   "seed": "derm-cp",
+   "kind": "live",
+   "chapter": "13.02"
+  },
+  {
+   "key": "derm-cp|13.02.02",
+   "icb": [
+    "S1Y5D"
+   ],
+   "seed": "derm-cp",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-cp|13.04",
+   "icb": [
+    "S1Y5D"
+   ],
+   "seed": "derm-cp",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-mse|13.02.01",
+   "icb": [
+    "D7T5G"
+   ],
+   "seed": "derm-mse",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-mse|13.02.02",
+   "icb": [
+    "D7T5G"
+   ],
+   "seed": "derm-mse",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-mse|13.04",
+   "icb": [
+    "D7T5G"
+   ],
+   "seed": "derm-mse",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-snee|13.02.01",
+   "icb": [
+    "T6Y0W",
+    "D7T5G"
+   ],
+   "seed": "derm-snee",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-snee|13.02.02",
+   "icb": [
+    "T6Y0W",
+    "D7T5G"
+   ],
+   "seed": "derm-snee",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-snee|13.04",
+   "icb": [
+    "T6Y0W",
+    "D7T5G"
+   ],
+   "seed": "derm-snee",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-ncl|13.02.01",
+   "icb": [
+    "Z9B2Z"
+   ],
+   "seed": "derm-ncl",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-ncl|13.02.02",
+   "icb": [
+    "Z9B2Z"
+   ],
+   "seed": "derm-ncl",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-ncl|13.04",
+   "icb": [
+    "Z9B2Z"
+   ],
+   "seed": "derm-ncl",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-swl|13.02.01",
+   "icb": [
+    "QWE"
+   ],
+   "seed": "derm-swl",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-swl|13.02.02",
+   "icb": [
+    "QWE"
+   ],
+   "seed": "derm-swl",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-swl|13.04",
+   "icb": [
+    "QWE"
+   ],
+   "seed": "derm-swl",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-frimley|13.02.01",
+   "icb": [
+    "S0E4D",
+    "S9B9J"
+   ],
+   "seed": "derm-frimley",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-frimley|13.02.02",
+   "icb": [
+    "S0E4D",
+    "S9B9J"
+   ],
+   "seed": "derm-frimley",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-frimley|13.04",
+   "icb": [
+    "S0E4D",
+    "S9B9J"
+   ],
+   "seed": "derm-frimley",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-hiow|13.02.01",
+   "icb": [
+    "QRL"
+   ],
+   "seed": "derm-hiow",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-hiow|13.02.02",
+   "icb": [
+    "QRL"
+   ],
+   "seed": "derm-hiow",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-hiow|13.04",
+   "icb": [
+    "QRL"
+   ],
+   "seed": "derm-hiow",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-dorset|13.02.01",
+   "icb": [
+    "QVV"
+   ],
+   "seed": "derm-dorset",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-dorset|13.02.02",
+   "icb": [
+    "QVV"
+   ],
+   "seed": "derm-dorset",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-dorset|13.04",
+   "icb": [
+    "QVV"
+   ],
+   "seed": "derm-dorset",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-bsw|13.02.01",
+   "icb": [
+    "QOX"
+   ],
+   "seed": "derm-bsw",
+   "kind": "live",
+   "chapter": "13.02.01"
+  },
+  {
+   "key": "derm-bsw|13.02.02",
+   "icb": [
+    "QOX"
+   ],
+   "seed": "derm-bsw",
+   "kind": "live",
+   "chapter": "13.02.02"
+  },
+  {
+   "key": "derm-bsw|13.04",
+   "icb": [
+    "QOX"
+   ],
+   "seed": "derm-bsw",
+   "kind": "live",
+   "chapter": "13.04"
+  },
+  {
+   "key": "derm-covwarks|static",
+   "icb": [
+    "QWU"
+   ],
+   "seed": "derm-covwarks",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-bob|static",
+   "icb": [
+    "S0E4D"
+   ],
+   "seed": "derm-bob",
+   "kind": "static",
+   "abolished": true
+  },
+  {
+   "key": "derm-sheffield|static",
+   "icb": [
+    "QF7"
+   ],
+   "seed": "derm-sheffield",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-barnsley|static",
+   "icb": [
+    "QF7"
+   ],
+   "seed": "derm-barnsley",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-rotherham|static",
+   "icb": [
+    "QF7"
+   ],
+   "seed": "derm-rotherham",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-nel|static",
+   "icb": [
+    "QMF"
+   ],
+   "seed": "derm-nel",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-cwy|static",
+   "icb": [
+    "QWO"
+   ],
+   "seed": "derm-cwy",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-notts|static",
+   "icb": [
+    "QT1"
+   ],
+   "seed": "derm-notts",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-lincs|static",
+   "icb": [
+    "QJM"
+   ],
+   "seed": "derm-lincs",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-hw|static",
+   "icb": [
+    "QGH"
+   ],
+   "seed": "derm-hw",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-staffs|static",
+   "icb": [
+    "QNC"
+   ],
+   "seed": "derm-staffs",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-nw|static",
+   "icb": [
+    "T6Y0W"
+   ],
+   "seed": "derm-nw",
+   "kind": "static",
+   "abolished": true
+  },
+  {
+   "key": "derm-sel|static",
+   "icb": [
+    "QKK"
+   ],
+   "seed": "derm-sel",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-km|static",
+   "icb": [
+    "QKS"
+   ],
+   "seed": "derm-km",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-surrey|static",
+   "icb": [
+    "S9B9J"
+   ],
+   "seed": "derm-surrey",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-somerset|static",
+   "icb": [
+    "QSL"
+   ],
+   "seed": "derm-somerset",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-cornwall|static",
+   "icb": [
+    "QT6"
+   ],
+   "seed": "derm-cornwall",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-glos|static",
+   "icb": [
+    "QR1"
+   ],
+   "seed": "derm-glos",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "Northamptonshire|static",
+   "icb": [
+    "QPM"
+   ],
+   "seed": null,
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-devon|static",
+   "icb": [
+    "QJK"
+   ],
+   "seed": "derm-devon",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-sussex|static",
+   "icb": [
+    "S9B9J"
+   ],
+   "seed": "derm-sussex",
+   "kind": "static",
+   "abolished": false
+  },
+  {
+   "key": "derm-bnssg|static",
+   "icb": [
+    "QUY"
+   ],
+   "seed": "derm-bnssg",
+   "kind": "static"
+  },
+  {
+   "key": "derm-hwe|static",
+   "icb": [
+    "S1Y5D",
+    "D7T5G"
+   ],
+   "seed": "derm-hwe",
+   "kind": "static"
+  },
+  {
+   "key": "Derby & Derbyshire|static",
+   "icb": [
+    "QJ2"
+   ],
+   "seed": null,
+   "kind": "static"
+  }
+ ]
+}
