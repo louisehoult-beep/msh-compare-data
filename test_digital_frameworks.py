@@ -283,7 +283,7 @@ class Extras(unittest.TestCase):
             raise RuntimeError("boom")
         entries, not_added = rdf.build_extras(f, "2026-10-20")
         self.assertEqual(entries, [])
-        self.assertEqual(len(not_added), 9)
+        self.assertEqual(len(not_added), 10)
         self.assertTrue(all("Nothing recorded" in n["reason"] for n in not_added))
 
 
@@ -367,6 +367,17 @@ class ExpiredGCloud(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             rdf.build_gcloud_expired(lambda u: GC13_EXPIRED_PAGE, "RM1557.14", "G-Cloud 14",
                                      "2026-11-16")
+
+
+class SbsSuppliers(unittest.TestCase):
+    def test_names_read_and_lot_headings_skipped(self):
+        h = ('<div class="supplierprofile">Lot 1 Devices</div><div class="supplierprofile"><a href="x">Acme&nbsp;Ltd</a></div>'
+             '<div class="supplierprofile">Acme Ltd</div>')
+        self.assertEqual(rdf.parse_sbs_suppliers(h), ["Acme Ltd"])
+        self.assertEqual(rdf.parse_sbs_suppliers("<p>none</p>"), [])
+
+    def test_short_reference_form(self):
+        self.assertEqual(rdf.parse_sbs_page("<p>Reference: SBS10521</p>")["reference"], "SBS10521")
 
 
 if __name__ == "__main__":

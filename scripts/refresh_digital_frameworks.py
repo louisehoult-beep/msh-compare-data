@@ -488,7 +488,8 @@ def long_date(s):
 def parse_sbs_page(page_html):
     """Reference, active dates and the extension option, as the SBS page states them."""
     txt = text_of(page_html)
-    ref = re.search(r"Framework Agreement Reference:\s*(SBS\d+)", txt)
+    # Newer SBS pages print "Reference: SBS10521" without "Framework Agreement".
+    ref = re.search(r"(?:Framework Agreement )?Reference:\s*(SBS\d+)", txt)
     m = re.search(r"What dates is the framework agreement active\?\s*\n\s*(\d{1,2} (?:%s) \d{4})\s*[\u2013-]\s*(\d{1,2} (?:%s) \d{4})(?:\s*\n\s*\(([^)\n]+)\))?" % (MONTHS, MONTHS), txt)
     return {
         "reference": ref.group(1) if ref else None,
@@ -497,6 +498,17 @@ def parse_sbs_page(page_html):
         "option": m.group(3).strip() if m and m.group(3) else None,
         "dateLine": re.sub(r"\s+", " ", m.group(0).split("?", 1)[1]).strip() if m else None,
     }
+
+
+def parse_sbs_suppliers(page_html):
+    """Company names from the page's own supplier block (div.supplierprofile), exactly as
+    listed, in page order. Lot headings share the block and are skipped. [] if none."""
+    out = []
+    for m in re.finditer(r'<div class="supplierprofile">(.*?)</div>', page_html or "", re.S):
+        n = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).replace("\xa0", " ")).strip()
+        if n and not re.match(r"Lot \d", n) and n not in out:
+            out.append(n)
+    return out
 
 
 def award_suppliers(pkg):
@@ -574,9 +586,16 @@ def build_sbs_page_only(fetcher, slug, name, today, extra_nv=()):
     pg = parse_sbs_page(page_html)
     if not pg["reference"] or not pg["starts"]:
         raise RuntimeError("SBS page %s: reference or dates not found" % slug)
-    nv.append("Supplier list not read: the SBS page lists suppliers behind its own supplier tab "
-              "and no award notice was read for this framework. Settled by the SBS supplier "
-              "details or the award notice.")
+    names = parse_sbs_suppliers(page_html)
+    if names:
+        nv.append("Supplier names are as listed on the NHS SBS framework page itself (supplier "
+                  "details block, read %s), company names only; the page does not say which lot "
+                  "each supplier holds, so lot lists stay empty, and no award notice was read to "
+                  "cross-check. Names are not alias-resolved to Hub companies here." % today)
+    else:
+        nv.append("Supplier list not read: the SBS page lists suppliers behind its own supplier tab "
+                  "and no award notice was read for this framework. Settled by the SBS supplier "
+                  "details or the award notice.")
     return {
         "name": name,
         "reference": pg["reference"],
@@ -587,7 +606,7 @@ def build_sbs_page_only(fetcher, slug, name, today, extra_nv=()):
         "ends": pg["ends"],
         "extensionOption": pg["option"],
         "lots": [],
-        "suppliers": None,
+        "suppliers": names or None,
         "verifiedOn": today,
         "sourceQuote": pg["dateLine"],
         "notVerified": nv,
@@ -634,6 +653,11 @@ def build_extras(fetcher, today):
             lambda: build_gcloud_expired(fetcher, "RM1557.13", "G-Cloud 13", today))
     attempt("GCA G-Cloud 14 (RM1557.14), expired", GCA + "/agreements/RM1557.14",
             lambda: build_gcloud_expired(fetcher, "RM1557.14", "G-Cloud 14", today))
+    slug10521 = "patient-citizen-communication-engagement-and-hybrid-mail-solutions"
+    attempt("NHS SBS Patient/Citizen Communication, Engagement and Hybrid Mail Solutions (SBS10521)",
+            SBS + slug10521 + "/",
+            lambda: build_sbs_page_only(fetcher, slug10521,
+                                        "Patient/Citizen Communication, Engagement and Hybrid Mail Solutions", today))
     attempt("HealthTrust Europe Digital Pathology 2024 Framework", FTS_NOTICE + "058054-2026",
             lambda: build_award(fetcher, "058054-2026", "Digital Pathology 2024 Framework (HealthTrust Europe)",
                                 "HealthTrust Europe LLP", today, None,
