@@ -140,7 +140,10 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     faults = faults_for(user, access, member, now) + expired_faults_for(expired, expired_access, now)
     anon, pw = os.environ.get("SUPABASE_ANON_KEY", ""), os.environ.get("LIVEDESK_REVIEWER_PASSWORD", "")
-    if pw:
+    if pw and os.environ.get("GITHUB_ACTIONS") == "true":
+        # The Hub answers "Sign-in blocked" to GitHub runner IPs, so this step cannot be trusted there.
+        print("Hub website login (Hub tab): skipped on GitHub runners (Hub blocks runner IPs); check from a local machine")
+    elif pw:
         # The Hub tab (1.2.0+) logs in to the Hub website with the same email and password.
         # Apple rejected 1.2.1 on 09/12/2026 at this login ("Check your details and try again.").
         code, res = call(HUB_VERIFY, {"User-Agent": "MSH-reviewer-check"},
