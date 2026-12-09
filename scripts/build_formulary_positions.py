@@ -708,8 +708,8 @@ def build():
             "verified' and carries no position, no devices and no date."
         ),
         "scope": (
-            "Diabetes technology only. This is not a national multi-therapy-area formulary "
-            "directory and must not be padded out into one without the same verification."
+            "Diabetes technology only: continuous glucose monitoring (CGM) and hybrid closed "
+            "loop (HCL) commissioning positions in England."
         ),
         "bodyCount": len(bodies),
         "rowCount": len(rows),

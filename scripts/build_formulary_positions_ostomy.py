@@ -1350,8 +1350,8 @@ def build():
             "noFormularyFound and blocked." % (month or "unavailable")
         ),
         "scope": (
-            "Ostomy and continence appliance formularies only. Not a national multi-therapy-area "
-            "directory and not a statement of any national framework or contract position."
+            "Ostomy and continence appliance formularies only. Not a statement of any national "
+            "framework or contract position."
         ),
         "partIXSource": "data/drug-tariff-part-ix.json",
         "partIXEffectiveMonth": month or "",

@@ -667,7 +667,7 @@ def _days_since(iso):
 
 def not_verified_row(r, reason):
     return dict(body=r["body"], level=r["level"], publisher=r["publisher"], doc=r["doc"],
-                unverified=True, statusNote="Not verified. " + reason, reviewDate="",
+                unverified=True, statusNote="Not verified. " + reason[:1].upper() + reason[1:], reviewDate="",
                 devices="", url=r["url"], verified=TODAY)
 
 
@@ -737,7 +737,7 @@ def build_live(prev, bnf, bnf_hits):
                 counts[it["status"]] = counts.get(it["status"], 0) + 1
             note = "Live formulary page “%s”, read %s. Entries by the status the page prints: %s%s." % (
                 heading or label, TODAY,
-                ", ".join("%s %d" % (k, v) for k, v in sorted(counts.items())),
+                ", ".join("%s %d" % (k or "no status printed", v) for k, v in sorted(counts.items())),
                 ("; %d under Non Formulary Items" % nonf) if nonf else "")
             if ref == "13.04" and bnf:
                 diffs = potency_notes(potencies_from_items(items, bnf), bnf)
@@ -845,9 +845,8 @@ def build():
         "scope": (
             "Dermatology and emollients in England, by the 36 ICBs of April 2026: emollients, barrier "
             "preparations and topical corticosteroids. Other dermatology chapters (acne, psoriasis "
-            "specialist treatments, antimicrobials) are not covered. Scotland, Wales and Northern "
-            "Ireland emollient formularies are in data/speciality-local-intel.json (group 'nations') "
-            "and are not repeated here."),
+            "specialist treatments, antimicrobials) are not covered, and nor are Scotland, Wales "
+            "and Northern Ireland."),
         "relatedFiles": {
             "data/speciality-local-intel.json": "Seed list of emollient formulary documents (items derm-*); this file is built from it and adds chapters 13.2.2 and 13.4.",
             "data/discontinued-on-formulary.json": "Formulary lines naming dm+d-discontinued products; points at speciality-local-intel items, not repeated here.",
