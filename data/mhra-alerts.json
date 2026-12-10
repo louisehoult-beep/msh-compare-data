@@ -10,8 +10,8 @@
   "ref": "ETH-D9D253BB8",
   "contact": "contact@elevateandthrive.uk"
  },
- "dataAsOf": "09/12/2026",
- "generated": "2026-12-09",
+ "dataAsOf": "10/12/2026",
+ "generated": "2026-12-10",
  "source": "MHRA device safety alerts, gov.uk drug-device-alerts feed, Open Government Licence v3",
  "sourceUrl": "https://www.gov.uk/drug-device-alerts",
  "scopeRule": "Individual DSI-numbered Device Safety Information alerts and NatPSA-numbered National Patient Safety Alerts only. Medicines recalls/defect notices are drug batch issues, not devices, and are excluded. The weekly 'Field Safety Notices: X to Y' digest pages are NOT walked into their individual manufacturer notices in this version — that page lists many separate FSNs inside one body, a materially bigger parsing job than this file does. This is a stated coverage gap, not a claim of completeness.",
@@ -19,17 +19,17 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-12-01",
-   "to": "2026-12-09",
+   "from": "2026-12-02",
+   "to": "2026-12-10",
    "days": 8,
-   "run": "2026-12-09"
+   "run": "2026-12-10"
   },
   "note": "Alerts indexed from the two allowed alert types over the window listed. An absence here is a statement about this index, never about a supplier."
  },
  "counts": {
-  "alerts": 14,
+  "alerts": 15,
   "byAlertType": {
-   "device-safety-information": 12,
+   "device-safety-information": 13,
    "national-patient-safety": 2
   },
   "withCompanyResolved": 4,
@@ -37,6 +37,29 @@
  },
  "softwareAiRule": "softwareAi is true when the alert's own title or description names software, firmware, an app, an algorithm, artificial intelligence (AI), machine learning, software as a medical device (SaMD), cyber security, an interface or a display error. It is a flag on the alert's own words, not a judgement about the device.",
  "alerts": [
+  {
+   "title": "Do not use heated or frozen tummy belts for baby colic: risk of serious burns (DSI/2026/017)",
+   "url": "https://www.gov.uk/drug-device-alerts/do-not-use-heated-or-frozen-tummy-belts-for-baby-colic-risk-of-serious-burns-dsi-slash-2026-slash-017",
+   "alertType": "device-safety-information",
+   "reference": "DSI/2026/017",
+   "issuedDate": "2026-12-09",
+   "specialisms": [
+    "anaesthetics",
+    "critical-care",
+    "emergency-medicine",
+    "general-practice",
+    "general-surgery",
+    "obstetrics-gynaecology",
+    "paediatrics",
+    "pregnancy",
+    "theatre-practitioners"
+   ],
+   "company": null,
+   "companyMatch": "unresolved: Do not use heated or frozen tummy belts for baby colic",
+   "description": "Parents and caregivers should not use heated or frozen tummy belts on babies, including for the relief of colic, wind, reflux or associated discomfort. Suppliers must immediately cease sale and supply of these products.",
+   "play": "An active MHRA device safety action. Check whether your accounts still hold or use this device — if it's yours, that's a proactive account-protection call; if it's a competitor's, this is a live switching conversation this week.",
+   "softwareAi": false
+  },
   {
    "title": "Safe use of insulin pumps: important steps to prevent over- and under-infusion of insulin (DSI/2026/016)",
    "url": "https://www.gov.uk/drug-device-alerts/safe-use-of-insulin-pumps-important-steps-to-prevent-over-and-under-infusion-of-insulin-dsi-slash-2026-slash-016",
@@ -330,6 +353,29 @@
  ],
  "_rows": [
   {
+   "title": "Do not use heated or frozen tummy belts for baby colic: risk of serious burns (DSI/2026/017)",
+   "url": "https://www.gov.uk/drug-device-alerts/do-not-use-heated-or-frozen-tummy-belts-for-baby-colic-risk-of-serious-burns-dsi-slash-2026-slash-017",
+   "alertType": "device-safety-information",
+   "reference": "DSI/2026/017",
+   "issuedDate": "2026-12-09",
+   "specialisms": [
+    "anaesthetics",
+    "critical-care",
+    "emergency-medicine",
+    "general-practice",
+    "general-surgery",
+    "obstetrics-gynaecology",
+    "paediatrics",
+    "pregnancy",
+    "theatre-practitioners"
+   ],
+   "company": null,
+   "companyMatch": "unresolved: Do not use heated or frozen tummy belts for baby colic",
+   "description": "Parents and caregivers should not use heated or frozen tummy belts on babies, including for the relief of colic, wind, reflux or associated discomfort. Suppliers must immediately cease sale and supply of these products.",
+   "play": "An active MHRA device safety action. Check whether your accounts still hold or use this device — if it's yours, that's a proactive account-protection call; if it's a competitor's, this is a live switching conversation this week.",
+   "softwareAi": false
+  },
+  {
    "title": "Safe use of insulin pumps: important steps to prevent over- and under-infusion of insulin (DSI/2026/016)",
    "url": "https://www.gov.uk/drug-device-alerts/safe-use-of-insulin-pumps-important-steps-to-prevent-over-and-under-infusion-of-insulin-dsi-slash-2026-slash-016",
    "alertType": "device-safety-information",
@@ -621,12 +667,6 @@
   }
  ],
  "windows": [
-  {
-   "from": "2026-09-22",
-   "to": "2026-09-30",
-   "days": 8,
-   "run": "2026-09-30"
-  },
   {
    "from": "2026-09-24",
    "to": "2026-10-02",
@@ -980,6 +1020,12 @@
    "to": "2026-12-09",
    "days": 8,
    "run": "2026-12-09"
+  },
+  {
+   "from": "2026-12-02",
+   "to": "2026-12-10",
+   "days": 8,
+   "run": "2026-12-10"
   }
  ]
 }
