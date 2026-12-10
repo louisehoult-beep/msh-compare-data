@@ -12,18 +12,18 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-09T11:59:52+00:00",
+ "generated": "2026-12-10T14:52:43+00:00",
  "access_note": "One request per day. The endpoint returns the whole result set in a single response, so this is the least burdensome access pattern available. See the script docstring for the robots.txt / OGL position.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "total_held": 5612,
-  "live_on_last_run": 5584,
-  "new_this_run": 8,
+  "total_held": 5619,
+  "live_on_last_run": 5591,
+  "new_this_run": 7,
   "newly_delisted_this_run": 0,
-  "pre_market_engagement": 919,
-  "framework_further_competition": 309,
-  "distinct_authorities": 285,
+  "pre_market_engagement": 921,
+  "framework_further_competition": 312,
+  "distinct_authorities": 286,
   "broken_rows_skipped": 314
  },
  "opportunities": [
@@ -56,6 +56,101 @@
    "first_seen": "2026-11-06"
   },
   {
+   "ref": "C497396",
+   "name": "ESTH_ TMV",
+   "authority": "Epsom and St Helier University Hospitals NHS Trust",
+   "description": "TMV maintenance contract at ESTH",
+   "category": "",
+   "procurement_route": "Below Threshold - Competitive Tender",
+   "opens": "2026-12-10",
+   "deadline": "2026-12-21",
+   "time_remaining": "< 2 weeks",
+   "labels": [],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497396",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "ref": "C497392",
+   "name": "Framework Agreement for Provision of Telemedicine Services (PSR)",
+   "authority": "Countess of Chester Hospital NHS Foundation Trust",
+   "description": "This Framework will provide access to specialist teledermatology, telemicrobiology and teleophthalmology services, reflecting the growing role of telemedicine in supporting the delivery of healthcare. Each area of telemedicine area will be established as a separate Lot, enabling NHS organisations to procure services in accordance with their specific clinical requirements and service needs.\r\n\r\nThis is a Framework under The Health Care Services (Provider Selection Regime) Regulations 2023 and The Health Services (Provider Selection Regime) (Wales) Regulations 2025",
+   "category": "Purchased Healthcare",
+   "procurement_route": "",
+   "opens": "2026-12-10",
+   "deadline": "2027-02-01",
+   "time_remaining": "> 1 month",
+   "labels": [
+    "digital",
+    "digital_clinical"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497392",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "ref": "C497332",
+   "name": "NHSE Academic learning and examination preparation for Public Health (Midlands)",
+   "authority": "NHS England",
+   "description": "NHS England (NHSE the Authority) will be commencing a Market Engagement for Academic learning and examination preparation for Public Health  for East and West Midlands.",
+   "category": "Learning and Development",
+   "procurement_route": "",
+   "opens": "2026-12-10",
+   "deadline": "2026-12-16",
+   "time_remaining": "< 1 week",
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497332",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "ref": "C497014",
+   "name": "BFWML - Estates - CAFM System",
+   "authority": "Atlas BFW Management Limited",
+   "description": "We invite suppliers to confirm their interest in taking part in this preliminary market engagement and answer a few questions ahead of a further competition to supply CAFM systems under the GCA G-Cloud15 Framework, Lot 2B.",
+   "category": "Specialist Software (SaaS)",
+   "procurement_route": "PA23 Framework - Further Competition",
+   "opens": "2026-12-10",
+   "deadline": "2026-12-18",
+   "time_remaining": "< 2 weeks",
+   "labels": [
+    "pre_market_engagement",
+    "framework_further_competition",
+    "digital"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497014",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "ref": "C493670",
+   "name": "Manned Security and Car Parking",
+   "authority": "York Teaching Hospital Facilities Management LLP",
+   "description": "Provision of Manned Security and Car Parking Services for YTHFM on behalf of York Teaching Hospitals NHS Foundation Trust. Further competition via  NOEPC Security Services Framework Lot 2",
+   "category": "Facilities Security Services",
+   "procurement_route": "PCR 2015 Framework - Further Competition",
+   "opens": "2026-12-10",
+   "deadline": "2027-01-15",
+   "time_remaining": "> 1 month",
+   "labels": [
+    "framework_further_competition"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493670",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "ref": "C468739",
+   "name": "Optometry in Special Educational Settings (SES) - South West",
+   "authority": "NHS South, Central and West Commissioning Support Unit (hosted by NHS England)",
+   "description": "Opportunity to deliver Sight Testing and Dispensing of Spectacles to Children and Young People in Special Educational Settings within the South West region, covering Devon, Cornwall and Isles of Scilly (IOS), Bristol, North Somerset and South Gloucestershire (BNSSG) and Gloucestershire Integrated Care Boards (ICBs). \r\n\r\nBNSSG, Gloucestershire, Devon and CIOS ICBs (‘the Commissioner’) are the contracting authorities for this procurement. The Commissioner may be subject to a restructure of its functions during or following this procurement process. In such circumstances, the functions to which this contract relates may be transferred to a successor or replacement public body. Bidders will be informed of any such change, and any changes because of it.\r\n\r\nThe procurement is divided into the following Lots: \r\n•\tLot 1: BNSSG and Gloucestershire\r\n•\tLot 2: Devon and CIOS \r\n\r\nThe contract(s) term will be for 3 years and 5 months (inclusive of the mobilisation period) plus a possible extension of up to a period of a further 2 years. Both contract(s) are due to commence on 01 April 2027 with service delivery commencing from 01 September 2027. \r\n\r\nThe annual contract value for Lot 1 is £306,00",
+   "category": "Health services",
+   "procurement_route": "PSR Competitive Process",
+   "opens": "2026-12-10",
+   "deadline": "2026-12-10",
+   "time_remaining": "Closed",
+   "labels": [],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C468739",
+   "first_seen": "2026-11-06"
+  },
+  {
    "ref": "C497070",
    "name": "Leeds Children and Young People’s Neurodivergence Needs-Led Support - 26.27.61",
    "authority": "NHS West Yorkshire Integrated Care Board",
@@ -64,7 +159,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-12-09",
    "deadline": "2026-12-23",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497070",
    "first_seen": "2026-12-09"
@@ -87,6 +182,22 @@
    "first_seen": "2026-12-09"
   },
   {
+   "ref": "C494983",
+   "name": "Provision of Upholstery Services",
+   "authority": "King's College Hospital NHS Foundation Trust",
+   "description": "On-site upholstery repairs for various vinyl types of furniture's across the Trust",
+   "category": "Upholstery Materials",
+   "procurement_route": "PA23 Framework - Further Competition",
+   "opens": "2026-12-09",
+   "deadline": "2027-01-11",
+   "time_remaining": "> 1 month",
+   "labels": [
+    "framework_further_competition"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494983",
+   "first_seen": "2026-12-10"
+  },
+  {
    "ref": "C487492",
    "name": "Maternity and Neonatal Voices Partnership (MNVP) Service",
    "authority": "NHS Dorset Integrated Care Board",
@@ -99,6 +210,20 @@
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487492",
    "first_seen": "2026-12-09"
+  },
+  {
+   "ref": "C381879",
+   "name": "Primary Care Support Services: GP Patient Medical Records",
+   "authority": "NHS England",
+   "description": "The GP Patient Medical Records Service is the end-to-end management of GP Patient Medical Records, including the storage, movement, tracking, destruction and digitisation of the GP Patient Medical Records in accordance with the Records Management Code of Practice for Health and Social Care and the Law.",
+   "category": "Clinical and Medical Support Services",
+   "procurement_route": "PA23 Competitive Flexible Procedure",
+   "opens": "2026-12-09",
+   "deadline": "2027-02-01",
+   "time_remaining": "> 1 month",
+   "labels": [],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C381879",
+   "first_seen": "2026-12-10"
   },
   {
    "ref": "C496449",
@@ -137,11 +262,11 @@
    "name": "Clinical Room Refurbishment",
    "authority": "South London and Maudsley NHS Trust",
    "description": "Clinical room refurbishment at SLaM. this was originally part of the Maudsley refurbishment before the requirement reduced.",
-   "category": "",
+   "category": "Minor Works",
    "procurement_route": "PCR 2015 Framework - Further Competition",
    "opens": "2026-12-08",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "framework_further_competition"
    ],
@@ -219,7 +344,7 @@
    "procurement_route": "",
    "opens": "2026-12-08",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488489",
    "first_seen": "2026-12-08"
@@ -323,7 +448,7 @@
    "procurement_route": "",
    "opens": "2026-12-07",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496067",
    "first_seen": "2026-12-08"
@@ -336,7 +461,7 @@
    "category": "Community Support Services - Nursing services",
    "procurement_route": "",
    "opens": "2026-12-07",
-   "deadline": "2027-01-08",
+   "deadline": "2027-01-15",
    "time_remaining": "> 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495904",
@@ -379,7 +504,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-12-07",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488647",
    "first_seen": "2026-12-07"
@@ -421,7 +546,7 @@
    "procurement_route": "PCR 2015 Framework - Further Competition",
    "opens": "2026-12-04",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "framework_further_competition"
    ],
@@ -451,7 +576,7 @@
    "procurement_route": "",
    "opens": "2026-12-04",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "pre_market_engagement",
     "digital"
@@ -497,8 +622,8 @@
    "category": "Heating and ventilation and air circulation",
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-12-03",
-   "deadline": "2027-01-05",
-   "time_remaining": "< 1 month",
+   "deadline": "2027-01-21",
+   "time_remaining": "> 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495868",
    "first_seen": "2026-12-05"
@@ -644,7 +769,7 @@
    "procurement_route": "PCR 2015 Framework - Further Competition",
    "opens": "2026-12-02",
    "deadline": "2026-12-17",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [
     "framework_further_competition"
    ],
@@ -677,7 +802,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-12-02",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "digital"
    ],
@@ -709,7 +834,7 @@
    "procurement_route": "PA23 Below Threshold - open competition",
    "opens": "2026-12-01",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "digital"
    ],
@@ -904,7 +1029,7 @@
    "procurement_route": "PA23 Below Threshold - Limited Competition",
    "opens": "2026-11-30",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "digital"
    ],
@@ -980,7 +1105,7 @@
    "procurement_route": "PA23 Open or Competitive Flexible Procedure - New Framework",
    "opens": "2026-11-27",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "pre_market_engagement"
    ],
@@ -996,7 +1121,7 @@
    "procurement_route": "",
    "opens": "2026-11-27",
    "deadline": "2026-12-09",
-   "time_remaining": "Closing imminently",
+   "time_remaining": "Closed",
    "labels": [
     "pre_market_engagement"
    ],
@@ -1026,7 +1151,7 @@
    "procurement_route": "PA23 Light Touch Regime",
    "opens": "2026-11-26",
    "deadline": "2026-12-17",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [
     "pre_market_engagement"
    ],
@@ -1070,7 +1195,7 @@
    "procurement_route": "PA23 Light Touch Regime",
    "opens": "2026-11-25",
    "deadline": "2026-12-10",
-   "time_remaining": "< 2 days",
+   "time_remaining": "< 4 hours",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493268",
    "first_seen": "2026-11-26"
@@ -1128,7 +1253,7 @@
    "procurement_route": "PA23 Competitive Flexible Procedure",
    "opens": "2026-11-25",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [
     "pre_market_engagement"
    ],
@@ -1158,7 +1283,7 @@
    "procurement_route": "",
    "opens": "2026-11-24",
    "deadline": "2026-12-11",
-   "time_remaining": "< 2 days",
+   "time_remaining": "< 12 hours",
    "labels": [
     "pre_market_engagement"
    ],
@@ -1234,7 +1359,7 @@
    "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
    "opens": "2026-11-23",
    "deadline": "2026-12-16",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493195",
    "first_seen": "2026-11-24"
@@ -1360,7 +1485,7 @@
    "procurement_route": "",
    "opens": "2026-11-20",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C492945",
    "first_seen": "2026-11-21"
@@ -1404,7 +1529,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-19",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [
     "pre_market_engagement"
    ],
@@ -1547,7 +1672,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-17",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "digital",
     "digital_clinical"
@@ -1622,7 +1747,7 @@
    "procurement_route": "PA23 Competitive Flexible Procedure",
    "opens": "2026-11-16",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491833",
    "first_seen": "2026-11-17"
@@ -1652,7 +1777,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-11-16",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [
     "pre_market_engagement"
    ],
@@ -1714,7 +1839,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-11-16",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [
     "pre_market_engagement"
    ],
@@ -1730,7 +1855,7 @@
    "procurement_route": "PCR 2015 Framework - Further Competition",
    "opens": "2026-11-14",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [
     "framework_further_competition"
    ],
@@ -1790,7 +1915,7 @@
    "procurement_route": "PCR 2015 Framework - Further Competition",
    "opens": "2026-11-13",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [
     "framework_further_competition"
    ],
@@ -1978,7 +2103,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-11-12",
    "deadline": "2026-12-09",
-   "time_remaining": "< 6 hours",
+   "time_remaining": "Closed",
    "labels": [
     "digital",
     "digital_clinical"
@@ -2009,7 +2134,7 @@
    "procurement_route": "PA23 Competitive Flexible Procedure",
    "opens": "2026-11-12",
    "deadline": "2027-01-08",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C472185",
    "first_seen": "2026-11-13"
@@ -2067,7 +2192,7 @@
    "procurement_route": "PA23 Below Threshold - Limited Competition",
    "opens": "2026-11-11",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491496",
    "first_seen": "2026-11-12"
@@ -2187,7 +2312,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-10",
    "deadline": "2026-12-10",
-   "time_remaining": "< 2 days",
+   "time_remaining": "Closed",
    "labels": [
     "digital"
    ],
@@ -2231,7 +2356,7 @@
    "procurement_route": "PA23 Light Touch Regime",
    "opens": "2026-11-10",
    "deadline": "2026-12-10",
-   "time_remaining": "< 2 days",
+   "time_remaining": "< 2 hours",
    "labels": [
     "digital"
    ],
@@ -2380,7 +2505,7 @@
    "procurement_route": "",
    "opens": "2026-11-09",
    "deadline": "2026-12-10",
-   "time_remaining": "< 2 days",
+   "time_remaining": "Closed",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C433842",
    "first_seen": "2026-11-10"
@@ -2442,7 +2567,7 @@
    "procurement_route": "PA23 Open or Competitive Flexible Procedure - New Framework",
    "opens": "2026-11-06",
    "deadline": "2026-12-16",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C459338",
    "first_seen": "2026-11-07"
@@ -2546,20 +2671,6 @@
    "delisted_on": "2026-11-07"
   },
   {
-   "ref": "C468739",
-   "name": "Optometry in Special Educational Settings (SES) - South West",
-   "authority": "NHS South, Central and West Commissioning Support Unit (hosted by NHS England)",
-   "description": "Opportunity to deliver Sight Testing and Dispensing of Spectacles to Children and Young People in Special Educational Settings within the South West region, covering Devon, Cornwall and Isles of Scilly (IOS), Bristol, North Somerset and South Gloucestershire (BNSSG) and Gloucestershire Integrated Care Boards (ICBs). \r\n\r\nBNSSG, Gloucestershire, Devon and CIOS ICBs (‘the Commissioner’) are the contracting authorities for this procurement. The Commissioner may be subject to a restructure of its functions during or following this procurement process. In such circumstances, the functions to which this contract relates may be transferred to a successor or replacement public body. Bidders will be informed of any such change, and any changes because of it.\r\n\r\nThe procurement is divided into the following Lots: \r\n•\tLot 1: BNSSG and Gloucestershire\r\n•\tLot 2: Devon and CIOS \r\n\r\nThe contract(s) term will be for 3 years and 5 months (inclusive of the mobilisation period) plus a possible extension of up to a period of a further 2 years. Both contract(s) are due to commence on 01 April 2027 with service delivery commencing from 01 September 2027. \r\n\r\nThe annual contract value for Lot 1 is £306,00",
-   "category": "Health services",
-   "procurement_route": "PSR Competitive Process",
-   "opens": "2026-11-05",
-   "deadline": "2026-12-10",
-   "time_remaining": "< 2 days",
-   "labels": [],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C468739",
-   "first_seen": "2026-11-06"
-  },
-  {
    "ref": "C488111",
    "name": "R/WP – 26/27 – OIL STORAGE TANKS & OIL INTERCEPTORS",
    "authority": "Derbyshire Support and Facilities Services Limited",
@@ -2610,7 +2721,7 @@
    "procurement_route": "PA23 Light Touch Regime",
    "opens": "2026-11-04",
    "deadline": "2026-12-16",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C483992",
    "first_seen": "2026-11-05"
@@ -2639,7 +2750,7 @@
    "category": "Training & Education Services",
    "procurement_route": "PA23 Light Touch Regime",
    "opens": "2026-11-04",
-   "deadline": "2026-12-16",
+   "deadline": "2026-12-18",
    "time_remaining": "< 2 weeks",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C468391",
@@ -2685,7 +2796,7 @@
    "procurement_route": "PA23 Competitive Flexible Procedure",
    "opens": "2026-11-03",
    "deadline": "2026-12-23",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487833",
    "first_seen": "2026-11-04"
@@ -2713,7 +2824,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-03",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487362",
    "first_seen": "2026-11-05"
@@ -3047,7 +3158,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-10-29",
    "deadline": "2026-12-09",
-   "time_remaining": "Closing imminently",
+   "time_remaining": "Closed",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C483140",
    "first_seen": "2026-10-30"
@@ -3107,7 +3218,7 @@
    "procurement_route": "",
    "opens": "2026-10-28",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C485938",
    "first_seen": "2026-10-28"
@@ -3224,7 +3335,7 @@
    "procurement_route": "",
    "opens": "2026-10-27",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C485407",
    "first_seen": "2026-10-28"
@@ -3317,7 +3428,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-10-26",
    "deadline": "2026-12-11",
-   "time_remaining": "< 2 days",
+   "time_remaining": "< 12 hours",
    "labels": [
     "pre_market_engagement"
    ],
@@ -3580,7 +3691,7 @@
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-10-21",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [
     "digital"
    ],
@@ -3840,7 +3951,7 @@
    "procurement_route": "",
    "opens": "2026-10-20",
    "deadline": "2026-12-16",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C471746",
    "first_seen": "2026-10-24"
@@ -4229,7 +4340,7 @@
    "procurement_route": "PCR 2015 Framework - Further Competition",
    "opens": "2026-10-15",
    "deadline": "2026-12-23",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [
     "framework_further_competition"
    ],
@@ -4404,7 +4515,7 @@
    "procurement_route": "PSR Competitive Process",
    "opens": "2026-10-13",
    "deadline": "2026-12-11",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 1 day",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C476044",
    "first_seen": "2026-10-15"
