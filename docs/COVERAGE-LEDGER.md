@@ -30,7 +30,7 @@ the two facts are separate, and the refusal used to be invisible for any
 supplier publishing anything anywhere.
 **4 framework(s) have nothing left by a permitted route** —
 low coverage there means exhausted, not neglected.
-**1 framework(s) are DEFERRED** — their Left is real and
+**0 framework(s) are DEFERRED** — their Left is real and
 counted here, but every supplier in it is waiting on a ruling only Lou can
 give, so `differentiator-framework-coverage` skips them when it picks a
 framework to work. They are listed in `data/coverage-deferrals.json` with
@@ -80,7 +80,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Technology Enabled Care, Electronic Assistive Technology and Lone Worker Devices | digital | 18 | 6 | 33.3% | 0 | 11 | STARTED · 2 EXCLUDED |
 | Audiological Diagnostics Implantable Devices and Services | audiology | 15 | 10 | 66.7% | 4 | 6 | STARTED |
 | Clinical and Sharps Waste Management | infection | 14 | 4 | 28.6% | 6 | 11 | STARTED |
-| Radiotherapy Ancillary Devices incl Dosimetry Patient Positioning and QA Devices | imaging, oncology | 13 | 4 | 30.8% | 1 | 9 | STARTED · DEFERRED |
+| Radiotherapy Ancillary Devices incl Dosimetry Patient Positioning and QA Devices | imaging, oncology | 13 | 4 | 30.8% | 2 | 8 | STARTED |
 | Radiotherapy Treatment Systems and Associated Options and Related Services | oncology | 13 | 6 | 46.2% | 3 | 6 | STARTED |
 | Disposable and Washable Continence Care | continence | 12 | 5 | 41.7% | 2 | 9 | STARTED |
 | Insulin Pumps, Continuous Glucose Monitoring, Products Contributing to the Delivery of Hybrid Closed Loop Pathways and Associated Products | diabetes | 12 | 3 | 25.0% | 2 | 9 | STARTED |
