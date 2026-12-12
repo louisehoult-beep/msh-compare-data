@@ -13,17 +13,17 @@
  "source": "Find a Tender Service (OCDS 1.1)",
  "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages",
  "licence": "Open Government Licence",
- "generated": "2026-12-11T22:56:35+00:00",
+ "generated": "2026-12-12T21:39:31+00:00",
  "window_last_run": {
-  "from": "2026-12-08",
-  "to": "2026-12-11"
+  "from": "2026-12-09",
+  "to": "2026-12-12"
  },
  "health_relevance_rule": "Kept if the buyer name matches NHS / Integrated Care Board / Health Board, or any CPV code begins 33 (medical equipment and pharmaceuticals) or 851 (health services). Bare 'Trust' is not a match (academy and housing trusts would flood the feed). CPV 852 (veterinary) and 853 (social work) excluded.",
  "evidence_caveat": "A supplier named on a framework award is evidence they CAN supply through that framework. It is NOT evidence of uptake, volume or market share at any trust. Do not convert these records into share-of-market claims.",
  "counts": {
-  "awards": 5406,
+  "awards": 5407,
   "framework_awards": 334,
-  "with_named_suppliers": 4064,
+  "with_named_suppliers": 4065,
   "with_contract_end_date": 2108,
   "with_max_extent_date": 351,
   "distinct_buyers": 812
@@ -2226,6 +2226,44 @@
     "currency": "GBP",
     "basis": "estimated, including VAT"
    }
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d11a",
+   "notice_id": "117873-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-11",
+   "title": "KRFT - Acute Electronic Patient Record (EPR) Contract Extension",
+   "buyer": {
+    "name": "Kingston and Richmond Hospital NHS Foundation Trust",
+    "identifier": "GB-FTS-189146"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Oracle Health",
+     "identifier": "GB-FTS-188238"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-12-11",
+     "value": 16315316.5,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "48814000",
+    "72268000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/117873-2026"
   },
   {
    "ocid": "ocds-h6vhtk-07cd19",
