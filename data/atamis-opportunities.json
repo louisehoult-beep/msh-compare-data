@@ -12,16 +12,16 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-11T15:48:41+00:00",
+ "generated": "2026-12-12T15:06:40+00:00",
  "access_note": "One request per day. The endpoint returns the whole result set in a single response, so this is the least burdensome access pattern available. See the script docstring for the robots.txt / OGL position.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "total_held": 5623,
-  "live_on_last_run": 5595,
-  "new_this_run": 4,
+  "total_held": 5624,
+  "live_on_last_run": 5596,
+  "new_this_run": 1,
   "newly_delisted_this_run": 0,
-  "pre_market_engagement": 923,
+  "pre_market_engagement": 924,
   "framework_further_competition": 313,
   "distinct_authorities": 286,
   "broken_rows_skipped": 314
@@ -251,7 +251,7 @@
    "procurement_route": "PA23 Framework - Further Competition",
    "opens": "2026-12-09",
    "deadline": "2027-01-11",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "framework_further_competition"
    ],
@@ -311,7 +311,7 @@
    "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
    "opens": "2026-12-08",
    "deadline": "2027-01-11",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "framework_further_competition"
    ],
@@ -389,7 +389,7 @@
    "procurement_route": "",
    "opens": "2026-12-08",
    "deadline": "2027-01-11",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "digital"
    ],
@@ -814,7 +814,7 @@
    "procurement_route": "PA23 Framework - Further Competition",
    "opens": "2026-12-02",
    "deadline": "2027-01-11",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [
     "framework_further_competition"
    ],
@@ -1047,7 +1047,7 @@
    "procurement_route": "",
    "opens": "2026-11-30",
    "deadline": "2026-12-14",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494998",
    "first_seen": "2026-12-01"
@@ -1106,7 +1106,7 @@
    "procurement_route": "PCR 2015 Framework - Further Competition",
    "opens": "2026-11-30",
    "deadline": "2026-12-14",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [
     "framework_further_competition"
    ],
@@ -1228,7 +1228,7 @@
    "procurement_route": "",
    "opens": "2026-11-26",
    "deadline": "2027-01-11",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C484361",
    "first_seen": "2026-10-20"
@@ -1242,7 +1242,7 @@
    "procurement_route": "",
    "opens": "2026-11-26",
    "deadline": "2027-01-11",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C484333",
    "first_seen": "2026-10-20"
@@ -1286,7 +1286,7 @@
    "procurement_route": "PA23 Below Threshold - open competition",
    "opens": "2026-11-25",
    "deadline": "2027-01-11",
-   "time_remaining": "> 1 month",
+   "time_remaining": "< 1 month",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C492336",
    "first_seen": "2026-11-26"
@@ -1663,7 +1663,7 @@
    "procurement_route": "PA23 Competitive Flexible Procedure",
    "opens": "2026-11-18",
    "deadline": "2026-12-14",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C492187",
    "first_seen": "2026-11-20"
@@ -1854,7 +1854,7 @@
    "procurement_route": "PA23 Open or Competitive Flexible Procedure - New Framework",
    "opens": "2026-11-16",
    "deadline": "2026-12-14",
-   "time_remaining": "< 1 week",
+   "time_remaining": "< 2 days",
    "labels": [
     "framework_further_competition"
    ],
@@ -81398,6 +81398,22 @@
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C59238",
    "first_seen": "2026-08-28"
+  },
+  {
+   "ref": "C497835",
+   "name": "Steps to Safety Market Engagement",
+   "authority": "NHS Black Country Integrated Care Board",
+   "description": "Steps to Safety - Enhanced Primary Care Domestic Abuse Identification, Referral and Specialist Advocacy (IRIS) Service",
+   "category": "Health services",
+   "procurement_route": "",
+   "opens": null,
+   "deadline": "2026-12-17",
+   "time_remaining": "< 1 week",
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497835",
+   "first_seen": "2026-12-12"
   },
   {
    "ref": "C495438",
