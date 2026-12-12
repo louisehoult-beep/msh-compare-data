@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "10/12/2026",
- "generated": "2026-12-10",
+ "dataAsOf": "11/12/2026",
+ "generated": "2026-12-11",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,27 +22,83 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-12-02",
-   "to": "2026-12-10",
+   "from": "2026-12-03",
+   "to": "2026-12-11",
    "days": 8,
-   "run": "2026-12-10"
+   "run": "2026-12-11"
   },
   "notes": [
-   "Find a Tender (tender stage): 6 digital lane notice(s) from 3493 release(s) over 35 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-02",
-   "Find a Tender (planning stage): 9 digital lane notice(s) from 3493 release(s) over 35 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-02"
+   "Find a Tender (tender stage): 5 digital lane notice(s) from 3467 release(s) over 35 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-04",
+   "Find a Tender (planning stage): 6 digital lane notice(s) from 3467 release(s) over 35 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-04"
   ]
  },
  "counts": {
-  "awards": 496,
-  "awardsClinical": 62,
-  "openNotices": 33,
-  "openNoticesClinical": 7,
+  "awards": 498,
+  "awardsClinical": 63,
+  "openNotices": 34,
+  "openNoticesClinical": 8,
   "marketEngagement": 7,
   "marketEngagementClinical": 2
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "planning",
+   "title": "Future NHS Federated Data Platform - Market Engagement",
+   "buyer": "NHS England",
+   "published": "2026-12-11",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000",
+    "72000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/117818-2026",
+   "ocid": "ocds-h6vhtk-07c7c7"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "NOM6037 Provision of CAFM System",
+   "buyer": "North Staffordshire Combined Healthcare NHS Trust",
+   "published": "2026-12-11",
+   "suppliers": [
+    "Concerto Support Services Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72260000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/117738-2026",
+   "ocid": "ocds-h6vhtk-07d0dd"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "Licence Agreement for First Databank Multilex drug database and e-prescribing decision support tool",
+   "buyer": "South Tyneside and Sunderland NHS Foundation Trust",
+   "published": "2026-12-11",
+   "suppliers": [
+    "FIRST DATABANK UK LTD"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/117672-2026",
+   "ocid": "ocds-h6vhtk-07d0b2"
+  },
   {
    "lane": "digital",
    "clinical": false,
@@ -1153,24 +1209,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/113539-2026",
    "ocid": "ocds-h6vhtk-07c78a"
-  },
-  {
-   "lane": "digital",
-   "clinical": true,
-   "stage": "planning",
-   "title": "Future NHS Federated Data Platform - Market Engagement",
-   "buyer": "NHS England",
-   "published": "2026-12-01",
-   "suppliers": [],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "48000000",
-    "72000000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/113536-2026",
-   "ocid": "ocds-h6vhtk-07c7c7"
   },
   {
    "lane": "digital",
@@ -10190,6 +10228,29 @@
     "48180000"
    ],
    "clinical": true
+  },
+  {
+   "title": "Future NHS Federated Data Platform - Market Engagement",
+   "buyer": "NHS England",
+   "status": "planning",
+   "rawStatus": "planning",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-12-11",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/117818-2026",
+   "source": "Find a Tender",
+   "cpv": "48000000",
+   "valueAmount": null,
+   "valueCurrency": "",
+   "valueBasis": "",
+   "ocid": "ocds-h6vhtk-07c7c7",
+   "lane": "digital",
+   "digitalCpv": [
+    "48000000",
+    "72000000"
+   ],
+   "clinical": true
   }
  ],
  "marketEngagement": [
@@ -10581,6 +10642,12 @@
    "to": "2026-12-10",
    "days": 8,
    "run": "2026-12-10"
+  },
+  {
+   "from": "2026-12-03",
+   "to": "2026-12-11",
+   "days": 8,
+   "run": "2026-12-11"
   }
  ]
 }
