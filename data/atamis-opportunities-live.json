@@ -12,16 +12,16 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-13T13:54:16+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-13 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-14T14:55:16+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-14 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "open_opportunities": 165,
-  "held_in_full_archive": 5624,
+  "open_opportunities": 168,
+  "held_in_full_archive": 5626,
   "pre_market_engagement": 19,
   "framework_further_competition": 22,
-  "distinct_authorities": 88
+  "distinct_authorities": 89
  },
  "opportunities": [
   {
@@ -46,6 +46,30 @@
    "deadline": "2027-02-12",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487879",
    "first_seen": "2026-11-06"
+  },
+  {
+   "ref": "C497772",
+   "name": "Witley House Landscape Improvement Works",
+   "authority": "South London and Maudsley NHS Trust",
+   "description": "To develop a friendly sensory landscape that provide safe and therapeutic environment that cater for improved patient care and experience.\n\n-\tImprove CQC requirement\n-\tImprove patient car\n-\tImprove patient experience\n-\tTherapeutic Environment for care delivery",
+   "category": "Agricultural and Landscape Services",
+   "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
+   "opens": "2026-12-14",
+   "deadline": "2027-01-11",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497772",
+   "first_seen": "2026-12-14"
+  },
+  {
+   "ref": "C465074",
+   "name": "NOE CPC Nicotine Replacement Therapy - Devices, Consumables & Digital Services",
+   "authority": "North of England Commercial Procurement Collaborative",
+   "description": "To provide Participating Authorities (NHS bodies, local authorities, Integrated Care Boards, public health commissioners, central government departments, arm’s-length bodies and other named public-sector bodies) with a compliant, flexible and high-quality route to procure licensed Nicotine Replacement Therapy (“NRT”), reusable vaping devices, vaping consumables and associated smoking cessation products for tobacco dependency treatment, smoking cessation programmes and wider public health initiatives.",
+   "category": "Nicotine substitutes",
+   "procurement_route": "PA23 Open or Competitive Flexible Procedure - New Framework",
+   "opens": "2026-12-14",
+   "deadline": "2027-02-05",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C465074",
+   "first_seen": "2026-12-14"
   },
   {
    "ref": "C497868",
@@ -1246,7 +1270,7 @@
    "category": "Development and Training",
    "procurement_route": "PA23 Competitive Flexible Procedure",
    "opens": "2026-11-18",
-   "deadline": "2026-12-14",
+   "deadline": "2027-01-14",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C492187",
    "first_seen": "2026-11-20"
   },
@@ -1562,6 +1586,18 @@
    "deadline": "2026-12-18",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C365528",
    "first_seen": "2026-10-13"
+  },
+  {
+   "ref": "C462845",
+   "name": "Text Crisis Service",
+   "authority": "NHS West and North London Integrated Care Board",
+   "description": "24hr Text Crisis service help line for all ages Central & North West London",
+   "category": "Community Services",
+   "procurement_route": "PSR Most Suitable Provider",
+   "opens": "2026-09-04",
+   "deadline": "2026-12-21",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C462845",
+   "first_seen": "2026-08-28"
   },
   {
    "ref": "C462766",
