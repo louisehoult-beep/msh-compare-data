@@ -89,12 +89,26 @@ const S = {
 
 const isGuest = () => !!(S.user && S.user.is_anonymous);
 
+// A store, auth or plugin call that never answers must not freeze the app
+// (App Review 12/12/2026: "unresponsive after launch"). Give up and carry on.
+function within(promise, ms) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, no) => { timer = setTimeout(() => no(new Error('timeout')), ms); }),
+  ]).finally(() => clearTimeout(timer));
+}
+const STORE_TIMEOUT = 8000;
+const AUTH_TIMEOUT = 12000;
+
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const label = (slug) => (CONFIG.specialities.find((s) => s.slug === slug) || {}).label || slug;
 
 async function api(action, extra = {}) {
-  const { data } = await sb.auth.getSession();
+  let data;
+  try { ({ data } = await within(sb.auth.getSession(), AUTH_TIMEOUT)); }
+  catch { S.offline = true; return { status: 0, body: { ok: false, why: 'offline' } }; }
   const token = data.session && data.session.access_token;
   if (!token) return { status: 401, body: { ok: false, why: 'login' } };
   // A weak signal can leave a request open for minutes; give up after API_TIMEOUT
@@ -172,10 +186,12 @@ async function loadCareers() {
 async function afterSignIn(user) {
   S.user = user; S.showSignIn = false; S.pendingEmail = '';
   if (NATIVE && CONFIG.revenueCatKey[PLATFORM]) {
-    try { await Purchases.logIn({ appUserID: user.id }); } catch { /* offline: retried next launch */ }
+    try { await within(Purchases.logIn({ appUserID: user.id }), STORE_TIMEOUT); } catch { /* offline: retried next launch */ }
   }
   await loadStatus();
   if (S.status && S.status.access) await loadFeed();
+  // Show the app before asking the store for prices: the store can be slow.
+  S.busy = ''; render();
   await loadOfferings();
   if (S.hubAfterSignIn && canBuyHub(user)) {
     S.hubAfterSignIn = false;
@@ -192,7 +208,7 @@ const PERIOD = { MONTHLY: 'month', ANNUAL: 'year', WEEKLY: 'week', SIX_MONTH: '6
 async function loadOfferings() {
   if (!NATIVE || !CONFIG.revenueCatKey[PLATFORM]) return;
   try {
-    const o = await Purchases.getOfferings();
+    const o = await within(Purchases.getOfferings(), STORE_TIMEOUT);
     S.packages = (o.current?.availablePackages || []).map((p) => ({
       id: p.identifier,
       title: p.product.title || (PERIOD[p.packageType] === 'year' ? 'Annual' : 'Monthly'),
@@ -201,13 +217,14 @@ async function loadOfferings() {
     }));
     S.hubPackages = hubPlans(o);
   } catch { S.packages = []; S.hubPackages = []; }
-  try { S.hubActive = hasHub((await Purchases.getCustomerInfo()).customerInfo); } catch { /* offline */ }
+  try { S.hubActive = hasHub((await within(Purchases.getCustomerInfo(), STORE_TIMEOUT)).customerInfo); } catch { /* offline */ }
 }
 
 // No account details needed to look at plans or subscribe (5.1.1(v)).
 async function startAsGuest() {
   setBusy('Opening the Live Desk...');
-  const { data, error } = await sb.auth.signInAnonymously();
+  let data, error;
+  try { ({ data, error } = await within(sb.auth.signInAnonymously(), AUTH_TIMEOUT)); } catch (e) { error = e; }
   S.busy = '';
   if (error || !data.user) { S.note = ''; S.showSignIn = true; render(); return; }
   await afterSignIn(data.user);
@@ -975,13 +992,17 @@ $app.addEventListener('change', async (e) => {
 
 // ---------------------------------------------------------------- start
 async function start() {
+  // Put the app's own loading screen up and drop the launch image straight away.
+  // Nothing below may hold the launch image on screen.
+  setBusy('Opening the Live Desk...');
+  if (NATIVE) SplashScreen.hide();
   if (NATIVE) {
     try { await StatusBar.setStyle({ style: Style.Dark }); } catch { /* not all devices */ }
     HubView.addListener('closed', refreshHub);
     App.addListener('appUrlOpen', ({ url }) => { const p = passFromLink(url); if (p) linkWithPass(p); });
     App.addListener('resume', async () => { if (S.user && S.status && S.status.access && S.tab === 'desk') { await loadFeed(); render(); } else if (S.user && S.status && S.status.access && S.tab === 'careers') { await loadCareers(); render(); } });
     if (CONFIG.revenueCatKey[PLATFORM]) {
-      try { await Purchases.configure({ apiKey: CONFIG.revenueCatKey[PLATFORM] }); } catch { /* shown as no plans */ }
+      try { await within(Purchases.configure({ apiKey: CONFIG.revenueCatKey[PLATFORM] }), STORE_TIMEOUT); } catch { /* shown as no plans */ }
     }
     FirebaseMessaging.addListener('tokenReceived', async ({ token }) => {
       await store.set('pushToken', token);
@@ -1010,10 +1031,15 @@ async function start() {
   S.saved = await store.getJSON('saved', []); if (!Array.isArray(S.saved)) S.saved = [];
   S.feed = await store.getJSON('feed', null); S.feedFrom = S.feed ? 'cache' : null;
 
-  const { data } = await sb.auth.getSession();
+  let data;
+  try { ({ data } = await within(sb.auth.getSession(), AUTH_TIMEOUT)); }
+  catch {
+    // Do not start a guest session over a sign-in that only failed to load.
+    S.busy = ''; S.showSignIn = true; S.note = 'Could not connect. Close the app and open it again, or sign in.'; render();
+    return;
+  }
   if (data.session && data.session.user) await afterSignIn(data.session.user);
   else await startAsGuest();
-  if (NATIVE) SplashScreen.hide();
 }
 
 start();
