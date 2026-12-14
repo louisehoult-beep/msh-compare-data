@@ -93,13 +93,14 @@
   },
   {
    "framework": "Polymer Aprons",
-   "checkedOn": "2026-10-08",
+   "checkedOn": "2026-12-14",
    "coverageAtCheck": "25.0% (2/8), up from 12.5% (1/8) this run",
    "suppliersChecked": [
     "GBUK Group",
-    "GV Health"
+    "GV Health",
+    "Southgate Group Ltd"
    ],
-   "reason": "Stale since 05/10/2026: GV Health was newly awarded on this framework that day (supplier-seed.json capturedOn 2026-10-05), which is exactly the 'new award' condition that makes an exhausted entry stale, so it was re-investigated rather than skipped. GV Health's own site (gvhealth.com) now refuses automated reading (robots.txt, checked 08/10/2026 -- its earlier successful WordPress-API capture of 141 products stands, nothing was lost), but that capture was already on record, uncategorised, because its crawled division names ('PPE', 'Clinical Waste Bags', etc.) are a newer, coarser scheme than the one this supplier's older category-map entries were keyed to, so the join silently failed and everything sat held. Mapped the 'PPE' division (19 products, all disposable healthcare aprons/a single-use gown, matching this supplier's own existing Healthcare Aprons -> infection:ppe precedent) to infection:ppe (data/differentiator-map-parts/GV Health - Phase E.json); GV Health now publishes on this framework. The only remaining actionable item is GBUK Group's stub record, unchanged and still diagnosed as the GBUK Ltd/GBUK Group duplicate-identity merge (OUTSTANDING ^o333, 07/09/2026) -- an identity decision reserved for Lou, not a crawl. Polystar Plastics Ltd's stub/merge (^o334) is already bucketed 'published' and not counted in Left. No permitted route left on GBUK Group.",
+   "reason": "Stale since 05/10/2026: GV Health was newly awarded on this framework that day (supplier-seed.json capturedOn 2026-10-05), which is exactly the 'new award' condition that makes an exhausted entry stale, so it was re-investigated rather than skipped. GV Health's own site (gvhealth.com) now refuses automated reading (robots.txt, checked 08/10/2026 -- its earlier successful WordPress-API capture of 141 products stands, nothing was lost), but that capture was already on record, uncategorised, because its crawled division names ('PPE', 'Clinical Waste Bags', etc.) are a newer, coarser scheme than the one this supplier's older category-map entries were keyed to, so the join silently failed and everything sat held. Mapped the 'PPE' division (19 products, all disposable healthcare aprons/a single-use gown, matching this supplier's own existing Healthcare Aprons -> infection:ppe precedent) to infection:ppe (data/differentiator-map-parts/GV Health - Phase E.json); GV Health now publishes on this framework. The only remaining actionable item is GBUK Group's stub record, unchanged and still diagnosed as the GBUK Ltd/GBUK Group duplicate-identity merge (OUTSTANDING ^o333, 07/09/2026) -- an identity decision reserved for Lou, not a crawl. Polystar Plastics Ltd's stub/merge (^o334) is already bucketed 'published' and not counted in Left. No permitted route left on GBUK Group. RE-CHECK 14/12/2026: Southgate Group Ltd newly held (30 products captured 06/12/2026 from southgateglobal.com): pallet wrap, strapping and edge boards, no apron among them. Nothing to map.",
    "wouldReopenIf": "Lou rules on OUTSTANDING ^o333/^o334, or a new supplier is awarded on this framework, or GBUK Group's own crawl changes."
   },
   {

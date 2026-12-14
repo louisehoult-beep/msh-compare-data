@@ -79,7 +79,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Patient Temperature Management | theatres | 18 | 13 | 72.2% | 4 | 12 | STARTED |
 | Technology Enabled Care, Electronic Assistive Technology and Lone Worker Devices | digital | 18 | 6 | 33.3% | 0 | 11 | STARTED · 2 EXCLUDED |
 | Audiological Diagnostics Implantable Devices and Services | audiology | 15 | 10 | 66.7% | 4 | 6 | STARTED |
-| Clinical and Sharps Waste Management | infection | 14 | 4 | 28.6% | 6 | 11 | STARTED |
+| Clinical and Sharps Waste Management | infection | 14 | 5 | 35.7% | 5 | 11 | STARTED |
 | Radiotherapy Ancillary Devices incl Dosimetry Patient Positioning and QA Devices | imaging, oncology | 13 | 4 | 30.8% | 2 | 8 | STARTED |
 | Radiotherapy Treatment Systems and Associated Options and Related Services | oncology | 13 | 6 | 46.2% | 3 | 6 | STARTED |
 | Disposable and Washable Continence Care | continence | 12 | 5 | 41.7% | 2 | 9 | STARTED |
@@ -110,7 +110,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Surgical Mesh | — | 21 | 0 | 0.0% | 15 | 10 | UNMAPPED |
 | Instrument Decontamination and Accessories | — | 20 | 0 | 0.0% | 12 | 11 | UNMAPPED |
 | Intravenous Accessories and Pressure Monitoring Accessories | — | 20 | 0 | 0.0% | 13 | 12 | UNMAPPED |
-| Rigid Endoscopy and Associated Options and Related Services | — | 18 | 0 | 0.0% | 11 | 13 | UNMAPPED |
+| Rigid Endoscopy and Associated Options and Related Services | — | 18 | 0 | 0.0% | 12 | 13 | UNMAPPED |
 | Needlefree Connection Systems and Associated Products | — | 16 | 0 | 0.0% | 16 | 8 | UNMAPPED |
 | Angiography, Hybrid Theatres, Capital Equipment, Related Accessories and Services | — | 14 | 0 | 0.0% | 10 | 6 | UNMAPPED |
 | Mobile X-Ray Systems and Associated Option and Related Services | — | 14 | 0 | 0.0% | 6 | 9 | UNMAPPED |
