@@ -48,10 +48,16 @@ MAP_PATH = "data/trust-map.json"
 UA = {"User-Agent": "Elevate-and-Thrive-Hub/1.0 (Medical Sales Intelligence Hub; contact@elevateandthrive.uk)"}
 
 
+class Retired(Exception):
+    """NHS England redirects a source page somewhere else: the list is no longer published."""
+
+
 def get(url, tries=2, timeout=40):
     for attempt in range(1, tries + 1):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                if r.geturl().rstrip("/") != url.rstrip("/"):
+                    raise Retired("%s now redirects to %s" % (url, r.geturl()))
                 body = r.read().decode("utf-8", "replace")
                 if len(body) < 2000:
                     # NHS England's host answers some non-browser clients (GitHub's runners
@@ -60,6 +66,8 @@ def get(url, tries=2, timeout=40):
                     raise RuntimeError("HTTP %s with a %d byte body from %s (blocked, not a page)"
                                        % (getattr(r, "status", "?"), len(body), url))
                 return body
+        except Retired:
+            raise
         except Exception:
             if attempt == tries:
                 raise
@@ -195,6 +203,20 @@ def build(uptake_html, live_html, signup_html, trust_map, today):
     }
 
 
+def freeze(today):
+    """Stamp the kept file once as frozen. The rows and NHS England's dates are untouched."""
+    with open(OUT_PATH, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    if doc.get("frozen"):
+        return
+    doc["frozen"] = {"noticedOn": today.isoformat(),
+                     "reason": "NHS England redirects its FDP uptake and organisation list pages "
+                               "to a general page; the lists are no longer published there."}
+    doc["sourceNextUpdate"] = None
+    with open(OUT_PATH, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dry-run", action="store_true")
@@ -204,6 +226,13 @@ def main(argv=None):
         trust_map = json.load(fh)
     try:
         pages = (get(UPTAKE_URL), get(LIVE_URL), get(SIGNUP_URL))
+    except Retired as e:
+        # Frozen, not failed (07/12/2026): the last good lists stay, labelled on the
+        # page with NHS England's own updated-on date.
+        print("FROZEN: NHS England has withdrawn the source page, last good file kept: %s" % e)
+        if not args.dry_run:
+            freeze(dt.date.today())
+        return 0
     except Exception as e:  # noqa: BLE001
         print("ABORT: source not readable from this host, file kept: %s" % e)
         return 1

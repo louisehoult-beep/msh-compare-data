@@ -1,0 +1,72 @@
+name: Formulary directory — wound care (monthly link check + status)
+
+# WHY (added 09/12/2026). data/formulary-positions-wound.json is the Hub's
+# wound care formulary directory: one row per published ICB / APC / trust wound
+# formulary document, read at source (scripts/build_formulary_positions_wound.py
+# states the rules). Wound formularies are reviewed on a one-to-three-year cycle,
+# so a monthly cadence is what the sources justify. Each run:
+#   1. re-opens every document URL (--check-links). A failing link is flagged on
+#      its row; the read date is NEVER moved by a link check, because opening a
+#      URL is not re-reading the document.
+#   2. re-derives status against today, so a formulary that passes its printed
+#      review date is flagged the month it happens.
+# Re-reading documents and adding new ones stays a hand job (a session reads the
+# document and edits scripts/formulary_wound_records.json).
+
+on:
+  schedule:
+    - cron: "20 14 3 * *"     # 3rd of each month, 14:20 UTC (staggered clear of every other writer)
+  workflow_dispatch: {}
+
+# Shared with every other writer to this repo, so writers queue rather than race.
+concurrency:
+  group: msh-compare-data-writer
+  cancel-in-progress: false
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Re-open every formulary link and re-derive status
+        run: python3 scripts/build_formulary_positions_wound.py --check-links
+      - name: Re-stamp the ownership notice and data markers
+        run: python3 scripts/stamp_notice.py
+      - name: Wound formulary tests
+        run: python3 test_formulary_positions_wound.py
+      - name: Publish gate — nothing commits until this passes
+        run: bash scripts/gate.sh
+      - name: Commit updates
+        run: |
+          git config user.name "hub-bot"
+          git config user.email "contact@elevateandthrive.uk"
+          git add data/formulary-positions-wound.json scripts/formulary_wound_records.json
+          git diff --cached --quiet || git commit -m "formulary wound: monthly link check $(date -u +'%F')"
+          # Shared-branch push retry (weekly-refresh.yml pattern): rebase with this
+          # run's files winning conflicting hunks, RE-RUN THE GATE on the combined
+          # tree, and fail loudly rather than drop the work.
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "pushed on attempt $attempt"
+              pushed=1
+              break
+            fi
+            echo "push rejected (another writer landed first). Rebasing and re-running the gate, attempt $attempt of 5."
+            git pull --rebase -X theirs --autostash
+            bash scripts/gate.sh || { echo "GATE FAILED after rebase - refusing to push"; exit 1; }
+            sleep 5
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "could not push after 5 attempts - failing loudly rather than dropping the work"
+            exit 1
+          fi

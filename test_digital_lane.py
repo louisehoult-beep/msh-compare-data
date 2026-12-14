@@ -259,5 +259,26 @@ class HealthTechCompanyDirectory(unittest.TestCase):
         assert out["counts"]["withDigitalAwards"] == 1
 
 
+
+class TestFdpFreeze(unittest.TestCase):
+    def test_withdrawn_source_freezes_and_keeps_rows(self):
+        import json, os, tempfile, datetime
+        old = F.OUT_PATH
+        with tempfile.TemporaryDirectory() as d:
+            F.OUT_PATH = os.path.join(d, "p.json")
+            try:
+                with open(F.OUT_PATH, "w") as fh:
+                    json.dump({"sourceUpdatedOn": "25 September 2026", "sourceNextUpdate": "December 2026", "trusts": [1]}, fh)
+                F.freeze(datetime.date(2026, 12, 7))
+                F.freeze(datetime.date(2026, 12, 14))
+                with open(F.OUT_PATH) as fh:
+                    doc = json.load(fh)
+            finally:
+                F.OUT_PATH = old
+        self.assertEqual(doc["frozen"]["noticedOn"], "2026-12-07")
+        self.assertEqual(doc["sourceUpdatedOn"], "25 September 2026")
+        self.assertIsNone(doc["sourceNextUpdate"])
+        self.assertEqual(doc["trusts"], [1])
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -301,8 +301,33 @@ def build(member, today, data=None):
     # "page text changed" says only that a formulary page moved: it tells a member nothing, and it is not personal.
     icb = [e for e in data.icb if _in_window(e.get("date"), today) and e.get("headline") and e.get("sources")
            and "page text changed" not in e["headline"]]
+    icb = _one_line_per_list(icb)
     return {"today": today.isoformat(), "specialities": specs, "companies": cos, "alerts": alerts,
             "icb": icb[:MAX_PER_SECTION], "changes": changes}
+
+
+LISTED = re.compile(r"^(?P<name>.+?): new [a-z ]+ listed: ")
+
+
+def _one_line_per_list(events):
+    """Several documents appearing on one list is one change, not one line each: unmerged, a back-catalogue
+    upload fills the section and pushes real leadership changes out of the email."""
+    groups = {}
+    for e in events:
+        m = LISTED.match(e["headline"])
+        if m:
+            groups.setdefault((m.group("name"), e["sources"][0]), []).append(e)
+    out, done = [], set()
+    for e in events:
+        m = LISTED.match(e["headline"])
+        key = (m.group("name"), e["sources"][0]) if m else None
+        if key is None or len(groups[key]) == 1:
+            out.append(e)
+        elif key not in done:
+            done.add(key)
+            out.append(dict(e, headline="%s: %d documents newly listed" % (key[0], len(groups[key])),
+                            date=max(g["date"] for g in groups[key])))
+    return out
 
 
 def instant_candidates(member, day, data):

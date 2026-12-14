@@ -180,6 +180,25 @@ class MyHubUi(unittest.TestCase):
         for word in ("Safari", "Chrome", "iPhone", "Android"):
             self.assertNotIn(word, ov, word)
 
+    def test_whats_new_shows_when_asked_for(self):
+        """The slot is hidden by default (20/11/2026); the bar button must still show it."""
+        self.assertIn('.wn-slot[data-state="full"]{display:block!important}', read("my-hub.css"))
+
+    def test_account_request_that_never_answers_falls_back(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        js = """
+        global.mshRestNonce = 'x';
+        global.localStorage = { getItem: () => null, setItem: () => {} };
+        const real = setTimeout;
+        global.setTimeout = (f) => real(f, 5);
+        global.fetch = () => new Promise(() => {});
+        require(process.argv[1]).load().then((a) => process.stdout.write(a.where));
+        """
+        out = subprocess.run([node, "-e", js, os.path.join(APP, "hub-account.js")], capture_output=True, text=True, timeout=20)
+        self.assertEqual(out.stdout, "browser", out.stderr)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

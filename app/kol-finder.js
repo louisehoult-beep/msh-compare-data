@@ -151,6 +151,8 @@
     + '.kolf details ul{margin:6px 0 0;padding-left:20px}'
     + '.kolf details a{color:#0B1C33;text-decoration:underline}';
 
+  /* The trust name opens Meeting Prep with that trust already picked (07/12/2026). */
+  var PREP_URL = '/medical-sales-hub/med-sales-tools/?prep_trust=';
   function card(p) {
     var a = p.appearances;
     var roles = a.map(function (x) {
@@ -165,7 +167,7 @@
     }).join('');
     return '<article class="kolf-card"><h3>' + esc(p.name) + '</h3>'
       + (p.job_title || p.trust ? '<p class="kolf-jt">' + esc([p.job_title, p.trust].filter(Boolean).join(', ')) + '</p>' : '')
-      + (p.trustCode ? '<p class="kolf-where">' + esc([p.hospital, p.trustName, (p.icbName || '').replace(/ Integrated Care Board$/, '')].filter(Boolean).join(' · ')) + '</p>' : '') + roles + '<div class="kolf-tags">' + tags + '</div>'
+      + (p.trustCode ? '<p class="kolf-where">' + [p.hospital ? esc(p.hospital) : '', p.trustName ? '<a href="' + PREP_URL + encodeURIComponent(p.trustCode) + '#view-prep" title="Prepare for a meeting at this trust" style="color:inherit;text-decoration:underline">' + esc(p.trustName) + '</a>' : '', esc((p.icbName || '').replace(/ Integrated Care Board$/, ''))].filter(Boolean).join(' · ') + '</p>' : '') + roles + '<div class="kolf-tags">' + tags + '</div>'
       + '<div class="kolf-links">' + src + (p.linkedin_url
         ? '<a href="' + esc(p.linkedin_url) + '" target="_blank" rel="noopener">LinkedIn profile</a>'
         : '<a href="' + esc(p.linkedin_search) + '" target="_blank" rel="noopener">Find on LinkedIn (search)</a>') + '</div></article>';

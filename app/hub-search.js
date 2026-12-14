@@ -74,7 +74,7 @@
               'stand stands mean means meaning called know ').split(' ');
 
   var TASKS = [
-    ['Prepare for a meeting', '/medical-sales-hub/med-sales-tools/#tool-prep'],
+    ['Prepare for a meeting', '/medical-sales-hub/med-sales-tools/#view-prep'],
     ['Compare against a competitor', '/medical-sales-hub/med-sales-tools/#tool-compare'],
     ['Research a supplier', '/medical-sales-hub/med-sales-tools/#tool-supplier'],
     ['Map the stakeholders', '/medical-sales-hub/med-sales-tools/#sec-map'],
@@ -486,7 +486,7 @@
     { id: 'meeting', words: ['meeting', 'meet', 'call', 'visit', 'appointment', 'pitch', 'present',
         'presentation', 'demo', 'introduce', 'intro', 'catch up with', 'seeing'],
       steps: [
-        ['Prepare for the meeting', '/medical-sales-hub/med-sales-tools/#tool-prep',
+        ['Prepare for the meeting', '/medical-sales-hub/med-sales-tools/#view-prep',
          'Builds your brief for the customer and the product in front of them.'],
         ['Map who else is in the room', '/medical-sales-hub/med-sales-tools/#sec-map',
          'Who decides, who influences, who signs.']
@@ -622,7 +622,7 @@
     ['digital', '/medical-sales-hub/digital-and-medical-it/', 'Digital health and AI'],
     ['sepsis', '/medical-sales-hub/sepsis-and-the-deteriorating-patient/', 'Sepsis and the Deteriorating Patient'],
     ['frailty', '/medical-sales-hub/frailty-and-older-people/', 'Frailty and Older People'],
-    ['falls', '/medical-sales-hub/fall-prevention-medical-sales-market-insights/', 'Fall Prevention'],
+    ['falls', '/medical-sales-hub/frailty-and-older-people/', 'Frailty and Older People'],
     ['emergency', '/medical-sales-hub/emergency-and-urgent-care/', 'Emergency and Urgent Care'],
     ['mental health', '/medical-sales-hub/mental-health/', 'Mental Health'],
     ['palliative', '/medical-sales-hub/palliative-and-end-of-life-care/', 'Palliative and End-of-Life Care'],

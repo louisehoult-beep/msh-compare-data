@@ -326,6 +326,48 @@
     };
   }
 
+  /* ---------- Since your last visit (07/12/2026) ---------- */
+  /* The visit marker kept in this browser: { at, prev }. A new visit starts
+     when the page opens more than `gapMin` minutes after the last one, so a
+     reload does not reset "since your last visit" to nothing. */
+  function visitRoll(stored, nowIso, gapMin) {
+    var at = stored && typeof stored.at === 'string' ? stored.at : '';
+    var prev = stored && typeof stored.prev === 'string' ? stored.prev : '';
+    var t = Date.parse(at), n = Date.parse(nowIso);
+    if (!at || isNaN(t)) { return { at: nowIso, prev: '' }; }
+    if (isNaN(n)) { return { at: at, prev: prev }; }
+    if (n - t > gapMin * 60000) { return { at: nowIso, prev: at }; }
+    return { at: nowIso, prev: prev };
+  }
+  /* Is a story newer than the member's last visit? A story dated with a day
+     and no time counts from the visit's own day, so it is never missed. */
+  function isNewSince(published, since) {
+    if (!since || !published) { return false; }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(published))) { var sd = new Date(since); return isNaN(sd) ? false : String(published) >= isoDay(sd); }
+    var p = Date.parse(published), s = Date.parse(since);
+    if (isNaN(p) || isNaN(s)) { return false; }
+    return p > s;
+  }
+  /* The at-a-glance counts. Since a visit when there was one, else the last
+     `days` days; deadlines and events always look ahead `days` days. Each
+     count is null while its feed loads and false if it failed. Safety alerts
+     count from the day of the last visit itself (they carry a date, not a
+     time), so an alert is never missed. */
+  function sinceVisit(o) {
+    var since = o.since || '', fromDay = since ? isoDay(new Date(since)) : addDays(o.today, -o.days);
+    var fromIso = since || fromDay + 'T00:00:00Z';
+    function count(list, fn) { if (!list) { return list; } return list.filter(fn).length; }
+    var news = o.news ? newsList(o.news, o.mine, o.narrowed, 0, o.nowIso) : o.news;
+    var ahead = addDays(o.today, o.days);
+    return {
+      since: since, fromDay: fromDay, days: o.days,
+      news: count(news, function (g) { return isNewSince(g.it.published, fromIso) && String(g.it.published) <= o.nowIso; }),
+      alerts: count(o.alerts, function (a) { return String(a.issuedDate || '') >= fromDay; }),
+      deadlines: o.cal ? procList(o.cal, o.mine, o.narrowed, o.today, o.days).length : o.cal,
+      events: o.cal ? eventsList(o.cal, o.mine, o.narrowed, o.today, o.days).filter(function (e) { return e.date <= ahead; }).length : o.cal
+    };
+  }
+
   var api = {
     periodLabel: periodLabel, marketHeadlines: marketHeadlines, icbChanges: icbChanges, termsFor: termsFor,
     safeUrl: safeUrl, toolsFor: toolsFor,
@@ -336,7 +378,8 @@
     eventsList: eventsList, procList: procList, whatsNewUnseen: whatsNewUnseen, whatsNewMode: whatsNewMode,
     dotTargets: dotTargets, idsForTarget: idsForTarget, checklist: checklist,
     greeting: greeting, joinNames: joinNames, specShort: specShort,
-    libraryTargets: libraryTargets, byProfile: byProfile
+    libraryTargets: libraryTargets, byProfile: byProfile,
+    visitRoll: visitRoll, isNewSince: isNewSince, sinceVisit: sinceVisit
   };
   if (typeof module === 'object') { if (module) { if (module.exports) { module.exports = api; } } }
   root.MSH_MYHUB_LOGIC = api;

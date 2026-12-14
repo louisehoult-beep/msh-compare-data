@@ -20,7 +20,7 @@
  },
  "sourceUpdatedOn": "25 September 2026",
  "sourceAsAt": "end of August 2026",
- "sourceNextUpdate": "December 2026",
+ "sourceNextUpdate": null,
  "rule": "fdpLive: the trust's name appears on NHS England's list of NHS trusts live with the NHS Federated Data Platform. fdpSignedUp: it appears on the list of organisations that have signed a Memorandum of Understanding (MOU) to join. Names are joined to data/trust-map.json (NHS ODS) by exact match after normalising case, apostrophes and '&'; nothing is fuzzy matched, and a name that does not join is listed under unmatched (most are trusts renamed or merged since NHS England wrote the list; joining them needs the ODS successor record, so they are left unjoined). false means 'not on the list on the date read', a statement about the list and not about the trust.",
  "headline": {
   "trustsLive": 142,
@@ -1893,5 +1893,9 @@
    "fdpLive": true,
    "fdpSignedUp": true
   }
- ]
+ ],
+ "frozen": {
+  "noticedOn": "2026-12-07",
+  "reason": "NHS England redirects its FDP uptake and organisation list pages to a general page; the lists are no longer published there."
+ }
 }

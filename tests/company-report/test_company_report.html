@@ -363,7 +363,12 @@
       if (t < 8 || b < 8 || l < 8 || r < 8) { collapsed.push(where); return; }
       /* Still padded, but no longer the value this breakpoint declares — a
          quieter drift, reported separately so the cause is obvious. */
-      if (t !== want.t || r !== want.r || b !== want.b || l !== want.l) drifted.push(where);
+      /* A CLOSED panel packed into .mcr-toc-grid (groupClosedPanels, 77d557b7)
+         is a compact tile and declares 14px 16px on purpose; it takes the full
+         card padding again when opened. Hold it to that value instead. */
+      var w2 = (!BP.phone && c.closest && c.closest('.mcr-toc-grid') && c.tagName === 'DETAILS' && !c.open)
+        ? { t: 14, r: 16, b: 14, l: 16 } : want;
+      if (t !== w2.t || r !== w2.r || b !== w2.b || l !== w2.l) drifted.push(where);
     });
     /* Second half: the declaration itself, read from the renderer's sheet. */
     var baseRule = baseCardPaddingRule();

@@ -10499,6 +10499,9 @@ def build_digital_lane(slug, lane_doc, fdp_doc, gates_doc=None, sources=None):
             "url": (fdp_doc.get("sourceUrls") or {}).get("live"),
             "countsAgree": all(c.get("agrees") for c in fdp_doc.get("countCheck") or []),
         }
+        if fdp_doc.get("frozen"):
+            # The list pages are gone: no link to them and no promised next update.
+            out["fdp"].update({"frozen": True, "url": None, "sourceNextUpdate": None})
     return out
 
 

@@ -110,7 +110,18 @@
   function req(method, body) {
     var o = { method: method, credentials: 'same-origin', cache: 'no-store', headers: { 'X-WP-Nonce': nonce() } };
     if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
-    return fetch(API, o).then(function (r) { if (!r.ok) { throw new Error('my-hub ' + r.status); } return r.json(); });
+    /* No answer in 15 seconds counts as failed, so the page falls back to the
+       browser copy instead of waiting for ever. */
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null, timer = null;
+    if (ctl) { o.signal = ctl.signal; }
+    var late = new Promise(function (resolve, reject) {
+      timer = setTimeout(function () { if (ctl) { ctl.abort(); } reject(new Error('my-hub timed out')); }, 15000);
+    });
+    var got = fetch(API, o).then(function (r) { if (!r.ok) { throw new Error('my-hub ' + r.status); } return r.json(); });
+    function done() { clearTimeout(timer); }
+    var first = Promise.race([got, late]);
+    first.then(done, done);
+    return first;
   }
 
   var CUR = null, LOADING = null;

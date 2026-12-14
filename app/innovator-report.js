@@ -145,7 +145,7 @@
     + '.inr .toc a:hover{background:' + GOLD + ';border-color:' + GOLD + '}'
     + '.inr .more-rows{display:none}.inr .showall .more-rows{display:table-row}'
     + '.inr .tgl{background:#fff;color:' + DEEP + ';border:1px solid ' + DEEP + ';font:700 13px Helvetica,Arial,sans-serif;padding:8px 14px;margin:8px 0 0}'
-    + '.inr .soft{color:#8a8578;font-style:italic}'
+    + '.inr .soft{color:#6f6b5e;font-style:italic}'
     + '@media(max-width:640px){.inr h1{font-size:26px}.inr h2{font-size:21px}'
     + '.inr table.stack,.inr table.stack tbody,.inr table.stack tr,.inr table.stack td{display:block;width:100%}'
     + '.inr table.stack tr:first-child{display:none}'
@@ -182,7 +182,7 @@
     + 'background:' + GOLD + ';color:#fff;padding:5px 10px}'
     + '.inr .mine>.ask{font:12px/1.5 Helvetica,Arial,sans-serif;color:#39424d;padding:8px 12px 0}'
     + '.inr .mine>.w{padding:10px 12px 12px;min-height:72px;outline:none}'
-    + '.inr .mine>.w:empty:before{content:attr(data-ph);color:#8a8578;font-style:italic}'
+    + '.inr .mine>.w:empty:before{content:attr(data-ph);color:#6f6b5e;font-style:italic}'
     /* Hub evidence. The strip is the counterpart, so the two never read as one voice. */
     + '.inr .ev{border-left:4px solid ' + DEEP + ';padding-left:12px;margin:10px 0}'
     + '.inr .evlab{font:700 11px/1.4 Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:' + DEEP + ';margin-bottom:6px}'

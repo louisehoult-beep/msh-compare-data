@@ -208,7 +208,7 @@ jobs:
             fi
             # Rebase everything else onto origin/main without a strategy flag —
             # if another file conflicts we want a loud failure, not a silent wrong merge.
-            if ! git rebase origin/main; then
+            if ! git rebase --autostash origin/main; then
               # supplier-seed.json is the one file already merged properly, field by
               # field, against the origin/main we fetched seconds ago. Our commit's
               # diff for it is written against the OLD seed, so git will conflict on

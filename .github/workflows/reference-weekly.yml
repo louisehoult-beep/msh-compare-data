@@ -1,0 +1,132 @@
+name: Reference data weekly (trust sites, Wales buyer map, digital assurance, formulary status)
+
+# ADDED 09/12/2026. Four customer-facing files had no schedule and were only rebuilt
+# by hand, so their as-of dates drifted two to thirteen weeks behind their sources.
+#
+#   data/trust-sites.json        scripts/build_trust_sites.py. NHS ODS ORD API (trust
+#                                sites, RO198) + postcodes.io. ODS changes weekly; the
+#                                script refuses to write if under 90% of trusts answer.
+#   data/wales-buyer-map.json    scripts/build_wales_buyer_map.py. ODS (Welsh health
+#                                boards and trusts) + buyer spellings from this repo's
+#                                own data/company-awards.json, which company-intelligence
+#                                refreshes on Sundays, so this runs after it. Any ODS read
+#                                failure raises before the file is written.
+#   data/digital-assurance.json  scripts/build_digital_assurance.py. A pure join of
+#                                data/dspt-supplier-check.json and digital-frameworks.json
+#                                (both refreshed by digital-lane on Mondays 06:50) with the
+#                                supplier seed. No network; runs after digital-lane.
+#   data/formulary-positions.json  scripts/build_formulary_positions.py. The rows are
+#                                transcribed by hand from each formulary document (that
+#                                half is MANUAL and dataAsOf only moves when a person
+#                                re-reads them). What CAN run unattended is the derived
+#                                'status' (a printed review date that has now passed
+#                                becomes "Past review date") and the link check. Both run
+#                                on the first Monday of the month. The link check reports;
+#                                it does not fail the run, because two rows sit behind a
+#                                captcha that is recorded on the rows themselves.
+#
+# Each builder exits non-zero and writes nothing when its source cannot be read; that
+# step fails, the others still run, and the file keeps its last good copy. A source
+# failure turns the run red at the end so it is seen.
+
+on:
+  schedule:
+    - cron: "40 9 * * 1"     # Mondays 09:40 UTC: after digital-lane (06:50) and Sunday's company-intelligence
+  workflow_dispatch:
+    inputs:
+      formulary:
+        description: "Also rebuild formulary status and check its links (yes/no)"
+        required: false
+        default: "yes"
+
+concurrency:
+  group: msh-compare-data-writer
+  cancel-in-progress: false
+permissions:
+  contents: write
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build all four (each keeps its old file if its source is unreadable)
+        id: build
+        run: |
+          cat > "$RUNNER_TEMP/build.sh" <<'SH'
+          set -u
+          failed=""
+          python3 scripts/build_trust_sites.py      || failed="$failed trust-sites"
+          python3 scripts/build_wales_buyer_map.py  || failed="$failed wales-buyer-map"
+          python3 scripts/build_digital_assurance.py || failed="$failed digital-assurance"
+          if [ "${FORMULARY:-no}" = "yes" ]; then
+            python3 scripts/build_formulary_positions.py || failed="$failed formulary-positions"
+          fi
+          git checkout -- $(for f in $failed; do echo "data/$f.json"; done) 2>/dev/null || true
+          echo "$failed" > "$RUNNER_TEMP/failed.txt"
+          python3 scripts/stamp_notice.py
+          SH
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            f="${{ github.event.inputs.formulary }}"
+          elif [ "$(date -u +%d)" -le 7 ]; then
+            f=yes
+          else
+            f=no
+          fi
+          echo "formulary=$f" >> "$GITHUB_OUTPUT"
+          FORMULARY=$f bash "$RUNNER_TEMP/build.sh"
+          echo "failed sources: $(cat "$RUNNER_TEMP/failed.txt")"
+
+      - name: Formulary link check (reports, does not fail)
+        if: steps.build.outputs.formulary == 'yes'
+        run: |
+          python3 scripts/build_formulary_positions.py --check-links \
+            || echo "::warning::formulary-positions: some document links did not return 200 - see the list above; the rows need a person to re-read them"
+
+      - name: Publish gate - nothing commits until this passes
+        run: bash scripts/gate.sh
+
+      - name: Commit and push
+        run: |
+          git config user.name "hub-bot"
+          git config user.email "contact@elevateandthrive.uk"
+          FILES="data/trust-sites.json data/wales-buyer-map.json data/digital-assurance.json data/formulary-positions.json"
+          commit() {
+            git add $FILES
+            git diff --cached --quiet || git commit -m "Reference data weekly $(date -u +%F)"
+          }
+          commit
+          # Retry by REBUILDING on the new main, never by rebasing over other writers'
+          # files (company-intelligence 07/12/2026 died on exactly that).
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
+              echo "no change to push"; pushed=1; break
+            fi
+            if git push; then echo "pushed on attempt $attempt"; pushed=1; break; fi
+            echo "push rejected (another writer landed first), rebuilding on the new main, attempt $attempt of 5"
+            git fetch origin
+            git reset --hard origin/main
+            FORMULARY="${{ steps.build.outputs.formulary }}" bash "$RUNNER_TEMP/build.sh"
+            bash scripts/gate.sh || { echo "GATE FAILED after re-fetch - refusing to push"; exit 1; }
+            commit
+            sleep 5
+          done
+          [ "$pushed" = "1" ] || { echo "could not push after 5 attempts - failing loudly rather than dropping the work"; exit 1; }
+
+      - name: Turn the run red if any source could not be read
+        run: |
+          failed="$(cat "$RUNNER_TEMP/failed.txt")"
+          if [ -n "$(echo $failed)" ]; then
+            echo "::error::source unreadable, old file kept for:$failed"
+            exit 1
+          fi

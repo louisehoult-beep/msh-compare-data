@@ -2409,6 +2409,7 @@ def check_suppliers(sup, store):
 # The fix when this warns is in README.md: find the notice's current URL, and if
 # it is no longer live on NHSSC anywhere, drop the item and log why.
 CONTROL_URL = "https://www.supplychain.nhs.uk/icn/"
+LINK_WORKERS = 6
 
 
 def http_status(url, timeout=15):
@@ -2434,25 +2435,45 @@ def check_source_links(store, offline, fetch=http_status, pause=time.sleep):
                       "would look dead. Checked nothing. Re-run later." % (CONTROL_URL, control))
         return
 
-    seen, dead = set(), 0
+    # Collected first, in feed order, then checked several at a time.
+    # PARALLEL SINCE 07/12/2026: 262 sequential requests at roughly a second each
+    # were 310 of the gate's 341 seconds, and every daily refresh runs the gate
+    # at least once and again after any rejected push, so the scheduled jobs
+    # spent most of their wall time here. The check itself is unchanged: every
+    # unique URL is fetched, a non-200 is re-fetched once after a pause, and the
+    # warnings are emitted in feed order from this thread only. LINK_WORKERS is
+    # kept small on purpose -- almost every URL is on one host (NHS Supply
+    # Chain) and the control-URL rule above exists because it throttles.
+    seen, todo = set(), []
     for sp, blk in (store.get("specialities") or {}).items():
         for it in (blk or {}).get("issues", []) or []:
             url = (it.get("url") or "").strip()
             if not url or url in seen:
                 continue
             seen.add(url)
+            todo.append((sp, it, url))
+
+    def one(url):
+        status = fetch(url)
+        if status != 200:
+            # Re-check once before saying anything, the way the incident was
+            # confirmed. One retry, not a loop: this runs on every push.
+            pause(3)
             status = fetch(url)
-            if status != 200:
-                # Re-check once before saying anything, the way the incident was
-                # confirmed. One retry, not a loop: this runs on every push.
-                pause(3)
-                status = fetch(url)
-            if status != 200:
-                dead += 1
-                WARN("links", "%s: the source for %r returned %s and members clicking through from "
-                              "Med Sales Tools land on it. Find the notice's current URL; if it is "
-                              "no longer live on NHSSC anywhere, drop the item and log why (see "
-                              "README). %s" % (sp, (it.get("p") or "")[:60], status, url))
+        return status
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, LINK_WORKERS)) as pool:
+        statuses = list(pool.map(one, [u for _, _, u in todo]))
+
+    dead = 0
+    for (sp, it, url), status in zip(todo, statuses):
+        if status != 200:
+            dead += 1
+            WARN("links", "%s: the source for %r returned %s and members clicking through from "
+                          "Med Sales Tools land on it. Find the notice's current URL; if it is "
+                          "no longer live on NHSSC anywhere, drop the item and log why (see "
+                          "README). %s" % (sp, (it.get("p") or "")[:60], status, url))
     if dead:
         WARN("links", "%d of %d source link(s) in the Compare feed did not return 200, checked "
                       "twice each against a control URL that did." % (dead, len(seen)))

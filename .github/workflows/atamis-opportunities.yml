@@ -77,7 +77,11 @@ jobs:
         run: |
           git config user.name "atamis-bot"
           git config user.email "actions@github.com"
-          git add data/atamis-opportunities.json
+          # The live subset is written by the same script on the same request and is
+          # what refresh_digital_lane.py reads for its market-engagement rows. It was
+          # never on this add line, so from 01/09/2026 to 07/12/2026 the Digital lane
+          # read a list of "still open" Atamis notices frozen on 31/08/2026.
+          git add data/atamis-opportunities.json data/atamis-opportunities-live.json
           git diff --cached --quiet || git commit -m "Atamis opportunities $(date -u +%F)"
           pushed=0
           for attempt in 1 2 3; do
@@ -96,7 +100,7 @@ jobs:
             python3 scripts/refresh_atamis.py
             python3 scripts/stamp_notice.py
             bash scripts/gate.sh || { echo "GATE FAILED after re-fetch - refusing to push"; exit 1; }
-            git add data/atamis-opportunities.json
+            git add data/atamis-opportunities.json data/atamis-opportunities-live.json
             git diff --cached --quiet || git commit -m "Atamis opportunities $(date -u +%F) (retry)"
             sleep 5
           done

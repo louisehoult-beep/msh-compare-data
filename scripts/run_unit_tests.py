@@ -65,12 +65,14 @@ ELSEWHERE = {
     "test_icc_matrix.py":                 "icc-and-ccf.yml",
     "test_orphaned_product_categories.py": "company-intelligence.yml",
     "test_prune_calendar.py":             "calendar-prune.yml",
+    "test_formulary_positions_derm.py":   "formulary-derm.yml",
     # Added 19/09/2026 with the ASCII-folding fix, and registered here the same
     # day because it arrived unregistered and stopped this job dead (three red
     # pushes, publish gate green throughout). It runs on every push in
     # verify.yml's own selftest job, which is where a check that the Hub's
     # search still finds Molnlycke belongs.
     "test_ascii_folding.py":              "verify.yml (selftest job), search-index.yml",
+    "test_formulary_positions_wound.py":  "formulary-wound.yml",  # 09/12/2026
 }
 
 # Green on clean main, 18/09/2026. Total runtime ~45s, nearly all of it
@@ -106,6 +108,12 @@ ELSEWHERE = {
 # second; the matcher case needs node, which ubuntu-latest has. RUN: it has no
 # workflow of its own.
 RUN = [
+    # 07/12/2026: every push-retry rebase in .github/workflows carries --autostash
+    # (company-intelligence lost a 90-minute run to "cannot rebase: unstaged changes").
+    # Static, reads the YAML only.
+    "test_workflow_rebase_autostash.py",
+    # 07/12/2026: atamis-opportunities.yml commits the live subset it writes. Static.
+    "test_workflow_commits_written_files.py",
     # 16/11/2026, the Wales buyer map: the seven Local Health Boards, NWSSP as the
     # route to market, and the Stakeholder Mapper's Wales branch. Static (reads the
     # built files and slices app/mst-logic.js), no network.
@@ -141,6 +149,7 @@ RUN = [
     "test_cluster_watch.py",             # 16/10/2026, ICB cluster watch (minutes, Skin chapter pages)
     "test_ask_passages.py",
     "test_hub_tools_demo_fixes.py",
+    "test_hub_tools_1207.py",
     "test_bnf_products.py",
     "test_breadcrumb_division.py",
     "test_robots_sitemaps.py",
@@ -204,6 +213,7 @@ RUN = [
     "test_reviewer_account_check.py",    # 04/11/2026, App Review demo account fit for review
     "test_tariff_moves.py",              # 16/10/2026, Drug Tariff month-on-month price moves
     "test_discontinued_on_formulary.py",  # 16/10/2026, discontinued lines still named on formularies
+    "test_formulary_positions_ostomy.py",  # 09/12/2026, ostomy and continence formulary directory
     "test_speciality_panels_phase2.py",  # 29/09/2026, in-memory build, writes nothing
     "test_stale_brief_rows.py",
     "test_awards_history.py",
@@ -219,6 +229,7 @@ RUN = [
     "test_my_hub_logic.py",
     "test_my_hub_ui.py",             # 2026-10, My Hub modules wired, copy rules
     "test_my_hub_snapshot.py",       # 22/10/2026, My Hub snapshot cards
+    "test_my_hub_glance.py",         # 07/12/2026, My Hub since-your-last-visit strip
     "test_my_hub_bookmark.py",       # 2026-10, My Hub bookmark prompt shown once
     "test_my_hub_panels.py",         # 22/10/2026, pinned speciality panels and calendar export
     "test_emollient_explorer.py",    # 22/10/2026, dermatology emollient prescribing explorer data

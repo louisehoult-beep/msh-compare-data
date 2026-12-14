@@ -76,17 +76,21 @@ function mergeSuppliers(j){
    rather than being created fresh as notices-only. Either fetch may fail on its
    own without taking the other down: no suppliers means the tab falls back to
    notices-only, which is what it did before this file existed. */
+/* LOADING ORDER (07/12/2026). The range file (~36 MB) used to be fetched first
+   with the other two queued behind it, so the tab sat on its baked fallback for
+   several seconds. It only adds "full range" links, so it now loads in the
+   background and the tab re-renders when it lands. Suppliers still merge before
+   the issues feed. A per-day ?cb= replaces cache:'no-store' so a second visit
+   the same day does not download it all again. */
+var FEED_CB='?cb='+new Date().toISOString().slice(0,10);
 function loadFeed(){
-  return fetch(RANGE_URL,{cache:'no-store'})
+  fetch(RANGE_URL+FEED_CB)
     .then(function(r){return r.json();})
-    .then(function(j){RANGE=(j&&j.suppliers)||{};})
-    .catch(function(){RANGE={};})
-    .then(function(){return fetch(SUPPLIERS_URL,{cache:'no-store'});})
-    .then(function(r){return r.json();})
-    .then(function(s){mergeSuppliers(s);})
-    .catch(function(){})
-    .then(function(){return fetch(DATA_URL,{cache:'no-store'});})
-    .then(function(r){return r.json();});
+    .then(function(j){RANGE=(j&&j.suppliers)||{};if(document.getElementById('sec-comp')){render();}})
+    .catch(function(){});
+  var sup=fetch(SUPPLIERS_URL+FEED_CB).then(function(r){return r.json();}).catch(function(){return null;});
+  var feed=fetch(DATA_URL+FEED_CB).then(function(r){return r.json();});
+  return sup.then(function(s){if(s){mergeSuppliers(s);}return feed;});
 }
 try{loadFeed().then(function(j){
   if(j){if(j.specialities){
@@ -243,7 +247,7 @@ function buildPane(){
   h+='<div class="mst__calcintro">';
   h+='<h3 class="mst__ih">What this does</h3>';
   h+='<p class="mst__ip">Shows the competitor set on the live NHS Supply Chain framework for your product type &mdash; with current recalls, delistings and supply gaps. Every fact comes from reputable, verified NHS sources, linked throughout.</p>';
-  h+='<p class="mst__ip" id="cp-stamp" style="color:#75808d;">Frameworks and supply notices change &mdash; always open the source link and confirm current status before using anything in a conversation or tender.</p>';
+  h+='<p class="mst__ip" id="cp-stamp" style="color:#5f6b78;">Frameworks and supply notices change &mdash; always open the source link and confirm current status before using anything in a conversation or tender.</p>';
   h+='</div>';
   h+='<div id="cp-clusters"></div>';
   h+='<div class="mst__controls">';
@@ -356,7 +360,7 @@ function render(){
      fill the space is how a comparison tool starts lying to a rep in a meeting. */
   if(S.feedOnly){
     var fo='<div style="background:#fff;border:1px solid #e3e7ec;border-left:3px solid #a37519;border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;">';
-    fo+='<div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a37519;font-weight:700;margin-bottom:6px;">Live notices only &mdash; no supplier comparison yet</div>';
+    fo+='<div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a6310;font-weight:700;margin-bottom:6px;">Live notices only &mdash; no supplier comparison yet</div>';
     fo+='<p style="font-size:13px;margin:0 0 5px;">We are tracking recalls, delistings and supply gaps in <b>'+esc(S.label)+'</b>, but the framework and competitor set for it have not been researched yet, so there is no comparison table below &mdash; only the notices themselves.</p>';
     /* This sentence used to name the two researched specialities by hand. The
        moment a third is built out it would have been a lie on a paying page, and
@@ -377,14 +381,14 @@ function render(){
     return;
   }
   var route='<div style="background:#fff;border:1px solid #e3e7ec;border-left:3px solid #a37519;border-radius:0 10px 10px 0;padding:12px 15px;margin:0 0 14px;">';
-  route+='<div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a37519;font-weight:700;margin-bottom:6px;">Route to market &mdash; live framework</div>';
+  route+='<div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a6310;font-weight:700;margin-bottom:6px;">Route to market &mdash; live framework</div>';
   /* The expiry used to sit inside a prose date range, so a rep could read
      "03/10/2022 – 30/09/2026" and not register that it runs out in eight weeks.
      It is now its own line with a countdown, coloured by how close it is: a
      framework about to end changes what you can say in a tender conversation,
      and it is the single most perishable fact on this panel. */
   S.route.forEach(function(r){
-    route+='<p style="font-size:13px;margin:0 0 5px;"><b>'+esc(r.name)+'</b> &middot; '+esc(r.dates)+' &middot; <a href="'+r.url+'" target="_blank" rel="noopener" style="color:#a37519;">framework brief &rarr;</a></p>';
+    route+='<p style="font-size:13px;margin:0 0 5px;"><b>'+esc(r.name)+'</b> &middot; '+esc(r.dates)+' &middot; <a href="'+r.url+'" target="_blank" rel="noopener" style="color:#8a6310;">framework brief &rarr;</a></p>';
     var g=dayGap(r.endsOn);
     if(g===null){
       if(r.noExpiry){
@@ -420,7 +424,7 @@ function render(){
     var flags='';
     s.iss.forEach(function(i){var it=S.issues[i];if(it){flags+='<a href="#cp-iss-'+i+'" style="display:inline-block;background:#fbf3df;border:1px solid #e8d5a8;color:#7a5b14;font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 8px;margin:2px 4px 0 0;text-decoration:none;">&#9888; '+esc(it.d)+'</a>';}});
     rows+='<tr style="'+(mine?'background:#f3ead2;':'')+'">';
-    rows+='<td style="padding:10px 14px;border-bottom:1px solid #f0ece3;vertical-align:top;"><b>'+esc(s.co)+'</b>'+(mine?' <span style="font-size:10px;font-weight:700;color:#a37519;">(YOU)</span>':'')+'</td>';
+    rows+='<td style="padding:10px 14px;border-bottom:1px solid #f0ece3;vertical-align:top;"><b>'+esc(s.co)+'</b>'+(mine?' <span style="font-size:10px;font-weight:700;color:#8a6310;">(YOU)</span>':'')+'</td>';
     rows+='<td style="padding:10px 14px;border-bottom:1px solid #f0ece3;vertical-align:top;">'+esc(s.brands)+'</td>';
     rows+='<td style="padding:10px 14px;border-bottom:1px solid #f0ece3;vertical-align:top;font-size:12px;color:#5b6675;">'+s.t.map(function(k){return esc(S.types[k]||k);}).join(', ')+'</td>';
     var rg=rangeFor(s);
@@ -432,7 +436,7 @@ function render(){
         +' &middot; their website, not the NHS Supply Chain record</div>';
     }
     rows+='<td style="padding:10px 14px;border-bottom:1px solid #f0ece3;vertical-align:top;font-size:12px;color:#5b6675;">'+esc(s.note)+' '+flags+rgLine+'</td>';
-    rows+='<td style="padding:10px 14px;border-bottom:1px solid #f0ece3;vertical-align:top;">'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener" style="color:#a37519;font-weight:600;font-size:12px;">site &rarr;</a>':'<span title="'+esc(s.noUrl||'').replace(/"/g,'&quot;')+'" style="color:#5b6675;font-size:11.5px;">No UK site attributed</span>')+'</td>';
+    rows+='<td style="padding:10px 14px;border-bottom:1px solid #f0ece3;vertical-align:top;">'+(s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener" style="color:#8a6310;font-weight:600;font-size:12px;">site &rarr;</a>':'<span title="'+esc(s.noUrl||'').replace(/"/g,'&quot;')+'" style="color:#5b6675;font-size:11.5px;">No UK site attributed</span>')+'</td>';
     rows+='</tr>';
   });
   var tbl='<div style="background:#fff;border:1px solid #e3e7ec;border-radius:14px;overflow:auto;margin:0 0 14px;">';
@@ -463,7 +467,7 @@ function render(){
       dh+='<div style="border:1px solid #e3e7ec;border-radius:10px;padding:10px 12px;">'
         +'<div style="font-size:13.5px;font-weight:700;color:#1d2733;">'+esc(x.name)+'</div>'
         +(x.note?'<p style="font-size:12px;color:#5b6675;margin:4px 0 0;line-height:1.5;">'+esc(x.note)+'</p>':'')
-        +(x.verifiedOn?'<div style="font-size:10.5px;color:#8a93a0;margin:6px 0 0;">Verified from the company’s own site '+esc(x.verifiedOn)+'</div>':'')
+        +(x.verifiedOn?'<div style="font-size:10.5px;color:#5f6b78;margin:6px 0 0;">Verified from the company’s own site '+esc(x.verifiedOn)+'</div>':'')
         +(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:12px;color:#39689e;font-weight:600;">site &rarr;</a>':'')
         +'</div>';
     });
@@ -501,9 +505,9 @@ function renderIssues(S){
        on the card. A reclassified notice looks like a mistake to anyone who saw
        it filed elsewhere yesterday, and a gated source looks like thin research
        unless it says it is gated. */
-    if(it.reclassified){iss+='<p style="font-size:11.5px;color:#75808d;line-height:1.5;margin:0 0 6px;"><b>Filed here because:</b> '+esc(it.reclassified)+'</p>';}
-    if(it.gated){iss+='<p style="font-size:11.5px;color:#75808d;line-height:1.5;margin:0 0 6px;"><b>Not fully verifiable:</b> '+esc(it.gated)+'</p>';}
-    iss+='<a href="'+it.url+'" target="_blank" rel="noopener" style="font-size:11.5px;color:#a37519;font-weight:600;">source &rarr;</a></div>';
+    if(it.reclassified){iss+='<p style="font-size:11.5px;color:#5f6b78;line-height:1.5;margin:0 0 6px;"><b>Filed here because:</b> '+esc(it.reclassified)+'</p>';}
+    if(it.gated){iss+='<p style="font-size:11.5px;color:#5f6b78;line-height:1.5;margin:0 0 6px;"><b>Not fully verifiable:</b> '+esc(it.gated)+'</p>';}
+    iss+='<a href="'+it.url+'" target="_blank" rel="noopener" style="font-size:11.5px;color:#8a6310;font-weight:600;">source &rarr;</a></div>';
   });
   iss+='</div>';
   document.getElementById('cp-issues').innerHTML=iss;

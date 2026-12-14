@@ -67,6 +67,8 @@ STEP_NAME = "Commit updates"
 # The seven files the step's `git add` names (data/framework-lots.json added
 # 30/09/2026 with the framework-lots step). They all have to exist in the
 # synthetic repo or the step dies on the add for the wrong reason.
+UNLISTED = "data/hub-calendar.json"
+
 TRACKED = [
     "data/frameworks.json",
     "data/framework-lots.json",
@@ -116,7 +118,7 @@ def run(cmd, cwd, check=True, env=None):
 EXPECTED_IN_SCRIPT = [
     "pushed=0",
     "scripts/merge_seed_on_retry.py",
-    "git rebase origin/main",
+    "git rebase --autostash origin/main",
     "git add data/supplier-seed.json",
 ]
 
@@ -173,7 +175,7 @@ def commit_script():
     return script
 
 
-def build_race(root, script):
+def build_race(root, script, dirty_extra=False):
     """A runner clone mid-race: it has committed, a peer has landed first.
 
     Returns the runner clone's path. The state afterwards is exactly the
@@ -197,6 +199,11 @@ def build_race(root, script):
     run(["git", "config", "user.name", "t"], cwd=seed)
     os.makedirs(os.path.join(seed, "data"))
     os.makedirs(os.path.join(seed, "scripts"))
+    # A data file the job rewrites but does NOT git-add (stamp_notice.py,
+    # prune_calendar.py and backfill_product_categories.py all do this on the
+    # real runner). Tracked, so a change to it is an UNSTAGED change.
+    with open(os.path.join(seed, UNLISTED), "w") as fh:
+        json.dump({"stamped": "week-0"}, fh)
     for path in TRACKED:
         with open(os.path.join(seed, path), "w") as fh:
             if path.endswith("supplier-seed.json"):
@@ -244,6 +251,10 @@ def build_race(root, script):
             else:
                 json.dump({"generated": "week-1"}, fh)
 
+    if dirty_extra:
+        with open(os.path.join(runner, UNLISTED), "w") as fh:
+            json.dump({"stamped": "week-1"}, fh)
+
     # --- the peer lands first, touching the one file we also touched ----
     run(["git", "pull", "-q"], cwd=seed)
     with open(os.path.join(seed, "data", "supplier-seed.json"), "w") as fh:
@@ -260,9 +271,9 @@ def build_race(root, script):
     return runner
 
 
-def exercise(root, script):
+def exercise(root, script, dirty_extra=False):
     """Run the step's shell against the race. Returns the CompletedProcess."""
-    runner = build_race(root, script)
+    runner = build_race(root, script, dirty_extra)
     tmp = os.path.join(root, "runner-temp")
     os.makedirs(tmp, exist_ok=True)
     return runner, subprocess.run(
@@ -343,7 +354,12 @@ def main():
     # The test itself still bites: put the bug back and it must go red.
     root = tempfile.mkdtemp(prefix="ci-push-retry-broken-")
     try:
-        _, proc = exercise(root, break_it(script))
+        # Without --autostash, as the loop was on 21/09: autostash (07/12/2026)
+        # parks a staged file too, which would mask the symptom this case is
+        # built to reproduce. Case 1 already proves the real loop commits the
+        # merged seed and lands it.
+        _, proc = exercise(root, break_it(script).replace(
+            "git rebase --autostash origin/main", "git rebase origin/main"))
         if proc.returncode == 0:
             failures.append(
                 "SELF-TEST: the pre-cb4e0fb sequence (stage the merged seed, "
@@ -361,16 +377,59 @@ def main():
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
+    # ---------------------------------------------------------------- 3 ---
+    # 07/12/2026, run 47726713140: the step's own `git add` list is explicit,
+    # and earlier steps had rewritten a tracked file that is not on it. The
+    # retry's rebase then refused with "cannot rebase: You have unstaged
+    # changes" and 90 minutes of work was dropped. --autostash is the fix.
+    root = tempfile.mkdtemp(prefix="ci-push-retry-unstaged-")
+    try:
+        runner, proc = exercise(root, script, dirty_extra=True)
+        if proc.returncode != 0:
+            failures.append(
+                "the retry loop failed when an earlier step had left a tracked "
+                "file modified but unstaged — the 07/12/2026 bug.\n--- stdout "
+                "---\n%s\n--- stderr ---\n%s" % (proc.stdout[-2000:], proc.stderr[-2000:]))
+        else:
+            seed = json.loads(run(["git", "show", "origin/main:data/supplier-seed.json"],
+                                  cwd=runner).stdout)
+            if seed.get("ci_owned") != "week-1" or seed.get("curated") != "LOU-EDITED-THIS":
+                failures.append("with an unstaged file present, the retry did not land "
+                                "both sides' seed work (%r)." % seed)
+            pub = json.loads(run(["git", "show", "origin/main:" + UNLISTED], cwd=runner).stdout)
+            if pub.get("stamped") != "week-0":
+                failures.append("a file NOT on the step's add list was pushed (%r); the "
+                                "autostash must keep it out of the commit." % pub)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+    # ---------------------------------------------------------------- 4 ---
+    # And case 3 still bites: without --autostash it must go red the 07/12 way.
+    root = tempfile.mkdtemp(prefix="ci-push-retry-unstaged-broken-")
+    try:
+        _, proc = exercise(root, script.replace("git rebase --autostash origin/main",
+                                                "git rebase origin/main"), dirty_extra=True)
+        if proc.returncode == 0 or "unstaged changes" not in (proc.stdout + proc.stderr):
+            failures.append(
+                "SELF-TEST: without --autostash the unstaged-file race did not fail "
+                "with \"cannot rebase: You have unstaged changes\", so case 3 above "
+                "proves nothing.\n--- stdout ---\n%s\n--- stderr ---\n%s"
+                % (proc.stdout[-1500:], proc.stderr[-1500:]))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
     if failures:
         print("FAILED (%d):\n" % len(failures))
         for f in failures:
             print("  - %s\n" % f)
         return 1
-    print("company-intelligence push-retry: 2 cases passed.")
+    print("company-intelligence push-retry: 4 cases passed.")
     print("  - a lost push race is survived; this run's data and the peer's "
           "curated edit both land")
     print("  - the pre-cb4e0fb sequence still fails, so this test still catches "
           "the 21/09 bug")
+    print("  - a tracked file left unstaged by an earlier step no longer stops "
+          "the retry (07/12/2026), and removing --autostash still goes red")
     return 0
 
 

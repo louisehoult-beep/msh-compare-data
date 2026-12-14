@@ -662,7 +662,7 @@ def tool_records():
                   "delistings supply gaps live issues", spec_labels, limit=1200),
          "c": "Tool"},
         {"t": "Help Me Prepare",
-         "u": HUB_PREFIX + "med-sales-tools/#tool-prep",
+         "u": HUB_PREFIX + "med-sales-tools/#view-prep",
          "k": _kw("prepare meeting brief customer call visit pitch"),
          "c": "Tool"},
         {"t": "Stakeholder Mapper",

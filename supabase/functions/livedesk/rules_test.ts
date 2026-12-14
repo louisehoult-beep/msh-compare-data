@@ -50,6 +50,7 @@ Deno.test("device keeps areas and role-alert choice, refuses bad areas", () => {
 Deno.test("only the App Review demo account is protected from delete-account", () => {
   assertEquals(isReviewerAccount("review@elevateandthrive.uk"), true);
   assertEquals(isReviewerAccount(" Review@ElevateAndThrive.uk "), true);
+  assertEquals(isReviewerAccount("review-expired@elevateandthrive.uk"), true);
   assertEquals(isReviewerAccount("someone@example.com"), false);
   assertEquals(isReviewerAccount(undefined), false);
 });

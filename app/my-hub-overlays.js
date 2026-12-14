@@ -105,7 +105,7 @@
     openId = id;
     if (!m.classList.contains('open')) { m.classList.add('open'); }
     if (id === 'm-tools') { tGroup = 'all'; $('#mx-tf').value = ''; toolChips(); renderTools(); }
-    if (id === 'm-search') { $('#mx-sq').value = ''; popular(); loadSearch(); }
+    if (id === 'm-search') { $('#mx-sq').value = ''; $('[data-hub-search-results]').style.display = 'none'; popular(); loadSearch(); }
     if (id === 'm-spec') { specDraft = M.specIds().slice(); $('#mx-spf').value = ''; renderSpecs(); }
     if (id === 'm-pages') { draft = M.visiblePins().slice(); pProfile = 'all'; $('#mx-pq').value = ''; pageChips(); renderPages(); }
     if (id === 'm-brief') { briefFoot(); }
@@ -166,7 +166,11 @@
     searchLoaded = true;
     fetch(M.base + 'app/hub-search.js', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
-      .then(function (s) { (new Function(s))(); })
+      .then(function (s) {
+        (new Function(s))();
+        var q = $('#mx-sq');
+        if (q.value.trim()) { q.dispatchEvent(new Event('input', { bubbles: true })); }
+      })
       .catch(function () {
         searchLoaded = false;
         var b = $('[data-hub-search-results]');
@@ -188,7 +192,7 @@
     var keep = M.visiblePins().filter(function (id) { return M.byId[id].group !== 'specialities' ? true : specDraft.indexOf(id) !== -1; });
     specDraft.forEach(function (id) { if (keep.indexOf(id) === -1) { keep.push(id); } });
     close();
-    M.setPins(keep).then(function () { M.toast(specDraft.length ? 'Specialities saved.' : 'Showing the whole Hub.'); });
+    M.setPins(keep).then(function () { M.toast(saved(specDraft.length ? 'Specialities saved.' : 'Showing the whole Hub.', 'Saved on this device only.')); });
   }
 
   /* ---------- your pages ---------- */
@@ -234,6 +238,8 @@
     close();
     M.setPins(list).then(function () { M.toast(M.acct.where === 'account' ? 'Saved to your account.' : 'Saved on this device only.'); });
   }
+
+  function saved(ok, notSaved) { return M.acct.where === 'browser' ? notSaved : ok; }
 
   /* ---------- briefing ---------- */
   function briefFoot() {
@@ -363,12 +369,19 @@
         var ord = draft.filter(function (id) { return !!M.byId[id]; }), i = +c.getAttribute('data-mv'), j = i + (+c.getAttribute('data-d'));
         if (j < 0) { return; }
         if (j >= ord.length) { return; }
-        var tmp = ord[i]; ord[i] = ord[j]; ord[j] = tmp; draft = ord; renderOrder(); return;
+        var tmp = ord[i]; ord[i] = ord[j]; ord[j] = tmp; draft = ord; renderOrder();
+        var mv = $('[data-mv="' + j + '"][data-d="' + c.getAttribute('data-d') + '"]:not([disabled])') || $('[data-mv="' + j + '"]:not([disabled])');
+        if (mv) { mv.focus(); }
+        return;
       }
       if (c.hasAttribute('data-rm')) {
         var rid = c.getAttribute('data-rm');
+        var at = $$('#mx-pord [data-rm]').indexOf(c);
         draft = draft.filter(function (x) { return x !== rid; });
-        renderPages(); return;
+        renderPages();
+        var left = $$('#mx-pord [data-rm]');
+        (left[Math.min(at, left.length - 1)] || $('#mx-pq')).focus();
+        return;
       }
       if (c.id === 'mx-t-next') { if (ti >= lastStep()) { endTour(true); } else { show(ti + 1, 1); } return; }
       if (c.id === 'mx-t-back') { show(ti - 1, -1); return; }
@@ -377,8 +390,8 @@
       if (act === 'spec-save') { saveSpecs(); return; }
       if (act === 'pages-save') { savePages(); return; }
       if (act === 'pages-starter') { starter(); return; }
-      if (act === 'brief-go') { close(); M.saveState({ briefing: true }).then(function () { M.toast('Your Monday briefing is on.'); }); return; }
-      if (act === 'brief-off') { close(); M.saveState({ briefing: false }).then(function () { M.toast('Your Monday briefing is off.'); }); return; }
+      if (act === 'brief-go') { close(); M.saveState({ briefing: true }).then(function () { M.toast(saved('Your Monday briefing is on.', 'Your account could not be reached. The briefing is not on yet.')); }); return; }
+      if (act === 'brief-off') { close(); M.saveState({ briefing: false }).then(function () { M.toast(saved('Your Monday briefing is off.', 'Your account could not be reached. The briefing may still be on.')); }); return; }
       if (act === 'phone-done') { close(); M.saveState({ phone: true }).then(function () { M.toast('Done. Open My Hub from your Home Screen.'); }); }
     });
     M.mount.addEventListener('change', function (e) {
@@ -428,6 +441,7 @@
         var f = focusables(document.getElementById(openId));
         if (!f.length) { return; }
         var a = f[0], z = f[f.length - 1];
+        if (f.indexOf(document.activeElement) === -1) { e.preventDefault(); (e.shiftKey ? z : a).focus(); return; }
         if (e.shiftKey) { if (document.activeElement === a) { e.preventDefault(); z.focus(); } }
         else { if (document.activeElement === z) { e.preventDefault(); a.focus(); } }
       }

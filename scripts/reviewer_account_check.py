@@ -18,7 +18,12 @@ import urllib.parse
 import urllib.request
 
 EMAIL = "review@elevateandthrive.uk"
+# Second App Review account (review notes, 07/11/2026): its Live Desk subscription has
+# ended, so reviewers can see the plans and buy (Hub Monthly/Annual from 1.2.1). Apple
+# rejected 1.2.1 on 09/12/2026 for a sign-in error; this account was never checked.
+EXPIRED_EMAIL = "review-expired@elevateandthrive.uk"
 MIN_ACCESS_DAYS = 14
+HUB_VERIFY = "https://medsalesintelligencehub.co.uk/wp-json/msh-login/v1/verify"
 
 
 def faults_for(user, access, member, now):
@@ -39,6 +44,47 @@ def faults_for(user, access, member, now):
     if (member or {}).get("status") != "approved":
         out.append("no approved Industry Nurses membership")
     return out
+
+
+def expired_faults_for(user, access, now):
+    """The reasons the expired-subscription reviewer account could not get in, or would
+    not reach the plans screen. Empty list = fit for review."""
+    if not user:
+        return ["expired account does not exist"]
+    out = []
+    if not user.get("email_confirmed_at"):
+        out.append("expired account email not confirmed: password sign-in fails")
+    banned = parse(user.get("banned_until"))
+    if banned and banned > now:
+        out.append("expired account is banned")
+    until = parse((access or {}).get("store_expires_at"))
+    if until and until > now:
+        out.append(f"expired account has Live Desk access to {until.date()}: reviewers will not see the plans")
+    return out
+
+
+def hub_login_reason(pw):
+    """WordPress's own login page names why a login fails (wrong password, unconfirmed
+    account, captcha...). Returns that text with the email removed; never the password."""
+    import html, re, http.cookiejar
+    jar = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    op.addheaders = [("User-Agent", "MSH-reviewer-check")]
+    base = "https://medsalesintelligencehub.co.uk/wp-login.php"
+    try:
+        op.open(base, timeout=30).read()
+        data = urllib.parse.urlencode({"log": EMAIL, "pwd": pw, "wp-submit": "Log In", "testcookie": "1"}).encode()
+        r = op.open(base, data=data, timeout=30)
+        page, final = r.read().decode("utf-8", "replace"), r.geturl()
+    except urllib.error.HTTPError as e:
+        return f"HTTP {e.code}"
+    except (urllib.error.URLError, TimeoutError) as e:
+        return type(e).__name__
+    if "wp-admin" in final or "wordpress_logged_in_" in str([c.name for c in jar]):
+        return "logged in (wp-login.php accepts the password)"
+    m = re.search(r'id="login_error"[^>]*>(.*?)</div>', page, re.S)
+    text = re.sub(r"<[^>]+>", " ", html.unescape(m.group(1))) if m else "no error shown; final page " + final.split("?")[0]
+    return " ".join(text.replace(EMAIL, "<email>").replace(pw, "<pw>").split())[:300]
 
 
 def parse(value):
@@ -73,7 +119,13 @@ def main():
         if code != 200:
             print(f"NOT CHECKED: admin users returned {code}")
             return 2
-        user = next((u for u in page.get("users", []) if (u.get("email") or "").lower() == EMAIL), None)
+        users = page.get("users", [])
+        user = next((u for u in users if (u.get("email") or "").lower() == EMAIL), None)
+        expired = next((u for u in users if (u.get("email") or "").lower() == EXPIRED_EMAIL), None)
+        expired_access = None
+        if expired:
+            _, rows = call(f"{base}/rest/v1/livedesk_access?select=store_expires_at&user_id=eq.{urllib.parse.quote(expired['id'])}", h)
+            expired_access = rows[0] if rows else None
         access = member = None
         if user:
             q = urllib.parse.quote(user["id"])
@@ -85,8 +137,32 @@ def main():
         print(f"NOT CHECKED: {type(e).__name__}")
         return 2
 
-    faults = faults_for(user, access, member, dt.datetime.now(dt.timezone.utc))
+    now = dt.datetime.now(dt.timezone.utc)
+    faults = faults_for(user, access, member, now) + expired_faults_for(expired, expired_access, now)
     anon, pw = os.environ.get("SUPABASE_ANON_KEY", ""), os.environ.get("LIVEDESK_REVIEWER_PASSWORD", "")
+    if pw and os.environ.get("GITHUB_ACTIONS") == "true":
+        # The Hub answers "Sign-in blocked" to GitHub runner IPs, so this step cannot be trusted there.
+        print("Hub website login (Hub tab): skipped on GitHub runners (Hub blocks runner IPs); check from a local machine")
+    elif pw:
+        # The Hub tab (1.2.0+) logs in to the Hub website with the same email and password.
+        # Apple rejected 1.2.1 on 09/12/2026 at this login ("Check your details and try again.").
+        code, res = call(HUB_VERIFY, {"User-Agent": "MSH-reviewer-check"},
+                         {"email": EMAIL, "password": pw, "redirect_to": "https://medsalesintelligencehub.co.uk/"})
+        if code == 200 and (res or {}).get("redirect"):
+            print("Hub website login (Hub tab): ok")
+        else:
+            faults.append(f"Hub website login (Hub tab) failed: {(res or {}).get('code', code)}; "
+                          "set the WordPress password of user appreview to the review notes password")
+            print("Hub wp-login.php says:", hub_login_reason(pw))
+    epw = os.environ.get("LIVEDESK_REVIEWER_EXPIRED_PASSWORD", "")
+    if anon and epw:
+        code, res = call(f"{base}/auth/v1/token?grant_type=password", {"apikey": anon}, {"email": EXPIRED_EMAIL, "password": epw})
+        if code != 200:
+            faults.append(f"expired account real password sign-in failed: {(res or {}).get('error_code', code)}")
+        else:
+            print("expired account real password sign-in: ok")
+    else:
+        print("expired account real password sign-in: not checked (secret not set)")
     if anon and pw:
         code, res = call(f"{base}/auth/v1/token?grant_type=password", {"apikey": anon}, {"email": EMAIL, "password": pw})
         if code != 200:

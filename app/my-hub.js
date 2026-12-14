@@ -68,6 +68,19 @@
   function getJSON(url) {
     return timed(url, { credentials: 'same-origin', headers: { 'X-WP-Nonce': nonce() } }, function (r) { return r.json(); });
   }
+  /* One fetch per data file per page view, shared by every My Hub module, with
+     the same 15 second limit as the start-up files. Before 07/12/2026 the
+     snapshot, pinned panels, company brief and feeds each fetched on their own
+     with no time limit: a hung request left a skeleton up for good, and the
+     1.1 MB calendar and a speciality's panel file were fetched twice. */
+  var JSON_CACHE = {};
+  M.json = function (path) {
+    if (!JSON_CACHE[path]) {
+      JSON_CACHE[path] = timed(BASE + path, { cache: 'no-cache' }, function (r) { return r.json(); });
+      JSON_CACHE[path].catch(function () { delete JSON_CACHE[path]; });   // a later view may retry
+    }
+    return JSON_CACHE[path];
+  };
   function setHtml(id, h) { var el = document.getElementById(id); if (el) { el.innerHTML = h; } }
   function fail() {
     mount.innerHTML = '<p class="mx-fail">My Hub is unavailable just now. Try the <a href="/medical-sales-hub/?desk=1">Live Desk</a>.</p>';
@@ -99,7 +112,7 @@
   M.saveState = function (patch) {
     return M.A.saveState(patch).then(function (a) { M.acct = a; refresh(); });
   };
-  M.paintFeeds = function () { keepFocus(function () { setHtml('mx-snap', M.snapshot.html()); setHtml('mx-feeds', M.feeds.html()); }); };
+  M.paintFeeds = function () { keepFocus(function () { setHtml('mx-glance', glanceHtml()); setHtml('mx-snap', M.snapshot.html()); setHtml('mx-feeds', M.feeds.html()); }); };
   var toastTimer = null;
   M.toast = function (msg) {
     var t = document.getElementById('mx-toast');
@@ -109,6 +122,35 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { if (t.classList.contains('on')) { t.classList.remove('on'); } }, 2600);
   };
+
+  /* Since your last visit: the marker lives in this browser only. */
+  var LS_VISIT = 'msh_my_hub_visit_v1', VISIT_GAP_MIN = 30, GLANCE_DAYS = 14;
+  function rollVisit() {
+    var stored = null;
+    try { stored = JSON.parse(localStorage.getItem(LS_VISIT) || 'null'); } catch (e) { stored = null; }
+    var v = M.L.visitRoll(stored, new Date().toISOString(), VISIT_GAP_MIN);
+    try { localStorage.setItem(LS_VISIT, JSON.stringify(v)); } catch (e) {}
+    M.lastVisit = v.prev;
+  }
+  function glanceHtml() {
+    var F = M.feeds ? M.feeds.FEED : {};
+    var g = M.L.sinceVisit({ since: M.lastVisit, today: M.today, nowIso: new Date().toISOString(), days: GLANCE_DAYS,
+      news: M.feeds && M.feeds.newsFeed ? M.feeds.newsFeed(M.narrowed()) : F.news, alerts: F.mhra, cal: F.cal, mine: M.mine(), narrowed: M.narrowed() });
+    var scope = M.narrowed() ? 'in your specialities' : 'across the Hub';
+    function stat(n, one, many, sub, href, k) {
+      var v = n === null || n === undefined ? '<span class="sk w40"></span>' : (n === false ? '<span class="gl-na">Unavailable</span>' : '<b>' + n + '</b>');
+      return '<a class="gl-s' + (n ? ' on' : '') + '" href="' + href + '" data-k="gl-' + k + '">' + v
+        + '<span>' + (n === 1 ? one : many) + '</span><small>' + sub + '</small></a>';
+    }
+    var head = g.since ? 'Since your last visit, ' + esc(M.L.fmtShort(g.fromDay)) : 'In the last ' + GLANCE_DAYS + ' days';
+    return '<section class="glance" aria-labelledby="mx-gl-t"><h2 id="mx-gl-t">' + head + '</h2><div class="gl-row">'
+      + stat(g.news, 'new story', 'new stories', esc(scope), '#mx-feeds', 'news')
+      + stat(g.alerts, 'safety alert', 'safety alerts', 'issued, every speciality', '#mh-alerts', 'alerts')
+      + stat(g.deadlines, 'deadline', 'deadlines', 'due in the next ' + GLANCE_DAYS + ' days', '#mh-proc', 'proc')
+      + stat(g.events, 'event', 'events', 'in the next ' + GLANCE_DAYS + ' days', '#mh-events', 'events')
+      + '</div></section>';
+  }
+  M.glanceHtml = glanceHtml;
 
   function unseen() { return M.L.whatsNewUnseen(M.wn, M.acct.state.wnSeen, M.today, WN_WINDOW); }
   function standalone() {
@@ -122,8 +164,12 @@
   function keepFocus(fn) {
     var a = document.activeElement, k = a ? (a.getAttribute ? a.getAttribute('data-k') : null) : null;
     fn();
-    if (k) { var b = mount.querySelector('[data-k="' + k + '"]'); if (b) { b.focus(); } }
+    if (!k || document.activeElement === a && document.body.contains(a)) { return; }
+    var b = Array.prototype.filter.call(mount.querySelectorAll('[data-k]'), function (x) { return x.getAttribute('data-k') === k; })[0];
+    if (b) { b.focus(); }
   }
+  M.keepFocus = keepFocus;
+  function focusKey(k) { var el = mount.querySelector('[data-k="' + k + '"]'); if (el) { el.focus(); } }
 
   /* ---------- regions ---------- */
   /* Bookmark prompt, shown once per browser after the first sign-in. */
@@ -273,19 +319,20 @@
       var u = M.L.safeUrl(x.u), ext = /^https?:/.test(u), it = ext ? null : M.byUrl(u);
       return '<li class="srow"><span class="si">' + M.svg(x.k === 'story' ? 'news' : (it ? M.I.forItem(it) : 'file')) + '</span>'
         + '<a href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '><b>' + esc(x.t) + '</b><small>' + (x.k === 'story' ? 'Story' : 'Hub page') + '</small></a>'
-        + '<button type="button" class="star" aria-pressed="true" data-unstar="' + esc(x.u) + '" aria-label="Remove ' + esc(x.t) + ' from Saved">' + M.svg('star') + '</button></li>';
+        + '<button type="button" class="star" aria-pressed="true" data-unstar="' + esc(x.u) + '" data-k="unsave-' + esc(x.u) + '" aria-label="Remove ' + esc(x.t) + ' from Saved">' + M.svg('star') + '</button></li>';
     }).join('') + '</ul>';
     if (s.length > 8) { h += '<button type="button" class="more mx-more" data-act="saved-all" data-k="saved-all">' + (M.savedOpen ? 'Show fewer' : 'Show all ' + s.length) + '</button>'; }
     return h;
   }
 
   function briefHtml() {
-    var on = M.acct.state.briefing;
-    return '<span class="bi">' + M.svg('mail') + '</span><h2 id="mx-br-t">Your Monday briefing<span class="soon">' + (on ? 'On' : 'Off') + '</span></h2>'
+    var unsaved = M.acct.where === 'browser', on = M.acct.state.briefing && !unsaved;
+    return '<span class="bi">' + M.svg('mail') + '</span><h2 id="mx-br-t">Your Monday briefing<span class="soon">' + (on ? 'On' : (unsaved && M.acct.state.briefing ? 'Not confirmed' : 'Off')) + '</span></h2>'
       + '<p>One email on Monday morning with what changed in your specialities and companies. No email in a week with nothing new.</p>'
       + '<ul><li>' + M.svg('check') + 'New stories from your specialities</li><li>' + M.svg('check') + 'Every device and patient safety alert</li>'
       + '<li>' + M.svg('check') + 'Tenders and events in the next fortnight</li></ul>'
-      + (on ? '<div class="ok mx-on" role="status">' + M.svg('check') + 'Switched on. Change your specialities and it follows.</div>'
+      + (unsaved && M.acct.state.briefing ? '<p class="mx-unsaved" role="status">Your account could not be reached, so this choice is not confirmed. Reload the page to check it.</p>'
+        : on ? '<div class="ok mx-on" role="status">' + M.svg('check') + 'Switched on. Change your specialities and it follows.</div>'
         : '<button type="button" class="btn brass" data-open="m-brief" data-k="brief-go">Switch on my briefing</button>');
   }
 
@@ -293,7 +340,7 @@
     return '<section class="mast on-dark" aria-labelledby="mx-hello-t"><div class="wrap"><div class="hello" id="mx-hello"></div><div class="wn-slot" id="wn-slot" data-state="off"></div></div></section>'
       + '<div class="wrap bar-wrap"><nav class="bar" id="mx-bar" aria-label="My Hub controls"></nav></div>'
       + '<div class="wrap"><nav class="mx-jump" aria-label="Jump to"><a href="#mx-pages">Your pages</a><a href="#mx-saved">Saved</a><a href="#mx-snap">Snapshot</a><a href="#mx-deeper">More from your specialities</a><a href="#mx-brief">Monday briefing</a></nav></div>'
-      + '<div class="mx-main" id="main"><div class="wrap"><div class="mx-top" role="region" aria-label="Your saved pages"><section class="card pages" id="mx-pages" aria-labelledby="mx-yp-t"></section><section class="card saved" id="mx-saved" aria-labelledby="mx-sv-t"></section></div><div id="mx-snap" class="mx-snap"></div><div id="mx-know"></div><div id="mx-gs"></div><div id="mx-panels" class="mx-panels"></div><div class="layout"><details class="mx-deeper" id="mx-deeper" open><summary data-k="deeper" tabindex="-1">More from your specialities<small>Full key news, safety alerts, procurement and jobs</small></summary><div class="stack" id="mx-feeds"></div></details>'
+      + '<div class="mx-main" id="main"><div class="wrap"><div id="mx-glance"></div><div class="mx-top" role="region" aria-label="Your saved pages"><section class="card pages" id="mx-pages" aria-labelledby="mx-yp-t"></section><section class="card saved" id="mx-saved" aria-labelledby="mx-sv-t"></section></div><div id="mx-snap" class="mx-snap"></div><div id="mx-know"></div><div id="mx-gs"></div><div id="mx-panels" class="mx-panels"></div><div class="layout"><details class="mx-deeper" id="mx-deeper" open><summary data-k="deeper" tabindex="-1">More from your specialities<small>Full key news, safety alerts, procurement and jobs</small></summary><div class="stack" id="mx-feeds"></div></details>'
       + '<aside class="side" aria-label="Weekly briefing"><section class="brief on-dark" id="mx-brief" aria-labelledby="mx-br-t"></section></aside></div></div></div>'
       + '<footer class="mx-foot"><div class="wrap"><span>Medical Sales Intelligence Hub, by Elevate &amp; Thrive</span>'
       + '<span><a href="/medical-sales-hub/ask/">Ask the Desk</a>, or tell us what you need from Search</span></div></footer>'
@@ -309,6 +356,7 @@
       setHtml('mx-hello', helloHtml());
       setWn(M.wnView === 'off' ? wnStart() : M.wnView);
       setHtml('mx-bar', barHtml());
+      setHtml('mx-glance', glanceHtml());
       setHtml('mx-snap', M.snapshot.html());
       M.snapshot.load();
       var dd = document.getElementById('mx-deeper');
@@ -389,29 +437,36 @@
       if (t.hasAttribute('data-step')) { step(t.getAttribute('data-step')); return; }
       if (t.hasAttribute('data-show')) { showMe(t.getAttribute('data-show')); return; }
       if (t.hasAttribute('data-unstar')) {
-        M.A.unstar(t.getAttribute('data-unstar')).then(function (a) { M.acct = a; refresh(); M.toast('Removed from Saved.'); });
+        M.A.unstar(t.getAttribute('data-unstar')).then(function (a) {
+          M.acct = a; refresh(); M.toast('Removed from Saved.');
+          if (document.activeElement !== document.body) { return; }
+          var next = mount.querySelector('#mx-saved [data-unstar]'), box = document.getElementById('mx-saved');
+          if (next) { next.focus(); } else if (box) { box.setAttribute('tabindex', '-1'); box.focus(); }
+        });
         return;
       }
       if (t.hasAttribute('data-star')) { toggleStory(t); return; }
       var act = t.getAttribute('data-act');
-      if (act === 'bm-dismiss') { try { localStorage.setItem(LS_BM, '1'); } catch (e) {} setHtml('mx-hello', helloHtml()); return; }
+      if (act === 'bm-dismiss') { try { localStorage.setItem(LS_BM, '1'); } catch (e) {} setHtml('mx-hello', helloHtml()); focusKey('hello-tour'); return; }
       if (act === 'tour') { M.ui.startTour(0); return; }
       if (act === 'library') { library(); return; }
       if (act === 'saved') { goTo('mx-saved'); return; }
       if (act === 'saved-all') { M.savedOpen = !M.savedOpen; refresh(); return; }
-      if (act === 'wn-min') { setWn('min'); return; }
+      if (act === 'wn-min') { setWn('min'); focusKey('ib-new'); return; }
       if (act === 'wn-full') {
         if (!unseen().length) { if (!recent().length) { M.toast('Nothing new in the last ' + WN_WINDOW + ' days'); return; } }
-        setWn('full'); mount.querySelector('.mast').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-      if (act === 'wn-ok') { gotIt(); return; }
-      if (act === 'wn-close') { setWn('off'); return; }
+        setWn('full'); mount.querySelector('.mast').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var first = mount.querySelector('.wn .icon-btn'); if (first) { first.focus({ preventScroll: true }); }
+        return; }
+      if (act === 'wn-ok') { gotIt(); focusKey('ib-new'); return; }
+      if (act === 'wn-close') { setWn('off'); focusKey('ib-new'); return; }
       if (act === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     });
   }
 
   /* ---------- start ---------- */
-  function seed() {
-    return getJSON('/wp-json/msh/v1/prefs').then(function (p) { return p; }, function () { return null; }).then(function (p) {
+  function seed(prefs) {
+    return prefs.then(function (p) {
       var out = [];
       function add(id) { if (id) { if (M.byId[id]) { if (out.indexOf(id) === -1) { out.push(id); } } } }
       M.prefsRoute = p ? p.profile_route : null;
@@ -444,13 +499,15 @@
       if (it.url.indexOf('#') === -1) { M.urlMap[it.url] = it; }   // tool views share their page's URL: the page owns it
     });
     M.today = M.L.isoDay(new Date());
+    rollVisit();
     if (!nonce()) { loggedOut(); return; }
+    var prefs = getJSON('/wp-json/msh/v1/prefs').then(function (p) { return p; }, function () { return null; });
     M.A.load().then(function (acct) {
       M.acct = acct;
       M.pins = acct.pins.slice();
       M.seeded = false;
-      if (!acct.pinsSaved) { if (!M.pins.length) { return seed(); } }
-      return getJSON('/wp-json/msh/v1/prefs').then(function (p) { M.prefsRoute = p ? p.profile_route : null; }, function () {});
+      if (!acct.pinsSaved) { if (!M.pins.length) { return seed(prefs); } }
+      return prefs.then(function (p) { M.prefsRoute = p ? p.profile_route : null; });
     }).then(function () {
       M.wnView = 'off';   // refresh() picks box, pill or nothing (F10)
       mount.innerHTML = shell();

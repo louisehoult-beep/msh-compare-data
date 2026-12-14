@@ -18,8 +18,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: main
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -28,6 +26,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           LIVEDESK_REVIEWER_PASSWORD: ${{ secrets.LIVEDESK_REVIEWER_PASSWORD }}
+          LIVEDESK_REVIEWER_EXPIRED_PASSWORD: ${{ secrets.LIVEDESK_REVIEWER_EXPIRED_PASSWORD }}
         run: |
           export SUPABASE_ANON_KEY="$(python3 -c "import json;print(json.load(open('alerts/config.json'))['supabaseAnonKey'])")"
           python3 scripts/reviewer_account_check.py

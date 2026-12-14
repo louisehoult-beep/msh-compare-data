@@ -1,0 +1,77 @@
+name: JAG endoscopy accreditation register (twice weekly)
+
+# ADDED 09/12/2026. data/trust-jag.json had no schedule: it was built once by hand on
+# 16/11/2026 and sat there while trust profiles showed it as current. JAG's register
+# (app.thejag.org.uk/RegisteredUnits.aspx) has no feed and no publication date; a
+# service's status changes on the page the day JAG changes it, so the read date is the
+# only date there is (see the header of scripts/refresh_trust_jag.py). Endoscopy is a
+# client lane (Medilogik), so the register is re-read twice a week, Mondays and
+# Thursdays.
+#
+# A register that cannot be read or parsed exits 1 and writes nothing, so a bad day
+# keeps the last good file and the run goes red where it can be seen. verify.py's
+# trust-jag check refuses a file with far fewer services than the register holds.
+
+on:
+  schedule:
+    - cron: "10 9 * * 1,4"   # Mon and Thu 09:10 UTC, clear of the 06:00-07:45 writers
+  workflow_dispatch: {}
+
+concurrency:
+  group: msh-compare-data-writer
+  cancel-in-progress: false
+permissions:
+  contents: write
+
+jobs:
+  trust-jag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Read the JAG register
+        run: python3 scripts/refresh_trust_jag.py
+
+      - name: Re-stamp the ownership notice and data markers
+        run: python3 scripts/stamp_notice.py
+
+      - name: Publish gate - nothing commits until this passes
+        run: bash scripts/gate.sh
+
+      - name: Commit and push
+        run: |
+          git config user.name "hub-bot"
+          git config user.email "contact@elevateandthrive.uk"
+          build() {
+            python3 scripts/refresh_trust_jag.py && python3 scripts/stamp_notice.py && bash scripts/gate.sh
+          }
+          commit() {
+            git add data/trust-jag.json
+            git diff --cached --quiet || git commit -m "JAG endoscopy register $(date -u +%F)"
+          }
+          commit
+          # Retry by REBUILDING on the new main, never by rebasing over files other
+          # writers touched (company-intelligence 07/12/2026 died on exactly that).
+          # Anything this run did not commit is thrown away with the reset.
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
+              echo "no change to push"; pushed=1; break
+            fi
+            if git push; then echo "pushed on attempt $attempt"; pushed=1; break; fi
+            echo "push rejected (another writer landed first), rebuilding on the new main, attempt $attempt of 5"
+            git fetch origin
+            git reset --hard origin/main
+            build || { echo "BUILD OR GATE FAILED after re-fetch - refusing to push"; exit 1; }
+            commit
+            sleep 5
+          done
+          [ "$pushed" = "1" ] || { echo "could not push after 5 attempts - failing loudly rather than dropping the work"; exit 1; }
