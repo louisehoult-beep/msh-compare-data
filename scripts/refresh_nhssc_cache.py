@@ -157,6 +157,20 @@ def name_ok(key, card_name):
     cn = re.sub(r'[^a-z0-9]', '', (card_name or '').lower())
     return bool(qn and cn and (qn in cn or cn in qn)) or bool(norm(key) & norm(card_name or ''))
 
+def broadened_stranger(prev, query, card):
+    """True for a new card found only because the query got broader than the
+    one that last worked. 13/12/2026: "MoliCare Premium Form 6D" returned
+    nothing once, the next query "MoliCare Premium" matched the whole range and
+    37 lines were stored under the one product."""
+    if not prev or not prev.get('query'):
+        return False
+    before, now = prev['query'].lower(), query.lower()
+    if now == before or not before.startswith(now + ' '):
+        return False
+    if card['npc'] in {i.get('npc') for i in prev.get('items', [])}:
+        return False
+    return before not in (card.get('name') or '').lower()
+
 async def worker(browser, batch, results, counter, total):
     ctx = await browser.new_context(viewport={'width':1200,'height':900})
     page = await ctx.new_page()
@@ -199,7 +213,8 @@ async def worker(browser, batch, results, counter, total):
             if not cards: continue
             for c in cards:
                 p = parse_card(c)
-                if accept(p, lambda n: name_ok(job['key'], n)): found.append(p)
+                if accept(p, lambda n: name_ok(job['key'], n)) and not broadened_stranger(prev if prev_is_sound else None, q, p):
+                    found.append(p)
             if found: used_q = q; break
         # ^o355: every later brand in a combined label gets its own search, and
         # its hits are merged into the same term. Before 15/10/2026 the loop

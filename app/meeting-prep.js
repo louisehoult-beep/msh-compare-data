@@ -419,8 +419,9 @@
       list.forEach(function(p){
         var parts = splitSeedProduct(p.n, CACHE[nk(p.n)], co, ownFirst);
         if (!parts){ push(p.n, p.s); return; }
-        seen[nk(p.n)] = 1;
+        /* Marked after the lines: a line can share the term's own name. */
         parts.forEach(function(g){ push(g.name, p.s); });
+        seen[nk(p.n)] = 1;
       });
       return out;
     }

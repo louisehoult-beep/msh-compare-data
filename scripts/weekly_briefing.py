@@ -213,8 +213,30 @@ def speciality_section(data, slug, today):
     sec["news"].sort(key=_news_tier)
     sec["awards"].sort(key=lambda x: x["supplier"] == "Supplier not named on the notice")
     sec["tenders"].sort(key=lambda x: x["closes"])
+    sec["tenders"] = _one_line_per_tender(sec["tenders"])
     sec["dates"].sort(key=lambda x: x["date"])
     return sec
+
+
+def _one_line_per_tender(tenders):
+    """Notices with the same title, buyer and closing date read as the same line repeated (four identical
+    virtual ward lines in the 14/12 data), and push other tenders out. One line, every notice still linked."""
+    groups = {}
+    for t in tenders:
+        key = (_norm_title(t["title"]), _norm_title(t["buyer"]), t["closes"])
+        if key in groups:
+            groups[key]["also"].append(t["url"])
+        else:
+            groups[key] = dict(t, also=[])
+    return list(groups.values())
+
+
+def _tender_row(t):
+    row = "%s<br><small>Closes %s. Buyer: %s." % (_link(t["url"], t["title"]), _fmt(t["closes"]), _e(t["buyer"]))
+    if t.get("also"):
+        row += " %d notices with this title: the title links to the first, then %s." % (
+            len(t["also"]) + 1, ", ".join(_link(u, "notice %d" % i) for i, u in enumerate(t["also"], 2)))
+    return row + "</small>"
 
 
 def company_section(data, cid, today):
@@ -411,8 +433,7 @@ def render_html(b):
         if s.get("hidden") and rows:
             rows.append(_link(s["url"], "%d more this week on your %s page" % (s["hidden"], s["label"])))
         parts.append(_band(s["label"] + ": what changed this week", rows))
-        ahead = ["%s<br><small>Closes %s. Buyer: %s.</small>" % (_link(t["url"], t["title"]), _fmt(t["closes"]), _e(t["buyer"]))
-                 for t in s["tenders"][:MAX_PER_SECTION]]
+        ahead = [_tender_row(t) for t in s["tenders"][:MAX_PER_SECTION]]
         ahead += ["%s<br><small>%s</small>" % (_link(d["url"], d["title"]), _fmt(d["date"])) for d in s["dates"][:MAX_PER_SECTION]]
         parts.append(_band(s["label"] + ": coming up in the next fortnight", ahead))
     for c in b["companies"]:

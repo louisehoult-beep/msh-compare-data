@@ -7,6 +7,7 @@ Aneeka Hussain's request: one Monday email telling a member what changed in THEI
 - Opt-in: My Hub "Weekly briefing" box saves `state.briefing` (user meta `msh_hub_state`). On or off, any time.
 - Send rule: needs at least one change item (news, awards, safety, company activity) in the last 7 days; otherwise nothing is built.
 - Integrated Care Board band: several documents newly listed on one list show as one line with a count, so they cannot crowd out other board changes.
+- Coming up band: tender notices with the same title, buyer and closing date show as one line that links every notice.
 - MailerLite: one group per distinct speciality set, `Hub briefing - <slug>+<slug>`, one member in one group.
 
 ## Shadow run (04/11/2026)
