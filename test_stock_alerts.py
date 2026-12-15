@@ -19,6 +19,9 @@ const two = s.match(doc, 'stapling-sutures');
 console.log(JSON.stringify({
   all: all, two: two.map(x => x.id), sum: s.summary(all),
   bad: s.pickArea('zzz'),
+  closed: s.match({specialities: {t: {issues: [
+    {id: 'shut', p: 'Stapler', s: 'The supply issue is resolved.'},
+    {id: 'live', p: 'Stapler', s: 'Intermittent supply.'}]}}}, 'stapling-sutures').map(x => [x.id, x.closed]).sort(),
   key: [s.sortKey({d: 'Aug 2026'}), s.sortKey({d: 'Aug 2026', firstSeen: '2026-08-19'}), s.sortKey({d: 'unknown'})],
   empty: s.summary(s.match({specialities: {}}, 'stapling-sutures')),
   esc: s.esc('<a href="x">&\'')
@@ -38,8 +41,7 @@ class Feed(unittest.TestCase):
     def test_known_notices_are_found(self):
         ids = {x["id"] for x in self.o["all"]}
         for must in ("ply-issues-johnson-johnson-medical-limited-surgical-sutures",
-                     "n-medical-ltd-surgical-stapling-fge8405-fge8409-and-fge8418",
-                     "tronic-limited-surgical-stapling-products-fgs183-and-fgs191"):
+                     "n-medical-ltd-surgical-stapling-fge8405-fge8409-and-fge8418"):
             self.assertIn(must, ids)
 
     def test_unrelated_notices_are_not(self):
@@ -58,9 +60,10 @@ class Feed(unittest.TestCase):
         self.assertEqual(keys, sorted(keys, reverse=True))
 
     def test_closed_flag_only_when_status_text_says_so(self):
-        by = {x["id"]: x for x in self.o["all"]}
-        self.assertTrue(by["tronic-limited-surgical-stapling-products-fgs183-and-fgs191"]["closed"])
-        self.assertFalse(by["ply-issues-johnson-johnson-medical-limited-surgical-sutures"]["closed"])
+        # A fixture, not a live notice: closed notices are removed from the
+        # feed once NHS Supply Chain takes the page down (the Medtronic one
+        # this used was dropped 14/12/2026 when its page returned 404).
+        self.assertEqual(self.o["closed"], [["live", False], ["shut", True]])
 
     def test_two_area_is_a_subset_without_mesh_only_items(self):
         allids = {x["id"] for x in self.o["all"]}
