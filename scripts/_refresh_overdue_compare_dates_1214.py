@@ -34,7 +34,7 @@ for k, b in d["specialities"].items():
         elif new and day(new[-1]) >= TODAY:
             i["dates"] = rest + [dict(past[0], on=str(day(new[-1])))]
             state = "moved to %s" % day(new[-1])
-        elif re.search(r"no anticipated reso|ICN 3544", block):
+        elif re.search(r"no anticipated reso|ICN 3544|not currently have a resolution date|no resolution date", block):
             i["dates"] = rest
             state = "no date given now"
         else:
