@@ -130,6 +130,18 @@ good = wb.render_html(wb.build(M, TODAY, Fake(awards=[dict(AW, supplier="Lakesid
 check("fragment supplier not shown as a supplier", "york and scarborough" not in bad and "Supplier not named" in bad)
 check("real supplier still shown", "Supplier: Lakeside Healthcare." in good)
 
+# One purchase published as several notices reads as one tender line, with every notice still linked (14/12 data).
+TN = {"speciality": "dermatology", "title": "Virtual Ward Solution", "buyer": "A Trust", "closingDate": "2026-11-02T12:00:00Z"}
+ft = Fake(news=[NEWS_IN])
+ft.tenders = [dict(TN, url="https://example.org/t%d" % i) for i in range(4)] + [
+    dict(TN, url="https://example.org/other-buyer", buyer="B Trust"),
+    dict(TN, url="https://example.org/other-date", closingDate="2026-11-03")]
+bt = wb.build(M, TODAY, ft)
+ht = wb.render_html(bt)
+check("same tender once per buyer and closing date", len(bt["specialities"][0]["tenders"]) == 3, str(len(bt["specialities"][0]["tenders"])))
+check("repeat notices counted and linked", "4 notices with this title" in ht
+      and all("https://example.org/t%d" % i in ht for i in range(4)) and ht.count(">Virtual Ward Solution<") == 3)
+
 # The shadow scorecard: test profiles only, sends nothing, and refuses to write into this public repo.
 sys.path.insert(0, os.path.join(HERE, "scripts"))
 import personal_alerts_shadow as shadow  # noqa: E402
