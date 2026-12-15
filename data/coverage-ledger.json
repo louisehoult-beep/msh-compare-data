@@ -13,25 +13,25 @@
  "rule": "A framework counts as DONE only when every supplier awarded on it has at least one product published with a gated category in the Differentiator. Suppliers whose name will not resolve against the company alias registry are listed as unknown and never guessed.",
  "generatedFrom": {
   "frameworks.json": "2026-12-14",
-  "differentiator.json published": 39670,
-  "differentiator.json held": 305618
+  "differentiator.json published": 39671,
+  "differentiator.json held": 305612
  },
  "counts": {
   "frameworks": 122,
   "done": 0,
-  "started": 52,
-  "notStarted": 5,
+  "started": 53,
+  "notStarted": 4,
   "unmapped": 46,
   "outOfScope": 19,
   "inScope": 103,
   "supplierNamesUnresolved": 299,
-  "inScopeSuppliersNeedingCrawl": 217,
+  "inScopeSuppliersNeedingCrawl": 216,
   "inScopeSuppliersNeedingDomain": 188,
   "suppliersRefused": 551,
-  "suppliersRefusedButPublishingElsewhere": 158,
+  "suppliersRefusedButPublishingElsewhere": 162,
   "suppliersCapturedNothingCounted": 0,
   "suppliersDuplicateOfCaptured": 1,
-  "blockedFrameworks": 4,
+  "blockedFrameworks": 3,
   "frameworksWithExclusions": 4,
   "suppliersExcludedByRuling": 15,
   "deferredFrameworks": 1
@@ -2168,13 +2168,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Karl Storz UK",
-     "domain": "www.karlstorz.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
-     "checked": "2026-12-08",
-     "bucket": "refused"
-    },
-    {
      "supplier": "KLS Martin UK Limited",
      "domain": "klsmartin.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
@@ -2266,13 +2259,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Ortho Solutions UK Ltd",
-     "domain": "orthosol.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
-     "checked": "2026-09-21",
-     "bucket": "refused"
-    },
-    {
      "supplier": "OrthoAccess Ltd",
      "domain": "orthoaccess.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
@@ -2312,13 +2298,6 @@
      "domain": "www.plattsnisbett.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); following links reached the 250-page cap with pages still unread, so the range could not be read completely",
      "checked": "2026-11-30",
-     "bucket": "refused"
-    },
-    {
-     "supplier": "Q Medical Technologies Ltd",
-     "domain": "qmedical.co.uk",
-     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-19",
      "bucket": "refused"
     },
     {
@@ -2385,6 +2364,13 @@
      "bucket": "publishedElsewhere"
     },
     {
+     "supplier": "Karl Storz UK",
+     "domain": "www.karlstorz.com",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
+     "checked": "2026-12-08",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "M\u00f6lnlycke",
      "domain": "molnlycke.co.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -2410,6 +2396,20 @@
      "domain": "www.integralife.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-09-13",
+     "bucket": "heldOnly"
+    },
+    {
+     "supplier": "Ortho Solutions UK Ltd",
+     "domain": "orthosol.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
+     "checked": "2026-09-21",
+     "bucket": "heldOnly"
+    },
+    {
+     "supplier": "Q Medical Technologies Ltd",
+     "domain": "qmedical.co.uk",
+     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-19",
      "bucket": "heldOnly"
     },
     {
@@ -2480,12 +2480,13 @@
    ],
    "publishedElsewhereNoOwnRange": [
     "Delta Surgical",
+    "Karl Storz UK",
     "Surgical Holdings Limited"
    ],
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 5,
-    "heldNeedingCategory": 6,
+    "heldNeedingCategory": 8,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -2535,6 +2536,7 @@
     "Delta Surgical",
     "Fannin (UK) Limited",
     "GenX MediCare Ltd",
+    "Karl Storz UK",
     "M\u00f6lnlycke",
     "Surgical Holdings Limited"
    ],
@@ -2544,7 +2546,9 @@
     "Advita Ortho UK Limited",
     "IGEA S.p.A. Branch UK",
     "Integra LifeSciences (Integra Neurosciences)",
-    "NSK United Kingdom Limited"
+    "NSK United Kingdom Limited",
+    "Ortho Solutions UK Ltd",
+    "Q Medical Technologies Ltd"
    ],
    "capturedNothingCounted": [],
    "notCrawled": [
@@ -2575,7 +2579,6 @@
     "joimax UK",
     "JRI Orthopaedics Ltd",
     "Kaiser Medical Technology Ltd",
-    "Karl Storz UK",
     "KLS Martin UK Limited",
     "Lavender Medical",
     "Leda Orthopaedics Ltd",
@@ -2589,14 +2592,12 @@
     "Neptune Medical Limited",
     "NuVasive UK Ltd",
     "Open Medical Ltd",
-    "Ortho Solutions UK Ltd",
     "OrthoAccess Ltd",
     "Orthofix Limited",
     "Osteon Medical Ltd",
     "Ovidius Medical Ltd",
     "Ovidius Solutions Ltd",
     "Platts & Nisbett Ltd",
-    "Q Medical Technologies Ltd",
     "Silony Medical Ltd",
     "Spineart UK Ltd",
     "Surgical Instrument Group Holdings Ltd",
@@ -2604,7 +2605,7 @@
     "Venturis Medical Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 13,
+   "actionableTotal": 15,
    "blockedReason": null,
    "deferred": null
   },
@@ -2719,13 +2720,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Dacey LTD",
      "domain": "dacey.co.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
@@ -2779,6 +2773,13 @@
      "domain": "algeos.com",
      "reason": "robots.txt disallows automated reading of this site",
      "checked": "2026-08-31",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
      "bucket": "publishedElsewhere"
     },
     {
@@ -2879,7 +2880,7 @@
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 9,
+    "publishedElsewhereNeedingCategory": 10,
     "heldNeedingCategory": 4,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -2918,6 +2919,7 @@
    "publishedElsewhere": [
     "Algeo",
     "Ambu UK",
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Cuxson Gerrard & Company Limited",
     "Eureka Physiocare Ltd",
     "Fenton Pharmaceuticals Limited",
@@ -2951,7 +2953,6 @@
     "Birmingham Orthotic Services",
     "C&P Medical Trading Ltd",
     "C&S Footwear Adaptions Ltd",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Dacey LTD",
     "Credenhill Ltd (trading as Daylong Direct)",
     "Hugh Steeper Limited",
@@ -2961,7 +2962,7 @@
     "Darco UK Ltd (formerly V-M Orthotics Ltd)"
    ],
    "unknown": [],
-   "actionableTotal": 20,
+   "actionableTotal": 21,
    "blockedReason": null,
    "deferred": null
   },
@@ -2971,8 +2972,8 @@
    "category": "Medical and Surgical Consumables",
    "ends": "9 August 2028",
    "suppliersAwarded": 60,
-   "suppliersPublished": 18,
-   "coverage": 30.0,
+   "suppliersPublished": 19,
+   "coverage": 31.7,
    "nhsscCategory": "Medical and Surgical Consumables",
    "inScope": true,
    "outOfScopeReason": null,
@@ -2982,7 +2983,7 @@
    ],
    "excludedByRuling": [],
    "targetSuppliers": 60,
-   "coverageOfTarget": 30.0,
+   "coverageOfTarget": 31.7,
    "crawlWorklist": [
     {
      "supplier": "Applied Medical UK Ltd",
@@ -3058,13 +3059,6 @@
      "domain": "junemedical.com",
      "reason": "neither junemedical.com nor www.junemedical.com answered \u2014 the domain does not resolve or serves no usable certificate",
      "checked": "2026-12-06",
-     "bucket": "refused"
-    },
-    {
-     "supplier": "Karl Storz UK",
-     "domain": "www.karlstorz.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
-     "checked": "2026-12-08",
      "bucket": "refused"
     },
     {
@@ -3229,6 +3223,13 @@
      "bucket": "heldOnly"
     },
     {
+     "supplier": "Karl Storz UK",
+     "domain": "www.karlstorz.com",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
+     "checked": "2026-12-08",
+     "bucket": "published"
+    },
+    {
      "supplier": "Olympus (KeyMed)",
      "domain": "www.olympus.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
@@ -3296,6 +3297,7 @@
     "Hologic UK",
     "Ideal Medical Solutions",
     "Johnson & Johnson MedTech",
+    "Karl Storz UK",
     "Olympus (KeyMed)",
     "MedScience Distribution",
     "Medtronic",
@@ -3346,7 +3348,6 @@
     "GS Medical Healthcare Ltd",
     "Harris-Jones Medical Ltd",
     "June Medical Ltd",
-    "Karl Storz UK",
     "Lexington Medical UK Ltd",
     "Medecon Healthcare UK",
     "Minitouch Ltd",
@@ -3446,13 +3447,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Karl Storz UK",
-     "domain": "www.karlstorz.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
-     "checked": "2026-12-08",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Leib Medical Ltd",
      "domain": "www.leibmedical.com",
      "reason": "neither www.leibmedical.com nor www.www.leibmedical.com answered \u2014 the domain does not resolve or serves no usable certificate",
@@ -3495,13 +3489,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Advanced Medical Systems Ltd",
      "domain": "advmedical.com",
      "reason": "neither advmedical.com nor www.advmedical.com answered \u2014 the domain does not resolve or serves no usable certificate",
@@ -3530,6 +3517,13 @@
      "bucket": "publishedElsewhere"
     },
     {
+     "supplier": "Karl Storz UK",
+     "domain": "www.karlstorz.com",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
+     "checked": "2026-12-08",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Olympus (KeyMed)",
      "domain": "www.olympus.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
@@ -3541,6 +3535,13 @@
      "domain": "terumo-europe.com",
      "reason": "07/08/2026, re-read 27/11/2026: refused on reading and still faulty. The 09/10/2026 capture files products under the site's facet names (Product Type, Product Types, Medical Field) and lists category pages such as Cardiovascular and View All Products as products. terumo-europe.com is run by Terumo Europe NV (Belgium, its terms of use), not TERUMO UK LTD (04571001).",
      "checked": "2026-11-27",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
      "bucket": "publishedElsewhere"
     },
     {
@@ -3643,12 +3644,13 @@
    "publishedElsewhereNoOwnRange": [
     "Advanced Medical Systems Ltd",
     "Aquilant Limited",
+    "Karl Storz UK",
     "Olympus (KeyMed)",
     "Terumo UK"
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 5,
+    "publishedElsewhereNeedingCategory": 6,
     "heldNeedingCategory": 5,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -3690,10 +3692,12 @@
     "Aquilant Limited",
     "Fannin (UK) Limited",
     "GenX MediCare Ltd",
+    "Karl Storz UK",
     "Kebomed UK Ltd",
     "Olympus (KeyMed)",
     "Merit Medical UK Ltd",
     "Terumo UK",
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Uniplex"
    ],
    "heldOnly": [
@@ -3715,17 +3719,15 @@
     "GTA (UK) Ltd",
     "H4 Medical Ltd",
     "HistoSonics",
-    "Karl Storz UK",
     "Leib Medical Ltd",
     "MCT Lifesciences Ltd",
     "Novus Med Ltd",
     "Partners for Endoscopy Limited",
     "Richard Wolf UK",
-    "Rocamed France",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
+    "Rocamed France"
    ],
    "unknown": [],
-   "actionableTotal": 12,
+   "actionableTotal": 13,
    "blockedReason": null,
    "deferred": null
   },
@@ -3735,8 +3737,8 @@
    "category": "Rehabilitation and Community",
    "ends": "30 June 2027",
    "suppliersAwarded": 57,
-   "suppliersPublished": 26,
-   "coverage": 45.6,
+   "suppliersPublished": 25,
+   "coverage": 43.9,
    "nhsscCategory": "Rehabilitation and Community",
    "inScope": true,
    "outOfScopeReason": null,
@@ -3746,7 +3748,7 @@
    ],
    "excludedByRuling": [],
    "targetSuppliers": 57,
-   "coverageOfTarget": 45.6,
+   "coverageOfTarget": 43.9,
    "crawlWorklist": [
     {
      "supplier": "Unisurge International Limited",
@@ -3834,13 +3836,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Durbin Plc",
      "domain": "durbinglobal.com",
      "reason": "the site's WordPress API could not be read (Expecting value: line 1 column 1 (char 0)); not a readable WooCommerce Store API (Expecting value: line 1 column 1 (char 0)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
@@ -3862,6 +3857,13 @@
      "bucket": "refused"
     },
     {
+     "supplier": "B. Braun Medical",
+     "domain": "www.bbraun.co.uk",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-12-08",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "GBUK Group",
      "domain": null,
      "reason": "stub record pending a merge \u2014 do not crawl. Identity IS settled: Find a Tender notice 014652-2023, the same reference NHS Supply Chain cites for Polymer Aprons, names the contractor \"GBUK Ltd, Selby, United Kingdom\" (https://www.find-tender.service.gov.uk/Notice/014652-2023). \"GBUK Ltd\" is already an alias on the Hub's separate 'GBUK Group' record, which publishes 395 products crawled from gbukgroup.com. Crawling this stub would file that same catalogue a second time under a duplicate supplier name and count it twice in the coverage ledger. The outstanding step is the merge of this stub's two framework awards into GBUK Group \u2014 an identity decision reserved for Lou, recorded as OUTSTANDING ^o333 (07/09/2026) \u2014 not a crawl. Note gbukgroup.com returns 0 results for \"apron\" and carries no PPE category, so a crawl would not reach the awarded range in any case.",
@@ -3873,6 +3875,13 @@
      "domain": "genxmedicare.co.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found); no product-path links were found by following the site's pages",
      "checked": "2026-12-05",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Henry Schien Medical",
+     "domain": "www.henryschein.co.uk",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
+     "checked": "2026-12-12",
      "bucket": "publishedElsewhere"
     },
     {
@@ -3918,17 +3927,17 @@
      "bucket": "publishedElsewhere"
     },
     {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Healthcare 25 Ltd",
      "domain": "healthcare25.co.uk",
      "reason": "the sitemap's product-path URLs are the site's clinical speciality navigation, not a product list \u2014 all 12 captured names are category headings (Personal Hygiene, Surgical Instruments, Urology, Urogynaecology, PPE, Paediatric Health, Cardiothoracic, Head & Neck Surgery, ENT, Women's Health, General Surgery, Plastic & Cosmetic Surgery) with no product beneath them in the capture, so publishing them would state 12 products where the capture read none; RE-CHECKED 28/09/2026 (^o289): there is no real product path to re-crawl against. The site's own sitemap index (Yoast) carries only post, page, events and category sitemaps; its WordPress REST API exposes no product post type; and every /products/<speciality>/ page is a category page listing product-line headings as text (e.g. /products/urology/: Monopolar Resectoscopes, Bipolar Resectoscopes, Cystoscopy Instruments) with no individual product URLs beneath them. The 12 nav-label rows held under the range key 'Gemini Surgical UK' were therefore removed from supplier-products.json, supplier-product-detail.json and the differentiator category map on 28/09/2026: since 'Gemini Surgical UK' became an alias of Healthcare 25 Ltd (18/09/2026, ^o535) that key matched a live index record, so the failed capture was no longer safely held. The 12 labels are preserved in this refusal. Re-crawl only if the site gains product-level pages.",
      "checked": "2026-09-28",
-     "bucket": "heldOnly"
-    },
-    {
-     "supplier": "Henry Schien Medical",
-     "domain": "www.henryschein.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
-     "checked": "2026-12-12",
      "bucket": "heldOnly"
     },
     {
@@ -3944,13 +3953,6 @@
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-12-05",
      "bucket": "heldOnly"
-    },
-    {
-     "supplier": "B. Braun Medical",
-     "domain": "www.bbraun.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-12-08",
-     "bucket": "published"
     },
     {
      "supplier": "Henleys Medical Supplies Limited",
@@ -3989,8 +3991,8 @@
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 9,
-    "heldNeedingCategory": 5,
+    "publishedElsewhereNeedingCategory": 12,
+    "heldNeedingCategory": 4,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -3998,7 +4000,6 @@
    },
    "published": [
     "Argon Medical Devices UK Ltd",
-    "B. Braun Medical",
     "Bodywise (UK) Ltd",
     "Bridea Medical B.V",
     "Crest Medical Ltd",
@@ -4025,8 +4026,10 @@
     "Medichill UK Ltd"
    ],
    "publishedElsewhere": [
+    "B. Braun Medical",
     "GBUK Group",
     "GenX MediCare Ltd",
+    "Henry Schien Medical",
     "Pennine Healthcare (Ivor Shaw Ltd)",
     "Optimum Medical",
     "OscarTech UK",
@@ -4035,11 +4038,11 @@
     "Rocialle Healthcare",
     "Rocket Medical",
     "Vernacare",
-    "Vygon (UK)"
+    "Vygon (UK)",
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
    ],
    "heldOnly": [
     "Healthcare 25 Ltd",
-    "Henry Schien Medical",
     "RB Medical Engineering Ltd",
     "Unisurge International Limited",
     "Williams Medical Supplies"
@@ -4058,13 +4061,12 @@
     "Parburch Medical Developments Ltd",
     "Sxwell UK Limited",
     "Viveca Biomed Ltd",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Durbin Plc",
     "Valley Northern Ltd",
     "Viomedex Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 14,
+   "actionableTotal": 16,
    "blockedReason": null,
    "deferred": null
   },
@@ -4074,8 +4076,8 @@
    "category": "Rehabilitation and Community",
    "ends": "20 February 2028",
    "suppliersAwarded": 57,
-   "suppliersPublished": 21,
-   "coverage": 36.8,
+   "suppliersPublished": 22,
+   "coverage": 38.6,
    "nhsscCategory": "Rehabilitation and Community",
    "inScope": true,
    "outOfScopeReason": null,
@@ -4085,19 +4087,14 @@
    ],
    "excludedByRuling": [],
    "targetSuppliers": 57,
-   "coverageOfTarget": 36.8,
+   "coverageOfTarget": 38.6,
    "crawlWorklist": [
-    {
-     "supplier": "Clinisupplies GB Limited",
-     "domain": null
-    },
     {
      "supplier": "Redland embh Group Limited",
      "domain": null
     }
    ],
    "domainsMissing": [
-    "Clinisupplies GB Limited",
     "Redland embh Group Limited"
    ],
    "duplicateOfCapturedSupplier": [],
@@ -4361,7 +4358,7 @@
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
-    "needDomain": 2
+    "needDomain": 1
    },
    "published": [
     "Abena UK Limited",
@@ -4369,6 +4366,7 @@
     "Beambridge Medical Ltd",
     "BD \u2014 Becton, Dickinson",
     "CliniMed",
+    "Clinisupplies GB Limited",
     "Clinisupplies",
     "Coloplast",
     "Convatec",
@@ -4416,7 +4414,6 @@
    ],
    "capturedNothingCounted": [],
    "notCrawled": [
-    "Clinisupplies GB Limited",
     "Redland embh Group Limited"
    ],
    "refused": [
@@ -4432,7 +4429,7 @@
     "Sinapi Biomedical UK"
    ],
    "unknown": [],
-   "actionableTotal": 25,
+   "actionableTotal": 24,
    "blockedReason": null,
    "deferred": null
   },
@@ -5073,13 +5070,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Karl Storz UK",
-     "domain": "www.karlstorz.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
-     "checked": "2026-12-08",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Lucida Medical Ltd",
      "domain": "www.lucidamedical.com",
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -5122,11 +5112,18 @@
      "bucket": "refused"
     },
     {
+     "supplier": "Karl Storz UK",
+     "domain": "www.karlstorz.com",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
+     "checked": "2026-12-08",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
      "domain": "cardiac-services.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-09-05",
-     "bucket": "refused"
+     "bucket": "publishedElsewhere"
     },
     {
      "supplier": "GE HealthCare",
@@ -5155,10 +5152,12 @@
     "digital:hw",
     "digital:sw"
    ],
-   "publishedElsewhereNoOwnRange": [],
+   "publishedElsewhereNoOwnRange": [
+    "Karl Storz UK"
+   ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 0,
+    "publishedElsewhereNeedingCategory": 1,
     "heldNeedingCategory": 3,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -5178,7 +5177,10 @@
     "Sysmex UK",
     "System C"
    ],
-   "publishedElsewhere": [],
+   "publishedElsewhere": [
+    "Karl Storz UK",
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
+   ],
    "heldOnly": [
     "Clinisys Solutions Limited",
     "GE HealthCare",
@@ -5212,17 +5214,15 @@
     "inHeart S.A.S",
     "Intelerad Medical Systems",
     "Intersystems",
-    "Karl Storz UK",
     "Lucida Medical Ltd",
     "Radiobotics ApS",
     "SIM&CURE",
     "Soliton IT Limited",
     "SynApps Solutions Ltd",
-    "TidalSense",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
+    "TidalSense"
    ],
    "unknown": [],
-   "actionableTotal": 3,
+   "actionableTotal": 4,
    "blockedReason": null,
    "deferred": null
   },
@@ -5383,13 +5383,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Solventum (3M Health Care)",
      "domain": "solventum.com",
      "reason": "the site's WordPress API returned HTTP 404; the sitemap carries 0 product URLs, too few to call a catalogue",
@@ -5415,6 +5408,13 @@
      "domain": "www.oscartech-uk.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-12-05",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
      "bucket": "publishedElsewhere"
     },
     {
@@ -5481,7 +5481,7 @@
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 10,
+    "publishedElsewhereNeedingCategory": 11,
     "heldNeedingCategory": 5,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -5519,6 +5519,7 @@
     "M\u00f6lnlycke",
     "Optelec UK",
     "OscarTech UK",
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Vernacare"
    ],
    "heldOnly": [
@@ -5549,11 +5550,10 @@
     "Optos",
     "Sight Sciences UK Ltd",
     "Surgitrac Instruments UK Limited",
-    "Topcon GB Medical",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
+    "Topcon GB Medical"
    ],
    "unknown": [],
-   "actionableTotal": 16,
+   "actionableTotal": 17,
    "blockedReason": null,
    "deferred": null
   },
@@ -5611,6 +5611,13 @@
      "supplier": "Prism Medical UK",
      "domain": "prismmedical.co.uk",
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 1 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-11-30",
+     "bucket": "refused"
+    },
+    {
+     "supplier": "Select Health Care (UK)",
+     "domain": "selecthealthcare.co.uk",
+     "reason": "robots.txt disallows automated reading of this site",
      "checked": "2026-11-30",
      "bucket": "refused"
     },
@@ -5685,13 +5692,6 @@
      "bucket": "publishedElsewhere"
     },
     {
-     "supplier": "Health-Care Equipment & Supplies",
-     "domain": "hce-uk.com",
-     "reason": "robots.txt disallows automated reading of this site",
-     "checked": "2026-11-30",
-     "bucket": "heldOnly"
-    },
-    {
      "supplier": "Lisclare",
      "domain": "lisclare.com",
      "reason": "neither lisclare.com nor www.lisclare.com answered \u2014 the domain does not resolve or serves no usable certificate",
@@ -5724,6 +5724,13 @@
      "domain": null,
      "reason": "stub record pending a merge \u2014 do not crawl. Identity IS settled: Find a Tender notice 014652-2023, the same reference NHS Supply Chain cites for Polymer Aprons, names the contractor \"GBUK Ltd, Selby, United Kingdom\" (https://www.find-tender.service.gov.uk/Notice/014652-2023). \"GBUK Ltd\" is already an alias on the Hub's separate 'GBUK Group' record, which publishes 395 products crawled from gbukgroup.com. Crawling this stub would file that same catalogue a second time under a duplicate supplier name and count it twice in the coverage ledger. The outstanding step is the merge of this stub's two framework awards into GBUK Group \u2014 an identity decision reserved for Lou, recorded as OUTSTANDING ^o333 (07/09/2026) \u2014 not a crawl. Note gbukgroup.com returns 0 results for \"apron\" and carries no PPE category, so a crawl would not reach the awarded range in any case.",
      "checked": "2026-09-07",
+     "bucket": "published"
+    },
+    {
+     "supplier": "Health-Care Equipment & Supplies",
+     "domain": "hce-uk.com",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-11-30",
      "bucket": "published"
     },
     {
@@ -5762,13 +5769,6 @@
      "bucket": "published"
     },
     {
-     "supplier": "Select Health Care (UK)",
-     "domain": "selecthealthcare.co.uk",
-     "reason": "robots.txt disallows automated reading of this site",
-     "checked": "2026-11-30",
-     "bucket": "published"
-    },
-    {
      "supplier": "Steris",
      "domain": "www.steris.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; sitemap URLs did not resolve into product names; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -5794,7 +5794,7 @@
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 12,
-    "heldNeedingCategory": 3,
+    "heldNeedingCategory": 2,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -5812,6 +5812,7 @@
     "Frontier Therapeutics",
     "GBUK Group",
     "Harvest Healthcare",
+    "Health-Care Equipment & Supplies",
     "Hospital Direct",
     "Howard Wright Europe",
     "Inspire Community Trust",
@@ -5824,7 +5825,6 @@
     "OSKA Care",
     "Peacocks Medical Group",
     "Renray Healthcare",
-    "Select Health Care (UK)",
     "Steris",
     "Talarmade Limited",
     "Ultimate Healthcare",
@@ -5849,7 +5849,6 @@
     "Stryker"
    ],
    "heldOnly": [
-    "Health-Care Equipment & Supplies",
     "Lisclare",
     "MIP UK"
    ],
@@ -5861,10 +5860,11 @@
     "Medserve (South West)",
     "Montcalm International",
     "Prism Medical UK",
+    "Select Health Care (UK)",
     "Silvalea"
    ],
    "unknown": [],
-   "actionableTotal": 15,
+   "actionableTotal": 14,
    "blockedReason": null,
    "deferred": null
   },
@@ -5910,13 +5910,6 @@
      "domain": "www.accringtonsurgical.co.uk",
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found); no product-path links were found by following the site's pages",
      "checked": "2026-12-11",
-     "bucket": "refused"
-    },
-    {
-     "supplier": "Cutting Edge Surgical Instruments Ltd",
-     "domain": "www.cuttingedgesurgical.co.uk",
-     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 1 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-12-04",
      "bucket": "refused"
     },
     {
@@ -6067,6 +6060,13 @@
      "bucket": "heldOnly"
     },
     {
+     "supplier": "Cutting Edge Surgical Instruments Ltd",
+     "domain": "www.cuttingedgesurgical.co.uk",
+     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 1 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-12-04",
+     "bucket": "heldOnly"
+    },
+    {
      "supplier": "RB Medical Engineering Ltd",
      "domain": "rbmedical.co.uk",
      "reason": "neither rbmedical.co.uk nor www.rbmedical.co.uk answered \u2014 the domain does not resolve or serves no usable certificate",
@@ -6099,7 +6099,7 @@
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 14,
-    "heldNeedingCategory": 4,
+    "heldNeedingCategory": 5,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -6143,6 +6143,7 @@
    ],
    "heldOnly": [
     "Creed Medical Ltd",
+    "Cutting Edge Surgical Instruments Ltd",
     "RB Medical Engineering Ltd",
     "Steris IMS Ltd",
     "Unisurge International Limited"
@@ -6153,7 +6154,6 @@
    ],
    "refused": [
     "Accrington Surgical Instrument Suppliers Ltd",
-    "Cutting Edge Surgical Instruments Ltd",
     "Decree Thermo",
     "Eakin Surgical Limited",
     "GS Medical Healthcare Ltd",
@@ -6167,7 +6167,7 @@
     "Valley Northern Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 19,
+   "actionableTotal": 20,
    "blockedReason": null,
    "deferred": null
   },
@@ -6225,13 +6225,6 @@
      "supplier": "Howorth Air Technology",
      "domain": "www.howorthgroup.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-12-08",
-     "bucket": "refused"
-    },
-    {
-     "supplier": "Karl Storz UK",
-     "domain": "www.karlstorz.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
      "checked": "2026-12-08",
      "bucket": "refused"
     },
@@ -6310,6 +6303,13 @@
      "domain": "howardwright.com",
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; gave up while reading the sitemap \u2014 the site answers too slowly to crawl inside its budget; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-10-08",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Karl Storz UK",
+     "domain": "www.karlstorz.com",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
+     "checked": "2026-12-08",
      "bucket": "publishedElsewhere"
     },
     {
@@ -6393,6 +6393,7 @@
    ],
    "publishedElsewhereNoOwnRange": [
     "Cook Medical",
+    "Karl Storz UK",
     "Olympus (KeyMed)",
     "OscarTech UK"
    ],
@@ -6430,6 +6431,7 @@
     "Felgains",
     "Baxter / Hillrom",
     "Howard Wright Europe",
+    "Karl Storz UK",
     "Olympus (KeyMed)",
     "LINET UK",
     "OscarTech UK",
@@ -6448,7 +6450,6 @@
     "Ferno (UK) Limited",
     "Fulbourn Medical",
     "Howorth Air Technology",
-    "Karl Storz UK",
     "Lynton Lasers",
     "Newmaw Medical Ltd",
     "NJ Devices Ltd t/a Ocean Med",
@@ -6734,8 +6735,8 @@
    "category": "Medical and Surgical Consumables",
    "ends": "31 January 2028",
    "suppliersAwarded": 37,
-   "suppliersPublished": 16,
-   "coverage": 43.2,
+   "suppliersPublished": 15,
+   "coverage": 40.5,
    "nhsscCategory": "Medical and Surgical Consumables",
    "inScope": true,
    "outOfScopeReason": null,
@@ -6745,7 +6746,7 @@
    ],
    "excludedByRuling": [],
    "targetSuppliers": 37,
-   "coverageOfTarget": 43.2,
+   "coverageOfTarget": 40.5,
    "crawlWorklist": [],
    "domainsMissing": [],
    "duplicateOfCapturedSupplier": [],
@@ -6755,13 +6756,6 @@
      "domain": "www.bhf.org.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-11-30",
-     "bucket": "refused"
-    },
-    {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
      "bucket": "refused"
     },
     {
@@ -6842,6 +6836,20 @@
      "bucket": "refused"
     },
     {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Henry Schein UK Holdings",
+     "domain": "www.henryschein.co.uk",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; gave up while reading the sitemap \u2014 the site answers too slowly to crawl inside its budget; no readable /sitemap.xml (HTTP Error 404: Not Found)",
+     "checked": "2026-10-01",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Solventum (3M Health Care)",
      "domain": "solventum.com",
      "reason": "the site's WordPress API returned HTTP 404; the sitemap carries 0 product URLs, too few to call a catalogue",
@@ -6912,13 +6920,6 @@
      "bucket": "published"
     },
     {
-     "supplier": "Henry Schein UK Holdings",
-     "domain": "www.henryschein.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; gave up while reading the sitemap \u2014 the site answers too slowly to crawl inside its budget; no readable /sitemap.xml (HTTP Error 404: Not Found)",
-     "checked": "2026-10-01",
-     "bucket": "published"
-    },
-    {
      "supplier": "MedScience Distribution",
      "domain": "medscienceuk.com",
      "reason": "the site's WordPress API returned HTTP 404; the sitemap's product URLs are flat, so they carry no division structure (360 names, all uncategorised) \u2014 a product list without the company's own grouping is not the range this report shows",
@@ -6951,12 +6952,13 @@
     "cardiology:gel"
    ],
    "publishedElsewhereNoOwnRange": [
+    "Henry Schein UK Holdings",
     "Rocket Medical",
     "Surgical Holdings Limited"
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 4,
+    "publishedElsewhereNeedingCategory": 5,
     "heldNeedingCategory": 2,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -6971,7 +6973,6 @@
     "Fannin (UK) Limited",
     "GenX MediCare Ltd",
     "Henleys Medical Supplies Limited",
-    "Henry Schein UK Holdings",
     "MedScience Distribution",
     "NISSHA Medical Technologies",
     "Optimum Medical",
@@ -6982,6 +6983,8 @@
     "Zoll Medical UK Limited"
    ],
    "publishedElsewhere": [
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+    "Henry Schein UK Holdings",
     "Solventum (3M Health Care)",
     "Mindray UK",
     "Philips",
@@ -6997,7 +7000,6 @@
    "notCrawled": [],
    "refused": [
     "British Heart Foundation",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Ebrington (NI) Limited",
     "GS Medical Healthcare Ltd",
     "Lyreco UK Limited",
@@ -7011,7 +7013,7 @@
     "Techmed Charts UK Limited"
    ],
    "unknown": [],
-   "actionableTotal": 6,
+   "actionableTotal": 7,
    "blockedReason": null,
    "deferred": null
   },
@@ -7299,13 +7301,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Dot Medical Limited",
      "domain": "dot-medical.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -7383,6 +7378,13 @@
      "bucket": "refused"
     },
     {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Central Medical Supplies",
      "domain": "centralmedical.co.uk",
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -7444,7 +7446,7 @@
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 3,
+    "publishedElsewhereNeedingCategory": 4,
     "heldNeedingCategory": 3,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -7467,6 +7469,7 @@
     "Zoll Medical UK Limited"
    ],
    "publishedElsewhere": [
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Central Medical Supplies",
     "Delta Surgical",
     "Draeger Medical UK",
@@ -7484,7 +7487,6 @@
    ],
    "refused": [
     "AC Cossor & Son (Surgical) Ltd",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Dot Medical Limited",
     "EDAN Medical (UK) Ltd",
     "Fukuda Denshi UK Ltd",
@@ -7498,7 +7500,7 @@
     "Wardray Premise Limited"
    ],
    "unknown": [],
-   "actionableTotal": 7,
+   "actionableTotal": 8,
    "blockedReason": null,
    "deferred": null
   },
@@ -8155,12 +8157,11 @@
     "rehab:walk"
    ],
    "publishedElsewhereNoOwnRange": [
-    "Peacocks Medical Group",
-    "William Davies Care Limited"
+    "Peacocks Medical Group"
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 4,
+    "publishedElsewhereNeedingCategory": 5,
     "heldNeedingCategory": 2,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -8209,7 +8210,7 @@
     "WHEELSHARE (LONDON) LTD"
    ],
    "unknown": [],
-   "actionableTotal": 6,
+   "actionableTotal": 7,
    "blockedReason": null,
    "deferred": null
   },
@@ -8716,8 +8717,8 @@
    "category": "Medical and Surgical Consumables",
    "ends": "19 July 2027",
    "suppliersAwarded": 27,
-   "suppliersPublished": 11,
-   "coverage": 40.7,
+   "suppliersPublished": 12,
+   "coverage": 44.4,
    "nhsscCategory": "Medical and Surgical Consumables",
    "inScope": true,
    "outOfScopeReason": null,
@@ -8727,7 +8728,7 @@
    ],
    "excludedByRuling": [],
    "targetSuppliers": 27,
-   "coverageOfTarget": 40.7,
+   "coverageOfTarget": 44.4,
    "crawlWorklist": [
     {
      "supplier": "Arcomedical Infusion Ltd",
@@ -8751,13 +8752,6 @@
      "domain": "www.brauninternational.com",
      "reason": "neither www.brauninternational.com nor www.www.brauninternational.com answered \u2014 the domain does not resolve or serves no usable certificate",
      "checked": "2026-09-14",
-     "bucket": "refused"
-    },
-    {
-     "supplier": "BECTON DICKINSON (CME) U.K. LIMITED",
-     "domain": "www.cme-infusion.com",
-     "reason": "robots.txt disallows automated reading of this site",
-     "checked": "2026-12-14",
      "bucket": "refused"
     },
     {
@@ -8845,6 +8839,13 @@
      "bucket": "published"
     },
     {
+     "supplier": "BECTON DICKINSON (CME) U.K. LIMITED",
+     "domain": "www.cme-infusion.com",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-12-14",
+     "bucket": "published"
+    },
+    {
      "supplier": "RPG Medical Limited",
      "domain": "rpgmedical.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
@@ -8873,6 +8874,7 @@
     "B. Braun Medical",
     "BD \u2014 Becton, Dickinson",
     "BMS Critical Care Ltd",
+    "BECTON DICKINSON (CME) U.K. LIMITED",
     "CODAN Limited",
     "Fresenius Kabi Ltd",
     "ICU Medical (incl. Smiths Medical)",
@@ -8900,7 +8902,6 @@
    "refused": [
     "ALXR Limited",
     "Braun and Company Limited",
-    "BECTON DICKINSON (CME) U.K. LIMITED",
     "Eitan Medical UK Ltd",
     "Prosum Medical Ltd",
     "Qualasept Ltd t/a Bath ASU",
@@ -10114,13 +10115,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Esaote",
      "domain": "www.esaote.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -10163,6 +10157,13 @@
      "bucket": "refused"
     },
     {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "GE HealthCare",
      "domain": "gehealthcare.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
@@ -10180,7 +10181,7 @@
    "publishedElsewhereNoOwnRange": [],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 0,
+    "publishedElsewhereNeedingCategory": 1,
     "heldNeedingCategory": 2,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -10194,7 +10195,9 @@
     "Orca Medical Ltd",
     "Probo Medical (formerly MIUS)"
    ],
-   "publishedElsewhere": [],
+   "publishedElsewhere": [
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
+   ],
    "heldOnly": [
     "BK Medical UK",
     "GE HealthCare"
@@ -10204,7 +10207,6 @@
    "refused": [
     "Butterfly Network",
     "Canon Medical Systems",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Esaote",
     "Fujifilm Healthcare UK",
     "FUJIFILM Sonosite Ltd",
@@ -10213,7 +10215,7 @@
     "Vertec Scientific"
    ],
    "unknown": [],
-   "actionableTotal": 2,
+   "actionableTotal": 3,
    "blockedReason": null,
    "deferred": null
   },
@@ -10548,8 +10550,8 @@
    "category": "Medical and Surgical Consumables",
    "ends": "13 July 2027",
    "suppliersAwarded": 19,
-   "suppliersPublished": 13,
-   "coverage": 68.4,
+   "suppliersPublished": 14,
+   "coverage": 73.7,
    "nhsscCategory": "Medical and Surgical Consumables",
    "inScope": true,
    "outOfScopeReason": null,
@@ -10559,7 +10561,7 @@
    ],
    "excludedByRuling": [],
    "targetSuppliers": 19,
-   "coverageOfTarget": 68.4,
+   "coverageOfTarget": 73.7,
    "crawlWorklist": [],
    "domainsMissing": [],
    "duplicateOfCapturedSupplier": [],
@@ -10570,13 +10572,6 @@
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-12-05",
      "bucket": "refused"
-    },
-    {
-     "supplier": "GenX MediCare Ltd",
-     "domain": "genxmedicare.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found); no product-path links were found by following the site's pages",
-     "checked": "2026-12-05",
-     "bucket": "publishedElsewhere"
     },
     {
      "supplier": "Pennine Healthcare (Ivor Shaw Ltd)",
@@ -10628,6 +10623,13 @@
      "bucket": "published"
     },
     {
+     "supplier": "GenX MediCare Ltd",
+     "domain": "genxmedicare.co.uk",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found); no product-path links were found by following the site's pages",
+     "checked": "2026-12-05",
+     "bucket": "published"
+    },
+    {
      "supplier": "NGPod Global Ltd",
      "domain": "www.ngpodglobal.com",
      "reason": "robots.txt disallows automated reading of this site",
@@ -10637,6 +10639,7 @@
    ],
    "route": "NHSSC framework",
    "catsInScope": [
+    "nutrition:bile",
     "nutrition:dev",
     "nutrition:feeds",
     "nutrition:sets",
@@ -10647,7 +10650,7 @@
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 3,
+    "publishedElsewhereNeedingCategory": 2,
     "heldNeedingCategory": 1,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -10662,6 +10665,7 @@
     "Enteral Access Technologies Ltd",
     "Fresenius Kabi Ltd",
     "GBUK Group",
+    "GenX MediCare Ltd",
     "Helapet Ltd",
     "Kebomed UK Ltd",
     "Medicina Limited",
@@ -10670,7 +10674,6 @@
     "Vygon (UK)"
    ],
    "publishedElsewhere": [
-    "GenX MediCare Ltd",
     "Pennine Healthcare (Ivor Shaw Ltd)",
     "Kendal Nutricare",
     "Mediq Healthcare UK Ltd"
@@ -10684,7 +10687,7 @@
     "Valley Northern Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 4,
+   "actionableTotal": 3,
    "blockedReason": null,
    "deferred": null
   },
@@ -12079,16 +12082,11 @@
      "domain": "attends.co.uk"
     }
    ],
-   "domainsMissing": [],
+   "domainsMissing": [
+    "Forma-Care (UK) Ltd"
+   ],
    "duplicateOfCapturedSupplier": [],
    "refusedSuppliers": [
-    {
-     "supplier": "Forma-Care (UK) Ltd",
-     "domain": "forma-care.co.uk",
-     "reason": "neither forma-care.co.uk nor www.forma-care.co.uk answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-10-30",
-     "bucket": "refused"
-    },
     {
      "supplier": "Meditrade UK Ltd",
      "domain": "www.meditradeuk.com",
@@ -12116,6 +12114,13 @@
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-11-30",
      "bucket": "refused"
+    },
+    {
+     "supplier": "Forma-Care (UK) Ltd",
+     "domain": "forma-care.co.uk",
+     "reason": "neither forma-care.co.uk nor www.forma-care.co.uk answered \u2014 the domain does not resolve or serves no usable certificate",
+     "checked": "2026-10-30",
+     "bucket": "heldOnly"
     },
     {
      "supplier": "Healthcare 25 Ltd",
@@ -12158,7 +12163,7 @@
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 0,
-    "heldNeedingCategory": 2,
+    "heldNeedingCategory": 3,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -12174,19 +12179,19 @@
    "publishedElsewhere": [],
    "heldOnly": [
     "Attends Ltd",
+    "Forma-Care (UK) Ltd",
     "Healthcare 25 Ltd"
    ],
    "capturedNothingCounted": [],
    "notCrawled": [],
    "refused": [
-    "Forma-Care (UK) Ltd",
     "Meditrade UK Ltd",
     "Ontex Healthcare UK Ltd",
     "P&S Healthcare Ltd",
     "Sharon Services (UK) Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 2,
+   "actionableTotal": 3,
    "blockedReason": null,
    "deferred": null
   },
@@ -12241,6 +12246,13 @@
      "bucket": "refused"
     },
     {
+     "supplier": "GlucoRx",
+     "domain": "www.glucorx.co.uk",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 1 column 1 (char 0)); not a readable WooCommerce Store API (Expecting value: line 1 column 1 (char 0)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
+     "checked": "2026-12-04",
+     "bucket": "refused"
+    },
+    {
      "supplier": "Insulet International Ltd",
      "domain": "www.omnipod.com",
      "reason": "omnipod.com is the marketing and patient-education site for two insulin pump systems, Omnipod 5 and Omnipod DASH. Read live 15/10/2026: after dropping the form-confirmation pages, the 13 pages left are topics, not products ('Type 2 Diabetes', 'Custom Foods', 'Interest List', 'Clinical Summaries', a German 'Celebrate' page). It is not a product range, so nothing is published from it; the seed's curated list stands.",
@@ -12267,13 +12279,6 @@
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
      "checked": "2026-12-08",
      "bucket": "publishedElsewhere"
-    },
-    {
-     "supplier": "GlucoRx",
-     "domain": "www.glucorx.co.uk",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 1 column 1 (char 0)); not a readable WooCommerce Store API (Expecting value: line 1 column 1 (char 0)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
-     "checked": "2026-12-04",
-     "bucket": "heldOnly"
     }
    ],
    "route": "NHSSC framework",
@@ -12288,7 +12293,7 @@
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 1,
-    "heldNeedingCategory": 1,
+    "heldNeedingCategory": 0,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -12303,9 +12308,7 @@
     "Abbott Laboratories Limited",
     "Medtronic"
    ],
-   "heldOnly": [
-    "GlucoRx"
-   ],
+   "heldOnly": [],
    "capturedNothingCounted": [],
    "notCrawled": [],
    "refused": [
@@ -12313,11 +12316,12 @@
     "Air Liquide Healthcare Ltd",
     "Dexcom International Ltd",
     "Glooko Ltd",
+    "GlucoRx",
     "Insulet International Ltd",
     "Novo Nordisk Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 2,
+   "actionableTotal": 1,
    "blockedReason": null,
    "deferred": null
   },
@@ -12771,6 +12775,110 @@
    "deferred": null
   },
   {
+   "framework": "Ear, Nose and Throat (ENT) Endoscopes and Associated Options and Related Services",
+   "url": "https://www.supplychain.nhs.uk/product-information/contract-launch-brief/ear-nose-and-throat-ent-endoscopes-and-associated-options-and-related-services/",
+   "category": "Diagnostic Equipment and Services",
+   "ends": "31 March 2028",
+   "suppliersAwarded": 7,
+   "suppliersPublished": 1,
+   "coverage": 14.3,
+   "nhsscCategory": "Diagnostic Equipment and Services",
+   "inScope": true,
+   "outOfScopeReason": null,
+   "state": "STARTED",
+   "speciality": [
+    "ent"
+   ],
+   "excludedByRuling": [],
+   "targetSuppliers": 7,
+   "coverageOfTarget": 14.3,
+   "crawlWorklist": [
+    {
+     "supplier": "Aquilant Endoscopy Limited",
+     "domain": null
+    }
+   ],
+   "domainsMissing": [
+    "Aquilant Endoscopy Limited"
+   ],
+   "duplicateOfCapturedSupplier": [],
+   "refusedSuppliers": [
+    {
+     "supplier": "LiteOptics",
+     "domain": "www.liteoptics.com",
+     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-11-30",
+     "bucket": "refused"
+    },
+    {
+     "supplier": "Richard Wolf UK",
+     "domain": "www.richard-wolf.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
+     "checked": "2026-12-13",
+     "bucket": "refused"
+    },
+    {
+     "supplier": "Olympus (KeyMed)",
+     "domain": "www.olympus.co.uk",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-11-30",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "D.P. Medical Systems Limited",
+     "domain": "www.dpmedicalsys.com",
+     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
+     "checked": "2026-08-13",
+     "bucket": "heldOnly"
+    },
+    {
+     "supplier": "Karl Storz UK",
+     "domain": "www.karlstorz.com",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
+     "checked": "2026-12-08",
+     "bucket": "published"
+    }
+   ],
+   "route": "NHSSC framework",
+   "catsInScope": [
+    "ent:intub"
+   ],
+   "publishedElsewhereNoOwnRange": [
+    "Olympus (KeyMed)"
+   ],
+   "actionable": {
+    "unresolvedNames": 0,
+    "publishedElsewhereNeedingCategory": 1,
+    "heldNeedingCategory": 1,
+    "capturedNothingCounted": 0,
+    "duplicateOfCapturedSupplier": 0,
+    "crawlable": 0,
+    "needDomain": 1
+   },
+   "published": [
+    "Karl Storz UK"
+   ],
+   "publishedElsewhere": [
+    "Olympus (KeyMed)",
+    "Pentax Medical"
+   ],
+   "heldOnly": [
+    "D.P. Medical Systems Limited"
+   ],
+   "capturedNothingCounted": [],
+   "notCrawled": [
+    "Aquilant Endoscopy Limited"
+   ],
+   "refused": [
+    "LiteOptics",
+    "Richard Wolf UK"
+   ],
+   "unknown": [],
+   "actionableTotal": 3,
+   "blockedReason": null,
+   "deferred": null
+  },
+  {
    "framework": "Contrast Injectors, Consumables and Associated Options and Related Services",
    "url": "https://www.supplychain.nhs.uk/product-information/contract-launch-brief/contrast-injectors-consumables-and-associated-options-and-related-services/",
    "category": "Diagnostic Equipment and Services",
@@ -12818,7 +12926,7 @@
      "domain": "cardiac-services.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-09-05",
-     "bucket": "refused"
+     "bucket": "publishedElsewhere"
     }
    ],
    "route": "NHSSC framework",
@@ -12835,7 +12943,7 @@
    "publishedElsewhereNoOwnRange": [],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 0,
+    "publishedElsewhereNeedingCategory": 1,
     "heldNeedingCategory": 0,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -12845,19 +12953,20 @@
    "published": [
     "Medical Imaging Systems (MIS Healthcare)"
    ],
-   "publishedElsewhere": [],
+   "publishedElsewhere": [
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
+   ],
    "heldOnly": [],
    "capturedNothingCounted": [],
    "notCrawled": [],
    "refused": [
     "Bayer",
     "Bracco UK Limited",
-    "Guerbet Laboratories Limited",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
+    "Guerbet Laboratories Limited"
    ],
    "unknown": [],
-   "actionableTotal": 0,
-   "blockedReason": "every awarded supplier not yet published has been read and refused (4 recorded refusal(s)) \u2014 no permitted route left to the rest of this framework, so its coverage cannot rise without a new route",
+   "actionableTotal": 1,
+   "blockedReason": null,
    "deferred": null
   },
   {
@@ -13080,107 +13189,6 @@
    "deferred": null
   },
   {
-   "framework": "Ear, Nose and Throat (ENT) Endoscopes and Associated Options and Related Services",
-   "url": "https://www.supplychain.nhs.uk/product-information/contract-launch-brief/ear-nose-and-throat-ent-endoscopes-and-associated-options-and-related-services/",
-   "category": "Diagnostic Equipment and Services",
-   "ends": "31 March 2028",
-   "suppliersAwarded": 7,
-   "suppliersPublished": 0,
-   "coverage": 0.0,
-   "nhsscCategory": "Diagnostic Equipment and Services",
-   "inScope": true,
-   "outOfScopeReason": null,
-   "state": "NOT STARTED",
-   "speciality": [
-    "ent"
-   ],
-   "excludedByRuling": [],
-   "targetSuppliers": 7,
-   "coverageOfTarget": 0.0,
-   "crawlWorklist": [
-    {
-     "supplier": "Aquilant Endoscopy Limited",
-     "domain": null
-    }
-   ],
-   "domainsMissing": [
-    "Aquilant Endoscopy Limited"
-   ],
-   "duplicateOfCapturedSupplier": [],
-   "refusedSuppliers": [
-    {
-     "supplier": "Karl Storz UK",
-     "domain": "www.karlstorz.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
-     "checked": "2026-12-08",
-     "bucket": "refused"
-    },
-    {
-     "supplier": "LiteOptics",
-     "domain": "www.liteoptics.com",
-     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-11-30",
-     "bucket": "refused"
-    },
-    {
-     "supplier": "Richard Wolf UK",
-     "domain": "www.richard-wolf.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
-     "checked": "2026-12-13",
-     "bucket": "refused"
-    },
-    {
-     "supplier": "Olympus (KeyMed)",
-     "domain": "www.olympus.co.uk",
-     "reason": "robots.txt disallows automated reading of this site",
-     "checked": "2026-11-30",
-     "bucket": "publishedElsewhere"
-    },
-    {
-     "supplier": "D.P. Medical Systems Limited",
-     "domain": "www.dpmedicalsys.com",
-     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
-     "checked": "2026-08-13",
-     "bucket": "heldOnly"
-    }
-   ],
-   "route": "NHSSC framework",
-   "catsInScope": [],
-   "publishedElsewhereNoOwnRange": [
-    "Olympus (KeyMed)"
-   ],
-   "actionable": {
-    "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 1,
-    "heldNeedingCategory": 1,
-    "capturedNothingCounted": 0,
-    "duplicateOfCapturedSupplier": 0,
-    "crawlable": 0,
-    "needDomain": 1
-   },
-   "published": [],
-   "publishedElsewhere": [
-    "Olympus (KeyMed)",
-    "Pentax Medical"
-   ],
-   "heldOnly": [
-    "D.P. Medical Systems Limited"
-   ],
-   "capturedNothingCounted": [],
-   "notCrawled": [
-    "Aquilant Endoscopy Limited"
-   ],
-   "refused": [
-    "Karl Storz UK",
-    "LiteOptics",
-    "Richard Wolf UK"
-   ],
-   "unknown": [],
-   "actionableTotal": 3,
-   "blockedReason": null,
-   "deferred": null
-  },
-  {
    "framework": "Nuclear Medicine Imaging and Associated Options and Related Services",
    "url": "https://www.supplychain.nhs.uk/product-information/contract-launch-brief/nuclear-medicine-imaging-and-associated-options-and-related-services/",
    "category": "Diagnostic Equipment and Services",
@@ -13265,7 +13273,7 @@
      "domain": "www.storzmedical.com",
      "reason": "robots.txt disallows automated reading of this site",
      "checked": "2026-08-13",
-     "bucket": "publishedElsewhere"
+     "bucket": "heldOnly"
     }
    ],
    "route": "NHSSC framework",
@@ -13273,8 +13281,8 @@
    "publishedElsewhereNoOwnRange": [],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 2,
-    "heldNeedingCategory": 0,
+    "publishedElsewhereNeedingCategory": 1,
+    "heldNeedingCategory": 1,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -13282,10 +13290,11 @@
    },
    "published": [],
    "publishedElsewhere": [
-    "Hospital Services Limited",
+    "Hospital Services Limited"
+   ],
+   "heldOnly": [
     "Storz Medical UK"
    ],
-   "heldOnly": [],
    "capturedNothingCounted": [],
    "notCrawled": [],
    "refused": [
@@ -13468,13 +13477,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Chemical Intelligence Limited",
      "domain": "c-i.co.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -13510,13 +13512,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Karl Storz UK",
-     "domain": "www.karlstorz.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
-     "checked": "2026-12-08",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Medecon Healthcare UK",
      "domain": "medecon.co.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; a Wix storefront, but its sitemap.xml lists no products sitemap",
@@ -13529,6 +13524,13 @@
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-11-30",
      "bucket": "refused"
+    },
+    {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
+     "bucket": "publishedElsewhere"
     },
     {
      "supplier": "Cook Medical",
@@ -13577,6 +13579,13 @@
      "domain": "www.intersurgical.co.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (Remote end closed connection without response); gave up following links \u2014 the site answers too slowly to read inside its budget",
      "checked": "2026-11-30",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Karl Storz UK",
+     "domain": "www.karlstorz.com",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
+     "checked": "2026-12-08",
      "bucket": "publishedElsewhere"
     },
     {
@@ -13663,13 +13672,13 @@
     "Cook Medical",
     "Draeger Medical UK",
     "Fisher & Paykel Healthcare",
+    "Karl Storz UK",
     "OscarTech UK",
-    "ProSys International Ltd",
-    "William Davies Care Limited"
+    "ProSys International Ltd"
    ],
    "actionable": {
     "unresolvedNames": 1,
-    "publishedElsewhereNeedingCategory": 25,
+    "publishedElsewhereNeedingCategory": 27,
     "heldNeedingCategory": 6,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -13683,6 +13692,7 @@
     "Avanos Medical UK Limited",
     "Avicenna Surgical Limited",
     "Boston Scientific",
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Cook Medical",
     "Creo Medical Limited",
     "Draeger Medical UK",
@@ -13692,6 +13702,7 @@
     "HC21 (UK) Ltd",
     "Henleys Medical Supplies Limited",
     "Intersurgical",
+    "Karl Storz UK",
     "Meditech Systems Ltd (Dorset)",
     "Medline Industries",
     "MedScience Distribution",
@@ -13729,20 +13740,18 @@
    ],
    "refused": [
     "Athrodax Healthcare International Ltd",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Chemical Intelligence Limited",
     "Ebrington (NI) Limited",
     "Eden Medical (UK) Limited",
     "Freelance Surgical Limited",
     "Insight Medical Products Limited",
-    "Karl Storz UK",
     "Medecon Healthcare UK",
     "Pall Europe Limited"
    ],
    "unknown": [
     "Verathon Medical"
    ],
-   "actionableTotal": 38,
+   "actionableTotal": 40,
    "blockedReason": null,
    "deferred": null
   },
@@ -14204,10 +14213,24 @@
      "bucket": "publishedElsewhere"
     },
     {
+     "supplier": "Health-Care Equipment & Supplies",
+     "domain": "hce-uk.com",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-11-30",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Henleys Medical Supplies Limited",
      "domain": "www.henleysmedicalsupplies.co.uk",
      "reason": "the site's WordPress API returned HTTP 403; the WooCommerce Store API returned HTTP 403; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-11-01",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Henry Schien Medical",
+     "domain": "www.henryschein.co.uk",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
+     "checked": "2026-12-12",
      "bucket": "publishedElsewhere"
     },
     {
@@ -14260,20 +14283,6 @@
      "bucket": "heldOnly"
     },
     {
-     "supplier": "Health-Care Equipment & Supplies",
-     "domain": "hce-uk.com",
-     "reason": "robots.txt disallows automated reading of this site",
-     "checked": "2026-11-30",
-     "bucket": "heldOnly"
-    },
-    {
-     "supplier": "Henry Schien Medical",
-     "domain": "www.henryschein.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
-     "checked": "2026-12-12",
-     "bucket": "heldOnly"
-    },
-    {
      "supplier": "Prospect Diagnostics Ltd",
      "domain": "www.prospectdiagnostics.co.uk",
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -14303,8 +14312,8 @@
    ],
    "actionable": {
     "unresolvedNames": 1,
-    "publishedElsewhereNeedingCategory": 18,
-    "heldNeedingCategory": 10,
+    "publishedElsewhereNeedingCategory": 20,
+    "heldNeedingCategory": 8,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -14317,7 +14326,9 @@
     "Draeger Medical UK",
     "Drive DeVilbiss Healthcare UK",
     "GBUK Group",
+    "Health-Care Equipment & Supplies",
     "Henleys Medical Supplies Limited",
+    "Henry Schien Medical",
     "Kinetik Medical Devices",
     "medi UK",
     "Mediq Healthcare UK Ltd",
@@ -14336,8 +14347,6 @@
    "heldOnly": [
     "Albert Waeschle Ltd",
     "GE HealthCare",
-    "Health-Care Equipment & Supplies",
-    "Henry Schien Medical",
     "Marsden Weighing Machine Co Ltd",
     "Prospect Diagnostics Ltd",
     "Seca Ltd",
@@ -14993,13 +15002,6 @@
    "duplicateOfCapturedSupplier": [],
    "refusedSuppliers": [
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "CardioScan Ltd",
      "domain": "www.cardioscan.co",
      "reason": "robots.txt disallows automated reading of this site",
@@ -15035,6 +15037,13 @@
      "bucket": "refused"
     },
     {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "GE HealthCare",
      "domain": "gehealthcare.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
@@ -15061,7 +15070,7 @@
    "publishedElsewhereNoOwnRange": [],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 7,
+    "publishedElsewhereNeedingCategory": 8,
     "heldNeedingCategory": 4,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -15070,6 +15079,7 @@
    },
    "published": [],
    "publishedElsewhere": [
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Intermedical (UK) Ltd",
     "Love Medical",
     "Mindray UK",
@@ -15096,7 +15106,6 @@
     "Medical Graphics UK Ltd"
    ],
    "refused": [
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "CardioScan Ltd",
     "Cortrium ApS",
     "Fukuda Denshi UK Ltd",
@@ -15104,7 +15113,7 @@
     "Technomed Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 19,
+   "actionableTotal": 20,
    "blockedReason": null,
    "deferred": null
   },
@@ -15472,13 +15481,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Ortus Technology Limited",
      "domain": "www.theortusgroup.com",
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
@@ -15491,6 +15493,13 @@
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found); no product-path links were found by following the site's pages",
      "checked": "2026-11-30",
      "bucket": "refused"
+    },
+    {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
+     "bucket": "publishedElsewhere"
     },
     {
      "supplier": "OscarTech UK",
@@ -15514,7 +15523,7 @@
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 8,
+    "publishedElsewhereNeedingCategory": 9,
     "heldNeedingCategory": 0,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -15524,6 +15533,7 @@
    "published": [],
    "publishedElsewhere": [
     "Aero Healthcare Ltd",
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Crest Medical Ltd",
     "Mindray UK",
     "Nihon Kohden",
@@ -15547,12 +15557,11 @@
    "refused": [
     "Baywater Healthcare UK Ltd",
     "British Heart Foundation",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Ortus Technology Limited",
     "Schiller UK Limited"
    ],
    "unknown": [],
-   "actionableTotal": 15,
+   "actionableTotal": 16,
    "blockedReason": null,
    "deferred": null
   },
@@ -15615,13 +15624,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Q Medical Technologies Ltd",
-     "domain": "qmedical.co.uk",
-     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-19",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Raise Healthcare Pvt Ltd",
      "domain": "raisehealthcare.co.uk",
      "reason": "neither raisehealthcare.co.uk nor www.raisehealthcare.co.uk answered \u2014 the domain does not resolve or serves no usable certificate",
@@ -15662,6 +15664,13 @@
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
      "checked": "2026-12-13",
      "bucket": "heldOnly"
+    },
+    {
+     "supplier": "Q Medical Technologies Ltd",
+     "domain": "qmedical.co.uk",
+     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-19",
+     "bucket": "heldOnly"
     }
    ],
    "route": "no Hub speciality mapped to this framework",
@@ -15672,7 +15681,7 @@
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 11,
-    "heldNeedingCategory": 1,
+    "heldNeedingCategory": 2,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -15694,7 +15703,8 @@
     "W.L. Gore & Associates"
    ],
    "heldOnly": [
-    "Lawmed Ltd"
+    "Lawmed Ltd",
+    "Q Medical Technologies Ltd"
    ],
    "capturedNothingCounted": [],
    "notCrawled": [
@@ -15706,11 +15716,10 @@
     "Elemental Healthcare Ltd",
     "Eurosurgical Ltd",
     "June Medical Ltd",
-    "Q Medical Technologies Ltd",
     "Raise Healthcare Pvt Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 15,
+   "actionableTotal": 16,
    "blockedReason": null,
    "deferred": null
   },
@@ -15990,12 +15999,10 @@
    ],
    "route": "no Hub speciality mapped to this framework",
    "catsInScope": [],
-   "publishedElsewhereNoOwnRange": [
-    "William Davies Care Limited"
-   ],
+   "publishedElsewhereNoOwnRange": [],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 11,
+    "publishedElsewhereNeedingCategory": 12,
     "heldNeedingCategory": 2,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -16032,7 +16039,7 @@
     "TLB Medical Supplies"
    ],
    "unknown": [],
-   "actionableTotal": 13,
+   "actionableTotal": 14,
    "blockedReason": null,
    "deferred": null
   },
@@ -16063,13 +16070,6 @@
    ],
    "duplicateOfCapturedSupplier": [],
    "refusedSuppliers": [
-    {
-     "supplier": "Karl Storz UK",
-     "domain": "www.karlstorz.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
-     "checked": "2026-12-08",
-     "bucket": "refused"
-    },
     {
      "supplier": "LiteOptics",
      "domain": "www.liteoptics.com",
@@ -16109,6 +16109,13 @@
      "supplier": "B. Braun Medical",
      "domain": "www.bbraun.co.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-12-08",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Karl Storz UK",
+     "domain": "www.karlstorz.com",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
      "checked": "2026-12-08",
      "bucket": "publishedElsewhere"
     },
@@ -16159,6 +16166,7 @@
    "catsInScope": [],
    "publishedElsewhereNoOwnRange": [
     "Aquilant Limited",
+    "Karl Storz UK",
     "Olympus (KeyMed)"
    ],
    "actionable": {
@@ -16176,6 +16184,7 @@
     "Arthrex",
     "B. Braun Medical",
     "Conmed UK Ltd",
+    "Karl Storz UK",
     "Medtronic",
     "Olympus (KeyMed)",
     "Pentax Medical",
@@ -16192,7 +16201,6 @@
     "G S Medical"
    ],
    "refused": [
-    "Karl Storz UK",
     "LiteOptics",
     "Novus Med Ltd",
     "Richard Wolf UK"
@@ -17102,17 +17110,17 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "BD \u2014 Becton, Dickinson",
      "domain": "bd.com",
      "reason": "robots.txt disallows automated reading of this site",
      "checked": "2026-08-26",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
      "bucket": "publishedElsewhere"
     },
     {
@@ -17128,7 +17136,7 @@
    "publishedElsewhereNoOwnRange": [],
    "actionable": {
     "unresolvedNames": 2,
-    "publishedElsewhereNeedingCategory": 3,
+    "publishedElsewhereNeedingCategory": 4,
     "heldNeedingCategory": 1,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -17139,6 +17147,7 @@
    "publishedElsewhere": [
     "BD \u2014 Becton, Dickinson",
     "BioSpectrum Ltd",
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "Win Health Medical Ltd"
    ],
    "heldOnly": [
@@ -17151,14 +17160,13 @@
    ],
    "refused": [
     "Butterfly Network",
-    "Fujifilm Healthcare UK",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
+    "Fujifilm Healthcare UK"
    ],
    "unknown": [
     "Creo Medical UK Ltd (previously known as Albyn Medical Ltd)",
     "Verathon Medical"
    ],
-   "actionableTotal": 8,
+   "actionableTotal": 9,
    "blockedReason": null,
    "deferred": null
   },
@@ -17305,6 +17313,13 @@
    "duplicateOfCapturedSupplier": [],
    "refusedSuppliers": [
     {
+     "supplier": "Abbott Diabetes Care",
+     "domain": "www.abbott.co.uk",
+     "reason": "the site's WordPress API returned HTTP 404; the sitemap carries 0 product URLs, too few to call a catalogue",
+     "checked": "2026-08-20",
+     "bucket": "refused"
+    },
+    {
      "supplier": "Dot Medical Limited",
      "domain": "dot-medical.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -17326,13 +17341,6 @@
      "bucket": "publishedElsewhere"
     },
     {
-     "supplier": "Abbott Diabetes Care",
-     "domain": "www.abbott.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the sitemap carries 0 product URLs, too few to call a catalogue",
-     "checked": "2026-08-20",
-     "bucket": "heldOnly"
-    },
-    {
      "supplier": "Edwards Lifesciences",
      "domain": "www.edwards.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -17346,7 +17354,7 @@
    "actionable": {
     "unresolvedNames": 3,
     "publishedElsewhereNeedingCategory": 3,
-    "heldNeedingCategory": 2,
+    "heldNeedingCategory": 1,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 1,
@@ -17359,7 +17367,6 @@
     "Meril UK Pvt Ltd"
    ],
    "heldOnly": [
-    "Abbott Diabetes Care",
     "Edwards Lifesciences"
    ],
    "capturedNothingCounted": [],
@@ -17367,6 +17374,7 @@
     "JenaValve Production Limited"
    ],
    "refused": [
+    "Abbott Diabetes Care",
     "Dot Medical Limited",
     "MCT Lifesciences Ltd"
    ],
@@ -17375,7 +17383,7 @@
     "Biosensors",
     "SMT"
    ],
-   "actionableTotal": 9,
+   "actionableTotal": 8,
    "blockedReason": null,
    "deferred": null
   },
@@ -17567,12 +17575,11 @@
    "route": "no Hub speciality mapped to this framework",
    "catsInScope": [],
    "publishedElsewhereNoOwnRange": [
-    "Abbott Medical U.K. Ltd",
     "Aquilant Limited"
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 4,
+    "publishedElsewhereNeedingCategory": 5,
     "heldNeedingCategory": 1,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -17600,7 +17607,7 @@
     "R&D Surgical Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 6,
+   "actionableTotal": 7,
    "blockedReason": null,
    "deferred": null
   },
@@ -18667,18 +18674,18 @@
    "duplicateOfCapturedSupplier": [],
    "refusedSuppliers": [
     {
-     "supplier": "Q Medical Technologies Ltd",
-     "domain": "qmedical.co.uk",
-     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-19",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Coloplast",
      "domain": "products.coloplast.co.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
      "checked": "2026-11-30",
      "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Q Medical Technologies Ltd",
+     "domain": "qmedical.co.uk",
+     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-19",
+     "bucket": "heldOnly"
     }
    ],
    "route": "no Hub speciality mapped to this framework",
@@ -18687,7 +18694,7 @@
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 4,
-    "heldNeedingCategory": 0,
+    "heldNeedingCategory": 1,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -18700,16 +18707,16 @@
     "iMEDicare Ltd",
     "Johnson & Johnson MedTech"
    ],
-   "heldOnly": [],
+   "heldOnly": [
+    "Q Medical Technologies Ltd"
+   ],
    "capturedNothingCounted": [],
    "notCrawled": [
     "Silimed UK Limited"
    ],
-   "refused": [
-    "Q Medical Technologies Ltd"
-   ],
+   "refused": [],
    "unknown": [],
-   "actionableTotal": 5,
+   "actionableTotal": 6,
    "blockedReason": null,
    "deferred": null
   },
@@ -18752,7 +18759,7 @@
      "domain": "www.karlstorz.com",
      "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
      "checked": "2026-12-08",
-     "bucket": "refused"
+     "bucket": "publishedElsewhere"
     },
     {
      "supplier": "Medtronic",
@@ -18764,7 +18771,9 @@
    ],
    "route": "no Hub speciality mapped to this framework",
    "catsInScope": [],
-   "publishedElsewhereNoOwnRange": [],
+   "publishedElsewhereNoOwnRange": [
+    "Karl Storz UK"
+   ],
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 3,
@@ -18777,6 +18786,7 @@
    "published": [],
    "publishedElsewhere": [
     "Hospital Services Limited",
+    "Karl Storz UK",
     "Medtronic",
     "Stryker"
    ],
@@ -18786,8 +18796,7 @@
     "T.J Smith & Nephew Ltd"
    ],
    "refused": [
-    "Brainlab Ltd",
-    "Karl Storz UK"
+    "Brainlab Ltd"
    ],
    "unknown": [],
    "actionableTotal": 4,
@@ -18822,18 +18831,18 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Karl Storz UK",
-     "domain": "www.karlstorz.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
-     "checked": "2026-12-08",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Richard Wolf UK",
      "domain": "www.richard-wolf.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
      "checked": "2026-12-13",
      "bucket": "refused"
+    },
+    {
+     "supplier": "Karl Storz UK",
+     "domain": "www.karlstorz.com",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
+     "checked": "2026-12-08",
+     "bucket": "publishedElsewhere"
     },
     {
      "supplier": "Olympus (KeyMed)",
@@ -18846,6 +18855,7 @@
    "route": "no Hub speciality mapped to this framework",
    "catsInScope": [],
    "publishedElsewhereNoOwnRange": [
+    "Karl Storz UK",
     "Olympus (KeyMed)"
    ],
    "actionable": {
@@ -18859,6 +18869,7 @@
    },
    "published": [],
    "publishedElsewhere": [
+    "Karl Storz UK",
     "Olympus (KeyMed)",
     "Pentax Medical"
    ],
@@ -18867,7 +18878,6 @@
    "notCrawled": [],
    "refused": [
     "Fujifilm Healthcare UK",
-    "Karl Storz UK",
     "Richard Wolf UK"
    ],
    "unknown": [],
@@ -18900,7 +18910,7 @@
      "domain": "cardiac-services.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-09-05",
-     "bucket": "refused"
+     "bucket": "publishedElsewhere"
     },
     {
      "supplier": "NISSHA Medical Technologies",
@@ -18917,7 +18927,7 @@
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 3,
+    "publishedElsewhereNeedingCategory": 4,
     "heldNeedingCategory": 0,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -18926,6 +18936,7 @@
    },
    "published": [],
    "publishedElsewhere": [
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
     "NISSHA Medical Technologies",
     "Philips",
     "Stryker",
@@ -18934,11 +18945,9 @@
    "heldOnly": [],
    "capturedNothingCounted": [],
    "notCrawled": [],
-   "refused": [
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
-   ],
+   "refused": [],
    "unknown": [],
-   "actionableTotal": 3,
+   "actionableTotal": 4,
    "blockedReason": null,
    "deferred": null
   },
@@ -19123,17 +19132,17 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
-     "domain": "cardiac-services.com",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-05",
-     "bucket": "refused"
-    },
-    {
      "supplier": "BD \u2014 Becton, Dickinson",
      "domain": "bd.com",
      "reason": "robots.txt disallows automated reading of this site",
      "checked": "2026-08-26",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)",
+     "domain": "cardiac-services.com",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-09-05",
      "bucket": "publishedElsewhere"
     }
    ],
@@ -19142,7 +19151,7 @@
    "publishedElsewhereNoOwnRange": [],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 3,
+    "publishedElsewhereNeedingCategory": 4,
     "heldNeedingCategory": 0,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
@@ -19153,17 +19162,17 @@
    "publishedElsewhere": [
     "BD \u2014 Becton, Dickinson",
     "Hologic UK",
-    "Medical Imaging Systems (MIS Healthcare)"
+    "Medical Imaging Systems (MIS Healthcare)",
+    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
    ],
    "heldOnly": [],
    "capturedNothingCounted": [],
    "notCrawled": [],
    "refused": [
-    "Cirdan Imaging Ltd",
-    "Uniphar Medtech UK Ltd (Cardiac Services / Synapse Medical)"
+    "Cirdan Imaging Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 3,
+   "actionableTotal": 4,
    "blockedReason": null,
    "deferred": null
   },
@@ -19597,17 +19606,17 @@
      "bucket": "publishedElsewhere"
     },
     {
-     "supplier": "D.P. Medical Systems Limited",
-     "domain": "www.dpmedicalsys.com",
-     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
-     "checked": "2026-08-13",
-     "bucket": "heldOnly"
-    },
-    {
      "supplier": "Health-Care Equipment & Supplies",
      "domain": "hce-uk.com",
      "reason": "robots.txt disallows automated reading of this site",
      "checked": "2026-11-30",
+     "bucket": "publishedElsewhere"
+    },
+    {
+     "supplier": "D.P. Medical Systems Limited",
+     "domain": "www.dpmedicalsys.com",
+     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
+     "checked": "2026-08-13",
      "bucket": "heldOnly"
     }
    ],
@@ -19618,8 +19627,8 @@
    ],
    "actionable": {
     "unresolvedNames": 27,
-    "publishedElsewhereNeedingCategory": 16,
-    "heldNeedingCategory": 2,
+    "publishedElsewhereNeedingCategory": 17,
+    "heldNeedingCategory": 1,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -19635,6 +19644,7 @@
     "Drive DeVilbiss Healthcare UK",
     "Eureka Physiocare Ltd",
     "Felgains",
+    "Health-Care Equipment & Supplies",
     "Hospital Services Limited",
     "Medi-Plinth Equipment",
     "Medstrom",
@@ -19646,8 +19656,7 @@
     "Wealden Rehab"
    ],
    "heldOnly": [
-    "D.P. Medical Systems Limited",
-    "Health-Care Equipment & Supplies"
+    "D.P. Medical Systems Limited"
    ],
    "capturedNothingCounted": [],
    "notCrawled": [
