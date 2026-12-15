@@ -12,16 +12,16 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-14T14:55:16+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-14 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-15T19:52:15+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-15 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "open_opportunities": 168,
-  "held_in_full_archive": 5626,
-  "pre_market_engagement": 19,
-  "framework_further_competition": 22,
-  "distinct_authorities": 89
+  "open_opportunities": 176,
+  "held_in_full_archive": 5639,
+  "pre_market_engagement": 21,
+  "framework_further_competition": 20,
+  "distinct_authorities": 91
  },
  "opportunities": [
   {
@@ -48,6 +48,106 @@
    "first_seen": "2026-11-06"
   },
   {
+   "ref": "C497322",
+   "name": "DHSC: ARP: Additional COTS Purchases",
+   "authority": "Department of Health and Social Care (DHSC)",
+   "description": "This contract will be used to facilitate the purchase of commercial off the shelf hardware, software and associated products.",
+   "category": "End User Software and Hardware",
+   "procurement_route": "PCR 2015 Framework - Direct Award",
+   "opens": "2026-12-21",
+   "deadline": "2027-01-15",
+   "labels": [
+    "digital"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497322",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C498180",
+   "name": "NHFT - Toilet Refurbishment Works",
+   "authority": "Northamptonshire Healthcare NHS Foundation Trust",
+   "description": "Provision of Toilet Refurbishment Works at Campbell House and Newland House",
+   "category": "Building Construction",
+   "procurement_route": "PA23 Below Threshold - open competition",
+   "opens": "2026-12-15",
+   "deadline": "2027-01-26",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498180",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C498131",
+   "name": "Estates, Design and Construction Professional Services",
+   "authority": "West Midlands Ambulance Service University NHS Foundation Trust",
+   "description": "The Authority intends to establish a four year closed, ranked multi-supplier framework for professional services supporting new build, refurbishment and estates projects. The eight lots are: (1) Architectural Services; (2) Mechanical, Electrical and Building Services Engineering; (3) Quantity Surveying, Cost Consultancy and Monitoring Surveyor; (4) EV Infrastructure Consultancy; (5) Property and Estates Consultancy; (6) Asbestos Surveying and Consultancy Services; (7) Water Hygiene and Legionella Risk Assessment Services; and (8) Fire Risk Assessment Services.",
+   "category": "Estates Services",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-15",
+   "deadline": "2027-02-01",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498131",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C498066",
+   "name": "Electrical Installation Condition Report and Remedial Work",
+   "authority": "West Suffolk NHS Foundation Trust",
+   "description": "Electrical Installation Condition Report and Remedial Work at West Suffolk NHS Foundation Trust",
+   "category": "Mechanical and Electrical Repairs and Maintenance",
+   "procurement_route": "PA23 Below Threshold - open competition",
+   "opens": "2026-12-15",
+   "deadline": "2027-01-18",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498066",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C496430",
+   "name": "Medical Device Integration Middleware - Healthset",
+   "authority": "University Hospitals Dorset NHS Foundation Trust",
+   "description": "The Authority seeks a supplier to provide, implement and support a Medical Device Integration (MDI) middleware solution for the Healthset programme, which is implementing a shared Epic electronic patient record across four NHS trusts in Dorset and Somerset. The solution must connect devices from multiple manufacturers and transfer validated observations securely and in near real time to the correct patient record, reducing reliance on manual transcription.",
+   "procurement_route": "PA23 Competitive Flexible Procedure",
+   "opens": "2026-12-15",
+   "deadline": "2027-01-15",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496430",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C496210",
+   "name": "Community Pharmacist Independent Prescribing Supervision",
+   "authority": "NHS Bath and North East Somerset Swindon and Wiltshire Integrated Care Board",
+   "description": "The aim is to expand Independent Prescribing capacity within Community Pharmacy, enabling improved patient access to care, reduced pressure on the wider healthcare system and supporting system readiness for future commissioned services. This will strengthen workforce sustainability and contribute to reducing health inequalities through improved access to community based clinical services.",
+   "category": "Development and Training",
+   "procurement_route": "PA23 Below Threshold - open competition",
+   "opens": "2026-12-15",
+   "deadline": "2027-01-08",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496210",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C487174",
+   "name": "STG Non-Invasive Pre-natal Testing (NIPT)",
+   "authority": "St George's University Hospitals NHS Foundation Trust",
+   "description": "To complete a Provider Selection Regime (PSR) Competitive Process for NIPT Services",
+   "category": "Medical & Surgical Consumables",
+   "procurement_route": "PSR Competitive Process",
+   "opens": "2026-12-15",
+   "deadline": "2027-01-26",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487174",
+   "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C498159",
+   "name": "SWL Debt Collection Services",
+   "authority": "St George's University Hospitals NHS Foundation Trust",
+   "description": "Further market engagement, to inform the commercial model, data sets and contract implementation process.",
+   "category": "Debt Collection Services",
+   "opens": "2026-12-14",
+   "deadline": "2026-12-30",
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498159",
+   "first_seen": "2026-12-15"
+  },
+  {
    "ref": "C497772",
    "name": "Witley House Landscape Improvement Works",
    "authority": "South London and Maudsley NHS Trust",
@@ -60,6 +160,18 @@
    "first_seen": "2026-12-14"
   },
   {
+   "ref": "C487508",
+   "name": "Meningitis B adolescent programme 2027",
+   "authority": "UK Health Security Agency",
+   "description": "MenB adolescent programme vaccine to protect older adolescents (current pupils in 26/27 year 9-13) in the UK that would otherwise miss out on vaccination against serogroup B Meningococcal disease.",
+   "category": "Vaccines",
+   "procurement_route": "PA23 Competitive Flexible Procedure",
+   "opens": "2026-12-14",
+   "deadline": "2027-01-22",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487508",
+   "first_seen": "2026-12-15"
+  },
+  {
    "ref": "C465074",
    "name": "NOE CPC Nicotine Replacement Therapy - Devices, Consumables & Digital Services",
    "authority": "North of England Commercial Procurement Collaborative",
@@ -70,6 +182,30 @@
    "deadline": "2027-02-05",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C465074",
    "first_seen": "2026-12-14"
+  },
+  {
+   "ref": "C436230",
+   "name": "Outsourced ICT Infrastructure Management and associated Services",
+   "authority": "Worcestershire Acute Hospitals NHS Trust",
+   "description": "The services to be procured may vary from those currently being provided (including, potentially, managed print and other services) Depending upon the particular service in question, the services will need to be provided both on-site - across the Trust’s premises and any external data centre locations used by the Trust - and remotely.",
+   "category": "Hardware Consultancy",
+   "procurement_route": "PA23 Competitive Flexible Procedure",
+   "opens": "2026-12-14",
+   "deadline": "2027-01-22",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C436230",
+   "first_seen": "2026-08-28"
+  },
+  {
+   "ref": "C374225",
+   "name": "NOE CPC Total Technology Solutions II",
+   "authority": "North of England Commercial Procurement Collaborative",
+   "description": "NOE CPC are issuing a tender under the Procurement Act 2023 to establish an open Framework following the open competitive procedure procurement route, consisting of a series of 3 frameworks as follows; Framework 1 (3 years); Framework 2 (3 years); Framework 3 (2 Years). The Total Technology Solutions 2 open Framework will replace the Total Technology Solutions Framework (2022/S 000-011806) and will offer the NHS and wider UK public sector, a compliant route to market for the purchase of ICT products and services across the categories of non-clinical hardware, software and services, both in isolation or in any combination as part of a complete solution. It has been designed to be accessible to all types and size of supplier including OEM's, VaR's, SME's and large enterprises.\r\nThe Framework is expected to run from 01/09/27 to 31/08/30 (Framework 1).",
+   "category": "Networks",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-14",
+   "deadline": "2027-02-01",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C374225",
+   "first_seen": "2026-12-15"
   },
   {
    "ref": "C497868",
@@ -277,21 +413,6 @@
    "first_seen": "2026-12-08"
   },
   {
-   "ref": "C496448",
-   "name": "NHSR_299 Couriers",
-   "authority": "NHS Resolution",
-   "description": "NHS Resolution seeks to award a contract for the provision of Courier Services.  This call-off is made under RM3654 Courier, Distribution, Storage and Specialist Solutions Framework, Lot 3a.  Only suppliers party to this lot under the framework are eligible to participate.  Any submissions made by suppliers not party to the framework will not be considered by the Contracting Authority.",
-   "category": "Courier Services",
-   "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
-   "opens": "2026-12-08",
-   "deadline": "2027-01-11",
-   "labels": [
-    "framework_further_competition"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496448",
-   "first_seen": "2026-12-09"
-  },
-  {
    "ref": "C496185",
    "name": "Clinical Room Refurbishment",
    "authority": "South London and Maudsley NHS Trust",
@@ -393,13 +514,14 @@
   },
   {
    "ref": "C496259",
-   "name": "Electronic Data Management (EDM) Solution",
+   "name": "Electronic Data Management (EDM) Solution (Pre-Market Engagement)",
    "authority": "Great Ormond Street Hospital for Children NHS Foundation Trust",
    "description": "Great Ormond Street Hospital for Children NHS Foundation Trust (GOSH) invites suppliers to provide information on enterprise electronic document management solutions suitable for NHS clinical and non-clinical use. This exercise is for market understanding and indicative pricing only; it is not a tender or commitment to procure.\r\nThis exercise will inform the Trust's future procurement and renewal strategy.",
    "category": "IT Support and Services",
    "opens": "2026-12-07",
    "deadline": "2026-12-31",
    "labels": [
+    "pre_market_engagement",
     "digital"
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496259",
@@ -574,7 +696,7 @@
    "description": "SITE VALUATION OF ALL TRUST LOCATION 206/27, 2027/8 AND 2028/9",
    "category": "Valuers & Surveyors Services",
    "opens": "2026-12-04",
-   "deadline": "2027-01-07",
+   "deadline": "2027-01-08",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495770",
    "first_seen": "2026-12-04"
   },
@@ -910,17 +1032,6 @@
    "first_seen": "2026-12-01"
   },
   {
-   "ref": "C494998",
-   "name": "Asset indices for the NHS",
-   "authority": "NHS England",
-   "description": "Procure indices for NHS providers, ICBs, and DHSC ALBs to use in their 31 March 2027 accounts for the purpose of valuing their property assets in their accounts",
-   "category": "Professional Services - CCL",
-   "opens": "2026-11-30",
-   "deadline": "2026-12-14",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494998",
-   "first_seen": "2026-12-01"
-  },
-  {
    "ref": "C494641",
    "name": "Cryopreservation Storage-Only Service",
    "authority": "Royal Surrey County Hospital NHS Foundation Trust",
@@ -945,21 +1056,6 @@
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494354",
    "first_seen": "2026-12-08"
-  },
-  {
-   "ref": "C467485",
-   "name": "Digital Delivery Partner to Support DDCP2 Implementation",
-   "authority": "Hull University Teaching Hospitals NHS Trust",
-   "description": "Digital Delivery Partner to Support DDCP2 Implementation",
-   "category": "Systems and technical consultancy services",
-   "procurement_route": "PCR 2015 Framework - Further Competition",
-   "opens": "2026-11-30",
-   "deadline": "2026-12-14",
-   "labels": [
-    "framework_further_competition"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C467485",
-   "first_seen": "2026-12-01"
   },
   {
    "ref": "C459506",
@@ -1086,7 +1182,7 @@
    "category": "Microbiology - Pathology Analysers Associated Reagents & Consumables",
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-25",
-   "deadline": "2027-01-04",
+   "deadline": "2027-01-05",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491821",
    "first_seen": "2026-11-26"
   },
@@ -1176,6 +1272,18 @@
    "deadline": "2027-01-08",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493072",
    "first_seen": "2026-11-24"
+  },
+  {
+   "ref": "C492280",
+   "name": "27/28 - Transport Vehicle lease",
+   "authority": "Leeds Teaching Hospitals NHS Trust",
+   "description": "Provision of vehicle leasing services to support the operational transport requirements of Leeds Teaching Hospitals NHS Trust.",
+   "category": "Vehicle Lease",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-11-23",
+   "deadline": "2027-01-15",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C492280",
+   "first_seen": "2026-12-15"
   },
   {
    "ref": "C488569",
@@ -1334,7 +1442,7 @@
    "category": "Transport",
    "procurement_route": "PA23 Open or Competitive Flexible Procedure - New Framework",
    "opens": "2026-11-16",
-   "deadline": "2026-12-14",
+   "deadline": "2027-01-17",
    "labels": [
     "framework_further_competition"
    ],
@@ -1393,18 +1501,6 @@
    "first_seen": "2026-11-14"
   },
   {
-   "ref": "C485290",
-   "name": "Community Health Improvement and Lifestyle Service",
-   "authority": "NHS Coventry and Warwickshire Integrated Care Board",
-   "description": "NHS Coventry and Warwickshire Integrated Care Board (referred to as the Commissioner) are inviting suitably qualified and experienced suppliers to express their interest in delivering a Community Health Improvement and Lifestyle Service.\r\n\r\nThe aim of the service is:\r\nFor a Lead Provider to deliver an integrated Community Health Improvement and Lifestyle Service for adults aged 16 years and over who are registered with a GP in Coventry and Warwickshire.\r\n\r\nThe objectives of the service are to:\r\n• Collaborate to deliver an integrated pathway\r\nThe Provider will work in partnership with primary care, Tier 3 services, public health, VCFSE organisations and the separately commissioned digital platform to ensure a seamless, joined-up weight management pathway for patients.\r\n• Reduce inequalities and improve equity\r\nThe Provider will work in collaboration with the ICB to use Population Health Management (PHM) models to proactively identify and engage underserved populations, delivering targeted, culturally appropriate interventions in priority communities to reduce inequalities in access, experience and outcomes.\r\n• Prevent deterioration through early identification\r\nThe Service will supp",
-   "category": "Support Services",
-   "procurement_route": "PA23 Competitive Flexible Procedure",
-   "opens": "2026-11-12",
-   "deadline": "2026-12-14",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C485290",
-   "first_seen": "2026-11-13"
-  },
-  {
    "ref": "C472185",
    "name": "Provision of Servicing and Maintenance of the Laundry Production Equipment",
    "authority": "Nottingham University Hospital NHS Trust",
@@ -1434,7 +1530,7 @@
    "authority": "East of England Collaborative Procurement Hub",
    "description": "This workplan is not for Spend Controls. The lead authority of this project is Cambridge University Hospitals NHS Foundation Trust. CUH wishes to carry out a procurement to award a suitable supplier to provide comprehensive Patient Welfare and Signposting Support Service to provide integrated non-clinical support to major trauma and critically ill patients, including children and adults.",
    "opens": "2026-11-10",
-   "deadline": "2027-01-12",
+   "deadline": "2027-01-26",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C489763",
    "first_seen": "2026-11-11"
   },
@@ -1481,7 +1577,7 @@
    "category": "Care and Treatment - Mental Health",
    "procurement_route": "PSR Framework - Further Competition",
    "opens": "2026-11-04",
-   "deadline": "2026-12-15",
+   "deadline": "2026-12-22",
    "labels": [
     "framework_further_competition"
    ],
@@ -1508,7 +1604,7 @@
    "category": "Business and corporate management consultation services",
    "procurement_route": "PA23 Competitive Flexible Procedure",
    "opens": "2026-11-03",
-   "deadline": "2026-12-23",
+   "deadline": "2027-01-11",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487833",
    "first_seen": "2026-11-04"
   },
@@ -1586,18 +1682,6 @@
    "deadline": "2026-12-18",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C365528",
    "first_seen": "2026-10-13"
-  },
-  {
-   "ref": "C462845",
-   "name": "Text Crisis Service",
-   "authority": "NHS West and North London Integrated Care Board",
-   "description": "24hr Text Crisis service help line for all ages Central & North West London",
-   "category": "Community Services",
-   "procurement_route": "PSR Most Suitable Provider",
-   "opens": "2026-09-04",
-   "deadline": "2026-12-21",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C462845",
-   "first_seen": "2026-08-28"
   },
   {
    "ref": "C462766",
@@ -2139,9 +2223,20 @@
    "first_seen": "2026-08-28"
   },
   {
+   "ref": "C498027",
+   "name": "Jet Ventilators and Associated Maintenance",
+   "authority": "The Royal Marsden NHS Foundation Trust",
+   "description": "Capital Procurement of 2x Jet Ventilators and Associated Maintenance (10 year Service Contract)",
+   "category": "Medical and Surgical Equipment and Supplies",
+   "procurement_route": "PA23 Below Threshold - open competition",
+   "deadline": "2027-01-14",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498027",
+   "first_seen": "2026-12-15"
+  },
+  {
    "ref": "C497835",
    "name": "Steps to Safety Market Engagement",
-   "authority": "NHS Black Country Integrated Care Board",
+   "authority": "NHS Birmingham and Solihull Integrated Care Board",
    "description": "Steps to Safety - Enhanced Primary Care Domestic Abuse Identification, Referral and Specialist Advocacy (IRIS) Service",
    "category": "Health services",
    "deadline": "2026-12-17",
