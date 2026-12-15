@@ -11,8 +11,8 @@
   "contact": "contact@elevateandthrive.uk"
  },
  "lane": "digital",
- "dataAsOf": "13/12/2026",
- "generated": "2026-12-13",
+ "dataAsOf": "15/12/2026",
+ "generated": "2026-12-15",
  "source": "Find a Tender and Contracts Finder award notices in the Hub's digital lane (data/digital-lane.json), Open Government Licence v3.",
  "sectionRule": "Software and IT notices only. Each row is one supplier named on one Find a Tender or Contracts Finder award notice that an NHS buyer classified under a Common Procurement Vocabulary (CPV) code beginning 48 (software packages and information systems) or 72 (IT services). Those codes cover payroll, finance and office systems as much as clinical ones, so a row is not a claim of health technology. A row is counted as clinical only where the notice title names a clinical system. Medical device awards (CPV division 33) appear in the award sections above and are never repeated here.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
@@ -24,23 +24,23 @@
   "laneCoverage": {
    "complete": true,
    "window": {
-    "from": "2026-12-05",
-    "to": "2026-12-13",
+    "from": "2026-12-07",
+    "to": "2026-12-15",
     "days": 8,
-    "run": "2026-12-13"
+    "run": "2026-12-15"
    },
    "notes": [
-    "Find a Tender (tender stage): 4 digital lane notice(s) from 2508 release(s) over 26 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-05",
-    "Find a Tender (planning stage): 4 digital lane notice(s) from 2508 release(s) over 26 page(s), all notice types, stage read from tender.status",
-    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-05"
+    "Find a Tender (tender stage): 6 digital lane notice(s) from 3004 release(s) over 31 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-07",
+    "Find a Tender (planning stage): 5 digital lane notice(s) from 3004 release(s) over 31 page(s), all notice types, stage read from tender.status",
+    "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-07"
    ]
   }
  },
  "counts": {
   "companies": 55,
   "awardRows": 130,
-  "unmatched": 303,
+  "unmatched": 306,
   "ambiguous": 0,
   "alreadyInMedicalFeed": 0
  },
@@ -3056,6 +3056,67 @@
   ]
  },
  "unmatched": [
+  {
+   "title": "ServiceNow Delivery Partner",
+   "buyer": "NHS England",
+   "date": "2026-12-14",
+   "url": "https://www.find-tender.service.gov.uk/Notice/118334-2026",
+   "ocid": "ocds-h6vhtk-07d222",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72212517"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Capgemini UK Plc",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"capgemini\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "Corporate IT Support Service to NHS Gloucestershire Integrated Care Board and Bristol, North Somerset and South Gloucestershire Integrated Care Board",
+   "buyer": "NHS GLOUCESTERSHIRE INTEGRATED CARE BOARD",
+   "date": "2026-12-14",
+   "url": "https://www.find-tender.service.gov.uk/Notice/118238-2026",
+   "ocid": "ocds-h6vhtk-06f881",
+   "source": "Find a Tender",
+   "valueAmount": null,
+   "valueCurrency": null,
+   "periodEnd": null,
+   "isFramework": false,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "LITTLE FISH (UK) LIMITED",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"little fish\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
+  {
+   "title": "GOSH Intranet Software",
+   "buyer": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "date": "2026-12-14",
+   "url": "https://www.find-tender.service.gov.uk/Notice/118196-2026",
+   "ocid": "ocds-h6vhtk-07d1d7",
+   "source": "Find a Tender",
+   "valueAmount": 110448.0,
+   "valueCurrency": "GBP",
+   "periodEnd": "2028-11-30",
+   "isFramework": false,
+   "digitalCpv": [
+    "48220000",
+    "72000000"
+   ],
+   "clinical": false,
+   "lane": "digital",
+   "noticeSupplierName": "Odyssey Interactive Limited",
+   "noticeSupplierCount": 1,
+   "reason": "no Hub company's name or recorded alias normalises to \"odyssey interactive\". Add the alias to that company's record in data/supplier-seed.json to attach this award."
+  },
   {
    "title": "KRFT - Acute Electronic Patient Record (EPR) Contract Extension",
    "buyer": "Kingston and Richmond Hospital NHS Foundation Trust",

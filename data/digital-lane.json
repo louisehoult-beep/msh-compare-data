@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "13/12/2026",
- "generated": "2026-12-13",
+ "dataAsOf": "15/12/2026",
+ "generated": "2026-12-15",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,27 +22,146 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-12-05",
-   "to": "2026-12-13",
+   "from": "2026-12-07",
+   "to": "2026-12-15",
    "days": 8,
-   "run": "2026-12-13"
+   "run": "2026-12-15"
   },
   "notes": [
-   "Find a Tender (tender stage): 4 digital lane notice(s) from 2508 release(s) over 26 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-05",
-   "Find a Tender (planning stage): 4 digital lane notice(s) from 2508 release(s) over 26 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-05"
+   "Find a Tender (tender stage): 6 digital lane notice(s) from 3004 release(s) over 31 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-07",
+   "Find a Tender (planning stage): 5 digital lane notice(s) from 3004 release(s) over 31 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-07"
   ]
  },
  "counts": {
-  "awards": 499,
+  "awards": 503,
   "awardsClinical": 64,
-  "openNotices": 34,
+  "openNotices": 37,
   "openNoticesClinical": 8,
   "marketEngagement": 7,
   "marketEngagementClinical": 2
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Corporate IT Support Service to NHS Gloucestershire Integrated Care Board and Bristol, North Somerset and South Gloucestershire Integrated Care Board",
+   "buyer": "NHS GLOUCESTERSHIRE INTEGRATED CARE BOARD",
+   "published": "2026-12-14",
+   "suppliers": [
+    "LITTLE FISH (UK) LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118238-2026",
+   "ocid": "ocds-h6vhtk-06f881"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "tender",
+   "title": "Nicotine Replacement Therapy - Devices, Consumables & Associated Digital Services",
+   "buyer": "Leeds and York Partnership NHS Foundation Trust, trading as North of England NHS Commercial Procurement Collaborative (\"NOE CPC\")",
+   "published": "2026-12-14",
+   "suppliers": [],
+   "isFramework": true,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48180000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118022-2026",
+   "ocid": "ocds-h6vhtk-06abab"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "tender",
+   "title": "NOE CPC Total Technology Solutions II",
+   "buyer": "Leeds and York Partnership NHS Foundation Trust, trading as North of England NHS Commercial Procurement Collaborative (\"NOE CPC\")",
+   "published": "2026-12-14",
+   "suppliers": [],
+   "isFramework": true,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000",
+    "48730000",
+    "72000000",
+    "72212730",
+    "72222000",
+    "72222300",
+    "72224000",
+    "72300000",
+    "72500000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118348-2026",
+   "ocid": "ocds-h6vhtk-06d2ab"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "ServiceNow Delivery Partner",
+   "buyer": "NHS England",
+   "published": "2026-12-14",
+   "suppliers": [
+    "Capgemini UK Plc"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72212517"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118334-2026",
+   "ocid": "ocds-h6vhtk-07d222"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "GOSH Intranet Software",
+   "buyer": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "published": "2026-12-14",
+   "suppliers": [
+    "Odyssey Interactive Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": "2028-11-30",
+   "value": 110448.0,
+   "digitalCpv": [
+    "48220000",
+    "72000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118196-2026",
+   "ocid": "ocds-h6vhtk-07d1d7"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "planning",
+   "title": "Shared e-Procurement platform and finance system integration",
+   "buyer": "Dorset County Hospital NHS Foundation Trust",
+   "published": "2026-12-14",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48442000",
+    "48490000",
+    "72212443"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118045-2026",
+   "ocid": "ocds-h6vhtk-07d175"
+  },
   {
    "lane": "digital",
    "clinical": true,
@@ -7261,23 +7380,6 @@
    "lane": "digital",
    "clinical": false,
    "stage": "tender",
-   "title": "Corporate IT Support Service to NHS Gloucestershire Integrated Care Board and Bristol, North Somerset and South Gloucestershire Integrated Care Board",
-   "buyer": "NHS GLOUCESTERSHIRE INTEGRATED CARE BOARD",
-   "published": "2026-09-15",
-   "suppliers": [],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "72000000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/087113-2026",
-   "ocid": "ocds-h6vhtk-06f881"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "tender",
    "title": "Storage and Management of Lloyd George Medical Records",
    "buyer": "NHS HAMPSHIRE AND THE ISLE OF WIGHT INTEGRATED CARE BOARD",
    "published": "2026-09-15",
@@ -7786,25 +7888,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/084388-2026",
    "ocid": "ocds-h6vhtk-06f1d0"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "planning",
-   "title": "Nicotine Replacement Therapy - Devices, Consumables & Associated Digital Services",
-   "buyer": "Leeds and York Partnership NHS Foundation Trust, trading as North of England NHS Commercial Procurement Collaborative (\"NOE CPC\")",
-   "published": "2026-09-07",
-   "suppliers": [],
-   "isFramework": true,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "48180000",
-    "48814000",
-    "72200000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/084522-2026",
-   "ocid": "ocds-h6vhtk-06abab"
   },
   {
    "lane": "digital",
@@ -9777,6 +9860,58 @@
    "clinical": false
   },
   {
+   "title": "NOE CPC Total Technology Solutions II",
+   "buyer": "Leeds and York Partnership NHS Foundation Trust, trading as North of England NHS Commercial Procurement Collaborative (\"NOE CPC\")",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-12-14",
+   "closingDate": "2027-02-01T12:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/118348-2026",
+   "source": "Find a Tender",
+   "cpv": "32400000",
+   "valueAmount": 2200000000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-06d2ab",
+   "lane": "digital",
+   "digitalCpv": [
+    "48000000",
+    "48730000",
+    "72000000",
+    "72212730",
+    "72222000",
+    "72222300",
+    "72224000",
+    "72300000",
+    "72500000"
+   ],
+   "clinical": false
+  },
+  {
+   "title": "Nicotine Replacement Therapy - Devices, Consumables & Associated Digital Services",
+   "buyer": "Leeds and York Partnership NHS Foundation Trust, trading as North of England NHS Commercial Procurement Collaborative (\"NOE CPC\")",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-12-14",
+   "closingDate": "2027-02-05T12:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/118022-2026",
+   "source": "Find a Tender",
+   "cpv": "33693200",
+   "valueAmount": 40000000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-06abab",
+   "lane": "digital",
+   "digitalCpv": [
+    "48180000"
+   ],
+   "clinical": false
+  },
+  {
    "title": "Population Health Management (PHM)",
    "buyer": "NHS SOUTH WEST LONDON INTEGRATED CARE BOARD",
    "status": "planning",
@@ -10271,6 +10406,30 @@
     "72000000"
    ],
    "clinical": true
+  },
+  {
+   "title": "Shared e-Procurement platform and finance system integration",
+   "buyer": "Dorset County Hospital NHS Foundation Trust",
+   "status": "planning",
+   "rawStatus": "planning",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-12-14",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/118045-2026",
+   "source": "Find a Tender",
+   "cpv": "48442000",
+   "valueAmount": 0.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-07d175",
+   "lane": "digital",
+   "digitalCpv": [
+    "48442000",
+    "48490000",
+    "72212443"
+   ],
+   "clinical": false
   }
  ],
  "marketEngagement": [
@@ -10680,6 +10839,12 @@
    "to": "2026-12-13",
    "days": 8,
    "run": "2026-12-13"
+  },
+  {
+   "from": "2026-12-07",
+   "to": "2026-12-15",
+   "days": 8,
+   "run": "2026-12-15"
   }
  ]
 }
