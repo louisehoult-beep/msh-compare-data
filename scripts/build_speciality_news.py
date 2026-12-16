@@ -357,6 +357,30 @@ SOURCES = [
     # service tender, a tilt-in-space care chair, an under-mattress safety mat, a postural care relaunch.
     # Not added: Arjo (investor-relations feed, half in Swedish), Prism Medical UK (one post a month),
     # AT Today (last post 01/10/2025), NAEP (403), Etac, Sunrise Medical, Invacare, Winncare (no feed).
+    # Added 16/12/2026 (Hub news coverage check). Each feed fetched 16/12/2026.
+    # renal: UK Kidney Association, the professional body (channel title read from the
+    # feed), 10 items, 5 inside 31 days, newest 11/12/2026. Whole-feed tag is safe.
+    # urology: Journal of Clinical Urology, the BAUS journal (SAGE contents feed, named on
+    # baus.org.uk), 52 items, 6 inside 31 days, newest 09/12/2026. baus.org.uk has no feed
+    # (/feed/ and /rss.xml 404); BJUI was left out (75 papers a month, mostly international).
+    # NHS England news and publications and IHEEM: keyword slice only (generalSources), so
+    # only a headline naming sepsis, deterioration, Martha's Rule or decontamination routes.
+    # They give sepsis-and-the-deteriorating-patient and sterile-services a primary UK
+    # route: the UK Sepsis Trust feed's newest post is 14/07/2026, IDSc has no feed, and
+    # neither page held an item in 31 days. Rejected 16/12/2026: bad.org.uk, ukkidney.org
+    # /rss.xml, rcp.ac.uk, hssib.org.uk, nhsconfed.org, rcn.org.uk (no feed or 404);
+    # BJD and CED Wiley feeds (stopped 2022); Clinical Services Journal /rss (no item dates).
+    {"id": "ukkidney_assoc", "name": "UK Kidney Association", "url": "https://ukkidney.org/feed/",
+     "specialities": ["renal"]},
+    {"id": "jcu_urology", "name": "Journal of Clinical Urology (contents)",
+     "url": "https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=uroa&type=etoc&feed=rss",
+     "specialities": ["urology"]},
+    {"id": "nhse_news", "name": "NHS England", "url": "https://www.england.nhs.uk/feed/",
+     "specialities": []},
+    {"id": "nhse_publications", "name": "NHS England publications",
+     "url": "https://www.england.nhs.uk/publication/feed/", "specialities": []},
+    {"id": "iheem", "name": "IHEEM", "url": "https://www.iheem.org.uk/feed/",
+     "specialities": []},
     {"id": "thiis", "name": "THIIS Magazine", "url": "https://www.thiis.co.uk/feed/",
      "specialities": [], "paged": True},
     {"id": "bhta", "name": "British Healthcare Trades Association", "url": "https://www.bhta.com/feed/",

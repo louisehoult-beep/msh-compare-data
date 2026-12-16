@@ -146,6 +146,17 @@ class RealHeadlines(unittest.TestCase):
         ("Women needing ‘ongoing district nurse care’ after cosmetic procedure complications",
          "plastics-burns-and-reconstruction"),
         ("GLP-1s and SGLT-2s may help slow kidney damage in diabetes, study shows", "renal"),
+        # MHRA alerts, 16/12/2026 (GOV.UK drug-device-alerts headlines).
+        ("Steriflush prefilled syringes supplied in Procedure Packs:  stop using affected products and quarantine all remaining stock",
+         "vascular-access-and-iv-therapy"),
+        ("Class 2 Medicines Recall: Ennogen IP Ltd., UNIPHYLLIN 200mg prolonged release tablets, EL(26)A/54",
+         "pharmacy-and-medicines"),
+        ("Do not use heated or frozen tummy belts for baby colic: risk of serious burns (DSI/2026/017)",
+         "paediatrics"),
+        ("Safe use of insulin pumps: important steps to prevent over- and under-infusion of insulin (DSI/2026/016)",
+         "diabetes-and-endocrinology"),
+        ("Martha’s Rule Programme September 2026", "sepsis-and-the-deteriorating-patient"),
+        ("Mobile endoscope decontamination unit installed at Welsh hospital", "sterile-services"),
     ]
 
     NEVER = [
@@ -161,6 +172,12 @@ class RealHeadlines(unittest.TestCase):
          "theatres-and-surgical"),
         ("Practices struggling to stay open due to ‘severe’ nursing shortages", "pharmacy-and-medicines"),
         ("Patients know best, until they read their blood tests", "pathology-and-laboratory-medicine"),
+        ("Class 2 Medicines Recall: Advanz Pharma Limited, Mynzepli 40 mg/mL solution for injection in pre-filled syringe",
+         "vascular-access-and-iv-therapy"),
+        ("Class 4 Medicines Defect Notification: Dawa Limited, Metronidazole 200mg Tablets, EL(26)A/53",
+         "pharmacy-and-medicines"),
+        ("Class 3 Medicines Recall: Ascend Laboratories (UK) Limited, Varenicline film-coated tablets",
+         "pharmacy-and-medicines"),
     ]
 
     def test_routes(self):
