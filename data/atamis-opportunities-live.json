@@ -12,16 +12,16 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-15T19:52:15+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-15 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-16T11:56:29+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-16 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "open_opportunities": 176,
-  "held_in_full_archive": 5639,
+  "open_opportunities": 178,
+  "held_in_full_archive": 5643,
   "pre_market_engagement": 21,
-  "framework_further_competition": 20,
-  "distinct_authorities": 91
+  "framework_further_competition": 21,
+  "distinct_authorities": 95
  },
  "opportunities": [
   {
@@ -61,6 +61,43 @@
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497322",
    "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C498471",
+   "name": "BCH26-029 Black Country-wide PCREF Independent Advisory and Assurance Function",
+   "authority": "Black Country Healthcare NHS Foundation Trust",
+   "description": "Black Country-wide PCREF Independent Advisory and Assurance Function",
+   "category": "Management advisory services",
+   "opens": "2026-12-16",
+   "deadline": "2027-01-11",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498471",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "ref": "C498461",
+   "name": "Access and Attendance Management Integration System",
+   "authority": "North East Ambulance Service NHS Foundation Trust",
+   "description": "The aim is for NEAS to identify opportunities to reduce manual administration, improve data quality and visibility, increase productivity, strengthen governance arrangements and enhance staff experience",
+   "category": "Information technology services",
+   "opens": "2026-12-16",
+   "deadline": "2027-01-15",
+   "labels": [
+    "digital"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498461",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "ref": "C453791",
+   "name": "Procurement of Vial Filling Line 2026",
+   "authority": "Medicines and Healthcare Products Regulatory Agency",
+   "description": "Procurement of a Vial Filling Line 2026.",
+   "category": "Laboratory Equipment & Services",
+   "procurement_route": "PA23 Competitive Flexible Procedure",
+   "opens": "2026-12-16",
+   "deadline": "2027-01-18",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C453791",
+   "first_seen": "2026-12-16"
   },
   {
    "ref": "C498180",
@@ -132,6 +169,18 @@
    "deadline": "2027-01-26",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487174",
    "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C471641",
+   "name": "W137081 & W137085 Healthy Start Vitamins Manufacturing & Supply",
+   "authority": "NHS Business Services Authority",
+   "description": "Procurement of framework agreements for the manufacture and supply of the Healthy Start Vitamins.",
+   "category": "Welfare vitamins & minerals",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-15",
+   "deadline": "2027-01-26",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C471641",
+   "first_seen": "2026-12-16"
   },
   {
    "ref": "C498159",
@@ -413,6 +462,21 @@
    "first_seen": "2026-12-08"
   },
   {
+   "ref": "C496448",
+   "name": "NHSR_299 Couriers",
+   "authority": "NHS Resolution",
+   "description": "NHS Resolution seeks to award a contract for the provision of Courier Services.  This call-off is made under RM3654 Courier, Distribution, Storage and Specialist Solutions Framework, Lot 3a.  Only suppliers party to this lot under the framework are eligible to participate.  Any submissions made by suppliers not party to the framework will not be considered by the Contracting Authority.",
+   "category": "Courier Services",
+   "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
+   "opens": "2026-12-08",
+   "deadline": "2027-01-11",
+   "labels": [
+    "framework_further_competition"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496448",
+   "first_seen": "2026-12-09"
+  },
+  {
    "ref": "C496185",
    "name": "Clinical Room Refurbishment",
    "authority": "South London and Maudsley NHS Trust",
@@ -497,7 +561,7 @@
    "description": "new Net-Zero Carbon Delivery (NZCD) 2027 Framework setup",
    "category": "Alternative Energy",
    "opens": "2026-12-08",
-   "deadline": "2027-01-12",
+   "deadline": "2027-01-15",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487173",
    "first_seen": "2026-12-09"
   },
@@ -1333,18 +1397,6 @@
    "first_seen": "2026-11-24"
   },
   {
-   "ref": "C488335",
-   "name": "Cambridge  Laboratory  Temp Monitoring system - 2027/2031- Capital 113975",
-   "authority": "UK Health Security Agency",
-   "description": "Purchase of Web Based Temp Monitoring system",
-   "category": "Laboratory Testing Services",
-   "procurement_route": "PA23 Open Procedure",
-   "opens": "2026-11-20",
-   "deadline": "2026-12-15",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488335",
-   "first_seen": "2026-11-21"
-  },
-  {
    "ref": "C487751",
    "name": "Building Management System (SFT-AT-C487751)",
    "authority": "Somerset NHS Foundation Trust",
@@ -1465,18 +1517,6 @@
    "first_seen": "2026-11-17"
   },
   {
-   "ref": "C491634",
-   "name": "SWAST-5005-COR Level 3 Recognition of Prior Learning Certification",
-   "authority": "South Western Ambulance Service NHS Foundation Trust",
-   "description": "Level 3 Recognition to Prior Learning Certification.",
-   "category": "Training & Education Services",
-   "procurement_route": "PA23 Light Touch Regime",
-   "opens": "2026-11-13",
-   "deadline": "2026-12-15",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491634",
-   "first_seen": "2026-11-14"
-  },
-  {
    "ref": "C489885",
    "name": "Lot 1 Catering/Lot 2 Laundry & Dishwashers/Lot 3 Refrigeration PPM & Reactive",
    "authority": "Kent Community Health NHS Foundation Trust",
@@ -1513,18 +1553,6 @@
    "first_seen": "2026-11-13"
   },
   {
-   "ref": "C488468",
-   "name": "Clinical Diagnosis & Treatment - 2026",
-   "authority": "East of England Collaborative Procurement Hub",
-   "description": "This is a re-opening of an existing Framework. The purpose of this framework is for the provision of Clinical Diagnosis & Treatment services that fall under the Lots listed in the ITT. Services offered under this framework will meet the highest industry standards and support Beneficiaries with the current and future day-to-day activities in respect of the requirements. The intention is to offer an accessible and compliant route to market for organisations to easily manage multiple services, assisting Beneficiaries in the management of waiting list within services to meet NHS targets.",
-   "category": "Part of a Care Pathway",
-   "procurement_route": "PSR Competitive Process",
-   "opens": "2026-11-11",
-   "deadline": "2026-12-15",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488468",
-   "first_seen": "2026-11-12"
-  },
-  {
    "ref": "C489763",
    "name": "CUH - Patient Welfare and Signposting Support Service",
    "authority": "East of England Collaborative Procurement Hub",
@@ -1553,7 +1581,7 @@
    "category": "Training & Education Services",
    "procurement_route": "PA23 Open or Competitive Flexible Procedure - New Framework",
    "opens": "2026-11-06",
-   "deadline": "2026-12-16",
+   "deadline": "2026-12-21",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C459338",
    "first_seen": "2026-11-07"
   },
