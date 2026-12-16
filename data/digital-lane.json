@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "15/12/2026",
- "generated": "2026-12-15",
+ "dataAsOf": "16/12/2026",
+ "generated": "2026-12-16",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,27 +22,139 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-12-07",
-   "to": "2026-12-15",
+   "from": "2026-12-08",
+   "to": "2026-12-16",
    "days": 8,
-   "run": "2026-12-15"
+   "run": "2026-12-16"
   },
   "notes": [
-   "Find a Tender (tender stage): 6 digital lane notice(s) from 3004 release(s) over 31 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-07",
-   "Find a Tender (planning stage): 5 digital lane notice(s) from 3004 release(s) over 31 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-07"
+   "Find a Tender (tender stage): 5 digital lane notice(s) from 3062 release(s) over 31 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-08",
+   "Find a Tender (planning stage): 4 digital lane notice(s) from 3062 release(s) over 31 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-08"
   ]
  },
  "counts": {
-  "awards": 503,
+  "awards": 508,
   "awardsClinical": 64,
-  "openNotices": 37,
+  "openNotices": 39,
   "openNoticesClinical": 8,
-  "marketEngagement": 7,
+  "marketEngagement": 8,
   "marketEngagementClinical": 2
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "planning",
+   "title": "Shared e-Procurement platform and finance system integration",
+   "buyer": "Dorset County Hospital NHS Foundation Trust",
+   "published": "2026-12-15",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48442000",
+    "48490000",
+    "72212443"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118660-2026",
+   "ocid": "ocds-h6vhtk-07d175"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "tender",
+   "title": "Medical Device Integration Middleware - Healthset",
+   "buyer": "University Hospitals Dorset NHS Foundation Trust",
+   "published": "2026-12-15",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48517000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118774-2026",
+   "ocid": "ocds-h6vhtk-07d31f"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "NENC120 GPIT and Corporate IT Service Provision for NENC ICB",
+   "buyer": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "published": "2026-12-15",
+   "suppliers": [
+    "N3I LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72222300"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118641-2026",
+   "ocid": "ocds-h6vhtk-07d2d5"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "DonorPath, TissuePath and TransplantPath Development, Support & Maintenance",
+   "buyer": "NHS Blood and Transplant",
+   "published": "2026-12-15",
+   "suppliers": [
+    "Softcat Plc"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": 15166666.67,
+   "digitalCpv": [
+    "72267000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118551-2026",
+   "ocid": "ocds-h6vhtk-07d2a1"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "DonorPath, TissuePath and TransplantPath Development, Support & Maintenance",
+   "buyer": "NHS Blood and Transplant",
+   "published": "2026-12-15",
+   "suppliers": [
+    "Softcat plc"
+   ],
+   "isFramework": true,
+   "contractEnd": null,
+   "value": 15166666.67,
+   "digitalCpv": [
+    "72267000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118525-2026",
+   "ocid": "ocds-h6vhtk-07d293"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "PAHT - Provision of COSHH Assurance System 26/27",
+   "buyer": "The Princess Alexandra Hospital NHS Trust",
+   "published": "2026-12-15",
+   "suppliers": [
+    "EcoOnline UK Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-10-31",
+   "value": 15129.4,
+   "digitalCpv": [
+    "48170000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/118474-2026",
+   "ocid": "ocds-h6vhtk-07d270"
+  },
   {
    "lane": "digital",
    "clinical": false,
@@ -142,25 +254,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/118196-2026",
    "ocid": "ocds-h6vhtk-07d1d7"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "planning",
-   "title": "Shared e-Procurement platform and finance system integration",
-   "buyer": "Dorset County Hospital NHS Foundation Trust",
-   "published": "2026-12-14",
-   "suppliers": [],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "48442000",
-    "48490000",
-    "72212443"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/118045-2026",
-   "ocid": "ocds-h6vhtk-07d175"
   },
   {
    "lane": "digital",
@@ -9838,6 +9931,28 @@
    "clinical": false
   },
   {
+   "title": "Medical Device Integration Middleware - Healthset",
+   "buyer": "University Hospitals Dorset NHS Foundation Trust",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-12-15",
+   "closingDate": "2027-01-15T14:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/118774-2026",
+   "source": "Find a Tender",
+   "cpv": "48517000",
+   "valueAmount": 2000000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-07d31f",
+   "lane": "digital",
+   "digitalCpv": [
+    "48517000"
+   ],
+   "clinical": false
+  },
+  {
    "title": "Fertility clinic management solution",
    "buyer": "University College London Hospitals NHS FT",
    "status": "active",
@@ -10430,6 +10545,30 @@
     "72212443"
    ],
    "clinical": false
+  },
+  {
+   "title": "Shared e-Procurement platform and finance system integration",
+   "buyer": "Dorset County Hospital NHS Foundation Trust",
+   "status": "planning",
+   "rawStatus": "planning",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-12-15",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/118660-2026",
+   "source": "Find a Tender",
+   "cpv": "48442000",
+   "valueAmount": 0.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-07d175",
+   "lane": "digital",
+   "digitalCpv": [
+    "48442000",
+    "48490000",
+    "72212443"
+   ],
+   "clinical": false
   }
  ],
  "marketEngagement": [
@@ -10461,6 +10600,20 @@
    "deadline": "2026-12-21",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491809",
    "ref": "C491809"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "title": "Electronic Data Management (EDM) Solution (Pre-Market Engagement)",
+   "authority": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+   "category": "IT Support and Services",
+   "opens": "2026-12-07",
+   "deadline": "2026-12-31",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496259",
+   "ref": "C496259"
   },
   {
    "lane": "digital",
@@ -10845,6 +10998,12 @@
    "to": "2026-12-15",
    "days": 8,
    "run": "2026-12-15"
+  },
+  {
+   "from": "2026-12-08",
+   "to": "2026-12-16",
+   "days": 8,
+   "run": "2026-12-16"
   }
  ]
 }
