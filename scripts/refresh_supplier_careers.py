@@ -193,6 +193,18 @@ CLINICAL_RE = re.compile(
     r"biomedical scientist|theatre)\b", re.I)
 
 
+def open_retrying(req, timeout=25, waits=(20, 60)):
+    """urlopen, waiting and retrying when the source says "too many requests"."""
+    for wait in waits:
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503):
+                raise
+            time.sleep(wait)
+    return urllib.request.urlopen(req, timeout=timeout)
+
+
 def get(url, as_json=False, timeout=25):
     time.sleep(PAUSE)
     r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout)
@@ -471,7 +483,7 @@ def _workday(url):
             headers=dict(UA, **{"Content-Type": "application/json",
                                 "Accept": "application/json"}))
         time.sleep(PAUSE)
-        return json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace"))
+        return json.loads(open_retrying(req).read().decode("utf-8", "replace"))
 
     first = page(0, {})
     total_all = first.get("total") if isinstance(first.get("total"), int) else None
@@ -1314,6 +1326,27 @@ def holds_roles(row):
     return row.get("ukRoleCount") is not None or bool(row.get("rolesAttributedTo"))
 
 
+KEEP_ON_FAILED_READ_DAYS = 21
+FAILED_READ_RE = re.compile(r"did not answer|^run failed|returned HTTP (429|5\d\d)")
+
+
+def keep_previous(old, new):
+    """True where a failed READ must not erase roles we read recently.
+
+    ADDED 16/12/2026. Workday refused the runner's calls and the 15/12 run
+    took the file from 100 UK roles to 11. A source not answering says nothing
+    about its vacancies, so the earlier row stays, with its own older
+    checkedOn. After KEEP_ON_FAILED_READ_DAYS it is dropped as too stale."""
+    if not (old and holds_roles(old) and FAILED_READ_RE.search(new.get("refused") or "")):
+        return False
+    try:
+        age = (dt.date.fromisoformat(new["checkedOn"])
+               - dt.date.fromisoformat(old["checkedOn"])).days
+    except (KeyError, TypeError, ValueError):
+        return False
+    return age <= KEEP_ON_FAILED_READ_DAYS
+
+
 def rotation_targets(targets, rows, known, n):
     """This sweep's targets: EVERY role holder, plus the N oldest of the rest.
 
@@ -1644,6 +1677,10 @@ def main():
         # unpublished every other supplier's roles.
         merged = existing_rows(OUT) or existing_rows(REPORT)
         for r in out:
+            if keep_previous(merged.get(r["name"]), r):
+                print("      kept %s from %s: the source did not answer."
+                      % (r["name"], merged[r["name"]]["checkedOn"]))
+                continue
             merged[r["name"]] = r
         out = sorted(merged.values(), key=lambda r: r.get("name") or "")
         print("\nmerged %d checked row(s) into %d total." % (len(targets), len(out)))
