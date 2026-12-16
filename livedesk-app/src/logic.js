@@ -129,3 +129,80 @@ export function passwordErrorNote(error) {
   if (code === 'invalid_credentials' || msg.includes('invalid login')) return 'That email and password did not match.';
   return 'Could not sign in just now. Check your connection and try again.';
 }
+
+// Hub membership sold in the app (plan step D2). Plans come from the RevenueCat
+// offering "hub"; prices are the store's own (App Store 3.1.2). Empty until the
+// store products exist, so the app shows nothing about it before then.
+export const HUB_OFFERING = 'hub';
+export const HUB_ENTITLEMENT = 'hub';
+const PERIODS = { MONTHLY: 'month', ANNUAL: 'year' };
+export function hubPlans(offerings) {
+  const o = offerings && offerings.all && offerings.all[HUB_OFFERING];
+  return ((o && o.availablePackages) || [])
+    .filter((p) => PERIODS[p.packageType])
+    .map((p) => ({ id: p.identifier, title: PERIODS[p.packageType] === 'year' ? 'Hub annual' : 'Hub monthly',
+      price: (p.product && p.product.priceString) || '', period: PERIODS[p.packageType] }))
+    .sort((a, b) => (a.period === 'year') - (b.period === 'year'));
+}
+export function hasHub(customerInfo) {
+  const a = customerInfo && customerInfo.entitlements && customerInfo.entitlements.active;
+  return !!(a && a[HUB_ENTITLEMENT]);
+}
+// A Hub membership is tied to a confirmed email, so a guest must sign in first.
+export function canBuyHub(user) {
+  return !!(user && !user.is_anonymous && user.email && (user.email_confirmed_at || user.confirmed_at));
+}
+
+// ---------------------------------------------------------------- 1.2.1 additions
+// The feed is rewritten every hour. Older than this and the Desk says so plainly
+// instead of showing the green "Updated" pill (an old feed looked live).
+export const STALE_HOURS = 3;
+export function isStale(asOf, now = Date.now(), hours = STALE_HOURS) {
+  const t = new Date(asOf).getTime();
+  if (Number.isNaN(t)) return false;
+  return now - t > hours * 3600 * 1000;
+}
+
+const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
+/** Every word of the query must appear somewhere in the text. Empty query matches. */
+export function matchesQuery(text, q) {
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const hay = norm(text);
+  return words.every((w) => hay.includes(w));
+}
+const rowText = (r) => [r.title, r.summary, r.badge, r.source, r.use, ...((r.members || []).map((m) => m.title))].join(' ');
+
+/** Panels narrowed to rows matching a search, and/or to rows marked new.
+ *  Note rows go whenever either narrowing is on; panels left empty are dropped. */
+export function narrowFeed(panels, { q = '', onlyNew = false } = {}) {
+  if (!String(q).trim() && !onlyNew) return panels;
+  return (panels || [])
+    .map((p) => ({ ...p, rows: (p.rows || []).filter((r) => r.kind !== 'note' && (!onlyNew || r.new) && matchesQuery(rowText(r) + ' ' + (p.title || ''), q)) }))
+    .filter((p) => p.rows.length);
+}
+
+/** Careers roles matching a search over title, company, location and kind. */
+export function searchCareers(roles, q) {
+  return (roles || []).filter((r) => matchesQuery([r.title, r.company, r.location, r.kind].join(' '), q));
+}
+
+// Saved items: kept on the phone only (Preferences), so they work offline and
+// nothing new is stored on the server. Keyed by link, else title.
+export const SAVED_MAX = 200;
+export const savedKey = (row) => String((row && (row.url || row.title)) || '');
+export function isSaved(saved, row) {
+  const k = savedKey(row);
+  return !!k && (saved || []).some((s) => savedKey(s) === k);
+}
+/** Saved list with this row added (newest first) or, if already there, removed. */
+export function toggleSaved(saved, row, desk = '', now = Date.now()) {
+  const list = Array.isArray(saved) ? saved : [];
+  const k = savedKey(row);
+  if (!k) return list;
+  if (list.some((s) => savedKey(s) === k)) return list.filter((s) => savedKey(s) !== k);
+  const item = { title: String(row.title || ''), url: String(row.url || ''), date: row.date || null, desk: String(desk || ''), savedAt: now };
+  if (row.badge) item.badge = String(row.badge);
+  if (row.summary) item.summary = String(row.summary);
+  return [item, ...list].slice(0, SAVED_MAX);
+}

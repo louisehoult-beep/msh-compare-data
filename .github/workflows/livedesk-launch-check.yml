@@ -1,0 +1,51 @@
+# Release build launch check on an iPhone 17 Pro Max simulator (App Review
+# rejection 12/12/2026, "unresponsive after launch"): 1.1.2, then this branch
+# over the top, then a fresh install. Test only: no signing, no upload.
+name: livedesk-launch-check
+on:
+  push:
+    branches: [fix/livedesk-launch-hang]
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build both versions and launch them
+        run: |
+          set -eo pipefail
+          latest=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); sudo xcode-select -s "$latest"; xcodebuild -version
+          mkdir -p evidence
+          git worktree add ../old 2383cb77
+          build() {
+            (cd "$1/livedesk-app" && npm ci && npm run build && npx cap sync ios
+             f=ios/App/App/GoogleService-Info.plist
+             printf '%s' '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>API_KEY</key><string>AIzaSyPLACEHOLDERPLACEHOLDERPLACEHOLDE0</string><key>GCM_SENDER_ID</key><string>000000000000</string><key>BUNDLE_ID</key><string>uk.co.medsalesintelligencehub.livedesk</string><key>PROJECT_ID</key><string>placeholder</string><key>GOOGLE_APP_ID</key><string>1:000000000000:ios:0000000000000000</string></dict></plist>' > "$f"
+             xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -5)
+          }
+          build ../old; build "$PWD"
+          type=$(xcrun simctl list devicetypes | grep 'iPhone 17 Pro Max (' | sed -E 's/.*\((com[^)]*)\).*/\1/')
+          runtime=$(xcrun simctl list runtimes | grep '^iOS' | tail -1 | awk '{print $NF}')
+          udid=$(xcrun simctl create launchcheck "$type" "$runtime"); echo "$type $runtime"
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
+          bid=uk.co.medsalesintelligencehub.livedesk
+          shoot() {
+            xcrun simctl launch --terminate-running-process "$udid" $bid
+            sleep 5;  xcrun simctl io "$udid" screenshot "evidence/$1-05s.png"
+            sleep 25; xcrun simctl io "$udid" screenshot "evidence/$1-30s.png"
+          }
+          old=$(ls -d ../old/livedesk-app/build/Build/Products/Release-iphonesimulator/*.app)
+          new=$(ls -d livedesk-app/build/Build/Products/Release-iphonesimulator/*.app)
+          xcrun simctl install "$udid" "$old"; shoot 1-old-112
+          xcrun simctl install "$udid" "$new"; shoot 2-update
+          xcrun simctl uninstall "$udid" $bid; xcrun simctl install "$udid" "$new"; shoot 3-fresh
+          find ~/Library/Logs/DiagnosticReports -name '*.ips' -mmin -20 -exec cp {} evidence/ \; 2>/dev/null || true
+          ls evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: launch-evidence, path: evidence/ }

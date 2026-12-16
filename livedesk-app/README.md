@@ -31,6 +31,31 @@ renewal terms shown from the store).
     npm run build        # writes src/config.js and www/app.js
     npx cap sync
 
+Browser preview at phone width, without Xcode or the live server (07/12/2026):
+
+    npm run build
+    node tools/preview.mjs <feed.json> [careers.json]   # writes preview-out/ (gitignored)
+    python3 -m http.server 8765 -d preview-out          # open /?state=member|access|offline
+
+The preview answers the app's server calls from the two JSON files (same shape as
+`livedesk_feed` rows `current` and `careers`; `scripts/careers_feed.py build` writes the
+second), so no guest account or device is ever created on the live project.
+
+## 1.2.1 (07/12/2026)
+
+* Desk search (titles, summaries, badges, story notices, desk names); "N new" pill
+  filters to new rows; Careers search (title, company, place, role type).
+* Saved items: Save on any row, a Saved view on the Desk. Kept on the phone only
+  (Preferences key `saved`, max 200), opens offline; cleared by Delete account.
+* Row summaries from the feed shown on tap (the feed always carried them).
+* Pull to refresh on Desk and Careers; Refresh no longer blanks the screen.
+* Feed older than 3 hours says "Not refreshed since ..." instead of a green "Updated".
+* Server calls time out after 15 s and fall back to the saved copy; an offline member
+  with no saved status sees "No connection / Try again", not the paywall.
+* Accessibility: links reachable by VoiceOver and keyboard, pressed/current states on
+  filters and tabs, ticker read once, status messages announced, visible focus.
+* Speciality tick boxes all one size; "Clear all"; masthead label readable on short headers.
+
 ## One-time set-up (in order)
 
 1. Supabase (project vbthumugbzyqndirmyns): run the migration; deploy
