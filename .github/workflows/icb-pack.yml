@@ -88,6 +88,17 @@ jobs:
             fi
           done
 
+      # The dermatology context is derived from the month the explorer holds, so it
+      # must move with it (left behind on 21/11/2026 and 16/12/2026, Verify red).
+      # A failed download keeps the committed file and warns.
+      - name: Rebuild dermatology ICB context
+        run: |
+          if ! python3 scripts/build_derm_icb_context.py --fetch; then
+            echo "::warning::dermatology ICB context not rebuilt; committed file kept"
+            git checkout -- data/derm-icb-context/
+          fi
+          git checkout -- config/gpreg-sources.json
+
       - name: ICB pack check
         run: python3 test_icb_pack.py
 
@@ -98,7 +109,7 @@ jobs:
         run: |
           git config user.name "hub-bot"
           git config user.email "contact@elevateandthrive.uk"
-          git add data/icb-pack/
+          git add data/icb-pack/ data/derm-icb-context/
           if git diff --cached --quiet; then
             echo "no change to commit"
             exit 0
