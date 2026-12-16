@@ -9,7 +9,7 @@
   "noRule": {
     "capital-estates-watch": "Not a clinical speciality, and not a speciality in hub/my-hub-catalogue.json, so a news file for it fails test_my_hub_catalogue (a news file must be pinnable). Its only match in 60 days of Pulse and Nursing in Practice (29/09/2026) was one GP premises-funding story. Add a rule here AND a catalogue entry together if Lou wants it."
   },
-  "generalSources": ["pulse_today", "nursing_in_practice", "pnur_toc", "nrec_toc", "bjon_toc", "nursing_times", "mhra_alerts", "thiis", "bhta"],
+  "generalSources": ["pulse_today", "nursing_in_practice", "pnur_toc", "nrec_toc", "bjon_toc", "nursing_times", "mhra_alerts", "thiis", "bhta", "nhse_news", "nhse_publications", "iheem", "mhra_news_comms", "mhra_guidance", "mhra_policy", "mhra_medregs_blog", "ema_news", "dhsc_news", "dhsc_policy", "dhsc_guidance", "dhsc_stats", "nhse_stats", "nhse_guidance_govuk", "nhse_blog", "nhs_digital_pubs", "ukhsa_news", "ukhsa_stats", "ukhsa_blog", "ohid_stats", "ons_health", "commons_library_health", "post_parliament", "nao_health", "uk_nsc_blog", "public_health_wales", "pha_ni", "his_scotland", "patient_safety_commissioner", "nmc_news", "cma_activity", "ohe", "girft", "contracts_finder", "anaesthesia_journal", "jhi", "jip", "acute_med_journal", "hsj_news", "health_business_uk", "national_health_executive", "integrated_care_journal", "healthcare_management_uk", "healthcare_leader_news", "clinical_services_journal", "health_estate_journal", "building_better_healthcare", "pharmafile", "pharmatimes", "med_tech_insights", "eoe_cph", "noe_cpc", "medilink_midlands", "businesscloud_healthtech", "nursing_times_policy", "nursing_times_workforce", "oag_health", "bjhcm_toc", "independent_nurse", "bjcn_toc", "bmj_quality_safety", "hin_south_london", "hin_kss", "hin_manchester", "uclpartners", "nhs_innovation_accelerator", "nr_times", "hospital_healthcare_europe", "emj_online_first", "ukhsa_guidance"],
   "denyTitle": [
     "(?:register|sign up|book) (?:for|now)", "last chance", "webinars?", "podcasts?", "events?", "awards?", "shortlist\\w*",
     "Pulse LIVE", "Nursing in Practice (?:Scotland|North|Virtual|Podcast)",
@@ -34,7 +34,7 @@
     "colorectal-gi-and-endoscopy": {"include": ["gastroenterolog\\w*", "colorectal", "bowel (?:cancer|screening)", "endoscop\\w*", "colonoscop\\w*", "(?-i:IBD)", "Crohn(?:'s|’s)?", "ulcerative colitis", "coeliac", "hepatitis", "liver (?:disease|cancer|failure)", "cirrhosis", "anterior resection", "pancreatitis"]},
     "continence-bladder-and-bowel": {"include": ["continence", "incontinence", "overactive bladder", "urinary catheter\\w*", "catheter-associated", "rectal catheters?", "stomas?", "stoma care", "ostom\\w*", "bowel management", "lower urinary tract symptoms", "(?-i:LUTS)", "urinary tract infections?", "(?-i:UTIs?)", "bladder damage"]},
     "critical-care": {"include": ["intensive care", "(?-i:ICU)", "critical care", "ventilat(?:or|ors|ion)", "(?-i:ECMO)"],
-      "exclude": ["babies", "baby", "newborns?", "neonatal", "infants?"]},
+      "exclude": ["babies", "baby", "newborns?", "neonatal", "infants?", "(?:face)?mask ventilation", "during induction", "smoke ventilation"]},
     "dermatology": {"include": ["dermatolog\\w*", "eczema", "psoriasis", "acne", "skin cancers?", "melanoma", "dermatitis", "urticaria", "skin conditions?", "sunscreen"]},
     "diabetes-and-endocrinology": {"include": ["diabet\\w*", "insulin", "(?-i:SGLT-?2s?)", "(?-i:HbA1c)", "glucose", "thyroid", "endocrin\\w*"]},
     "digital-and-medical-it": {"include": ["(?-i:AI)", "artificial intelligence", "AI-(?:generated|powered)", "digital", "NHS App", "electronic (?:patient|health) records?", "(?-i:EPR)", "IT (?:outage|glitch|system)s?", "cyber\\w*", "Palantir", "federated data platform", "(?-i:FDP)", "single patient record", "data sharing", "(?-i:DTAC)", "Digital Technology Assessment Criteria", "(?-i:DCB ?0129)", "(?-i:DCB ?0160)", "(?-i:SaMD)", "software as a medical device", "virtual wards?", "remote (?:patient )?monitoring", "G-Cloud(?: \\d+)?", "ambient voice(?: technology| technologies)?"]},
@@ -57,13 +57,13 @@
       "exclude": ["(?:ambition|same|much|seriously) as cancer"]},
     "ophthalmology": {"include": ["ophthalm\\w*", "glaucoma", "cataracts?", "macular", "eye (?:care|diseases?|conditions?|tests?|clinics?|hospitals?|drops|services?)", "eyesight", "sight loss", "optometr\\w*", "retina\\w*"]},
     "orthopaedics-and-trauma": {"include": ["orthopaedic\\w*", "(?:hip|knee|joint|shoulder) replacements?", "fractures?", "osteoporosis", "musculoskeletal", "(?-i:MSK)", "osteoarthritis", "spinal surgery"]},
-    "paediatrics": {"include": ["paediatric\\w*", "child(?:ren)?(?:(?:'|’)s)?", "childhood", "infants?", "babies", "newborns?", "adolescen\\w*", "school nurs\\w*"],
+    "paediatrics": {"include": ["paediatric\\w*", "child(?:ren)?(?:(?:'|’)s)?", "childhood", "infants?", "babies", "newborns?", "adolescen\\w*", "school nurs\\w*", "baby colic"],
       "exclude": ["children(?:'|’)s records", "parents access", "no kids"]},
     "pain-management": {"include": ["chronic pain", "pain management", "pain relief", "opioids?", "analgesi\\w*", "painkillers?", "gabapentinoids?", "pregabalin", "fibromyalgia", "back pain"]},
     "palliative-and-end-of-life-care": {"include": ["palliative", "end[- ]of[- ]life", "hospices?", "assisted dying"]},
     "pathology-and-laboratory-medicine": {"include": ["patholog\\w*", "laborator(?:y|ies)", "phlebotomy", "routine blood tests?", "samples (?:unusable|lost|delayed|rejected)", "point-of-care", "Synnovis"]},
     "patient-handling": {"include": ["hoists?", "slings?", "moving and handling", "manual handling", "patient handling", "slide sheets?", "transfer aids?", "profiling beds?", "community equipment", "equipment (?:loan )?services?", "care chairs?", "tilt-in-space", "postural care", "riser recliners?", "under-mattress", "pressure (?:ulcers?|care|relie\\w*|mattress\\w*|cushions?)", "bariatric (?:care|equipment|beds?|patients?)", "bed rails?"]},
-    "pharmacy-and-medicines": {"include": ["pharmac(?:y|ies|ist|ists)", "Pharmacy First", "out of stock", "discontinu\\w*", "(?:medicine|medicines|drug|tablet|supply) shortages?", "shortage expected", "formular(?:y|ies)", "medicines? waste", "hazardous medicin\\w*"]},
+    "pharmacy-and-medicines": {"include": ["pharmac(?:y|ies|ist|ists)", "Pharmacy First", "out of stock", "discontinu\\w*", "(?:medicine|medicines|drug|tablet|supply) shortages?", "shortage expected", "formular(?:y|ies)", "medicines? waste", "hazardous medicin\\w*", "Class [12] medicines recalls?"]},
     "plastics-burns-and-reconstruction": {"include": ["plastic surgery", "burns (?:units?|injur\\w*|care|services?|centres?|patients)", "burn injur\\w*", "reconstructive", "cosmetic (?:surgery|procedures?)", "breast implants?", "scarring"]},
     "primary-care-and-general-practice": {"include": ["primary care", "general practice", "(?-i:GPs?)", "practice nurs\\w*", "(?-i:GPN)s?"]},
     "radiology-and-imaging": {"include": ["radiolog\\w*", "radiograph\\w*", "imaging", "(?-i:MRI)", "(?-i:CT) scans?", "X-rays?", "ultrasound", "mammogra\\w*", "scanners?", "community diagnostic centres?"]},
@@ -77,7 +77,7 @@
       "exclude": ["GP surgery", "super GP surgery", "surgery (?:shuts|closes|closure)"]},
     "tissue-viability-and-wound-care": {"include": ["wounds?", "wound care", "pressure ulcers?", "leg ulcers?", "tissue viability", "diabetic foot", "dressings"]},
     "urology": {"include": ["urolog\\w*", "prostate", "(?-i:PSA) test\\w*", "bladder cancer", "bladder damage", "kidney stones?", "erectile dysfunction", "haematuria", "lower urinary tract symptoms", "(?-i:LUTS)"]},
-    "vascular-access-and-iv-therapy": {"include": ["cannula\\w*", "(?-i:PICCs?)", "central (?:venous|line)\\w*", "intravenous", "(?-i:IV) (?:therapy|administration|lines?)", "infusions?", "flushing"]},
+    "vascular-access-and-iv-therapy": {"include": ["cannula\\w*", "(?-i:PICCs?)", "central (?:venous|line)\\w*", "intravenous", "(?-i:IV) (?:therapy|administration|lines?)", "infusions?", "flushing", "Steriflush", "flush syringes?", "saline flush\\w*"]},
     "vascular-surgery-and-pad": {"include": ["peripheral arterial disease", "(?-i:PAD)", "aneurysms?", "varicose", "amputations?", "diabetic foot", "vascular surgery"]}
   }
 }

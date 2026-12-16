@@ -169,6 +169,7 @@ RUN = [
     "test_crawl_site_concurrency.py",
     "test_dead_company_check.py",
     "test_differentiator_mapped_terms_first.py",
+    "test_nhssc_line_credit.py",
     "test_eclass_itemclass_scope.py",
     "test_fetch_issues_icn_depth.py",
     "test_framework_lots.py",
@@ -209,6 +210,8 @@ RUN = [
     "test_speciality_news.py",
     "test_speciality_news_pipeline_merge.py",
     "test_speciality_news_keywords.py",
+    "test_speciality_news_parse.py",
+    "test_speciality_news_kinds.py",
     "test_speciality_panels.py",
     "test_reviewer_account_check.py",    # 04/11/2026, App Review demo account fit for review
     "test_tariff_moves.py",              # 16/10/2026, Drug Tariff month-on-month price moves

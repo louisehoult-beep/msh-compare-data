@@ -42,6 +42,7 @@ import json, os, re, sys, collections, subprocess
 # this file is at <repo>/scripts, so company-aliases is just "../company-aliases".
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "company-aliases"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from company_alias import load_registry, resolve as alias_resolve
 from redact_personal import redact_text  # public repo: product copy must not carry a named person's email
 from crawl_supplier_site import is_junk_product_name  # placeholder/FAQ/confirmation pages, never products
 
@@ -68,6 +69,22 @@ def tokens(s):
     different order ('Slings and slide sheets' vs 'Slide sheets and slings').
     Equality of the SET is still exact matching, not similarity."""
     return frozenset(w for w in norm(s).split() if w not in JOINERS)
+
+
+def line_supplier(term_co, item_supplier, reg):
+    """The company a NHSSC catalogue line is credited to.
+
+    A cache record is keyed on a SEARCH TERM and carries the one supplier that
+    was searched, but a term such as "Ryles tubes" returns other companies'
+    lines too. Where the line's own supplier resolves in the alias registry to a
+    different company, the line belongs to that company. Anything unresolved
+    (depot and trade-name variants) stays with the term's supplier.
+    """
+    a = alias_resolve(item_supplier or "", reg)
+    b = alias_resolve(term_co or "", reg)
+    if a[0] == b[0] == "RESOLVED" and a[1] != b[1]:
+        return a[1]
+    return term_co
 
 
 def nhssc_terms_mapped_first(nhssc, nhssc_map):
@@ -192,19 +209,22 @@ def main():
     # same supplier. "Multicath" matches "Multicath Expert Central Venous Catheter";
     # it does not match on a shared word or a prefix. A range shorter than four
     # characters is never matched on, because short tokens collide.
+    reg = load_registry()
     nh_brands = {}
     for term, rec in (nhssc.get("products") or {}).items():
         co = rec.get("supplier")
         if not co:
             continue
-        nh_brands.setdefault(norm(co), {}).setdefault(norm(term), []).extend(
-            rec.get("items") or [])
+        for it in rec.get("items") or []:
+            credit = line_supplier(co, it.get("supplier"), reg)
+            nh_brands.setdefault(norm(credit), {}).setdefault(norm(term), []).append(it)
 
     nh = {}
     for term, rec in (nhssc.get("products") or {}).items():
         co = rec.get("supplier")
         for it in rec.get("items") or []:
-            nh.setdefault((norm(co), norm(it.get("name"))), []).append({
+            credit = line_supplier(co, it.get("supplier"), reg)
+            nh.setdefault((norm(credit), norm(it.get("name"))), []).append({
                 "npc": it.get("npc"), "mpc": it.get("mpc"),
                 "desc": it.get("desc"), "pack": it.get("pack"),
                 "status": it.get("status"), "nhsscName": it.get("name"),
@@ -401,12 +421,21 @@ def main():
 
     nhssc_added, nhssc_held = 0, 0
     nhssc_from_map = 0
-    for term, rec in nhssc_terms_mapped_first(nhssc, nhssc_map):
-        co = rec.get("supplier")
-        if not co:
+    # Lines of the term's own supplier go first, so a re-credited line never
+    # takes a product name (or its category) from the company's own term.
+    ordered = list(nhssc_terms_mapped_first(nhssc, nhssc_map))
+    passes = [(term, rec, own_pass) for own_pass in (True, False) for term, rec in ordered]
+    for term, rec, own_pass in passes:
+        term_co = rec.get("supplier")
+        if not term_co:
             continue
-        mapped_cats = nhssc_map.get((norm(co), norm(term)))
+        # The recorded decision is about the TERM, so it is looked up on the
+        # term's supplier; the row itself is credited per line.
+        mapped_cats = nhssc_map.get((norm(term_co), norm(term)))
         for it in rec.get("items") or []:
+            co = line_supplier(term_co, it.get("supplier"), reg)
+            if (co == term_co) != own_pass:
+                continue
             name = it.get("name") or term
             npc_ov = npc_override.get((co, str(it.get("npc") or "")))
             k = (norm(co), norm(name))

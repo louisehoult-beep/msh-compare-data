@@ -482,7 +482,6 @@
         var entry = CACHE[nk(name)];
         var parts = splitSeedProduct(name, entry, s, ownFirst);
         if (!parts){ add(name, p && p.code); return; }
-        seenProd[s.name + '|' + nk(name)] = 1;
         parts.forEach(function(g){
           if (!g.line){ add(g.name, '', { term: name }); return; }
           var gw = firstWord(g.name);
@@ -511,6 +510,9 @@
             }
           }
         });
+        /* Marked after the lines, not before: a catalogue line can carry the
+           same name as the term that found it ("MoliCare Premium Form 6D"). */
+        seenProd[s.name + '|' + nk(name)] = 1;
       });
     });
 

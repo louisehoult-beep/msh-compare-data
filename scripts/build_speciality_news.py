@@ -106,6 +106,7 @@ import argparse
 import datetime
 import email.utils
 import html
+import urllib.parse
 import json
 import os
 import re
@@ -305,6 +306,35 @@ SOURCES = [
      "url": "https://www.jprasurg.com/current.rss",
      "specialities": ["plastics-burns-and-reconstruction"]},
     # UK nursing news across every speciality: keyword slice only, like BJN.
+    # Added 16/12/2026 (thin pages: pain, ENT, critical care, patient handling, sterile services).
+    # See "non-RSS kinds" above fetch_source_items. Each fetched and parsed 16/12/2026.
+    # Contracts Finder: 237 health-buyer notices in 31 days. British Pain Society news: items dated
+    # 14/12 and 11/12/2026. Faculty of Pain Medicine news: newest 06/11/2026 (monthly). ENT UK news:
+    # five items dated 14-15/12/2026. Anaesthesia (Association of Anaesthetists) is keyword slice
+    # only: 48 papers in 31 days, 7 pain and 5 critical care headlines. BJA in press not added: 99
+    # papers in 31 days, 33 to theatres alone, it would take every keyword slot.
+    # Tried and not added 16/12/2026: Intensive Care Society (news pages 404), Institute of
+    # Decontamination Sciences and Central Sterilising Club (no dated news on their sites), National
+    # Back Exchange rss.xml (newest 26/10/2026; banner adverts and board minutes), HSE press releases
+    # (industrial hoists and lifting slings would match the patient handling rule), Find a Tender
+    # (HTTP 429 on page 2), Faculty of Intensive Care Medicine (see 14/10/2026 above).
+    {"id": "contracts_finder", "name": "Contracts Finder (NHS buyers)", "kind": "ocds",
+     "url": "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search",
+     "specialities": []},
+    {"id": "bps_news", "name": "British Pain Society", "kind": "html",
+     "url": "https://www.britishpainsociety.org/mediacentre/news/", "base": "https://www.britishpainsociety.org/",
+     "item_re": r'<div class="article">\s*<h2><a href="(?P<link>[^"]+)">(?P<title>.*?)</a></h2>\s*<p class="date">(?P<date>[^<]+)</p>',
+     "specialities": ["pain-management"]},
+    {"id": "fpm_news", "name": "Faculty of Pain Medicine", "kind": "html",
+     "url": "https://fpm.ac.uk/news", "base": "https://fpm.ac.uk/",
+     "item_re": r'<a href="(?P<link>/[^"]+)" ?[^>]*>\s*<div class="field field--name-listing-title[^"]*">(?P<title>[^<]+)</div>\s*</a>(?:(?!<article).){0,400}?<time datetime="(?P<date>[^"]+)"',
+     "specialities": ["pain-management"]},
+    {"id": "entuk_news", "name": "ENT UK", "kind": "html",
+     "url": "https://www.entuk.org/news_and_events/news/", "base": "https://www.entuk.org/",
+     "item_re": r'<h3><a href="(?P<link>/news_and_events/news/\d+/[^"]+)">(?P<title>[^<]+)</a></h3>(?:(?!<h3>).){0,600}?<p class="article_listing_date">(?P<date>[^<]+)</p>',
+     "specialities": ["ent-and-head-and-neck"]},
+    {"id": "anaesthesia_journal", "name": "Anaesthesia (Association of Anaesthetists)",
+     "url": "https://onlinelibrary.wiley.com/feed/13652044/most-recent", "specialities": []},
     {"id": "nursing_times", "name": "Nursing Times", "url": "https://www.nursingtimes.net/feed/",
      "specialities": [], "paged": True},
     # Added 14/10/2026 (second pass, Lou: "find for the 4 now"): audiology, colorectal/GI,
@@ -357,6 +387,351 @@ SOURCES = [
     # service tender, a tilt-in-space care chair, an under-mattress safety mat, a postural care relaunch.
     # Not added: Arjo (investor-relations feed, half in Swedish), Prism Medical UK (one post a month),
     # AT Today (last post 01/10/2025), NAEP (403), Etac, Sunrise Medical, Invacare, Winncare (no feed).
+    # Added 16/12/2026 (Hub news coverage check). Each feed fetched 16/12/2026.
+    # renal: UK Kidney Association, the professional body (channel title read from the
+    # feed), 10 items, 5 inside 31 days, newest 11/12/2026. Whole-feed tag is safe.
+    # urology: Journal of Clinical Urology, the BAUS journal (SAGE contents feed, named on
+    # baus.org.uk), 52 items, 6 inside 31 days, newest 09/12/2026. baus.org.uk has no feed
+    # (/feed/ and /rss.xml 404); BJUI was left out (75 papers a month, mostly international).
+    # NHS England news and publications and IHEEM: keyword slice only (generalSources), so
+    # only a headline naming sepsis, deterioration, Martha's Rule or decontamination routes.
+    # They give sepsis-and-the-deteriorating-patient and sterile-services a primary UK
+    # route: the UK Sepsis Trust feed's newest post is 14/07/2026, IDSc has no feed, and
+    # neither page held an item in 31 days. Rejected 16/12/2026: bad.org.uk, ukkidney.org
+    # /rss.xml, rcp.ac.uk, hssib.org.uk, nhsconfed.org, rcn.org.uk (no feed or 404);
+    # BJD and CED Wiley feeds (stopped 2022); Clinical Services Journal /rss (no item dates).
+    {"id": "ukkidney_assoc", "name": "UK Kidney Association", "url": "https://ukkidney.org/feed/",
+     "specialities": ["renal"]},
+    {"id": "jcu_urology", "name": "Journal of Clinical Urology (contents)",
+     "url": "https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=uroa&type=etoc&feed=rss",
+     "specialities": ["urology"]},
+    {"id": "nhse_news", "name": "NHS England", "url": "https://www.england.nhs.uk/feed/",
+     "specialities": []},
+    {"id": "nhse_publications", "name": "NHS England publications",
+     "url": "https://www.england.nhs.uk/publication/feed/", "specialities": []},
+    {"id": "iheem", "name": "IHEEM", "url": "https://www.iheem.org.uk/feed/",
+     "specialities": []},
+    # ---- Added 16/12/2026: Hub source sweep (four research passes, every feed re-fetched
+    # the same day with this script's own fetch() and parse_feed(); each held 2+ items in
+    # the last 31 days, except MHRA Drug Safety Update, which is monthly). Broad sources
+    # (specialities: []) are keyword-slice only and listed in generalSources. Rejected
+    # feeds and per-speciality gaps: the 16/12/2026 source report.
+    {"id": "mhra_news_comms", "name": "MHRA news and communications", "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=medicines-and-healthcare-products-regulatory-agency",
+     "specialities": []},
+    {"id": "mhra_guidance", "name": "MHRA guidance and regulation", "url": "https://www.gov.uk/search/guidance-and-regulation.atom?organisations%5B%5D=medicines-and-healthcare-products-regulatory-agency",
+     "specialities": []},
+    {"id": "mhra_policy", "name": "MHRA policy papers and consultations", "url": "https://www.gov.uk/search/policy-papers-and-consultations.atom?organisations%5B%5D=medicines-and-healthcare-products-regulatory-agency",
+     "specialities": []},
+    {"id": "mhra_medregs_blog", "name": "MHRA MedRegs blog", "url": "https://medregs.blog.gov.uk/feed/",
+     "specialities": []},
+    {"id": "mhra_drug_safety_update", "name": "MHRA Drug Safety Update", "url": "https://www.gov.uk/drug-safety-update.atom",
+     "specialities": ["pharmacy-and-medicines"]},
+    {"id": "ema_news", "name": "European Medicines Agency news", "url": "https://www.ema.europa.eu/en/news.xml",
+     "specialities": []},
+    {"id": "dhsc_news", "name": "DHSC news and communications", "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-of-health-and-social-care",
+     "specialities": []},
+    {"id": "dhsc_policy", "name": "DHSC policy papers and consultations", "url": "https://www.gov.uk/search/policy-papers-and-consultations.atom?organisations%5B%5D=department-of-health-and-social-care",
+     "specialities": []},
+    {"id": "dhsc_guidance", "name": "DHSC guidance and regulation", "url": "https://www.gov.uk/search/guidance-and-regulation.atom?organisations%5B%5D=department-of-health-and-social-care",
+     "specialities": []},
+    {"id": "dhsc_stats", "name": "DHSC research and statistics", "url": "https://www.gov.uk/search/research-and-statistics.atom?organisations%5B%5D=department-of-health-and-social-care",
+     "specialities": []},
+    {"id": "nhse_stats", "name": "NHS England research and statistics", "url": "https://www.gov.uk/search/research-and-statistics.atom?organisations%5B%5D=nhs-england",
+     "specialities": []},
+    {"id": "nhse_guidance_govuk", "name": "NHS England guidance (GOV.UK)", "url": "https://www.gov.uk/search/guidance-and-regulation.atom?organisations%5B%5D=nhs-england",
+     "specialities": []},
+    {"id": "nhse_blog", "name": "NHS England blog", "url": "https://www.england.nhs.uk/blog/feed/",
+     "specialities": []},
+    {"id": "nhs_digital_pubs", "name": "NHS England data publications (digital.nhs.uk)", "url": "https://digital.nhs.uk/feed/pubfeed.xml",
+     "specialities": []},
+    {"id": "ukhsa_news", "name": "UKHSA news and communications", "url": "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=uk-health-security-agency",
+     "specialities": []},
+    {"id": "ukhsa_stats", "name": "UKHSA research and statistics", "url": "https://www.gov.uk/search/research-and-statistics.atom?organisations%5B%5D=uk-health-security-agency",
+     "specialities": []},
+    {"id": "ukhsa_blog", "name": "UKHSA blog", "url": "https://ukhsa.blog.gov.uk/feed/",
+     "specialities": []},
+    {"id": "ohid_stats", "name": "OHID research and statistics", "url": "https://www.gov.uk/search/research-and-statistics.atom?organisations%5B%5D=office-for-health-improvement-and-disparities",
+     "specialities": []},
+    {"id": "ons_health", "name": "ONS health and social care publications", "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/publications?rss",
+     "specialities": []},
+    {"id": "commons_library_health", "name": "House of Commons Library: health", "url": "https://commonslibrary.parliament.uk/topic/health/feed/",
+     "specialities": []},
+    {"id": "post_parliament", "name": "Parliamentary Office of Science and Technology", "url": "https://post.parliament.uk/feed/",
+     "specialities": []},
+    {"id": "nao_health", "name": "National Audit Office: health and social care", "url": "https://www.nao.org.uk/topics/health-and-social-care/feed/",
+     "specialities": []},
+    {"id": "uk_nsc_blog", "name": "UK National Screening Committee blog", "url": "https://nationalscreening.blog.gov.uk/feed/",
+     "specialities": []},
+    {"id": "public_health_wales", "name": "Public Health Wales", "url": "https://phw.nhs.wales/rss",
+     "specialities": []},
+    {"id": "pha_ni", "name": "HSC Public Health Agency (NI)", "url": "https://www.publichealth.hscni.net/rss.xml",
+     "specialities": []},
+    {"id": "his_scotland", "name": "Healthcare Improvement Scotland", "url": "https://www.healthcareimprovementscotland.scot/feed/",
+     "specialities": []},
+    {"id": "patient_safety_commissioner", "name": "Patient Safety Commissioner", "url": "https://www.patientsafetycommissioner.org.uk/feed/",
+     "specialities": []},
+    {"id": "nmc_news", "name": "Nursing and Midwifery Council", "url": "https://www.nmc.org.uk/news/news-and-updates/news-feed/?feedFormat=rss",
+     "specialities": []},
+    {"id": "cma_activity", "name": "Competition and Markets Authority", "url": "https://www.gov.uk/government/organisations/competition-and-markets-authority.atom",
+     "specialities": []},
+    {"id": "ohe", "name": "Office of Health Economics", "url": "https://www.ohe.org/feed/",
+     "specialities": []},
+    {"id": "girft", "name": "GIRFT", "url": "https://gettingitrightfirsttime.co.uk/feed/",
+     "specialities": []},
+    {"id": "hsj_news", "name": "HSJ news", "url": "https://www.hsj.co.uk/20703.rss",
+     "specialities": []},
+    {"id": "health_business_uk", "name": "Health Business", "url": "https://healthbusinessuk.net/rss.xml",
+     "specialities": []},
+    {"id": "national_health_executive", "name": "National Health Executive", "url": "https://www.nationalhealthexecutive.com/rss.xml",
+     "specialities": []},
+    {"id": "integrated_care_journal", "name": "Integrated Care Journal", "url": "https://integratedcarejournal.com/feed/",
+     "specialities": []},
+    {"id": "healthcare_management_uk", "name": "Healthcare Management", "url": "https://healthcare-management.uk/feed/",
+     "specialities": []},
+    {"id": "healthcare_leader_news", "name": "Healthcare Leader News", "url": "https://healthcareleadernews.com/feed/",
+     "specialities": []},
+    {"id": "clinical_services_journal", "name": "Clinical Services Journal", "url": "https://www.clinicalservicesjournal.com/rss",
+     "specialities": []},
+    {"id": "health_estate_journal", "name": "Health Estate Journal", "url": "https://www.healthestatejournal.com/rss",
+     "specialities": []},
+    {"id": "building_better_healthcare", "name": "Building Better Healthcare", "url": "https://www.buildingbetterhealthcare.com/rss",
+     "specialities": []},
+    {"id": "pharmafile", "name": "Pharmafile", "url": "https://pharmafile.com/feed/",
+     "specialities": []},
+    {"id": "pharmatimes", "name": "PharmaTimes", "url": "https://www.pharmatimes.com/rss",
+     "specialities": []},
+    {"id": "med_tech_insights", "name": "Med-Tech Insights", "url": "https://med-techinsights.com/rss/",
+     "specialities": []},
+    {"id": "eoe_cph", "name": "East of England Collaborative Procurement Hub", "url": "https://www.eoecph.nhs.uk/feed/",
+     "specialities": []},
+    {"id": "noe_cpc", "name": "NHS North of England Commercial Procurement Collaborative", "url": "https://www.noecpc.nhs.uk/feed/",
+     "specialities": []},
+    {"id": "medilink_midlands", "name": "Medilink Midlands", "url": "https://www.medilinkmidlands.com/feed/",
+     "specialities": []},
+    {"id": "businesscloud_healthtech", "name": "BusinessCloud HealthTech", "url": "https://businesscloud.co.uk/news/category/healthtech/feed/",
+     "specialities": []},
+    {"id": "nursing_times_policy", "name": "Nursing Times policies and guidance", "url": "https://www.nursingtimes.net/news/policies-and-guidance/feed/",
+     "specialities": []},
+    {"id": "nursing_times_workforce", "name": "Nursing Times workforce", "url": "https://www.nursingtimes.net/news/workforce/feed/",
+     "specialities": []},
+    {"id": "oag_health", "name": "Open Access Government: health", "url": "https://www.openaccessgovernment.org/category/open-access-news/health-social-care-news/feed/",
+     "specialities": []},
+    {"id": "bjhcm_toc", "name": "British Journal of Healthcare Management (contents)", "url": "https://www.magonlinelibrary.com/action/showFeed?jc=bjhc&type=etoc&feed=rss",
+     "specialities": []},
+    {"id": "independent_nurse", "name": "Independent Nurse (contents)", "url": "https://www.magonlinelibrary.com/action/showFeed?jc=indn&type=etoc&feed=rss",
+     "specialities": []},
+    {"id": "bjcn_toc", "name": "British Journal of Community Nursing (contents)", "url": "https://www.magonlinelibrary.com/action/showFeed?jc=bjcn&type=etoc&feed=rss",
+     "specialities": []},
+    {"id": "bmj_quality_safety", "name": "BMJ Quality & Safety", "url": "https://qualitysafety.bmj.com/rss/current.xml",
+     "specialities": []},
+    {"id": "hin_south_london", "name": "Health Innovation Network", "url": "https://healthinnovationnetwork.com/feed/",
+     "specialities": []},
+    {"id": "hin_kss", "name": "Health Innovation Kent Surrey Sussex", "url": "https://healthinnovation-kss.com/feed/",
+     "specialities": []},
+    {"id": "hin_manchester", "name": "Health Innovation Manchester", "url": "https://healthinnovationmanchester.com/feed/",
+     "specialities": []},
+    {"id": "uclpartners", "name": "UCLPartners", "url": "https://uclpartners.com/feed/",
+     "specialities": []},
+    {"id": "nhs_innovation_accelerator", "name": "NHS Innovation Accelerator", "url": "https://nhsaccelerator.com/feed/",
+     "specialities": []},
+    {"id": "nr_times", "name": "Neuro Rehab Times", "url": "https://www.nrtimes.co.uk/feed/",
+     "specialities": []},
+    {"id": "hospital_healthcare_europe", "name": "Hospital Healthcare Europe", "url": "https://www.hospitalhealthcare.com/feed/",
+     "specialities": []},
+    {"id": "emj_online_first", "name": "Emergency Medicine Journal (online first)", "url": "https://emj.bmj.com/rss/ahead.xml",
+     "specialities": []},
+    {"id": "ukhsa_guidance", "name": "UKHSA guidance and regulation", "url": "https://www.gov.uk/search/guidance-and-regulation.atom?organisations%5B%5D=uk-health-security-agency",
+     "specialities": []},
+    {"id": "sepsis_research", "name": "Sepsis Research FEAT", "url": "https://sepsisresearch.org.uk/feed/",
+     "specialities": ["sepsis-and-the-deteriorating-patient"]},
+    {"id": "acute_med_journal", "name": "Acute Medicine Journal", "url": "https://www.acutemedjournal.co.uk/feed/",
+     "specialities": []},
+    {"id": "resus_council_uk", "name": "Resuscitation Council UK", "url": "https://www.resus.org.uk/rss.xml",
+     "specialities": ["emergency-and-urgent-care"]},
+    {"id": "bad_patient_hub", "name": "British Association of Dermatologists patient hub", "url": "https://www.skinhealthinfo.org.uk/feed/",
+     "specialities": ["dermatology"]},
+    {"id": "bjd_advance", "name": "British Journal of Dermatology (advance access)", "url": "https://academic.oup.com/rss/site_6497/advanceAccess_4139.xml",
+     "specialities": ["dermatology"]},
+    {"id": "ced_advance", "name": "Clinical and Experimental Dermatology (advance access)", "url": "https://academic.oup.com/rss/site_6499/advanceAccess_4140.xml",
+     "specialities": ["dermatology"]},
+    {"id": "shd_advance", "name": "Skin Health and Disease (advance access)", "url": "https://academic.oup.com/rss/site_6667/advanceAccess_4199.xml",
+     "specialities": ["dermatology"]},
+    {"id": "jhnd", "name": "Journal of Human Nutrition and Dietetics", "url": "https://onlinelibrary.wiley.com/feed/1365277x/most-recent",
+     "specialities": ["nutrition-and-dietetics"]},
+    {"id": "nutrition_bulletin", "name": "Nutrition Bulletin", "url": "https://onlinelibrary.wiley.com/feed/14673010/most-recent",
+     "specialities": ["nutrition-and-dietetics"]},
+    {"id": "nutrition2me", "name": "Complete Nutrition (nutrition2me)", "url": "https://www.nutrition2me.com/feed/",
+     "specialities": ["nutrition-and-dietetics"]},
+    {"id": "journal_kidney_care", "name": "Journal of Kidney Care (contents)", "url": "https://www.magonlinelibrary.com/action/showFeed?jc=jokc&type=etoc&feed=rss",
+     "specialities": ["renal"]},
+    {"id": "bjui_compass", "name": "BJUI Compass", "url": "https://bjui-journals.onlinelibrary.wiley.com/feed/26884526/most-recent",
+     "specialities": ["urology"]},
+    {"id": "kidney_cancer_uk", "name": "Kidney Cancer UK", "url": "https://www.kcuk.org.uk/feed/",
+     "specialities": ["urology"]},
+    {"id": "ia_ileostomy", "name": "Ileostomy & Internal Pouch Association", "url": "https://iasupport.org/feed/",
+     "specialities": ["continence-bladder-and-bowel"]},
+    {"id": "bladder_bowel_community", "name": "Bladder & Bowel Community", "url": "https://www.bladderandbowel.org/feed/",
+     "specialities": ["continence-bladder-and-bowel"]},
+    {"id": "endometriosis_uk", "name": "Endometriosis UK", "url": "https://www.endometriosis-uk.org/rss.xml",
+     "specialities": ["gynaecology-and-womens-health"]},
+    {"id": "tog_rcog", "name": "The Obstetrician & Gynaecologist", "url": "https://obgyn.onlinelibrary.wiley.com/feed/17444667/most-recent",
+     "specialities": ["gynaecology-and-womens-health"]},
+    {"id": "bmj_srh", "name": "BMJ Sexual & Reproductive Health (online first)", "url": "https://srh.bmj.com/rss/ahead.xml",
+     "specialities": ["gynaecology-and-womens-health"]},
+    {"id": "mental_elf", "name": "National Elf Service: mental health", "url": "https://www.nationalelfservice.net/mental-health/feed/",
+     "specialities": ["mental-health"]},
+    {"id": "centre_mental_health", "name": "Centre for Mental Health", "url": "https://www.centreformentalhealth.org.uk/feed/",
+     "specialities": ["mental-health"]},
+    {"id": "bjmhn", "name": "British Journal of Mental Health Nursing (contents)", "url": "https://www.magonlinelibrary.com/action/showFeed?jc=bjmh&type=etoc&feed=rss",
+     "specialities": ["mental-health"]},
+    {"id": "bmj_spcare", "name": "BMJ Supportive & Palliative Care (online first)", "url": "https://spcare.bmj.com/rss/ahead.xml",
+     "specialities": ["palliative-and-end-of-life-care"]},
+    {"id": "together_short_lives", "name": "Together for Short Lives", "url": "https://www.togetherforshortlives.org.uk/feed/",
+     "specialities": ["palliative-and-end-of-life-care"]},
+    {"id": "frontline_gastro", "name": "Frontline Gastroenterology", "url": "https://fg.bmj.com/rss/current.xml",
+     "specialities": ["colorectal-gi-and-endoscopy"]},
+    {"id": "guts_uk", "name": "Guts UK", "url": "https://gutscharity.org.uk/feed/",
+     "specialities": ["colorectal-gi-and-endoscopy"]},
+    {"id": "bowel_research_uk", "name": "Bowel Research UK", "url": "https://www.bowelresearchuk.org/feed/",
+     "specialities": ["colorectal-gi-and-endoscopy"]},
+    {"id": "lymphoma_action", "name": "Lymphoma Action", "url": "https://lymphoma-action.org.uk/rss.xml",
+     "specialities": ["haematology-and-patient-blood-management"]},
+    {"id": "bihima", "name": "BIHIMA", "url": "https://www.bihima.com/feed/",
+     "specialities": ["audiology-and-hearing"]},
+    {"id": "jip", "name": "Journal of Infection Prevention (contents)", "url": "https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=bjib&type=etoc&feed=rss",
+     "specialities": ["infection-prevention-and-control"]},
+    {"id": "jhi", "name": "Journal of Hospital Infection (in press)", "url": "https://www.journalofhospitalinfection.com/inpress.rss",
+     "specialities": ["infection-prevention-and-control"]},
+    {"id": "jac_amr", "name": "JAC-Antimicrobial Resistance (advance access)", "url": "https://academic.oup.com/rss/site_6222/advanceAccess_4034.xml",
+     "specialities": ["infection-prevention-and-control"]},
+    {"id": "jpras_open", "name": "JPRAS Open", "url": "https://www.jprasopen.com/current.rss",
+     "specialities": ["plastics-burns-and-reconstruction"]},
+    {"id": "obesity_health_alliance", "name": "Obesity Health Alliance", "url": "https://obesityhealthalliance.org.uk/feed/",
+     "specialities": ["obesity-and-weight-management"]},
+    {"id": "bariatric_news", "name": "Bariatric News", "url": "https://www.bariatricnews.net/blog-feed.xml",
+     "specialities": ["obesity-and-weight-management"]},
+    {"id": "clinical_obesity", "name": "Clinical Obesity", "url": "https://onlinelibrary.wiley.com/feed/17588111/most-recent",
+     "specialities": ["obesity-and-weight-management"]},
+    {"id": "bhrs", "name": "British Heart Rhythm Society", "url": "https://bhrs.com/feed/",
+     "specialities": ["cardiology-and-cardiac-surgery"]},
+    {"id": "heart_bmj", "name": "Heart", "url": "https://heart.bmj.com/rss/current.xml",
+     "specialities": ["cardiology-and-cardiac-surgery"]},
+    {"id": "bjcardio", "name": "British Journal of Cardiology", "url": "https://bjcardio.co.uk/feed/",
+     "specialities": ["cardiology-and-cardiac-surgery"]},
+    {"id": "jvsgbi", "name": "Journal of Vascular Societies GB and Ireland", "url": "https://jvsgbi.com/feed/",
+     "specialities": ["vascular-surgery-and-pad"]},
+    {"id": "clinical_radiology", "name": "Clinical Radiology", "url": "https://www.clinicalradiologyonline.net/current.rss",
+     "specialities": ["radiology-and-imaging"]},
+    {"id": "radiography_journal", "name": "Radiography", "url": "https://www.radiographyonline.com/current.rss",
+     "specialities": ["radiology-and-imaging"]},
+    {"id": "axrem", "name": "AXREM", "url": "https://www.axrem.org.uk/feed/",
+     "specialities": ["radiology-and-imaging"]},
+    {"id": "ultrasound_bmus", "name": "Ultrasound (BMUS journal)", "url": "https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=ulta&type=etoc&feed=rss",
+     "specialities": ["radiology-and-imaging"]},
+    {"id": "shoulder_elbow", "name": "Shoulder & Elbow", "url": "https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=sela&type=etoc&feed=rss",
+     "specialities": ["orthopaedics-and-trauma"]},
+    {"id": "rcs_annals", "name": "Annals of the Royal College of Surgeons of England", "url": "https://publishing.rcseng.ac.uk/action/showFeed?type=etoc&feed=rss&jc=ann",
+     "specialities": ["theatres-and-surgical"]},
+    {"id": "bja_education", "name": "BJA Education", "url": "https://www.bjaed.org/current.rss",
+     "specialities": ["theatres-and-surgical"]},
+    {"id": "wounds_international", "name": "Wounds International", "url": "https://woundsinternational.com/feed/",
+     "specialities": ["tissue-viability-and-wound-care"]},
+    {"id": "trend_diabetes", "name": "Trend Diabetes", "url": "https://trenddiabetes.online/feed/",
+     "specialities": ["diabetes-and-endocrinology"]},
+    {"id": "diabetic_medicine", "name": "Diabetic Medicine", "url": "https://onlinelibrary.wiley.com/feed/14645491/most-recent",
+     "specialities": ["diabetes-and-endocrinology"]},
+    {"id": "clinical_endocrinology", "name": "Clinical Endocrinology", "url": "https://onlinelibrary.wiley.com/feed/13652265/most-recent",
+     "specialities": ["diabetes-and-endocrinology"]},
+    {"id": "thorax", "name": "Thorax", "url": "https://thorax.bmj.com/rss/current.xml",
+     "specialities": ["respiratory"]},
+    {"id": "respiratory_futures", "name": "Respiratory Futures", "url": "https://www.respiratoryfutures.org.uk/rss",
+     "specialities": ["respiratory"]},
+    {"id": "npj_pcrm", "name": "npj Primary Care Respiratory Medicine", "url": "https://www.nature.com/npjpcrm.rss",
+     "specialities": ["respiratory"]},
+    {"id": "jnnp", "name": "Journal of Neurology, Neurosurgery & Psychiatry", "url": "https://jnnp.bmj.com/rss/current.xml",
+     "specialities": ["neurology-and-neurosurgery"]},
+    {"id": "bjns", "name": "British Journal of Neurosurgery", "url": "https://www.tandfonline.com/feed/rss/ibjn20",
+     "specialities": ["neurology-and-neurosurgery"]},
+    {"id": "epilepsy_action", "name": "Epilepsy Action", "url": "https://www.epilepsy.org.uk/feed",
+     "specialities": ["neurology-and-neurosurgery"]},
+    {"id": "brain_tumour_charity", "name": "The Brain Tumour Charity", "url": "https://www.thebraintumourcharity.org/feed/",
+     "specialities": ["neurology-and-neurosurgery"]},
+    {"id": "cruk_news", "name": "Cancer Research UK news", "url": "https://news.cancerresearchuk.org/feed/",
+     "specialities": ["oncology-and-sact"]},
+    {"id": "clinical_oncology", "name": "Clinical Oncology", "url": "https://www.clinicaloncologyonline.net/current.rss",
+     "specialities": ["oncology-and-sact"]},
+    {"id": "pancreatic_cancer_uk", "name": "Pancreatic Cancer UK", "url": "https://www.pancreaticcancer.org.uk/feed/",
+     "specialities": ["oncology-and-sact"]},
+    {"id": "eye_rcophth", "name": "Eye (RCOphth journal)", "url": "https://www.nature.com/eye.rss",
+     "specialities": ["ophthalmology"]},
+    {"id": "bjo", "name": "British Journal of Ophthalmology", "url": "https://bjo.bmj.com/rss/current.xml",
+     "specialities": ["ophthalmology"]},
+    {"id": "locsu", "name": "LOCSU", "url": "https://www.locsu.co.uk/feed/",
+     "specialities": ["ophthalmology"]},
+    {"id": "rcm", "name": "Royal College of Midwives", "url": "https://rcm.org.uk/feed/",
+     "specialities": ["maternity-and-neonatal"]},
+    {"id": "adc_fn", "name": "Archives of Disease in Childhood: Fetal and Neonatal", "url": "https://fn.bmj.com/rss/current.xml",
+     "specialities": ["maternity-and-neonatal"]},
+    {"id": "npeu", "name": "National Perinatal Epidemiology Unit", "url": "https://www.npeu.ox.ac.uk/news?format=feed&type=rss",
+     "specialities": ["maternity-and-neonatal"]},
+    {"id": "rcpch", "name": "Royal College of Paediatrics and Child Health", "url": "https://www.rcpch.ac.uk/rss.xml",
+     "specialities": ["paediatrics"]},
+    {"id": "adc", "name": "Archives of Disease in Childhood", "url": "https://adc.bmj.com/rss/current.xml",
+     "specialities": ["paediatrics"]},
+    {"id": "dftb", "name": "Don't Forget the Bubbles", "url": "https://dontforgetthebubbles.com/feed/",
+     "specialities": ["paediatrics"]},
+    {"id": "emj", "name": "Emergency Medicine Journal", "url": "https://emj.bmj.com/rss/current.xml",
+     "specialities": ["emergency-and-urgent-care"]},
+    {"id": "aace", "name": "Association of Ambulance Chief Executives", "url": "https://aace.org.uk/feed/",
+     "specialities": ["emergency-and-urgent-care"]},
+    {"id": "st_emlyns", "name": "St Emlyn's", "url": "https://www.stemlynsblog.org/feed/",
+     "specialities": ["emergency-and-urgent-care"]},
+    {"id": "care_england", "name": "Care England", "url": "https://careengland.org.uk/feed/",
+     "specialities": ["frailty-and-older-people"]},
+    {"id": "care_management_matters", "name": "Care Management Matters", "url": "https://www.caremanagementmatters.co.uk/feed/",
+     "specialities": ["frailty-and-older-people"]},
+    {"id": "dementia_community", "name": "Journal of Dementia Care", "url": "https://journalofdementiacare.co.uk/feed",
+     "specialities": ["frailty-and-older-people"]},
+    {"id": "rcgp", "name": "Royal College of General Practitioners", "url": "https://www.rcgp.org.uk/rss",
+     "specialities": ["primary-care-and-general-practice"]},
+    {"id": "management_in_practice", "name": "Management in Practice", "url": "https://managementinpractice.com/feed/",
+     "specialities": ["primary-care-and-general-practice"]},
+    {"id": "pulse_pcn", "name": "Pulse PCN", "url": "https://www.pulsepcn.co.uk/feed/",
+     "specialities": ["primary-care-and-general-practice"]},
+    {"id": "pharmaceutical_journal", "name": "The Pharmaceutical Journal", "url": "https://pharmaceutical-journal.com/article/news/feed",
+     "specialities": ["pharmacy-and-medicines"]},
+    {"id": "chemist_druggist", "name": "Chemist+Druggist", "url": "https://chemistanddruggist.co.uk/arc/outboundfeeds/rss/",
+     "specialities": ["pharmacy-and-medicines"]},
+    {"id": "pharmacy_business", "name": "Pharmacy Business", "url": "https://www.pharmacy.biz/feeds/feed.rss",
+     "specialities": ["pharmacy-and-medicines"]},
+    {"id": "community_pharmacy_england", "name": "Community Pharmacy England", "url": "https://cpe.org.uk/our-news/feed/",
+     "specialities": ["pharmacy-and-medicines"]},
+    {"id": "hospital_pharmacy_europe", "name": "Hospital Pharmacy Europe", "url": "https://hospitalpharmacyeurope.com/feed/",
+     "specialities": ["pharmacy-and-medicines"]},
+    {"id": "gphc", "name": "General Pharmaceutical Council", "url": "https://www.pharmacyregulation.org/rss",
+     "specialities": ["pharmacy-and-medicines"]},
+    {"id": "jprp_toc", "name": "Journal of Prescribing Practice (contents)", "url": "https://www.magonlinelibrary.com/action/showFeed?jc=jprp&type=etoc&feed=rss",
+     "specialities": ["pharmacy-and-medicines"]},
+    {"id": "pathology_in_practice", "name": "Pathology in Practice", "url": "https://www.pathologyinpractice.com/rss",
+     "specialities": ["pathology-and-laboratory-medicine"]},
+    {"id": "jcp", "name": "Journal of Clinical Pathology", "url": "https://jcp.bmj.com/rss/current.xml",
+     "specialities": ["pathology-and-laboratory-medicine"]},
+    {"id": "health_tech_digital", "name": "Digital Health Technology News UK", "url": "https://healthtechdigital.com/feed/",
+     "specialities": ["digital-and-medical-it"]},
+    {"id": "digital_health_blog_govuk", "name": "GOV.UK Digital health and social care blog", "url": "https://digitalhealth.blog.gov.uk/feed/",
+     "specialities": ["digital-and-medical-it"]},
+    {"id": "national_data_guardian", "name": "National Data Guardian", "url": "https://www.gov.uk/government/organisations/national-data-guardian.atom",
+     "specialities": ["digital-and-medical-it"]},
+    {"id": "bmj_informatics", "name": "BMJ Health & Care Informatics", "url": "https://informatics.bmj.com/rss/current.xml",
+     "specialities": ["digital-and-medical-it"]},
+    {"id": "rcot", "name": "Royal College of Occupational Therapists", "url": "https://www.rcot.co.uk/rss.xml",
+     "specialities": ["rehabilitation-prosthetics-and-orthotics"]},
+    {"id": "physiotherapy_journal", "name": "Physiotherapy", "url": "https://www.physiotherapyjournal.com/current.rss",
+     "specialities": ["rehabilitation-prosthetics-and-orthotics"]},
+    {"id": "clinical_rehabilitation", "name": "Clinical Rehabilitation", "url": "https://journals.sagepub.com/action/showFeed?ui=0&mi=ehikzz&ai=2b4&jc=crea&type=etoc&feed=rss",
+     "specialities": ["rehabilitation-prosthetics-and-orthotics"]},
+    {"id": "rcslt", "name": "RCSLT", "url": "https://www.rcslt.org/feed/",
+     "specialities": ["rehabilitation-prosthetics-and-orthotics"]},
     {"id": "thiis", "name": "THIIS Magazine", "url": "https://www.thiis.co.uk/feed/",
      "specialities": [], "paged": True},
     {"id": "bhta", "name": "British Healthcare Trades Association", "url": "https://www.bhta.com/feed/",
@@ -486,7 +861,9 @@ def parse_feed(raw_bytes, source_name):
     {title, link, published, summary}, published as a UTC ISO string or None."""
     items = []
     try:
-        root = ET.fromstring(raw_bytes)
+        # lstrip: some feeds (AXREM, The Pharmacist, the PDA) send blank lines
+        # before the XML declaration, which a strict parse rejects (16/12/2026).
+        root = ET.fromstring(raw_bytes.lstrip())
     except ET.ParseError as e:
         log("  PARSE ERROR (%s): %s" % (source_name, e))
         return items
@@ -497,7 +874,10 @@ def parse_feed(raw_bytes, source_name):
         if tag == "item":
             title = strip_tags(_child_text(it, "title"))
             link = _child_text(it, "link")
-            pub = _child_text(it, "pubDate", "date")   # "date" catches dc:date
+            # "date" catches dc:date; "updated" catches a10:updated, the only
+            # date Clinical Services Journal and Health Estate Journal carry
+            # on their RSS items (16/12/2026).
+            pub = _child_text(it, "pubDate", "date", "updated")
             dt = parse_pubdate(pub)
             summary = strip_tags(_child_text(it, "description", "summary"))
             if title and link:
@@ -775,12 +1155,173 @@ def combine(primary, keyword, cap=None, slots=None):
     return out[:cap]
 
 
+# ---------------------------------------------------------------- non-RSS kinds
+# Added 16/12/2026 (Lou, via the Hub news coverage check: "find news for the
+# pages still empty or thin; plain RSS is used up, go wider"). Two kinds:
+#
+#   kind "ocds": Contracts Finder's OCDS search, every notice published inside
+#     MAX_AGE_DAYS, walked by links.next. Only notices whose BUYER is a health
+#     body (HEALTH_BUYER) and whose main CPV is not construction, vehicles,
+#     food, design or waste (OCDS_SKIP_CPV) are kept, one per ocid (the newest
+#     release). Fetched 16/12/2026: 2,882 notices in 31 days, 237 from health
+#     buyers; routed by headline that day to critical care (Hamilton ventilators
+#     for ICU, Hull), pain (pain clinic generator, West Suffolk), ENT (ENT
+#     microscope service, Lincolnshire), patient handling (bariatric equipment
+#     hire, Norwich; pressure-relieving mattresses, Leeds) and 20 more pages.
+#     Without the buyer and CPV filters the same rules matched a prison roof,
+#     smoke ventilation and ambulance vehicles. The source is keyword slice only.
+#     Summary is the buyer and the notice stage only: notice descriptions carry
+#     named contacts and emails, which verify.py's personal-contact gate refuses.
+#     Find a Tender is not read here: it answers a second page with HTTP 429,
+#     and the pipeline already walks it (awards_fetch.py) for the Live Desk.
+#   kind "html": a society news listing with no feed. src["item_re"] has named
+#     groups link, title and date; src["base"] makes a relative link absolute.
+#     Dates are "14th Dec 2026" or "15 December 2026". An item without a
+#     readable date is dropped: a listing page cannot prove an undated item new.
+OCDS_MAX_PAGES = 20
+OCDS_PAUSE = 1.5
+CF_NOTICE = "https://www.contractsfinder.service.gov.uk/Notice/%s"
+HEALTH_BUYER = re.compile(
+    r"\bNHS\b|Hospital|\bHealth\b|Healthcare|Integrated Care|Ambulance|"
+    r"Foundation Trust|Clinical Commissioning|Department of Health", re.I)
+OCDS_SKIP_CPV = ("03", "09", "15", "34", "44", "45", "60", "70", "71", "77", "90")
+OCDS_STAGE = {"tender": "Tender", "planning": "Planned tender",
+              "award": "Contract awarded", "contract": "Contract awarded"}
+
+
+OCDS_TIMEOUT = 60
+
+
+def _get_json(url, tries=3):
+    """One OCDS page. Waits out 429/502/503 (Retry-After, capped) and retries
+    a timeout; Contracts Finder's first page of a month can take 20s+."""
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=OCDS_TIMEOUT) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 502, 503) and attempt < tries - 1:
+                wait = int(e.headers.get("Retry-After", "10") or "10")
+                time.sleep(min(max(wait, 2), 150))
+                continue
+            raise
+        except (TimeoutError, urllib.error.URLError, OSError):
+            if attempt < tries - 1:
+                time.sleep(5)
+                continue
+            raise
+
+
+def ocds_items(releases):
+    """Contracts Finder OCDS releases -> feed items, health buyers only, one
+    per ocid. Title: "<stage>: <notice title>". Summary: buyer and stage."""
+    best = {}
+    for r in releases:
+        t = r.get("tender") or {}
+        title = (t.get("title") or "").strip()
+        buyer = ((r.get("buyer") or {}).get("name") or "").strip()
+        cpv = str(((t.get("classification") or {}).get("id")) or "")
+        if not title or not HEALTH_BUYER.search(buyer) or cpv[:2] in OCDS_SKIP_CPV:
+            continue
+        rid = r.get("id") or ""
+        guid = rid.rsplit("-", 1)[0] if rid.count("-") >= 5 else rid
+        if not guid:
+            continue
+        key = r.get("ocid") or guid
+        if key in best and (best[key].get("date") or "") >= (r.get("date") or ""):
+            continue
+        r = dict(r, _guid=guid, _title=title, _buyer=buyer)
+        best[key] = r
+    items = []
+    for r in best.values():
+        tags = r.get("tag") or []
+        stage = next((OCDS_STAGE[x] for x in tags if x in OCDS_STAGE), "Notice")
+        dt = parse_pubdate(r.get("date"))
+        items.append({"title": "%s: %s" % (stage, r["_title"]),
+                      "link": CF_NOTICE % r["_guid"],
+                      "published": dt.isoformat() if dt else None,
+                      "summary": "%s. %s on Contracts Finder." % (r["_buyer"], stage)})
+    return items
+
+
+OCDS_WINDOW_DAYS = 7   # Contracts Finder stops issuing `next` after page 20 (pipeline
+                       # awards_fetch.py, 29/09/2026); a week is about 7 pages.
+
+
+def fetch_ocds(src, cutoff, pause=OCDS_PAUSE, now=None):
+    """Every notice published since cutoff, walked in OCDS_WINDOW_DAYS windows
+    with publishedFrom AND publishedTo, as the pipeline does (the feed ignores
+    a lone publishedFrom). Page 1 of the first window failing raises; any
+    later failure keeps what was read and says so."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    releases, pages = [], 0
+    frm = cutoff
+    while frm < now:
+        to = min(frm + datetime.timedelta(days=OCDS_WINDOW_DAYS), now)
+        url = "%s?publishedFrom=%s&publishedTo=%s&limit=100" % (
+            src["url"], frm.strftime("%Y-%m-%dT%H:%M:%S"), to.strftime("%Y-%m-%dT%H:%M:%S"))
+        wpages = 0
+        while url and wpages < OCDS_MAX_PAGES:
+            try:
+                doc = _get_json(url)
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+                if not pages:
+                    raise
+                log("  page failed (%s) — keeping %d notice(s) read" % (e, len(releases)))
+                url = None
+                break
+            pages += 1
+            wpages += 1
+            releases.extend(doc.get("releases") or [])
+            url = (doc.get("links") or {}).get("next")
+            time.sleep(pause)
+        frm = to
+    log("  %d page(s), %d notice(s)" % (pages, len(releases)))
+    return ocds_items(releases)
+
+
+_MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+_LISTING_DATE = re.compile(r"(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})")
+
+
+def listing_date(raw):
+    m = _LISTING_DATE.search(raw or "")
+    if not m or m.group(2).lower() not in _MONTHS:
+        return None
+    try:
+        return datetime.datetime(int(m.group(3)), _MONTHS[m.group(2).lower()], int(m.group(1)),
+                                 tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return None
+
+
+def parse_html_listing(raw_bytes, src):
+    text = raw_bytes.decode("utf-8", "replace")
+    items, seen = [], set()
+    for m in re.finditer(src["item_re"], text, re.S):
+        link = urllib.parse.urljoin(src["base"], html.unescape(m.group("link").strip()))
+        title = strip_tags(m.group("title"))
+        dt = listing_date(strip_tags(m.group("date")))
+        if not title or not dt or link in seen:
+            continue
+        seen.add(link)
+        items.append({"title": title, "link": link, "published": dt.isoformat(),
+                      "summary": ""})
+    return items
+
+
 def fetch_source_items(src, cutoff, pause=0.6):
     """All parsed items for one source. A source marked "paged" is read page
     by page (WordPress ?paged=N) until a page's oldest dated item predates the
     cutoff, a page is empty or fails, or MAX_PAGES is reached. Page 1 failing
     raises, exactly as a single fetch always has; a later page failing just
     stops paging."""
+    if src.get("kind") == "ocds":
+        return fetch_ocds(src, cutoff)
+    if src.get("kind") == "html":
+        return parse_html_listing(fetch(src["url"]), src)
     items = parse_feed(fetch(src["url"]), src["name"])
     if not src.get("paged"):
         return items
