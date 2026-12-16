@@ -106,6 +106,7 @@ import argparse
 import datetime
 import email.utils
 import html
+import urllib.parse
 import json
 import os
 import re
@@ -305,6 +306,35 @@ SOURCES = [
      "url": "https://www.jprasurg.com/current.rss",
      "specialities": ["plastics-burns-and-reconstruction"]},
     # UK nursing news across every speciality: keyword slice only, like BJN.
+    # Added 16/12/2026 (thin pages: pain, ENT, critical care, patient handling, sterile services).
+    # See "non-RSS kinds" above fetch_source_items. Each fetched and parsed 16/12/2026.
+    # Contracts Finder: 237 health-buyer notices in 31 days. British Pain Society news: items dated
+    # 14/12 and 11/12/2026. Faculty of Pain Medicine news: newest 06/11/2026 (monthly). ENT UK news:
+    # five items dated 14-15/12/2026. Anaesthesia (Association of Anaesthetists) is keyword slice
+    # only: 48 papers in 31 days, 7 pain and 5 critical care headlines. BJA in press not added: 99
+    # papers in 31 days, 33 to theatres alone, it would take every keyword slot.
+    # Tried and not added 16/12/2026: Intensive Care Society (news pages 404), Institute of
+    # Decontamination Sciences and Central Sterilising Club (no dated news on their sites), National
+    # Back Exchange rss.xml (newest 26/10/2026; banner adverts and board minutes), HSE press releases
+    # (industrial hoists and lifting slings would match the patient handling rule), Find a Tender
+    # (HTTP 429 on page 2), Faculty of Intensive Care Medicine (see 14/10/2026 above).
+    {"id": "contracts_finder", "name": "Contracts Finder (NHS buyers)", "kind": "ocds",
+     "url": "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search",
+     "specialities": []},
+    {"id": "bps_news", "name": "British Pain Society", "kind": "html",
+     "url": "https://www.britishpainsociety.org/mediacentre/news/", "base": "https://www.britishpainsociety.org/",
+     "item_re": r'<div class="article">\s*<h2><a href="(?P<link>[^"]+)">(?P<title>.*?)</a></h2>\s*<p class="date">(?P<date>[^<]+)</p>',
+     "specialities": ["pain-management"]},
+    {"id": "fpm_news", "name": "Faculty of Pain Medicine", "kind": "html",
+     "url": "https://fpm.ac.uk/news", "base": "https://fpm.ac.uk/",
+     "item_re": r'<a href="(?P<link>/[^"]+)" ?[^>]*>\s*<div class="field field--name-listing-title[^"]*">(?P<title>[^<]+)</div>\s*</a>(?:(?!<article).){0,400}?<time datetime="(?P<date>[^"]+)"',
+     "specialities": ["pain-management"]},
+    {"id": "entuk_news", "name": "ENT UK", "kind": "html",
+     "url": "https://www.entuk.org/news_and_events/news/", "base": "https://www.entuk.org/",
+     "item_re": r'<h3><a href="(?P<link>/news_and_events/news/\d+/[^"]+)">(?P<title>[^<]+)</a></h3>(?:(?!<h3>).){0,600}?<p class="article_listing_date">(?P<date>[^<]+)</p>',
+     "specialities": ["ent-and-head-and-neck"]},
+    {"id": "anaesthesia_journal", "name": "Anaesthesia (Association of Anaesthetists)",
+     "url": "https://onlinelibrary.wiley.com/feed/13652044/most-recent", "specialities": []},
     {"id": "nursing_times", "name": "Nursing Times", "url": "https://www.nursingtimes.net/feed/",
      "specialities": [], "paged": True},
     # Added 14/10/2026 (second pass, Lou: "find for the 4 now"): audiology, colorectal/GI,
@@ -1125,12 +1155,173 @@ def combine(primary, keyword, cap=None, slots=None):
     return out[:cap]
 
 
+# ---------------------------------------------------------------- non-RSS kinds
+# Added 16/12/2026 (Lou, via the Hub news coverage check: "find news for the
+# pages still empty or thin; plain RSS is used up, go wider"). Two kinds:
+#
+#   kind "ocds": Contracts Finder's OCDS search, every notice published inside
+#     MAX_AGE_DAYS, walked by links.next. Only notices whose BUYER is a health
+#     body (HEALTH_BUYER) and whose main CPV is not construction, vehicles,
+#     food, design or waste (OCDS_SKIP_CPV) are kept, one per ocid (the newest
+#     release). Fetched 16/12/2026: 2,882 notices in 31 days, 237 from health
+#     buyers; routed by headline that day to critical care (Hamilton ventilators
+#     for ICU, Hull), pain (pain clinic generator, West Suffolk), ENT (ENT
+#     microscope service, Lincolnshire), patient handling (bariatric equipment
+#     hire, Norwich; pressure-relieving mattresses, Leeds) and 20 more pages.
+#     Without the buyer and CPV filters the same rules matched a prison roof,
+#     smoke ventilation and ambulance vehicles. The source is keyword slice only.
+#     Summary is the buyer and the notice stage only: notice descriptions carry
+#     named contacts and emails, which verify.py's personal-contact gate refuses.
+#     Find a Tender is not read here: it answers a second page with HTTP 429,
+#     and the pipeline already walks it (awards_fetch.py) for the Live Desk.
+#   kind "html": a society news listing with no feed. src["item_re"] has named
+#     groups link, title and date; src["base"] makes a relative link absolute.
+#     Dates are "14th Dec 2026" or "15 December 2026". An item without a
+#     readable date is dropped: a listing page cannot prove an undated item new.
+OCDS_MAX_PAGES = 20
+OCDS_PAUSE = 1.5
+CF_NOTICE = "https://www.contractsfinder.service.gov.uk/Notice/%s"
+HEALTH_BUYER = re.compile(
+    r"\bNHS\b|Hospital|\bHealth\b|Healthcare|Integrated Care|Ambulance|"
+    r"Foundation Trust|Clinical Commissioning|Department of Health", re.I)
+OCDS_SKIP_CPV = ("03", "09", "15", "34", "44", "45", "60", "70", "71", "77", "90")
+OCDS_STAGE = {"tender": "Tender", "planning": "Planned tender",
+              "award": "Contract awarded", "contract": "Contract awarded"}
+
+
+OCDS_TIMEOUT = 60
+
+
+def _get_json(url, tries=3):
+    """One OCDS page. Waits out 429/502/503 (Retry-After, capped) and retries
+    a timeout; Contracts Finder's first page of a month can take 20s+."""
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=OCDS_TIMEOUT) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 502, 503) and attempt < tries - 1:
+                wait = int(e.headers.get("Retry-After", "10") or "10")
+                time.sleep(min(max(wait, 2), 150))
+                continue
+            raise
+        except (TimeoutError, urllib.error.URLError, OSError):
+            if attempt < tries - 1:
+                time.sleep(5)
+                continue
+            raise
+
+
+def ocds_items(releases):
+    """Contracts Finder OCDS releases -> feed items, health buyers only, one
+    per ocid. Title: "<stage>: <notice title>". Summary: buyer and stage."""
+    best = {}
+    for r in releases:
+        t = r.get("tender") or {}
+        title = (t.get("title") or "").strip()
+        buyer = ((r.get("buyer") or {}).get("name") or "").strip()
+        cpv = str(((t.get("classification") or {}).get("id")) or "")
+        if not title or not HEALTH_BUYER.search(buyer) or cpv[:2] in OCDS_SKIP_CPV:
+            continue
+        rid = r.get("id") or ""
+        guid = rid.rsplit("-", 1)[0] if rid.count("-") >= 5 else rid
+        if not guid:
+            continue
+        key = r.get("ocid") or guid
+        if key in best and (best[key].get("date") or "") >= (r.get("date") or ""):
+            continue
+        r = dict(r, _guid=guid, _title=title, _buyer=buyer)
+        best[key] = r
+    items = []
+    for r in best.values():
+        tags = r.get("tag") or []
+        stage = next((OCDS_STAGE[x] for x in tags if x in OCDS_STAGE), "Notice")
+        dt = parse_pubdate(r.get("date"))
+        items.append({"title": "%s: %s" % (stage, r["_title"]),
+                      "link": CF_NOTICE % r["_guid"],
+                      "published": dt.isoformat() if dt else None,
+                      "summary": "%s. %s on Contracts Finder." % (r["_buyer"], stage)})
+    return items
+
+
+OCDS_WINDOW_DAYS = 7   # Contracts Finder stops issuing `next` after page 20 (pipeline
+                       # awards_fetch.py, 29/09/2026); a week is about 7 pages.
+
+
+def fetch_ocds(src, cutoff, pause=OCDS_PAUSE, now=None):
+    """Every notice published since cutoff, walked in OCDS_WINDOW_DAYS windows
+    with publishedFrom AND publishedTo, as the pipeline does (the feed ignores
+    a lone publishedFrom). Page 1 of the first window failing raises; any
+    later failure keeps what was read and says so."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    releases, pages = [], 0
+    frm = cutoff
+    while frm < now:
+        to = min(frm + datetime.timedelta(days=OCDS_WINDOW_DAYS), now)
+        url = "%s?publishedFrom=%s&publishedTo=%s&limit=100" % (
+            src["url"], frm.strftime("%Y-%m-%dT%H:%M:%S"), to.strftime("%Y-%m-%dT%H:%M:%S"))
+        wpages = 0
+        while url and wpages < OCDS_MAX_PAGES:
+            try:
+                doc = _get_json(url)
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+                if not pages:
+                    raise
+                log("  page failed (%s) — keeping %d notice(s) read" % (e, len(releases)))
+                url = None
+                break
+            pages += 1
+            wpages += 1
+            releases.extend(doc.get("releases") or [])
+            url = (doc.get("links") or {}).get("next")
+            time.sleep(pause)
+        frm = to
+    log("  %d page(s), %d notice(s)" % (pages, len(releases)))
+    return ocds_items(releases)
+
+
+_MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+_LISTING_DATE = re.compile(r"(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})")
+
+
+def listing_date(raw):
+    m = _LISTING_DATE.search(raw or "")
+    if not m or m.group(2).lower() not in _MONTHS:
+        return None
+    try:
+        return datetime.datetime(int(m.group(3)), _MONTHS[m.group(2).lower()], int(m.group(1)),
+                                 tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return None
+
+
+def parse_html_listing(raw_bytes, src):
+    text = raw_bytes.decode("utf-8", "replace")
+    items, seen = [], set()
+    for m in re.finditer(src["item_re"], text, re.S):
+        link = urllib.parse.urljoin(src["base"], html.unescape(m.group("link").strip()))
+        title = strip_tags(m.group("title"))
+        dt = listing_date(strip_tags(m.group("date")))
+        if not title or not dt or link in seen:
+            continue
+        seen.add(link)
+        items.append({"title": title, "link": link, "published": dt.isoformat(),
+                      "summary": ""})
+    return items
+
+
 def fetch_source_items(src, cutoff, pause=0.6):
     """All parsed items for one source. A source marked "paged" is read page
     by page (WordPress ?paged=N) until a page's oldest dated item predates the
     cutoff, a page is empty or fails, or MAX_PAGES is reached. Page 1 failing
     raises, exactly as a single fetch always has; a later page failing just
     stops paging."""
+    if src.get("kind") == "ocds":
+        return fetch_ocds(src, cutoff)
+    if src.get("kind") == "html":
+        return parse_html_listing(fetch(src["url"]), src)
     items = parse_feed(fetch(src["url"]), src["name"])
     if not src.get("paged"):
         return items
