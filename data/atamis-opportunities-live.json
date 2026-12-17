@@ -12,16 +12,16 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-16T11:56:29+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-16 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-17T06:42:30+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-17 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "open_opportunities": 178,
-  "held_in_full_archive": 5643,
+  "open_opportunities": 179,
+  "held_in_full_archive": 5649,
   "pre_market_engagement": 21,
-  "framework_further_competition": 21,
-  "distinct_authorities": 95
+  "framework_further_competition": 19,
+  "distinct_authorities": 97
  },
  "opportunities": [
   {
@@ -63,6 +63,21 @@
    "first_seen": "2026-12-15"
   },
   {
+   "ref": "C498869",
+   "name": "DHSC:RFI Steps to Safety National Support Partner Project",
+   "authority": "Department of Health and Social Care (DHSC)",
+   "description": "Department of Health and Social Care (DHSC) are seeking to commission a partner to provide national support to NHS Integrated Care Board (ICBs) rolling out the Steps to Safety programme for victims and survivors of domestic abuse and sexual violence (DASV).",
+   "category": "Research and development services and related consultancy services",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-16",
+   "deadline": "2027-01-29",
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498869",
+   "first_seen": "2026-12-17"
+  },
+  {
    "ref": "C498471",
    "name": "BCH26-029 Black Country-wide PCREF Independent Advisory and Assurance Function",
    "authority": "Black Country Healthcare NHS Foundation Trust",
@@ -86,6 +101,55 @@
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498461",
    "first_seen": "2026-12-16"
+  },
+  {
+   "ref": "C497512",
+   "name": "Pneumococcal Vaccines - 2028 Market Engagement",
+   "authority": "UK Health Security Agency",
+   "description": "Supply of Pneumococcal Conjugate Vaccine for adults, risk groups and infants (2028) (Market Engagement)",
+   "category": "Vaccines",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-16",
+   "deadline": "2027-01-13",
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497512",
+   "first_seen": "2026-12-17"
+  },
+  {
+   "ref": "C496934",
+   "name": "Provision of Remote Dispensing Service",
+   "authority": "Imperial College Healthcare NHS Trust",
+   "description": "North West London Procurement Services (NWLPS) is running a procurement on behalf of Imperial College Healthcare NHS Trust (ICHT) to appoint a supplier for a new Remote Dispensing Service. The supplier will dispense Trust outpatient prescriptions from registered remote premises and deliver them to patients, including refrigerated medicines. The contract is for 2 years with an option to extend for a further 12 months, and the procurement is run under the Provider Selection Regime (PSR).",
+   "category": "Pharmacy Services",
+   "opens": "2026-12-16",
+   "deadline": "2027-01-20",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496934",
+   "first_seen": "2026-12-17"
+  },
+  {
+   "ref": "C494300",
+   "name": "DHSC: Health Survey for England 2028-31",
+   "authority": "Department of Health and Social Care (DHSC)",
+   "description": "The Department of Health and Social Care (DHSC) is looking to appoint a contractor to deliver the Health Survey for England (HSE) for the 2028–2031 survey years. HSE is the principal national survey used to measure and monitor the health of adults and children living in private households in England. It provides nationally representative information on health status, health-related behaviours, long-term conditions, disease prevalence and health inequalities, combining interview data with physical and biological measurements. Its findings support national and local policymaking, inform the planning of health services and enable monitoring of trends over time.\r\nThe proposed requirement covers end-to-end survey delivery, including survey development, sampling, participant recruitment, mixed-mode data collection, physical and biological measurements, laboratory services, data processing, statistical analysis, reporting, publication support and data archiving.\r\nThe successful supplier will be expected to support the continued delivery and modernisation of HSE, including a phased transition towards an online-first mixed-mode approach, while maintaining data quality, representativeness, i",
+   "category": "Medical Social Surveys",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-16",
+   "deadline": "2027-02-17",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494300",
+   "first_seen": "2026-12-17"
+  },
+  {
+   "ref": "C485970",
+   "name": "NEP Partner Framework",
+   "authority": "Northumbria Healthcare NHS Foundation Trust",
+   "description": "NEP",
+   "category": "Consultancy",
+   "opens": "2026-12-16",
+   "deadline": "2027-02-15",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C485970",
+   "first_seen": "2026-12-17"
   },
   {
    "ref": "C453791",
@@ -257,21 +321,6 @@
    "first_seen": "2026-12-15"
   },
   {
-   "ref": "C497868",
-   "name": "Pre-Market Engagement Patient Transport Services Framework",
-   "authority": "NHS London Procurement Partnership (Hosted by Guy's and St Thomas' NHS FT)",
-   "description": "Further Preliminary Market Engagement for Patient Transport Services",
-   "category": "Ambulance - Services",
-   "opens": "2026-12-11",
-   "deadline": "2026-12-16",
-   "labels": [
-    "pre_market_engagement",
-    "framework_further_competition"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497868",
-   "first_seen": "2026-12-11"
-  },
-  {
    "ref": "C496961",
    "name": "Integrated Urgent Care Service to BSW, Dorset and Somerset ICB Cluster",
    "authority": "NHS Dorset Integrated Care Board",
@@ -318,20 +367,6 @@
     "digital_clinical"
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497392",
-   "first_seen": "2026-12-10"
-  },
-  {
-   "ref": "C497332",
-   "name": "NHSE Academic learning and examination preparation for Public Health (Midlands)",
-   "authority": "NHS England",
-   "description": "NHS England (NHSE the Authority) will be commencing a Market Engagement for Academic learning and examination preparation for Public Health  for East and West Midlands.",
-   "category": "Learning and Development",
-   "opens": "2026-12-10",
-   "deadline": "2026-12-16",
-   "labels": [
-    "pre_market_engagement"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497332",
    "first_seen": "2026-12-10"
   },
   {
@@ -482,12 +517,9 @@
    "authority": "South London and Maudsley NHS Trust",
    "description": "Clinical room refurbishment at SLaM. this was originally part of the Maudsley refurbishment before the requirement reduced.",
    "category": "Minor Works",
-   "procurement_route": "PCR 2015 Framework - Further Competition",
+   "procurement_route": "PA23 Below Threshold - open competition",
    "opens": "2026-12-08",
    "deadline": "2027-01-08",
-   "labels": [
-    "framework_further_competition"
-   ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496185",
    "first_seen": "2026-12-09"
   },
@@ -734,7 +766,7 @@
    "category": "Gamma cameras",
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-12-04",
-   "deadline": "2027-01-04",
+   "deadline": "2027-01-11",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495881",
    "first_seen": "2026-12-05"
   },
@@ -1278,18 +1310,6 @@
    "first_seen": "2026-11-25"
   },
   {
-   "ref": "C493195",
-   "name": "Data Archiving & Storage Platform",
-   "authority": "NHS Blood and Transplant",
-   "description": "Procurement of an enterprise Digital Archiving & Storage solution to securely retain, manage, preserve and retrieve NHSBT digital information. The requirement includes implementation and migration services, specialist professional services, ongoing support and information lifecycle management capabilities.",
-   "category": "Data archiving services",
-   "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
-   "opens": "2026-11-23",
-   "deadline": "2026-12-16",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493195",
-   "first_seen": "2026-11-24"
-  },
-  {
    "ref": "C493189",
    "name": "Executive Search Services: Chief People Officer and Chief Medical Officer",
    "authority": "Chesterfield Royal Hospital NHS Foundation Trust",
@@ -1447,6 +1467,18 @@
    "first_seen": "2026-11-19"
   },
   {
+   "ref": "C498991",
+   "name": "VCSO & Specialist SME Contracts Framework",
+   "authority": "NHS Essex Integrated Care Board",
+   "description": "VCSO SME Contracts Framework 2026 tranche 3",
+   "category": "Healthcare Services from Voluntary Sector",
+   "procurement_route": "PSR Competitive Process",
+   "opens": "2026-11-17",
+   "deadline": "2027-01-15",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498991",
+   "first_seen": "2026-12-17"
+  },
+  {
    "ref": "C492198",
    "name": "GSTT - Transmission Electron Microscope Replacement",
    "authority": "Guy's and St Thomas' NHS Foundation Trust",
@@ -1586,18 +1618,6 @@
    "first_seen": "2026-11-07"
   },
   {
-   "ref": "C483992",
-   "name": "Independent Learning Responses Framework",
-   "authority": "East of England Collaborative Procurement Hub",
-   "description": "NHS England in collaboration with EoE NHS CPH is seeking to establish a new framework agreement for Independent Learning Responses which improves and will replace the Independent Investigations Framework.\r\nIt is intended that the framework will be reopened every 2 years, to allow new entrants to market the opportunity to Bid for a place on the framework.\r\n\r\nThe Framework will allow niche suppliers access to the Framework and to make direct award and mini-competitions more relevant to contracting authority’s needs. The market is not classed as limited. \r\nWe will also be adding SSV into the Framework Evaluation at 10%.",
-   "category": "Investigation and security services",
-   "procurement_route": "PA23 Light Touch Regime",
-   "opens": "2026-11-04",
-   "deadline": "2026-12-16",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C483992",
-   "first_seen": "2026-11-05"
-  },
-  {
    "ref": "C473015",
    "name": "Framework Reopen - Mental Health Inpatient Beds PROC.90.004",
    "authority": "Birmingham & Solihull Mental Health Foundation Trust",
@@ -1644,7 +1664,7 @@
    "category": "Transport",
    "procurement_route": "Dynamic Purchasing System Call-Off Contract",
    "opens": "2026-10-30",
-   "deadline": "2026-12-17",
+   "deadline": "2026-12-21",
    "labels": [
     "framework_further_competition"
    ],
@@ -1661,17 +1681,6 @@
    "deadline": "2026-12-18",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C474782",
    "first_seen": "2026-10-20"
-  },
-  {
-   "ref": "C471746",
-   "name": "Recruitment",
-   "authority": "County Durham and Darlington NHS Foundation Trust",
-   "description": "Recruitment",
-   "category": "Staff recruiting services",
-   "opens": "2026-10-20",
-   "deadline": "2026-12-16",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C471746",
-   "first_seen": "2026-10-24"
   },
   {
    "ref": "C469445",
