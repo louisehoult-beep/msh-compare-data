@@ -88,7 +88,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Surgical Gloves | theatres | 9 | 3 | 33.3% | 4 | 6 | STARTED |
 | CT Scanners and Associated Options and Related Services | imaging | 8 | 2 | 25.0% | 3 | 5 | STARTED |
 | Polymer Aprons | infection | 8 | 2 | 25.0% | 2 | 7 | STARTED |
-| Ear, Nose and Throat (ENT) Endoscopes and Associated Options and Related Services | ent | 7 | 1 | 14.3% | 3 | 5 | STARTED |
+| Ear, Nose and Throat (ENT) Endoscopes and Associated Options and Related Services | ent | 7 | 3 | 42.9% | 1 | 5 | STARTED |
 | Contrast Injectors, Consumables and Associated Options and Related Services | imaging | 5 | 1 | 20.0% | 1 | 4 | STARTED |
 | Polymer Products | infection | 5 | 2 | 40.0% | 2 | 3 | STARTED |
 | Reusable Clinical and Sharps Waste Management Service | infection | 3 | 1 | 33.3% | 0 | 2 | STARTED · BLOCKED |

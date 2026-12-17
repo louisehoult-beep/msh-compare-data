@@ -13,8 +13,8 @@
  "rule": "A framework counts as DONE only when every supplier awarded on it has at least one product published with a gated category in the Differentiator. Suppliers whose name will not resolve against the company alias registry are listed as unknown and never guessed.",
  "generatedFrom": {
   "frameworks.json": "2026-12-14",
-  "differentiator.json published": 39671,
-  "differentiator.json held": 305612
+  "differentiator.json published": 39679,
+  "differentiator.json held": 305607
  },
  "counts": {
   "frameworks": 122,
@@ -2350,6 +2350,13 @@
      "bucket": "publishedElsewhere"
     },
     {
+     "supplier": "D.P. Medical Systems Limited",
+     "domain": "www.dpmedicalsys.com",
+     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
+     "checked": "2026-08-13",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Fannin (UK) Limited",
      "domain": "www.fannin.eu",
      "reason": "robots.txt disallows automated reading of this site",
@@ -2383,13 +2390,6 @@
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-09-20",
      "bucket": "publishedElsewhere"
-    },
-    {
-     "supplier": "D.P. Medical Systems Limited",
-     "domain": "www.dpmedicalsys.com",
-     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
-     "checked": "2026-08-13",
-     "bucket": "heldOnly"
     },
     {
      "supplier": "Integra LifeSciences (Integra Neurosciences)",
@@ -2485,8 +2485,8 @@
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 5,
-    "heldNeedingCategory": 8,
+    "publishedElsewhereNeedingCategory": 6,
+    "heldNeedingCategory": 7,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -2534,6 +2534,7 @@
     "Anetic Aid Ltd",
     "Baxter Healthcare Ltd",
     "Delta Surgical",
+    "D.P. Medical Systems Limited",
     "Fannin (UK) Limited",
     "GenX MediCare Ltd",
     "Karl Storz UK",
@@ -2542,7 +2543,6 @@
    ],
    "heldOnly": [
     "Adler Ortho UK Limited",
-    "D.P. Medical Systems Limited",
     "Advita Ortho UK Limited",
     "IGEA S.p.A. Branch UK",
     "Integra LifeSciences (Integra Neurosciences)",
@@ -12592,18 +12592,18 @@
      "bucket": "refused"
     },
     {
+     "supplier": "D.P. Medical Systems Limited",
+     "domain": "www.dpmedicalsys.com",
+     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
+     "checked": "2026-08-13",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Siemens Healthineers",
      "domain": "www.siemens-healthineers.com",
      "reason": "the site's WordPress API returned HTTP 404; the sitemap carries 0 product URLs, too few to call a catalogue",
      "checked": "2026-08-20",
      "bucket": "publishedElsewhere"
-    },
-    {
-     "supplier": "D.P. Medical Systems Limited",
-     "domain": "www.dpmedicalsys.com",
-     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
-     "checked": "2026-08-13",
-     "bucket": "heldOnly"
     },
     {
      "supplier": "GE HealthCare",
@@ -12629,8 +12629,8 @@
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 1,
-    "heldNeedingCategory": 2,
+    "publishedElsewhereNeedingCategory": 2,
+    "heldNeedingCategory": 1,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -12641,11 +12641,11 @@
     "Philips"
    ],
    "publishedElsewhere": [
+    "D.P. Medical Systems Limited",
     "Siemens Healthineers",
     "Stryker"
    ],
    "heldOnly": [
-    "D.P. Medical Systems Limited",
     "GE HealthCare"
    ],
    "capturedNothingCounted": [],
@@ -12780,8 +12780,8 @@
    "category": "Diagnostic Equipment and Services",
    "ends": "31 March 2028",
    "suppliersAwarded": 7,
-   "suppliersPublished": 1,
-   "coverage": 14.3,
+   "suppliersPublished": 3,
+   "coverage": 42.9,
    "nhsscCategory": "Diagnostic Equipment and Services",
    "inScope": true,
    "outOfScopeReason": null,
@@ -12791,7 +12791,7 @@
    ],
    "excludedByRuling": [],
    "targetSuppliers": 7,
-   "coverageOfTarget": 14.3,
+   "coverageOfTarget": 42.9,
    "crawlWorklist": [
     {
      "supplier": "Aquilant Endoscopy Limited",
@@ -12829,7 +12829,7 @@
      "domain": "www.dpmedicalsys.com",
      "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
      "checked": "2026-08-13",
-     "bucket": "heldOnly"
+     "bucket": "published"
     },
     {
      "supplier": "Karl Storz UK",
@@ -12841,30 +12841,31 @@
    ],
    "route": "NHSSC framework",
    "catsInScope": [
-    "ent:intub"
+    "ent:intub",
+    "ent:proc",
+    "ent:video"
    ],
    "publishedElsewhereNoOwnRange": [
     "Olympus (KeyMed)"
    ],
    "actionable": {
     "unresolvedNames": 0,
-    "publishedElsewhereNeedingCategory": 1,
-    "heldNeedingCategory": 1,
+    "publishedElsewhereNeedingCategory": 0,
+    "heldNeedingCategory": 0,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
     "needDomain": 1
    },
    "published": [
-    "Karl Storz UK"
-   ],
-   "publishedElsewhere": [
-    "Olympus (KeyMed)",
+    "D.P. Medical Systems Limited",
+    "Karl Storz UK",
     "Pentax Medical"
    ],
-   "heldOnly": [
-    "D.P. Medical Systems Limited"
+   "publishedElsewhere": [
+    "Olympus (KeyMed)"
    ],
+   "heldOnly": [],
    "capturedNothingCounted": [],
    "notCrawled": [
     "Aquilant Endoscopy Limited"
@@ -12874,7 +12875,7 @@
     "Richard Wolf UK"
    ],
    "unknown": [],
-   "actionableTotal": 3,
+   "actionableTotal": 1,
    "blockedReason": null,
    "deferred": null
   },
@@ -16113,6 +16114,13 @@
      "bucket": "publishedElsewhere"
     },
     {
+     "supplier": "D.P. Medical Systems Limited",
+     "domain": "www.dpmedicalsys.com",
+     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
+     "checked": "2026-08-13",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Karl Storz UK",
      "domain": "www.karlstorz.com",
      "reason": "the site's WordPress API could not be read (Expecting value: line 2 column 1 (char 1)); not a readable WooCommerce Store API (Expecting value: line 2 column 1 (char 1)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker); no product-path links were found by following the site's pages",
@@ -16141,13 +16149,6 @@
      "bucket": "publishedElsewhere"
     },
     {
-     "supplier": "D.P. Medical Systems Limited",
-     "domain": "www.dpmedicalsys.com",
-     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
-     "checked": "2026-08-13",
-     "bucket": "heldOnly"
-    },
-    {
      "supplier": "LocaMed Ltd",
      "domain": "www.locamed.com",
      "reason": "robots.txt disallows automated reading of this site",
@@ -16171,8 +16172,8 @@
    ],
    "actionable": {
     "unresolvedNames": 1,
-    "publishedElsewhereNeedingCategory": 7,
-    "heldNeedingCategory": 3,
+    "publishedElsewhereNeedingCategory": 8,
+    "heldNeedingCategory": 2,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -16184,6 +16185,7 @@
     "Arthrex",
     "B. Braun Medical",
     "Conmed UK Ltd",
+    "D.P. Medical Systems Limited",
     "Karl Storz UK",
     "Medtronic",
     "Olympus (KeyMed)",
@@ -16192,7 +16194,6 @@
     "Stryker"
    ],
    "heldOnly": [
-    "D.P. Medical Systems Limited",
     "LocaMed Ltd",
     "RB Medical Engineering Ltd"
    ],
@@ -17855,6 +17856,13 @@
      "bucket": "publishedElsewhere"
     },
     {
+     "supplier": "D.P. Medical Systems Limited",
+     "domain": "www.dpmedicalsys.com",
+     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
+     "checked": "2026-08-13",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Olympus (KeyMed)",
      "domain": "www.olympus.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
@@ -17866,13 +17874,6 @@
      "domain": "www.aw-online.com",
      "reason": "robots.txt disallows automated reading of this site",
      "checked": "2026-11-30",
-     "bucket": "heldOnly"
-    },
-    {
-     "supplier": "D.P. Medical Systems Limited",
-     "domain": "www.dpmedicalsys.com",
-     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
-     "checked": "2026-08-13",
      "bucket": "heldOnly"
     },
     {
@@ -17890,8 +17891,8 @@
    ],
    "actionable": {
     "unresolvedNames": 1,
-    "publishedElsewhereNeedingCategory": 3,
-    "heldNeedingCategory": 3,
+    "publishedElsewhereNeedingCategory": 4,
+    "heldNeedingCategory": 2,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -17901,12 +17902,12 @@
    "publishedElsewhere": [
     "B. Braun Medical",
     "Carl Zeiss Ltd",
+    "D.P. Medical Systems Limited",
     "Leica Microsystems (UK)",
     "Olympus (KeyMed)"
    ],
    "heldOnly": [
     "Albert Waeschle Ltd",
-    "D.P. Medical Systems Limited",
     "RB Medical Engineering Ltd"
    ],
    "capturedNothingCounted": [],
@@ -19592,6 +19593,13 @@
      "bucket": "publishedElsewhere"
     },
     {
+     "supplier": "D.P. Medical Systems Limited",
+     "domain": "www.dpmedicalsys.com",
+     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
+     "checked": "2026-08-13",
+     "bucket": "publishedElsewhere"
+    },
+    {
      "supplier": "Drive DeVilbiss Healthcare UK",
      "domain": "drivemedical.co.uk",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -19611,13 +19619,6 @@
      "reason": "robots.txt disallows automated reading of this site",
      "checked": "2026-11-30",
      "bucket": "publishedElsewhere"
-    },
-    {
-     "supplier": "D.P. Medical Systems Limited",
-     "domain": "www.dpmedicalsys.com",
-     "reason": "the site's WordPress API could not be read (<urlopen error timed out>); the sitemap carries 0 product URLs, too few to call a catalogue",
-     "checked": "2026-08-13",
-     "bucket": "heldOnly"
     }
    ],
    "route": "no Hub speciality mapped to this framework",
@@ -19627,8 +19628,8 @@
    ],
    "actionable": {
     "unresolvedNames": 27,
-    "publishedElsewhereNeedingCategory": 17,
-    "heldNeedingCategory": 1,
+    "publishedElsewhereNeedingCategory": 18,
+    "heldNeedingCategory": 0,
     "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
@@ -19641,6 +19642,7 @@
     "Agile Medical",
     "Anetic Aid Ltd",
     "Croyde Medical",
+    "D.P. Medical Systems Limited",
     "Drive DeVilbiss Healthcare UK",
     "Eureka Physiocare Ltd",
     "Felgains",
@@ -19655,9 +19657,7 @@
     "Sychem",
     "Wealden Rehab"
    ],
-   "heldOnly": [
-    "D.P. Medical Systems Limited"
-   ],
+   "heldOnly": [],
    "capturedNothingCounted": [],
    "notCrawled": [
     "Denward Manufacturing",
