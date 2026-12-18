@@ -12,14 +12,14 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-17T06:42:30+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-17 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-18T05:55:50+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-18 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "open_opportunities": 179,
-  "held_in_full_archive": 5649,
-  "pre_market_engagement": 21,
+  "open_opportunities": 182,
+  "held_in_full_archive": 5656,
+  "pre_market_engagement": 19,
   "framework_further_competition": 19,
   "distinct_authorities": 97
  },
@@ -61,6 +61,77 @@
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497322",
    "first_seen": "2026-12-15"
+  },
+  {
+   "ref": "C499298",
+   "name": "HSDU generator",
+   "authority": "South Warwickshire NHS Foundation Trust",
+   "description": "HSDU generator",
+   "procurement_route": "PA23 Framework - Further Competition",
+   "opens": "2026-12-17",
+   "deadline": "2027-01-19",
+   "labels": [
+    "framework_further_competition"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C499298",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "ref": "C499281",
+   "name": "Provox Voice Prosthesis",
+   "authority": "The Shrewsbury and Telford Hospital NHS Trust",
+   "description": "Provox Voice Prosthesis",
+   "category": "Medical Consumables",
+   "procurement_route": "Below Threshold - 3 Quotes",
+   "opens": "2026-12-17",
+   "deadline": "2026-12-24",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C499281",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "ref": "C499226",
+   "name": "STG- Trumpf Medical equipment",
+   "authority": "St George's University Hospitals NHS Foundation Trust",
+   "description": "Provision of a five-year specialist service and maintenance contract for the existing Trumpf Medical equipment installed in Theatre 5 and 6 at St. George's Hospital, including TruPort pendants, hose replacement (due in 2030), iLED7 operating lights with monitors and battery backup, cameras and receivers, as per quote Q-692.",
+   "procurement_route": "PA23 Below threshold - award under framework - award without competition",
+   "opens": "2026-12-17",
+   "deadline": "2026-12-30",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C499226",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "ref": "C499221",
+   "name": "HFT Trust HQ Fit out",
+   "authority": "Humber Teaching NHS Foundation Trust",
+   "description": "The objective of this project is to transform the first and second floors of Building A at Willerby Hill Business Park for Humber Teaching NHS Foundation Trust, creating a centralised corporate workspace that brings together a number of teams currently accommodated across disparate locations. The scheme supports the Trust's wider estate utilisation strategy by establishing a modern, efficient and collaborative working environment, whilst replicating the successful style and functionality already established within the ground floor accommodation.",
+   "category": "Building Construction",
+   "procurement_route": "PA23 Below Threshold - open competition",
+   "opens": "2026-12-17",
+   "deadline": "2027-01-29",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C499221",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "ref": "C499151",
+   "name": "Provision of Freedom to Speak Up Guardian Services to NLFT",
+   "authority": "North London NHS Foundation Trust",
+   "description": "North London NHS Foundation Trust (NLFT) are looking for an independent, accessible and confidential Freedom to Speak Up Guardian Service. The service provider shall provide suitably qualified and experienced Freedom to Speak Up Guardians who will support workers to speak up about matters affecting patient safety, quality of care and worker safety. Freedom to Speak Up Guardians shall not undertake investigations or act as trade union representatives. Their role is to listen, support and facilitate the appropriate escalation of concerns while maintaining independence and confidentiality.",
+   "opens": "2026-12-17",
+   "deadline": "2027-01-18",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C499151",
+   "first_seen": "2026-12-18"
+  },
+  {
+   "ref": "C360736",
+   "name": "Supply of Devices, Consumables, Maintenance & Repair for POC Hb Testing Devices",
+   "authority": "NHS Blood and Transplant",
+   "description": "Supply of Equipment & Consumables for Point of Care Hemoglobin Testing Analyser",
+   "category": "POC Test Kits Blood Gas Analysers (KFC) Test Strips & POC Diagnostic Devices",
+   "procurement_route": "PA23 Competitive Flexible Procedure",
+   "opens": "2026-12-17",
+   "deadline": "2027-02-16",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C360736",
+   "first_seen": "2026-12-18"
   },
   {
    "ref": "C498869",
@@ -139,6 +210,18 @@
    "deadline": "2027-02-17",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494300",
    "first_seen": "2026-12-17"
+  },
+  {
+   "ref": "C488481",
+   "name": "SWAST-5149-E- Exeter Main Operating Base",
+   "authority": "South Western Ambulance Service NHS Foundation Trust",
+   "description": "Construction of Exeter Main Operating Base",
+   "category": "Building Construction",
+   "procurement_route": "PA23 Competitive Flexible Procedure",
+   "opens": "2026-12-16",
+   "deadline": "2027-01-29",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488481",
+   "first_seen": "2026-11-11"
   },
   {
    "ref": "C485970",
@@ -295,18 +378,6 @@
    "deadline": "2027-02-05",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C465074",
    "first_seen": "2026-12-14"
-  },
-  {
-   "ref": "C436230",
-   "name": "Outsourced ICT Infrastructure Management and associated Services",
-   "authority": "Worcestershire Acute Hospitals NHS Trust",
-   "description": "The services to be procured may vary from those currently being provided (including, potentially, managed print and other services) Depending upon the particular service in question, the services will need to be provided both on-site - across the Trust’s premises and any external data centre locations used by the Trust - and remotely.",
-   "category": "Hardware Consultancy",
-   "procurement_route": "PA23 Competitive Flexible Procedure",
-   "opens": "2026-12-14",
-   "deadline": "2027-01-22",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C436230",
-   "first_seen": "2026-08-28"
   },
   {
    "ref": "C374225",
@@ -715,7 +786,7 @@
    "description": "xx",
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-12-07",
-   "deadline": "2027-01-08",
+   "deadline": "2027-01-15",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488647",
    "first_seen": "2026-12-07"
   },
@@ -937,28 +1008,13 @@
    "first_seen": "2026-12-05"
   },
   {
-   "ref": "C493892",
-   "name": "C. ELHT Insourcing Clinical Coders Medacs/KPI",
-   "authority": "East Lancashire Hospitals NHS Trust",
-   "description": "Insource clinical coders to support backlog of record entry at ELHT. KPI Healthcare and Medacs.",
-   "category": "Healthcare",
-   "procurement_route": "PCR 2015 Framework - Further Competition",
-   "opens": "2026-12-02",
-   "deadline": "2026-12-17",
-   "labels": [
-    "framework_further_competition"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493892",
-   "first_seen": "2026-12-02"
-  },
-  {
    "ref": "C491809",
    "name": "Cyber Supplier and Third Party Risk Management capability - Market Engagement",
    "authority": "NHS England",
    "description": "Reprocurement of current cyber focused supply chain contract, due to unexpected burn on existing contract.",
    "category": "Software package and information systems",
    "opens": "2026-12-02",
-   "deadline": "2026-12-21",
+   "deadline": "2026-12-23",
    "labels": [
     "pre_market_engagement",
     "digital"
@@ -1207,21 +1263,6 @@
    "first_seen": "2026-11-28"
   },
   {
-   "ref": "C493990",
-   "name": "Blended Learning Adult Critical Care Nursing Programme",
-   "authority": "NHS England",
-   "description": "This Market Engagement seeks to identify potential suppliers capable of supporting the future commissioning of Blended Learning Adult Critical Care Nursing programme, in line with the 10 Year Health Plan commitments.\r\n\r\nResponses will inform the development of detailed procurement specifications and help shape the future delivery model of this programme.\r\n\r\nProspective bidders will not be disadvantaged by choosing not to respond to this RFI but it will be helpful to understand views at this early stage, so we encourage providers to respond as fully as possible.\r\n\r\nTo express interest and respond to the request for information, please register and apply via the Atamis e-sourcing portal https://health-family.force.com/s/Welcome\r\n\r\nPlease see below for direct links to the survey.\r\n\r\nPotential providers are invited to complete an online pre-market questionnaire at the below link:\r\n\r\nhttps://forms.cloud.microsoft/pages/responsepage.aspx?id=slTDN7CF9UeyIge0jXdO451Kl3OABixNvpJTojgPETZUOVhVSVk5R0NJWDBEUzg4VktYRklWOFdGUS4u&route=shorturl\r\n\r\nCompletion of the questions in any other format will not be accepted.\r\n\r\nThe closing date for survey responses is 17.00pm 17th December 2026.",
-   "category": "Training & Education Services",
-   "procurement_route": "PA23 Light Touch Regime",
-   "opens": "2026-11-26",
-   "deadline": "2026-12-17",
-   "labels": [
-    "pre_market_engagement"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493990",
-   "first_seen": "2026-11-27"
-  },
-  {
    "ref": "C484361",
    "name": "Scheduled Gas boiler services",
    "authority": "Maidstone and Tunbridge Wells NHS Trust",
@@ -1331,18 +1372,6 @@
    "opens": "2026-11-23",
    "deadline": "2026-12-21",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493175",
-   "first_seen": "2026-11-24"
-  },
-  {
-   "ref": "C493174",
-   "name": "NHFT - Sudborough House and the WorkShop Works",
-   "authority": "Northamptonshire Healthcare NHS Foundation Trust",
-   "description": "Provision of Sudborough House Works",
-   "category": "Building Construction",
-   "procurement_route": "PA23 Below Threshold - open competition",
-   "opens": "2026-11-23",
-   "deadline": "2026-12-17",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C493174",
    "first_seen": "2026-11-24"
   },
   {
@@ -1822,6 +1851,20 @@
    "first_seen": "2026-08-28"
   },
   {
+   "ref": "C497327",
+   "name": "Cancer Information System",
+   "authority": "East Kent Hospitals University NHS Foundation Trust",
+   "description": "Cancer Information System",
+   "category": "Computer Software Licences",
+   "opens": "2025-12-17",
+   "deadline": "2027-01-18",
+   "labels": [
+    "digital"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497327",
+   "first_seen": "2026-12-18"
+  },
+  {
    "ref": "C406662",
    "name": "Solution Exchange Standards",
    "authority": "NHS England",
@@ -2269,19 +2312,6 @@
    "deadline": "2027-01-14",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498027",
    "first_seen": "2026-12-15"
-  },
-  {
-   "ref": "C497835",
-   "name": "Steps to Safety Market Engagement",
-   "authority": "NHS Birmingham and Solihull Integrated Care Board",
-   "description": "Steps to Safety - Enhanced Primary Care Domestic Abuse Identification, Referral and Specialist Advocacy (IRIS) Service",
-   "category": "Health services",
-   "deadline": "2026-12-17",
-   "labels": [
-    "pre_market_engagement"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497835",
-   "first_seen": "2026-12-12"
   }
  ]
 }
