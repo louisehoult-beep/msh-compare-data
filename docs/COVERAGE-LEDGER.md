@@ -56,7 +56,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Wound Closure | closure | 39 | 14 | 35.9% | 19 | 19 | STARTED |
 | Electrodes, Ultrasound Gels, Defibrillation and Related Consumables | cardiology | 37 | 15 | 40.5% | 7 | 27 | STARTED |
 | Respiratory Solutions | respiratory | 37 | 18 | 48.6% | 12 | 19 | STARTED · 1 EXCLUDED |
-| Patient Monitoring Equipment, Bedside Equipment Alarm Monitoring Systems, Related Products and Services | monitoring | 35 | 13 | 37.1% | 8 | 20 | STARTED |
+| Patient Monitoring Equipment, Bedside Equipment Alarm Monitoring Systems, Related Products and Services | monitoring | 35 | 13 | 37.1% | 9 | 19 | STARTED |
 | Electrosurgical Consumables and Related Accessories | theatres | 33 | 15 | 45.5% | 11 | 20 | STARTED |
 | Aids for Daily Living | rehab | 31 | 16 | 51.6% | 7 | 16 | STARTED |
 | Wheelchairs, Specialist Seating and Related Services | rehab | 31 | 10 | 32.3% | 7 | 19 | STARTED |
