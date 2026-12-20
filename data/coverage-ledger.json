@@ -14,7 +14,7 @@
  "generatedFrom": {
   "frameworks.json": "2026-12-14",
   "differentiator.json published": 39679,
-  "differentiator.json held": 305607
+  "differentiator.json held": 305616
  },
  "counts": {
   "frameworks": 122,
@@ -25,9 +25,9 @@
   "outOfScope": 19,
   "inScope": 103,
   "supplierNamesUnresolved": 299,
-  "inScopeSuppliersNeedingCrawl": 216,
+  "inScopeSuppliersNeedingCrawl": 217,
   "inScopeSuppliersNeedingDomain": 188,
-  "suppliersRefused": 550,
+  "suppliersRefused": 549,
   "suppliersRefusedButPublishingElsewhere": 162,
   "suppliersCapturedNothingCounted": 1,
   "suppliersDuplicateOfCaptured": 1,
@@ -2189,13 +2189,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Lima Orthopaedics UK Ltd",
-     "domain": "limacorporate.com",
-     "reason": "limacorporate.com now serves enovis-surgical.com. Its sitemap holds 7 /en/products/category/<id>/<name>.html landing pages and 95 /en/products/<id>/<slug>.html product pages, but every one of them redirects to /en/check.html, a healthcare-professional interstitial that does not clear with a cookie jar on a repeat request (checked twice, 20/09/2026), so no product page can be read and no name, division or source record can be taken from this site. The capture of 102 records removed on 20/09/2026 was not a catalogue: the 7 category landing pages were counted as products, the other 95 names were URL slugs of pages that were never read, and the numeric id segment of each URL was recorded as the company's own division (1, 2, 3 ... 337)",
-     "checked": "2026-09-20",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Link Orthopaedics UK Ltd",
      "domain": "linkorthopaedics.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
@@ -2387,8 +2380,8 @@
     {
      "supplier": "Surgical Holdings Limited",
      "domain": "www.surgicalholdings.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-20",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -2487,7 +2480,7 @@
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 6,
     "heldNeedingCategory": 7,
-    "capturedNothingCounted": 0,
+    "capturedNothingCounted": 1,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
     "needDomain": 2
@@ -2550,7 +2543,9 @@
     "Ortho Solutions UK Ltd",
     "Q Medical Technologies Ltd"
    ],
-   "capturedNothingCounted": [],
+   "capturedNothingCounted": [
+    "Lima Orthopaedics UK Ltd"
+   ],
    "notCrawled": [
     "M.D.M Medical Ltd",
     "Permedica UK Limited"
@@ -2582,7 +2577,6 @@
     "KLS Martin UK Limited",
     "Lavender Medical",
     "Leda Orthopaedics Ltd",
-    "Lima Orthopaedics UK Ltd",
     "Link Orthopaedics UK Ltd",
     "Marquardt UK",
     "Materialise",
@@ -2605,7 +2599,7 @@
     "Venturis Medical Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 15,
+   "actionableTotal": 16,
    "blockedReason": null,
    "deferred": null
   },
@@ -3009,7 +3003,7 @@
      "supplier": "Bariatric Solutions International",
      "domain": "bariatric-solutions.com",
      "reason": "robots.txt disallows automated reading of this site",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "refused"
     },
     {
@@ -3128,7 +3122,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -3155,8 +3149,8 @@
     {
      "supplier": "Surgical Holdings Limited",
      "domain": "www.surgicalholdings.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-20",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -3499,7 +3493,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -3782,8 +3776,8 @@
     {
      "supplier": "Esp\u00e8re Healthcare Ltd",
      "domain": "www.esperehealth.co.uk",
-     "reason": "the site's WordPress API returned HTTP 522; the WooCommerce Store API returned HTTP 522; gave up while reading the sitemap \u2014 the site answers too slowly to crawl inside its budget; no readable /sitemap.xml (The read operation timed out)",
-     "checked": "2026-09-20",
+     "reason": "the site's WordPress API returned HTTP 522; the WooCommerce Store API returned HTTP 522; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (The read operation timed out); no product-path links were found by following the site's pages",
+     "checked": "2026-12-20",
      "bucket": "refused"
     },
     {
@@ -4506,8 +4500,8 @@
     {
      "supplier": "Esp\u00e8re Healthcare Ltd",
      "domain": "www.esperehealth.co.uk",
-     "reason": "the site's WordPress API returned HTTP 522; the WooCommerce Store API returned HTTP 522; gave up while reading the sitemap \u2014 the site answers too slowly to crawl inside its budget; no readable /sitemap.xml (The read operation timed out)",
-     "checked": "2026-09-20",
+     "reason": "the site's WordPress API returned HTTP 522; the WooCommerce Store API returned HTTP 522; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (The read operation timed out); no product-path links were found by following the site's pages",
+     "checked": "2026-12-20",
      "bucket": "refused"
     },
     {
@@ -5993,7 +5987,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -6041,8 +6035,8 @@
     {
      "supplier": "Surgical Holdings Limited",
      "domain": "www.surgicalholdings.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-20",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -6210,8 +6204,8 @@
     {
      "supplier": "Ferno (UK) Limited",
      "domain": "ferno.com",
-     "reason": "the site's WordPress API could not be read (Expecting value: line 1 column 1 (char 0)); not a readable WooCommerce Store API (Expecting value: line 1 column 1 (char 0)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found)",
-     "checked": "2026-09-20",
+     "reason": "the site's WordPress API could not be read (Expecting value: line 1 column 1 (char 0)); not a readable WooCommerce Store API (Expecting value: line 1 column 1 (char 0)); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found); no product-path links were found by following the site's pages",
+     "checked": "2026-12-20",
      "bucket": "refused"
     },
     {
@@ -6232,7 +6226,7 @@
      "supplier": "Lynton Lasers",
      "domain": "lynton.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "refused"
     },
     {
@@ -6378,8 +6372,8 @@
     {
      "supplier": "Surgical Holdings Limited",
      "domain": "www.surgicalholdings.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-20",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-12-20",
      "bucket": "published"
     }
    ],
@@ -6543,7 +6537,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -6873,8 +6867,8 @@
     {
      "supplier": "Surgical Holdings Limited",
      "domain": "www.surgicalholdings.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-20",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -7284,6 +7278,10 @@
    "coverageOfTarget": 37.1,
    "crawlWorklist": [
     {
+     "supplier": "Viamed Ltd",
+     "domain": "viamed.co.uk"
+    },
+    {
      "supplier": "Pro Health Solutions Limited",
      "domain": null
     }
@@ -7440,8 +7438,8 @@
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 4,
-    "heldNeedingCategory": 3,
-    "capturedNothingCounted": 1,
+    "heldNeedingCategory": 4,
+    "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
     "needDomain": 1
@@ -7472,11 +7470,10 @@
    "heldOnly": [
     "Deltex Medical Ltd",
     "Edwards Lifesciences",
-    "GE HealthCare"
-   ],
-   "capturedNothingCounted": [
+    "GE HealthCare",
     "Viamed Ltd"
    ],
+   "capturedNothingCounted": [],
    "notCrawled": [
     "Pro Health Solutions Limited"
    ],
@@ -7672,8 +7669,8 @@
     {
      "supplier": "Surgical Holdings Limited",
      "domain": "www.surgicalholdings.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-20",
+     "reason": "robots.txt disallows automated reading of this site",
+     "checked": "2026-12-20",
      "bucket": "published"
     }
    ],
@@ -8987,7 +8984,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -10915,7 +10912,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -11253,7 +11250,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "published"
     },
     {
@@ -13872,7 +13869,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -15629,7 +15626,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -16090,7 +16087,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
@@ -17542,7 +17539,7 @@
      "supplier": "Aquilant Limited",
      "domain": "aquilantservices.com",
      "reason": "neither aquilantservices.com nor www.aquilantservices.com answered \u2014 the domain does not resolve or serves no usable certificate",
-     "checked": "2026-09-20",
+     "checked": "2026-12-20",
      "bucket": "publishedElsewhere"
     },
     {
