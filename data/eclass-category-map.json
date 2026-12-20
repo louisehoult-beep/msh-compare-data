@@ -13,24 +13,24 @@
  "_meta": {
   "what": "eClass -> Hub category (`cat`) map, so the Supply Disruption Tracker can gate its alternatives on category equality instead of word overlap.",
   "why": "differentiator.json's own rule: comparison is locked to a single category. An NHS Supply Chain suspended line carries an eClass, not a `cat` — this file is the bridge.",
-  "generated": "13/12/2026",
+  "generated": "20/12/2026",
   "generatedBy": "scripts/build_eclass_map.py",
   "rule": "A mapped eClass's `cat` is the category with majority support among its own NPC->cat observations (data/npc-eclass.json), weighted 2x for a strong join (>=2 shared significant words between the Hub product name and the NHS Supply Chain description) and 1x for a weak one (exactly 1 shared word); a 0-word join carries no vote. HIGH confidence needs >=3 distinct NPCs on strong joins AND >=65%% weighted support AND >=3 distinct NPCs total. MEDIUM needs >=1 strong NPC or >=3 weak NPCs AND >=60%% weighted support AND >=2 distinct NPCs AND >=3 total observations for the eClass. Only observations made in the same NHS Supply Chain itemClass as the eClass's suspended lines vote (30/09/2026: FUQ pooled bowel-irrigation kits with ureteral stents), and each entry's `itemclass` is the only itemClass it may categorise. Everything else is UNMAPPED and carries no `cat` — root rule 14: publishing nothing is the correct output when the evidence is thin. This is a STATISTICAL aggregation over real, sourced observations, not a guess from general knowledge of medical devices.",
   "source": "data/npc-eclass.json (NPC->eClass live lookups, from scripts/resolve_npc_eclass.py, joined to differentiator.json's own `cat` on the same NPC) aggregated per eClass code found in <cloud-pipeline>/sdt-suspensions.json.",
   "vocabularyAuthority": "data/compare-suppliers.json — every `cat` this file writes is checked against that vocabulary before being written; none outside it is ever emitted.",
   "counts": {
-   "eclassInSuspensions": 154,
-   "eclassWithAnyObservation": 99,
-   "eclassMappedHigh": 18,
-   "eclassMappedMedium": 13,
-   "eclassMappedTotal": 31,
-   "eclassUnmapped": 123,
-   "suspendedLinesTotal": 946,
-   "suspendedLinesCoveredHigh": 134,
-   "suspendedLinesCoveredMedium": 145,
-   "suspendedLinesCoveredTotal": 279,
-   "suspendedLinesUncovered": 667,
-   "suspendedLinesCoveredPct": 29.5
+   "eclassInSuspensions": 163,
+   "eclassWithAnyObservation": 107,
+   "eclassMappedHigh": 20,
+   "eclassMappedMedium": 15,
+   "eclassMappedTotal": 35,
+   "eclassUnmapped": 128,
+   "suspendedLinesTotal": 983,
+   "suspendedLinesCoveredHigh": 122,
+   "suspendedLinesCoveredMedium": 156,
+   "suspendedLinesCoveredTotal": 278,
+   "suspendedLinesUncovered": 705,
+   "suspendedLinesCoveredPct": 28.3
   },
   "thresholds": {
    "high": {
@@ -54,7 +54,7 @@
    "cat": "continence:pads",
    "confidence": "high",
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 2,
+   "suspendedLines": 1,
    "evidence": {
     "strongNpcs": 81,
     "weakNpcs": 2,
@@ -112,11 +112,11 @@
    "itemclass": "23- Rehabilitation and Community",
    "suspendedLines": 2,
    "evidence": {
-    "strongNpcs": 23,
+    "strongNpcs": 25,
     "weakNpcs": 9,
-    "distinctNpcs": 32,
-    "supportShare": 0.965,
-    "totalObservations": 33,
+    "distinctNpcs": 34,
+    "supportShare": 0.952,
+    "totalObservations": 36,
     "runnerUp": {
      "cat": "infection:nitrile",
      "support": 2
@@ -141,7 +141,7 @@
    "cat": "wound:adv",
    "confidence": "high",
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 7,
+   "suspendedLines": 6,
    "evidence": {
     "strongNpcs": 25,
     "weakNpcs": 23,
@@ -158,13 +158,13 @@
    "cat": "wound:adv",
    "confidence": "high",
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 2,
+   "suspendedLines": 3,
    "evidence": {
     "strongNpcs": 31,
-    "weakNpcs": 8,
-    "distinctNpcs": 39,
-    "supportShare": 0.886,
-    "totalObservations": 44,
+    "weakNpcs": 9,
+    "distinctNpcs": 40,
+    "supportShare": 0.887,
+    "totalObservations": 45,
     "runnerUp": {
      "cat": "wound:comp",
      "support": 4
@@ -175,7 +175,7 @@
    "cat": "nutrition:dev",
    "confidence": "medium",
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 5,
+   "suspendedLines": 7,
    "evidence": {
     "strongNpcs": 0,
     "weakNpcs": 5,
@@ -202,11 +202,25 @@
     "runnerUp": null
    }
   },
+  "FAS": {
+   "cat": "nutrition:dev",
+   "confidence": "medium",
+   "itemclass": "21- Medical and Surgical Consumables",
+   "suspendedLines": 3,
+   "evidence": {
+    "strongNpcs": 0,
+    "weakNpcs": 29,
+    "distinctNpcs": 29,
+    "supportShare": 1.0,
+    "totalObservations": 29,
+    "runnerUp": null
+   }
+  },
   "FAX": {
    "cat": "neonatal:feed",
    "confidence": "medium",
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 3,
+   "suspendedLines": 4,
    "evidence": {
     "strongNpcs": 1,
     "weakNpcs": 2,
@@ -237,7 +251,7 @@
    "cat": "theatres:warm",
    "confidence": "high",
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 5,
+   "suspendedLines": 6,
    "evidence": {
     "strongNpcs": 5,
     "weakNpcs": 14,
@@ -245,6 +259,23 @@
     "supportShare": 1.0,
     "totalObservations": 19,
     "runnerUp": null
+   }
+  },
+  "FJK": {
+   "cat": "monitoring:sens",
+   "confidence": "medium",
+   "itemclass": "21- Medical and Surgical Consumables",
+   "suspendedLines": 1,
+   "evidence": {
+    "strongNpcs": 1,
+    "weakNpcs": 2,
+    "distinctNpcs": 3,
+    "supportShare": 0.667,
+    "totalObservations": 4,
+    "runnerUp": {
+     "cat": "cardiology:defib",
+     "support": 2
+    }
    }
   },
   "FMT": {
@@ -265,7 +296,7 @@
    "cat": "vascular:conn",
    "confidence": "medium",
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 6,
+   "suspendedLines": 5,
    "evidence": {
     "strongNpcs": 1,
     "weakNpcs": 7,
@@ -332,8 +363,8 @@
     "strongNpcs": 2,
     "weakNpcs": 2,
     "distinctNpcs": 4,
-    "supportShare": 0.75,
-    "totalObservations": 6,
+    "supportShare": 0.857,
+    "totalObservations": 5,
     "runnerUp": {
      "cat": "cardiology:equip",
      "support": 1
@@ -344,7 +375,7 @@
    "cat": "vascsurg:access",
    "confidence": "high",
    "itemclass": "22- Medical Technology",
-   "suspendedLines": 9,
+   "suspendedLines": 8,
    "evidence": {
     "strongNpcs": 5,
     "weakNpcs": 9,
@@ -448,14 +479,31 @@
    "cat": "closure:sutures",
    "confidence": "high",
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 20,
+   "suspendedLines": 15,
    "evidence": {
-    "strongNpcs": 609,
+    "strongNpcs": 648,
     "weakNpcs": 14,
-    "distinctNpcs": 623,
+    "distinctNpcs": 662,
     "supportShare": 1.0,
-    "totalObservations": 623,
+    "totalObservations": 662,
     "runnerUp": null
+   }
+  },
+  "GFB": {
+   "cat": "audiology:acc",
+   "confidence": "medium",
+   "itemclass": "22- Medical Technology",
+   "suspendedLines": 6,
+   "evidence": {
+    "strongNpcs": 0,
+    "weakNpcs": 4,
+    "distinctNpcs": 4,
+    "supportShare": 0.667,
+    "totalObservations": 6,
+    "runnerUp": {
+     "cat": "audiology:hear",
+     "support": 1
+    }
    }
   },
   "ICB": {
@@ -493,30 +541,45 @@
    "cat": "dental:cons",
    "confidence": "high",
    "itemclass": "24- Diagnostics, Equipment and Services",
-   "suspendedLines": 34,
+   "suspendedLines": 24,
    "evidence": {
     "strongNpcs": 3,
-    "weakNpcs": 2,
-    "distinctNpcs": 5,
-    "supportShare": 0.667,
-    "totalObservations": 8,
+    "weakNpcs": 3,
+    "distinctNpcs": 6,
+    "supportShare": 0.692,
+    "totalObservations": 9,
     "runnerUp": {
      "cat": "dental:equip",
      "support": 2
     }
    }
   },
+  "KBD": {
+   "cat": "bloodcoll:tube",
+   "confidence": "high",
+   "itemclass": "21- Medical and Surgical Consumables",
+   "suspendedLines": 3,
+   "evidence": {
+    "strongNpcs": 3,
+    "weakNpcs": 7,
+    "distinctNpcs": 10,
+    "supportShare": 1.0,
+    "totalObservations": 10,
+    "runnerUp": null,
+    "crossItemclassVotesExcluded": 12
+   }
+  },
   "KCA": {
    "cat": "pathology:poct",
-   "confidence": "medium",
+   "confidence": "high",
    "itemclass": "24- Diagnostics, Equipment and Services",
    "suspendedLines": 1,
    "evidence": {
     "strongNpcs": 3,
     "weakNpcs": 10,
     "distinctNpcs": 13,
-    "supportShare": 0.615,
-    "totalObservations": 19,
+    "supportShare": 0.667,
+    "totalObservations": 18,
     "runnerUp": {
      "cat": "diabetes:strip",
      "support": 5
@@ -540,13 +603,19 @@
   },
   "BWG": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 3,
+   "suspendedLines": 4,
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
   "BWO": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 3,
+   "suspendedLines": 1,
+   "reason": "no eClass->cat observations",
+   "totalObservations": 0
+  },
+  "CJZ": {
+   "itemclass": "26- Facilities and Office Solutions",
+   "suspendedLines": 1,
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
@@ -576,28 +645,28 @@
   },
   "ECA": {
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 2,
+   "suspendedLines": 1,
    "strongNpcs": 0,
-   "weakNpcs": 2,
-   "distinctNpcs": 2,
-   "supportShare": 0.667,
-   "totalObservations": 3,
+   "weakNpcs": 1,
+   "distinctNpcs": 1,
+   "supportShare": 0.5,
+   "totalObservations": 2,
    "runnerUp": {
-    "cat": "wound:comp",
+    "cat": "wound:fa",
     "support": 1
    },
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
-   "candidateCat": "wound:fa"
+   "candidateCat": "wound:comp"
   },
   "ECG": {
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 1,
+   "suspendedLines": 2,
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
   "EGB": {
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 8,
+   "suspendedLines": 10,
    "strongNpcs": 3,
    "weakNpcs": 0,
    "distinctNpcs": 3,
@@ -610,6 +679,12 @@
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "orthotics:hosiery"
   },
+  "EHQ": {
+   "itemclass": "23- Rehabilitation and Community",
+   "suspendedLines": 1,
+   "reason": "no eClass->cat observations",
+   "totalObservations": 0
+  },
   "EHR": {
    "itemclass": "23- Rehabilitation and Community",
    "suspendedLines": 1,
@@ -621,18 +696,6 @@
    "runnerUp": null,
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "wound:fa"
-  },
-  "ELB": {
-   "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 1,
-   "strongNpcs": 0,
-   "weakNpcs": 1,
-   "distinctNpcs": 1,
-   "supportShare": 1.0,
-   "totalObservations": 1,
-   "runnerUp": null,
-   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
-   "candidateCat": "wound:adv"
   },
   "ELV": {
    "itemclass": "23- Rehabilitation and Community",
@@ -661,15 +724,9 @@
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "wound:adv"
   },
-  "EMA": {
-   "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 1,
-   "reason": "no eClass->cat observations",
-   "totalObservations": 0
-  },
   "EMQ": {
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 3,
+   "suspendedLines": 1,
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
@@ -686,12 +743,6 @@
    "candidateCat": "wound:adv"
   },
   "ENI": {
-   "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 1,
-   "reason": "no eClass->cat observations",
-   "totalObservations": 0
-  },
-  "ENU": {
    "itemclass": "23- Rehabilitation and Community",
    "suspendedLines": 1,
    "reason": "no eClass->cat observations",
@@ -739,6 +790,12 @@
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
+  "EVX": {
+   "itemclass": "21- Medical and Surgical Consumables",
+   "suspendedLines": 1,
+   "reason": "no eClass->cat observations",
+   "totalObservations": 0
+  },
   "FAD": {
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 1,
@@ -748,8 +805,14 @@
   "FAK": {
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 1,
-   "reason": "no eClass->cat observations",
-   "totalObservations": 0
+   "strongNpcs": 1,
+   "weakNpcs": 0,
+   "distinctNpcs": 1,
+   "supportShare": 1.0,
+   "totalObservations": 1,
+   "runnerUp": null,
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "nutrition:bile"
   },
   "FAL": {
    "itemclass": "22- Medical Technology",
@@ -767,12 +830,6 @@
   "FAM": {
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 51,
-   "reason": "no eClass->cat observations",
-   "totalObservations": 0
-  },
-  "FAR": {
-   "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 2,
    "strongNpcs": 0,
    "weakNpcs": 1,
    "distinctNpcs": 1,
@@ -781,6 +838,12 @@
    "runnerUp": null,
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "nutrition:dev"
+  },
+  "FAR": {
+   "itemclass": "21- Medical and Surgical Consumables",
+   "suspendedLines": 2,
+   "reason": "no eClass->cat observations",
+   "totalObservations": 0
   },
   "FBB": {
    "itemclass": "22- Medical Technology",
@@ -802,6 +865,18 @@
    "totalObservations": 0,
    "crossItemclassVotesExcluded": 5
   },
+  "FBG": {
+   "itemclass": "23- Rehabilitation and Community",
+   "suspendedLines": 1,
+   "strongNpcs": 0,
+   "weakNpcs": 1,
+   "distinctNpcs": 1,
+   "supportShare": 1.0,
+   "totalObservations": 1,
+   "runnerUp": null,
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "rehab:therapy"
+  },
   "FBU": {
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 35,
@@ -816,13 +891,19 @@
    },
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "theatres:electro",
-   "crossItemclassVotesExcluded": 7
+   "crossItemclassVotesExcluded": 4
   },
   "FBX": {
    "itemclass": "22- Medical Technology",
-   "suspendedLines": 58,
-   "reason": "no eClass->cat observations",
-   "totalObservations": 0
+   "suspendedLines": 60,
+   "strongNpcs": 0,
+   "weakNpcs": 2,
+   "distinctNpcs": 2,
+   "supportShare": 1.0,
+   "totalObservations": 2,
+   "runnerUp": null,
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "ortho:equip"
   },
   "FCB": {
    "itemclass": "22- Medical Technology",
@@ -838,7 +919,7 @@
    },
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "cardiology:equip",
-   "crossItemclassVotesExcluded": 4
+   "crossItemclassVotesExcluded": 5
   },
   "FCC": {
    "itemclass": "22- Medical Technology",
@@ -852,7 +933,7 @@
     "cat": "endoscopy:access",
     "support": 1
    },
-   "crossItemclassVotesExcluded": 4,
+   "crossItemclassVotesExcluded": 5,
    "reason": "no suspended line under this code is the same kind of product as the evidence (no shared head noun) — see shares_head_noun()",
    "candidateCat": "vascsurg:access"
   },
@@ -885,15 +966,24 @@
   },
   "FDA": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 3,
+   "suspendedLines": 2,
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
-  "FDH": {
+  "FDD": {
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 1,
-   "reason": "no eClass->cat observations",
-   "totalObservations": 0
+   "strongNpcs": 0,
+   "weakNpcs": 1,
+   "distinctNpcs": 1,
+   "supportShare": 0.333,
+   "totalObservations": 3,
+   "runnerUp": {
+    "cat": "respiratory:resp",
+    "support": 1
+   },
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "neonatal:equip"
   },
   "FDK": {
    "itemclass": "21- Medical and Surgical Consumables",
@@ -933,13 +1023,13 @@
   },
   "FEC": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 10,
+   "suspendedLines": 11,
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
   "FED": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 11,
+   "suspendedLines": 13,
    "strongNpcs": 0,
    "weakNpcs": 1,
    "distinctNpcs": 1,
@@ -951,7 +1041,7 @@
   },
   "FEE": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 7,
+   "suspendedLines": 6,
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
@@ -967,9 +1057,21 @@
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "theatres:drain"
   },
+  "FEW": {
+   "itemclass": "21- Medical and Surgical Consumables",
+   "suspendedLines": 1,
+   "strongNpcs": 1,
+   "weakNpcs": 0,
+   "distinctNpcs": 1,
+   "supportShare": 1.0,
+   "totalObservations": 1,
+   "runnerUp": null,
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "respiratory:resp"
+  },
   "FFH": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 2,
+   "suspendedLines": 3,
    "strongNpcs": 0,
    "weakNpcs": 1,
    "distinctNpcs": 1,
@@ -1009,14 +1111,8 @@
   "FJF": {
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 1,
-   "strongNpcs": 1,
-   "weakNpcs": 0,
-   "distinctNpcs": 1,
-   "supportShare": 1.0,
-   "totalObservations": 1,
-   "runnerUp": null,
-   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
-   "candidateCat": "monitoring:gen"
+   "reason": "no eClass->cat observations",
+   "totalObservations": 0
   },
   "FJH": {
    "itemclass": "21- Medical and Surgical Consumables",
@@ -1069,8 +1165,14 @@
   "FKV": {
    "itemclass": "23- Rehabilitation and Community",
    "suspendedLines": 1,
-   "reason": "no eClass->cat observations",
-   "totalObservations": 0
+   "strongNpcs": 1,
+   "weakNpcs": 0,
+   "distinctNpcs": 1,
+   "supportShare": 1.0,
+   "totalObservations": 1,
+   "runnerUp": null,
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "dental:cons"
   },
   "FMB": {
    "itemclass": "21- Medical and Surgical Consumables",
@@ -1092,7 +1194,7 @@
   },
   "FMG": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 2,
+   "suspendedLines": 3,
    "strongNpcs": 0,
    "weakNpcs": 3,
    "distinctNpcs": 3,
@@ -1129,12 +1231,6 @@
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "vascular:gen"
   },
-  "FMM": {
-   "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 1,
-   "reason": "no eClass->cat observations",
-   "totalObservations": 0
-  },
   "FMO": {
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 1,
@@ -1161,7 +1257,7 @@
   },
   "FNL": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 2,
+   "suspendedLines": 3,
    "strongNpcs": 0,
    "weakNpcs": 1,
    "distinctNpcs": 1,
@@ -1173,7 +1269,7 @@
   },
   "FNM": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 5,
+   "suspendedLines": 3,
    "strongNpcs": 0,
    "weakNpcs": 1,
    "distinctNpcs": 1,
@@ -1191,7 +1287,7 @@
   },
   "FNS": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 9,
+   "suspendedLines": 10,
    "strongNpcs": 1,
    "weakNpcs": 0,
    "distinctNpcs": 1,
@@ -1209,7 +1305,7 @@
   },
   "FPA": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 11,
+   "suspendedLines": 10,
    "strongNpcs": 2,
    "weakNpcs": 0,
    "distinctNpcs": 2,
@@ -1292,18 +1388,6 @@
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "vascsurg:stent"
   },
-  "FRS": {
-   "itemclass": "22- Medical Technology",
-   "suspendedLines": 3,
-   "strongNpcs": 0,
-   "weakNpcs": 2,
-   "distinctNpcs": 2,
-   "supportShare": 1.0,
-   "totalObservations": 2,
-   "runnerUp": null,
-   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
-   "candidateCat": "gastro:stent"
-  },
   "FRZ": {
    "itemclass": "22- Medical Technology",
    "suspendedLines": 2,
@@ -1318,7 +1402,7 @@
   },
   "FSG": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 2,
+   "suspendedLines": 1,
    "strongNpcs": 0,
    "weakNpcs": 2,
    "distinctNpcs": 2,
@@ -1361,7 +1445,7 @@
   },
   "FTE": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 47,
+   "suspendedLines": 50,
    "strongNpcs": 5,
    "weakNpcs": 2,
    "distinctNpcs": 7,
@@ -1370,6 +1454,21 @@
    "runnerUp": {
     "cat": "infection:latex",
     "support": 6
+   },
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "infection:nitrile"
+  },
+  "FTU": {
+   "itemclass": "21- Medical and Surgical Consumables",
+   "suspendedLines": 1,
+   "strongNpcs": 7,
+   "weakNpcs": 0,
+   "distinctNpcs": 7,
+   "supportShare": 0.424,
+   "totalObservations": 20,
+   "runnerUp": {
+    "cat": "theatres:glove",
+    "support": 11
    },
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "infection:nitrile"
@@ -1386,9 +1485,24 @@
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "endoscopy:uro"
   },
+  "FUR": {
+   "itemclass": "23- Rehabilitation and Community",
+   "suspendedLines": 2,
+   "strongNpcs": 1,
+   "weakNpcs": 0,
+   "distinctNpcs": 1,
+   "supportShare": 0.5,
+   "totalObservations": 3,
+   "runnerUp": {
+    "cat": "continence:ind",
+    "support": 2
+   },
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "continence:dr"
+  },
   "FUW": {
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 1,
+   "suspendedLines": 2,
    "strongNpcs": 0,
    "weakNpcs": 2,
    "distinctNpcs": 2,
@@ -1407,7 +1521,7 @@
   },
   "FVB": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 15,
+   "suspendedLines": 16,
    "strongNpcs": 20,
    "weakNpcs": 7,
    "distinctNpcs": 27,
@@ -1428,7 +1542,7 @@
   },
   "FVI": {
    "itemclass": "22- Medical Technology",
-   "suspendedLines": 7,
+   "suspendedLines": 6,
    "strongNpcs": 1,
    "weakNpcs": 1,
    "distinctNpcs": 2,
@@ -1447,23 +1561,35 @@
    "strongNpcs": 1,
    "weakNpcs": 1,
    "distinctNpcs": 2,
-   "supportShare": 0.75,
-   "totalObservations": 3,
-   "runnerUp": {
-    "cat": "wound:fa",
-    "support": 1
-   },
-   "reason": "no suspended line under this code is the same kind of product as the evidence (no shared head noun) — see shares_head_noun()",
+   "supportShare": 1.0,
+   "totalObservations": 2,
+   "runnerUp": null,
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "bloodcoll:set"
+  },
+  "FVM": {
+   "itemclass": "21- Medical and Surgical Consumables",
+   "suspendedLines": 1,
+   "strongNpcs": 11,
+   "weakNpcs": 2,
+   "distinctNpcs": 13,
+   "supportShare": 0.5,
+   "totalObservations": 29,
+   "runnerUp": {
+    "cat": "vascular:gen",
+    "support": 23
+   },
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "vascular:pivc"
   },
   "FVR": {
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 8,
-   "strongNpcs": 1,
-   "weakNpcs": 7,
-   "distinctNpcs": 8,
-   "supportShare": 0.375,
-   "totalObservations": 19,
+   "strongNpcs": 2,
+   "weakNpcs": 8,
+   "distinctNpcs": 10,
+   "supportShare": 0.444,
+   "totalObservations": 21,
    "runnerUp": {
     "cat": "bloodtx:grav",
     "support": 6
@@ -1471,6 +1597,12 @@
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "bloodtx:pump",
    "crossItemclassVotesExcluded": 1
+  },
+  "FVU": {
+   "itemclass": "21- Medical and Surgical Consumables",
+   "suspendedLines": 1,
+   "reason": "no eClass->cat observations",
+   "totalObservations": 0
   },
   "FWC": {
    "itemclass": "24- Diagnostics, Equipment and Services",
@@ -1496,8 +1628,8 @@
    "strongNpcs": 23,
    "weakNpcs": 15,
    "distinctNpcs": 38,
-   "supportShare": 0.678,
-   "totalObservations": 58,
+   "supportShare": 0.663,
+   "totalObservations": 60,
    "runnerUp": {
     "cat": "closure:haemo",
     "support": 24
@@ -1522,7 +1654,7 @@
   },
   "GBA": {
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 3,
+   "suspendedLines": 2,
    "strongNpcs": 0,
    "weakNpcs": 1,
    "distinctNpcs": 1,
@@ -1538,29 +1670,14 @@
    "strongNpcs": 1,
    "weakNpcs": 1,
    "distinctNpcs": 2,
-   "supportShare": 0.6,
-   "totalObservations": 4,
+   "supportShare": 0.75,
+   "totalObservations": 3,
    "runnerUp": {
     "cat": "audiology:hear",
-    "support": 2
+    "support": 1
    },
    "reason": "no suspended line under this code is the same kind of product as the evidence (no shared head noun) — see shares_head_noun()",
    "candidateCat": "audiology:diag"
-  },
-  "GFB": {
-   "itemclass": "22- Medical Technology",
-   "suspendedLines": 5,
-   "strongNpcs": 0,
-   "weakNpcs": 4,
-   "distinctNpcs": 4,
-   "supportShare": 0.571,
-   "totalObservations": 6,
-   "runnerUp": {
-    "cat": "audiology:impl",
-    "support": 3
-   },
-   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
-   "candidateCat": "audiology:acc"
   },
   "GFC": {
    "itemclass": "22- Medical Technology",
@@ -1586,15 +1703,24 @@
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
+  "GMA": {
+   "itemclass": "23- Rehabilitation and Community",
+   "suspendedLines": 2,
+   "reason": "no eClass->cat observations",
+   "totalObservations": 0
+  },
   "GMB": {
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 14,
+   "suspendedLines": 28,
    "strongNpcs": 0,
    "weakNpcs": 1,
    "distinctNpcs": 1,
-   "supportShare": 1.0,
-   "totalObservations": 1,
-   "runnerUp": null,
+   "supportShare": 0.5,
+   "totalObservations": 2,
+   "runnerUp": {
+    "cat": "orthotics:upper",
+    "support": 1
+   },
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "orthotics:brace"
   },
@@ -1603,7 +1729,7 @@
    "suspendedLines": 1,
    "reason": "no eClass->cat observations",
    "totalObservations": 0,
-   "crossItemclassVotesExcluded": 68
+   "crossItemclassVotesExcluded": 75
   },
   "GTB": {
    "itemclass": "23- Rehabilitation and Community",
@@ -1611,8 +1737,8 @@
    "strongNpcs": 0,
    "weakNpcs": 3,
    "distinctNpcs": 3,
-   "supportShare": 0.429,
-   "totalObservations": 6,
+   "supportShare": 0.5,
+   "totalObservations": 5,
    "runnerUp": {
     "cat": "facilities:clean",
     "support": 2
@@ -1622,15 +1748,18 @@
   },
   "GVF": {
    "itemclass": "23- Rehabilitation and Community",
-   "suspendedLines": 1,
+   "suspendedLines": 2,
    "strongNpcs": 0,
    "weakNpcs": 1,
    "distinctNpcs": 1,
-   "supportShare": 1.0,
-   "totalObservations": 1,
-   "runnerUp": null,
+   "supportShare": 0.5,
+   "totalObservations": 2,
+   "runnerUp": {
+    "cat": "rehab:walk",
+    "support": 1
+   },
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
-   "candidateCat": "rehab:walk"
+   "candidateCat": "rehab:bath"
   },
   "HAG": {
    "itemclass": "24- Diagnostics, Equipment and Services",
@@ -1665,6 +1794,18 @@
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "ophthalmology:glauc"
   },
+  "IVC": {
+   "itemclass": "22- Medical Technology",
+   "suspendedLines": 1,
+   "strongNpcs": 1,
+   "weakNpcs": 0,
+   "distinctNpcs": 1,
+   "supportShare": 1.0,
+   "totalObservations": 1,
+   "runnerUp": null,
+   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
+   "candidateCat": "ophthalmology:cons"
+  },
   "KBC": {
    "itemclass": "24- Diagnostics, Equipment and Services",
    "suspendedLines": 2,
@@ -1677,30 +1818,14 @@
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "pathology:consum"
   },
-  "KBD": {
-   "itemclass": "24- Diagnostics, Equipment and Services",
-   "suspendedLines": 3,
-   "strongNpcs": 3,
-   "weakNpcs": 5,
-   "distinctNpcs": 8,
-   "supportShare": 0.786,
-   "totalObservations": 11,
-   "runnerUp": {
-    "cat": "bloodcoll:abg",
-    "support": 1
-   },
-   "crossItemclassVotesExcluded": 9,
-   "reason": "no suspended line under this code is the same kind of product as the evidence (no shared head noun) — see shares_head_noun()",
-   "candidateCat": "pathology:consum"
-  },
   "KFF": {
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 1,
    "strongNpcs": 0,
-   "weakNpcs": 2,
-   "distinctNpcs": 2,
+   "weakNpcs": 1,
+   "distinctNpcs": 1,
    "supportShare": 1.0,
-   "totalObservations": 2,
+   "totalObservations": 1,
    "runnerUp": null,
    "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
    "candidateCat": "bloodcoll:tube"
@@ -1726,6 +1851,12 @@
    "reason": "no eClass->cat observations",
    "totalObservations": 0
   },
+  "TER": {
+   "itemclass": "26- Facilities and Office Solutions",
+   "suspendedLines": 1,
+   "reason": "no eClass->cat observations",
+   "totalObservations": 0
+  },
   "TPB": {
    "itemclass": "26- Facilities and Office Solutions",
    "suspendedLines": 1,
@@ -1734,7 +1865,7 @@
   },
   "VEB": {
    "itemclass": "21- Medical and Surgical Consumables",
-   "suspendedLines": 15,
+   "suspendedLines": 18,
    "strongNpcs": 1,
    "weakNpcs": 0,
    "distinctNpcs": 1,
@@ -1751,10 +1882,10 @@
    "itemclass": "21- Medical and Surgical Consumables",
    "suspendedLines": 1,
    "strongNpcs": 2,
-   "weakNpcs": 1,
-   "distinctNpcs": 3,
-   "supportShare": 0.385,
-   "totalObservations": 9,
+   "weakNpcs": 2,
+   "distinctNpcs": 4,
+   "supportShare": 0.429,
+   "totalObservations": 10,
    "runnerUp": {
     "cat": "skin-prep:wipe",
     "support": 5
@@ -1765,14 +1896,8 @@
   "YUR": {
    "itemclass": "23- Rehabilitation and Community",
    "suspendedLines": 2,
-   "strongNpcs": 0,
-   "weakNpcs": 1,
-   "distinctNpcs": 1,
-   "supportShare": 1.0,
-   "totalObservations": 1,
-   "runnerUp": null,
-   "reason": "evidence below the confidence floor (see thresholds in build_eclass_map.py)",
-   "candidateCat": "rehab:therapy"
+   "reason": "no eClass->cat observations",
+   "totalObservations": 0
   }
  },
  "inferred": {
