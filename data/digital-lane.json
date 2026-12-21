@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "20/12/2026",
- "generated": "2026-12-20",
+ "dataAsOf": "21/12/2026",
+ "generated": "2026-12-21",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,27 +22,84 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-12-12",
-   "to": "2026-12-20",
+   "from": "2026-12-13",
+   "to": "2026-12-21",
    "days": 8,
-   "run": "2026-12-20"
+   "run": "2026-12-21"
   },
   "notes": [
-   "Find a Tender (tender stage): 9 digital lane notice(s) from 2768 release(s) over 28 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-12",
-   "Find a Tender (planning stage): 5 digital lane notice(s) from 2768 release(s) over 28 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-12"
+   "Find a Tender (tender stage): 11 digital lane notice(s) from 3189 release(s) over 32 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-13",
+   "Find a Tender (planning stage): 6 digital lane notice(s) from 3189 release(s) over 32 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-13"
   ]
  },
  "counts": {
-  "awards": 529,
+  "awards": 532,
   "awardsClinical": 65,
-  "openNotices": 46,
+  "openNotices": 49,
   "openNoticesClinical": 11,
   "marketEngagement": 8,
   "marketEngagementClinical": 3
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Project Management Service",
+   "buyer": "The Christie NHS Foundation Trust",
+   "published": "2026-12-21",
+   "suppliers": [
+    "Softcat Plc"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-03-31",
+   "value": 59225.0,
+   "digitalCpv": [
+    "72224000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/120907-2026",
+   "ocid": "ocds-h6vhtk-07d7da"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "CNWL - SOW CNWL 06 – Ongoing Project Management Optimisation, Build and Support",
+   "buyer": "Central and North West London NHS Foundation Trust",
+   "published": "2026-12-21",
+   "suppliers": [
+    "Tecknuovo Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72222300"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/120826-2026",
+   "ocid": "ocds-h6vhtk-07d7a8"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Quality Management System Licences",
+   "buyer": "NHS Blood and Transplant",
+   "published": "2026-12-21",
+   "suppliers": [
+    "Ideagen Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/120794-2026",
+   "ocid": "ocds-h6vhtk-07d799"
+  },
   {
    "lane": "digital",
    "clinical": false,
@@ -10370,6 +10427,28 @@
    "clinical": false
   },
   {
+   "title": "Restricted to G Cloud 15 Provision of Network connectivity",
+   "buyer": "Rotherham Doncaster and South Humber NHS Foundation Trust",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-12-21",
+   "closingDate": "2027-01-22T12:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/121027-2026",
+   "source": "Find a Tender",
+   "cpv": "72260000",
+   "valueAmount": 350000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-07d81b",
+   "lane": "digital",
+   "digitalCpv": [
+    "72260000"
+   ],
+   "clinical": false
+  },
+  {
    "title": "AI Triage and Care Navigation: NHS App Programme Procurement",
    "buyer": "NHS Central East Integrated Care Board",
    "status": "active",
@@ -10411,6 +10490,31 @@
    "lane": "digital",
    "digitalCpv": [
     "48814200"
+   ],
+   "clinical": false
+  },
+  {
+   "title": "Framework for Digital Office and Transformation Solutions (DOTS)",
+   "buyer": "Guy's and St Thomas' NHS Foundation Trust",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-12-21",
+   "closingDate": "2027-01-29T13:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/120985-2026",
+   "source": "Find a Tender",
+   "cpv": "48000000",
+   "valueAmount": 735000000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-05cec4",
+   "lane": "digital",
+   "digitalCpv": [
+    "48000000",
+    "72000000",
+    "72200000",
+    "72512000"
    ],
    "clinical": false
   },
@@ -10488,6 +10592,36 @@
     "72212441",
     "72212442",
     "72224000"
+   ],
+   "clinical": false
+  },
+  {
+   "title": "Research Delivery Data and Intelligence (RDDI)",
+   "buyer": "NHS Business Services Authority",
+   "status": "planning",
+   "rawStatus": "planned",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-12-21",
+   "closingDate": "2027-02-26T12:00:00Z",
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/121016-2026",
+   "source": "Find a Tender",
+   "cpv": "48517000",
+   "valueAmount": 30000000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-07d816",
+   "lane": "digital",
+   "digitalCpv": [
+    "48000000",
+    "48517000",
+    "72000000",
+    "72212218",
+    "72212517",
+    "72222300",
+    "72262000",
+    "72263000",
+    "72268000"
    ],
    "clinical": false
   },
@@ -11590,6 +11724,12 @@
    "to": "2026-12-20",
    "days": 8,
    "run": "2026-12-20"
+  },
+  {
+   "from": "2026-12-13",
+   "to": "2026-12-21",
+   "days": 8,
+   "run": "2026-12-21"
   }
  ]
 }
