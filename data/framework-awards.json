@@ -13,22 +13,1443 @@
  "source": "Find a Tender Service (OCDS 1.1)",
  "source_url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages",
  "licence": "Open Government Licence",
- "generated": "2026-12-20T11:42:30+00:00",
+ "generated": "2026-12-21T14:22:51+00:00",
  "window_last_run": {
-  "from": "2026-12-17",
-  "to": "2026-12-20"
+  "from": "2026-12-18",
+  "to": "2026-12-21"
  },
  "health_relevance_rule": "Kept if the buyer name matches NHS / Integrated Care Board / Health Board, or any CPV code begins 33 (medical equipment and pharmaceuticals) or 851 (health services). Bare 'Trust' is not a match (academy and housing trusts would flood the feed). CPV 852 (veterinary) and 853 (social work) excluded.",
  "evidence_caveat": "A supplier named on a framework award is evidence they CAN supply through that framework. It is NOT evidence of uptake, volume or market share at any trust. Do not convert these records into share-of-market claims.",
  "counts": {
-  "awards": 5715,
-  "framework_awards": 352,
-  "with_named_suppliers": 4319,
-  "with_contract_end_date": 2252,
-  "with_max_extent_date": 375,
-  "distinct_buyers": 830
+  "awards": 5743,
+  "framework_awards": 354,
+  "with_named_suppliers": 4341,
+  "with_contract_end_date": 2264,
+  "with_max_extent_date": 380,
+  "distinct_buyers": 832
  },
  "awards": [
+  {
+   "ocid": "ocds-h6vhtk-0691da",
+   "notice_id": "120699-2026",
+   "tag": [
+    "planningUpdate"
+   ],
+   "published": "2026-12-21",
+   "title": "Adults Residential and Nursing Care Framework (Market Engagement Summary)",
+   "buyer": {
+    "name": "Southend-on-Sea City Council",
+    "ppon": "PJDT-6566-GZNX"
+   },
+   "is_framework": true,
+   "suppliers": [],
+   "supplier_count": 0,
+   "contracts": [],
+   "cpv": [
+    "85144100"
+   ],
+   "matched_by": "cpv_851_health_services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120699-2026",
+   "tenderValue": {
+    "amount": 296000000,
+    "currency": "GBP",
+    "basis": "estimated, including VAT"
+   }
+  },
+  {
+   "ocid": "ocds-h6vhtk-07ceb9",
+   "notice_id": "120681-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Berlin Ventricular Assist Devices",
+   "buyer": {
+    "name": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+    "ppon": "PPYL-1513-MZZL"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Berlin Heart GmbH",
+     "ppon": "PTVC-4489-ZCDN"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [],
+   "cpv": [
+    "33182000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120681-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07ce53",
+   "notice_id": "120692-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Fully automated robotic microtome system for histopathology laboratories",
+   "buyer": {
+    "name": "ST GEORGE'S UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+    "identifier": "GB-NHS-RJ7"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Morphle Labs",
+     "ppon": "PYQD-5871-GRJV"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2027-01-01",
+     "end": "2027-01-31",
+     "max_extent": null,
+     "signed": "2026-12-21",
+     "value": 600000,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "33100000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120692-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07c9a6",
+   "notice_id": "120650-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Provision of Micro-CT System's & Associated Products",
+   "buyer": {
+    "name": "ALDER HEY CHILDREN'S NHS FOUNDATION TRUST",
+    "identifier": "GB-NHS-RBS"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Nikon Metrology Europe NV",
+     "companies_house": "40074464"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2026-12-18",
+     "end": "2026-12-21",
+     "max_extent": null,
+     "signed": "2026-12-18",
+     "value": 574654,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "38582000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120650-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-06a565",
+   "notice_id": "120929-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Care Home Brokerage Services",
+   "buyer": {
+    "name": "The Dudley Group NHS Foundation Trust",
+    "ppon": "PRGP-5218-PVYD"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "How to Find a Care Home",
+     "ppon": "PTND-4335-LZDP"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2026-12-04",
+     "end": "2029-11-30",
+     "max_extent": "2031-11-30",
+     "signed": "2026-12-04",
+     "value": 900000.0,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "75122000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120929-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-061262",
+   "notice_id": "120725-2026",
+   "tag": [
+    "tenderUpdate"
+   ],
+   "published": "2026-12-21",
+   "title": "Diagnostic and Capital Equipment and Related Accessories and Services",
+   "buyer": {
+    "name": "SUPPLY CHAIN COORDINATION LIMITED",
+    "ppon": "PLLH-1887-BMRL"
+   },
+   "is_framework": true,
+   "suppliers": [],
+   "supplier_count": 0,
+   "contracts": [],
+   "cpv": [
+    "31211110",
+    "31500000",
+    "31520000",
+    "31524000",
+    "31682200",
+    "33100000",
+    "33110000",
+    "33111000",
+    "33111100",
+    "33111400",
+    "33111610",
+    "33111650",
+    "33111700",
+    "33111710",
+    "33111720",
+    "33111721",
+    "33111800",
+    "33112000",
+    "33112200",
+    "33112300",
+    "33113000",
+    "33113110",
+    "33115000",
+    "33115100",
+    "33115200"
+   ],
+   "matched_by": "cpv_33_medical",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120725-2026",
+   "tenderClosing": "2027-01-07T15:00:00+00:00",
+   "tenderValue": {
+    "amount": 5190939698.0,
+    "currency": "GBP",
+    "basis": "estimated, including VAT"
+   },
+   "framework": {
+    "method": "withAndWithoutReopeningCompetition",
+    "type": "open",
+    "open_scheme": true,
+    "scheme_end": "2031-04-02"
+   }
+  },
+  {
+   "ocid": "ocds-h6vhtk-06e837",
+   "notice_id": "120756-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Endotoxin Testing Consumables & Maintenance",
+   "buyer": {
+    "name": "NHS Wales Shared Services Partnership-Procurement Services (hosted by Velindre University NHS Trust)",
+    "identifier": "GB-NHS-RQF"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Cotton Mouton Diagnostics Ltd",
+     "ppon": "PJQZ-6917-CLCD"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2026-12-01",
+     "end": "2030-11-30",
+     "max_extent": "2031-11-30",
+     "signed": "2026-11-27",
+     "value": 98889.45,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "33140000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120756-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7f4",
+   "notice_id": "120954-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Head and Neck Outpatients",
+   "buyer": {
+    "name": "University Hospitals Coventry and Warwickshire NHS Trust",
+    "identifier": "GB-NHS-RKB"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "CIRCLE HEALTH GROUP LIMITED",
+     "companies_house": "02164270"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [],
+   "cpv": [
+    "85100000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120954-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7ed",
+   "notice_id": "120945-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Parkinson's Centre for Integrated Therapy",
+   "buyer": {
+    "name": "London and South East University Group",
+    "companies_house": "00986729"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "George Baby Thomas",
+     "ppon": "PCRT-1674-VRDP"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [],
+   "cpv": [
+    "85142100"
+   ],
+   "matched_by": "cpv_851_health_services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120945-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7ec",
+   "notice_id": "120943-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Orthodontic Service Support (Insourced Capacity)",
+   "buyer": {
+    "name": "UNITED LINCOLNSHIRE TEACHING HOSPITALS NHS TRUST",
+    "identifier": "GB-FTS-161943"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "KPI Health",
+     "companies_house": "13363117"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-12-21",
+     "value": 225000,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "85131100"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120943-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7e7",
+   "notice_id": "120932-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "WAS-DCO-64988 - Lawray Phase 3 Building Condition Surveys -36 Sites",
+   "buyer": {
+    "name": "Welsh Ambulance Services NHS Trust",
+    "identifier": "GB-FTS-187590"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Lawray Limited",
+     "identifier": "GB-FTS-189106"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-12-21",
+     "value": 62403.69,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "71315400"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120932-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7e5",
+   "notice_id": "120926-2026",
+   "tag": [
+    "planning"
+   ],
+   "published": "2026-12-21",
+   "title": "NP178/27",
+   "buyer": {
+    "name": "The Common Services Agency (more commonly known as Public Services Delivery Scotland) (PSD Scotland)",
+    "identifier": "GB-FTS-179412"
+   },
+   "is_framework": false,
+   "suppliers": [],
+   "supplier_count": 0,
+   "contracts": [],
+   "cpv": [
+    "33170000",
+    "33171110"
+   ],
+   "matched_by": "cpv_33_medical",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120926-2026",
+   "tenderValue": {
+    "amount": 16000000,
+    "currency": "GBP",
+    "basis": "estimated, excluding VAT"
+   }
+  },
+  {
+   "ocid": "ocds-h6vhtk-051f01",
+   "notice_id": "120908-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Wipes for Surface Cleaning & Disinfection 2026",
+   "buyer": {
+    "name": "SUPPLY CHAIN COORDINATION LIMITED",
+    "ppon": "PLLH-1887-BMRL"
+   },
+   "is_framework": true,
+   "suppliers": [
+    {
+     "name": "Gama Healthcare Ltd",
+     "ppon": "PPBZ-6256-TJCR"
+    },
+    {
+     "name": "SCHULKE & MAYR UK LIMITED",
+     "ppon": "PMQH-4847-MGWD"
+    },
+    {
+     "name": "PAL INTERNATIONAL LIMITED",
+     "ppon": "PCNR-3278-TPWT"
+    },
+    {
+     "name": "LINC MEDICAL SYSTEMS LIMITED",
+     "ppon": "PNNV-6456-QQYD"
+    },
+    {
+     "name": "Arrow County Supplies Limited",
+     "ppon": "PVVW-2883-XQWD"
+    },
+    {
+     "name": "HC INNOVATIONS LTD",
+     "ppon": "PNCL-9286-JPLM"
+    },
+    {
+     "name": "Lyreco UK Medical",
+     "ppon": "PBDD-4873-GRGH"
+    },
+    {
+     "name": "SARACO INDUSTRIES LIMITED",
+     "ppon": "PZTN-8375-LCLP"
+    },
+    {
+     "name": "PDI (EMEA) LTD",
+     "ppon": "PYLX-8564-YYZL"
+    },
+    {
+     "name": "Nuvik UK Ltd",
+     "ppon": "PYZJ-6199-WZNM"
+    },
+    {
+     "name": "Valley Northern Limited",
+     "ppon": "PHVQ-9674-GLNJ"
+    },
+    {
+     "name": "Vernacare International Limited",
+     "ppon": "PGPJ-3819-RGTR"
+    },
+    {
+     "name": "Guest Medical Limited",
+     "ppon": "PZCJ-1559-YVGZ"
+    }
+   ],
+   "supplier_count": 13,
+   "contracts": [
+    {
+     "start": "2026-07-06",
+     "end": "2029-07-05",
+     "max_extent": "2030-07-05",
+     "signed": "2026-04-01",
+     "value": 124909710,
+     "currency": "GBP"
+    },
+    {
+     "start": "2026-07-06",
+     "end": "2029-07-05",
+     "max_extent": "2030-07-05",
+     "signed": "2026-04-01",
+     "value": 84748550,
+     "currency": "GBP"
+    },
+    {
+     "start": "2026-07-06",
+     "end": "2029-07-05",
+     "max_extent": "2030-07-05",
+     "signed": "2026-04-01",
+     "value": 3937036,
+     "currency": "GBP"
+    },
+    {
+     "start": "2026-07-06",
+     "end": "2029-07-05",
+     "max_extent": "2030-07-05",
+     "signed": "2026-04-01",
+     "value": 6975136,
+     "currency": "GBP"
+    },
+    {
+     "start": "2026-07-06",
+     "end": "2029-07-05",
+     "max_extent": "2030-07-05",
+     "signed": "2026-04-01",
+     "value": 20100206,
+     "currency": "GBP"
+    },
+    {
+     "start": "2026-07-06",
+     "end": "2029-07-05",
+     "max_extent": "2030-07-05",
+     "signed": "2026-04-01",
+     "value": 7240000,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "33141118"
+   ],
+   "matched_by": "cpv_33_medical",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120908-2026",
+   "framework": {
+    "method": "withAndWithoutReopeningCompetition",
+    "type": "closed",
+    "open_scheme": null,
+    "scheme_end": null
+   }
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7da",
+   "notice_id": "120907-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Project Management Service",
+   "buyer": {
+    "name": "The Christie NHS Foundation Trust",
+    "ppon": "PTTQ-9511-YPYH"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Softcat Plc",
+     "companies_house": "02174990"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2026-11-01",
+     "end": "2027-03-31",
+     "max_extent": null,
+     "signed": "2026-10-31",
+     "value": 59225.0,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "72224000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120907-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7d2",
+   "notice_id": "120904-2026",
+   "tag": [
+    "planningUpdate"
+   ],
+   "published": "2026-12-21",
+   "title": "Engagement support for HPV vaccination 16–19-year-old in Education catch up",
+   "buyer": {
+    "name": "University College London Hospitals NHS FT",
+    "ppon": "PYRL-5371-BNMH"
+   },
+   "is_framework": false,
+   "suppliers": [],
+   "supplier_count": 0,
+   "contracts": [],
+   "cpv": [
+    "98000000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120904-2026",
+   "tenderValue": {
+    "amount": 50000.0,
+    "currency": "GBP",
+    "basis": "estimated, including VAT"
+   }
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7d6",
+   "notice_id": "120900-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Powered Respirator Protective Suits (PRPS GEN 3)",
+   "buyer": {
+    "name": "NORTH WEST AMBULANCE SERVICE NHS TRUST",
+    "identifier": "GB-NHS-RX7"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "RESPIREX INTERNATIONAL LIMITED",
+     "companies_house": "00592506"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2026-11-13",
+     "end": "2027-11-13",
+     "max_extent": null,
+     "signed": "2026-11-13",
+     "value": 81700.0,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "35113410"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120900-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7d4",
+   "notice_id": "120897-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Maintenance contract for Mass Spectrometer",
+   "buyer": {
+    "name": "Leeds Teaching Hospitals NHS Trust",
+    "ppon": "PNQG-8433-QXBP"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "AB Sciex UK Limited",
+     "ppon": "PZYD-7619-YBGZ"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [],
+   "cpv": [
+    "50421000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120897-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7d1",
+   "notice_id": "120894-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "CSP27169 - Quartz cuvettes",
+   "buyer": {
+    "name": "UK Research and Innovation",
+    "ppon": "PDQJ-7126-JDHG"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "STARNA SCIENTIFIC LIMITED",
+     "companies_house": "00793931"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2026-12-17",
+     "end": "2026-12-31",
+     "max_extent": null,
+     "signed": "2026-12-16",
+     "value": 14890.2,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "33793000"
+   ],
+   "matched_by": "cpv_33_medical",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120894-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7ce",
+   "notice_id": "120891-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Insourcing of Clinical Support Service",
+   "buyer": {
+    "name": "East of England Community Health and Care NHS Trust",
+    "identifier": "GB-NHS-RY3"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Globe Locums",
+     "companies_house": "07623256"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-12-07",
+     "value": 100000,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "85100000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120891-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7c7",
+   "notice_id": "120879-2026",
+   "tag": [
+    "planning"
+   ],
+   "published": "2026-12-21",
+   "title": "27-03 Student Support Services",
+   "buyer": {
+    "name": "University of Wolverhampton",
+    "identifier": "GB-CHC-EW45579"
+   },
+   "is_framework": true,
+   "suppliers": [],
+   "supplier_count": 0,
+   "contracts": [],
+   "cpv": [
+    "80400000",
+    "85100000"
+   ],
+   "matched_by": "cpv_851_health_services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120879-2026",
+   "tenderClosing": "2027-02-26T23:59:59Z",
+   "tenderValue": {
+    "amount": 500000,
+    "currency": "GBP",
+    "basis": "estimated, including VAT"
+   },
+   "framework": {
+    "method": null,
+    "type": null,
+    "open_scheme": true,
+    "scheme_end": null
+   }
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7c2",
+   "notice_id": "120871-2026",
+   "tag": [
+    "tender"
+   ],
+   "published": "2026-12-21",
+   "title": "BCU-CP-64445 PROVISION OF LEVEL 2 WEIGHT MANAGEMENT SUPPORT FOR BETSI CADWALADR HEALTH BOARD",
+   "buyer": {
+    "name": "Betsi Cadwaladr University Health Board",
+    "identifier": "GB-FTS-76562"
+   },
+   "is_framework": false,
+   "suppliers": [],
+   "supplier_count": 0,
+   "contracts": [],
+   "cpv": [
+    "85100000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120871-2026",
+   "tenderClosing": "2027-01-28T12:00:00Z",
+   "tenderValue": {
+    "amount": 250000,
+    "currency": "GBP",
+    "basis": "estimated, excluding VAT"
+   }
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7ba",
+   "notice_id": "120860-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "WHHT - Panel & Fire Damper Replacement",
+   "buyer": {
+    "name": "West Hertfordshire Teaching Hospitals NHS Trust",
+    "ppon": "PQPL-8842-GLBD"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Swegon Limited",
+     "ppon": "PVPM-8236-VQJM"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2026-12-18",
+     "end": "2027-04-18",
+     "max_extent": null,
+     "signed": "2026-12-17",
+     "value": 11156.0,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "79993000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120860-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7b8",
+   "notice_id": "120858-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "DHC DH1441 Trust HQ MVHR Installation Works",
+   "buyer": {
+    "name": "Dorset HealthCare University NHS Foundation Trust",
+    "ppon": "PNYJ-1818-YVWW"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Sinewave Electrical Contactor Ltd",
+     "companies_house": "14603962"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2027-02-15",
+     "end": "2027-06-30",
+     "max_extent": null,
+     "signed": "2026-12-18",
+     "value": 348935.04,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "45331210"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120858-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7b5",
+   "notice_id": "120855-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Community Pharmacy Public Health Locally Enhanced Services",
+   "buyer": {
+    "name": "Plymouth City Council",
+    "companies_house": "PBQP-8499-TLMP"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Ascent Elburton T/A Springfield Pharmacy",
+     "companies_house": "11106510"
+    },
+    {
+     "name": "Bestway National Chemists T/A Well",
+     "companies_house": "9010492"
+    },
+    {
+     "name": "Boots UK Limited",
+     "companies_house": "928555"
+    },
+    {
+     "name": "Cattedown Pharmacy (Kimiver Ltd)",
+     "companies_house": "15544130"
+    },
+    {
+     "name": "Day Lewis Plc",
+     "companies_house": "1202866"
+    },
+    {
+     "name": "King Street Pharmacy (Modbury Pharmacy Limited)",
+     "companies_house": "4455203"
+    },
+    {
+     "name": "Milehouse Pharmacy (Helen Tugwell and Co. Ltd.)",
+     "companies_house": "6530957"
+    },
+    {
+     "name": "Poolearth Ltd",
+     "companies_house": "3475059"
+    },
+    {
+     "name": "Speedwell Pharmacy - Manor Pharmacy (Wheathampstead) Limited",
+     "companies_house": "1030841"
+    },
+    {
+     "name": "Superdrug Pharmacy (New George St)",
+     "companies_house": "807043"
+    },
+    {
+     "name": "Tesco Stores Ltd",
+     "companies_house": "519500"
+    },
+    {
+     "name": "W M Morrisons Supermarkets PLC",
+     "companies_house": "00358949"
+    }
+   ],
+   "supplier_count": 12,
+   "contracts": [
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    },
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-04-01",
+     "value": 0.01,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "85149000"
+   ],
+   "matched_by": "cpv_851_health_services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120855-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7b0",
+   "notice_id": "120845-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "NHS Sub-Contract for the provision of Gastroenterology Outpatient Services 2026/27",
+   "buyer": {
+    "name": "JAMES PAGET UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+    "identifier": "GB-FTS-155007"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Medefer Ltd",
+     "identifier": "GB-FTS-179913"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-10-21",
+     "value": 272256,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "85110000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120845-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7ae",
+   "notice_id": "120842-2026",
+   "tag": [
+    "planning"
+   ],
+   "published": "2026-12-21",
+   "title": "Extra Care Housing Bedale",
+   "buyer": {
+    "name": "The North Yorkshire Council",
+    "ppon": "PNXY-8263-XCNL"
+   },
+   "is_framework": false,
+   "suppliers": [],
+   "supplier_count": 0,
+   "contracts": [],
+   "cpv": [
+    "45000000",
+    "70333000",
+    "85000000",
+    "85100000",
+    "85140000",
+    "85144000",
+    "85144100",
+    "85323000"
+   ],
+   "matched_by": "cpv_851_health_services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120842-2026",
+   "tenderValue": {
+    "amount": 0,
+    "currency": "GBP",
+    "basis": "estimated, including VAT"
+   }
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d7a8",
+   "notice_id": "120826-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "CNWL - SOW CNWL 06 – Ongoing Project Management Optimisation, Build and Support",
+   "buyer": {
+    "name": "Central and North West London NHS Foundation Trust",
+    "ppon": "PQNQ-2236-WRPR"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Tecknuovo Limited",
+     "companies_house": "09611416"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [],
+   "cpv": [
+    "72222300"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120826-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-06909b",
+   "notice_id": "120819-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "NHS SY ICB - IPS for SMI",
+   "buyer": {
+    "name": "NHS South Yorkshire Integrated Care Board",
+    "ppon": "PPTG-3156-TGWG"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "South Yorkshire Housing Association Limited",
+     "ppon": "PHVQ-9737-WQYY"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2026-10-12",
+     "end": "2029-09-30",
+     "max_extent": "2031-09-30",
+     "signed": "2026-10-12",
+     "value": 14000000.0,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "79610000",
+    "85312300",
+    "85312310",
+    "85312320"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120819-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d799",
+   "notice_id": "120794-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Quality Management System Licences",
+   "buyer": {
+    "name": "NHS Blood and Transplant",
+    "ppon": "PDBY-6395-VWBP"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "Ideagen Limited",
+     "companies_house": "05676559"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [],
+   "cpv": [
+    "72000000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120794-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d772",
+   "notice_id": "120701-2026",
+   "tag": [
+    "tender"
+   ],
+   "published": "2026-12-21",
+   "title": "BCU-ITT-64940 - Safe Clean Care – Cohort Ward",
+   "buyer": {
+    "name": "Betsi Cadwaladr University Health Board",
+    "ppon": "PHBY-3981-QBMR"
+   },
+   "is_framework": false,
+   "suppliers": [],
+   "supplier_count": 0,
+   "contracts": [],
+   "cpv": [
+    "45000000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120701-2026",
+   "tenderClosing": "2027-01-18T12:00:00+00:00",
+   "tenderValue": {
+    "amount": 768000.0,
+    "currency": "GBP",
+    "basis": "estimated, including VAT"
+   }
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d771",
+   "notice_id": "120700-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "SWAST-1001-FM-20-21 Project Manager for Skypark Works",
+   "buyer": {
+    "name": "SOUTH WESTERN AMBULANCE SERVICE NHS FOUNDATION TRUST",
+    "identifier": "GB-NHS-RYF"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "INSITE PROJECTS LTD",
+     "companies_house": "12459163"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [],
+   "cpv": [
+    "71541000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120700-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d76a",
+   "notice_id": "120696-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Provision of Breyanzi CAR POS T-Cells",
+   "buyer": {
+    "name": "The Clatterbridge Cancer Centre NHS Foundation Trust",
+    "ppon": "PPHY-1169-GBXY"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "BRISTOL-MYERS SQUIBB PHARMACEUTICALS LIMITED",
+     "companies_house": "02487574"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [],
+   "cpv": [
+    "33600000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120696-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d75c",
+   "notice_id": "120667-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Provision of Aucatzyl Treatment Products",
+   "buyer": {
+    "name": "The Clatterbridge Cancer Centre NHS Foundation Trust",
+    "ppon": "PPHY-1169-GBXY"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "AUTOLUS LIMITED",
+     "companies_house": "09115837"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [],
+   "cpv": [
+    "33652000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120667-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d759",
+   "notice_id": "120655-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-21",
+   "title": "Provision of NHS Health Checks & LARC Digital Infrastructure",
+   "buyer": {
+    "name": "North Northamptonshire Council",
+    "ppon": "PQCM-5634-HGCN"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "PRESCRIBING SERVICES LTD",
+     "companies_house": "05913240"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": "2027-04-01",
+     "end": "2030-03-31",
+     "max_extent": "2031-03-31",
+     "signed": "2026-11-25",
+     "value": 100000,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "48000000",
+    "85100000"
+   ],
+   "matched_by": "cpv_851_health_services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120655-2026"
+  },
+  {
+   "ocid": "ocds-h6vhtk-07d753",
+   "notice_id": "120643-2026",
+   "tag": [
+    "award",
+    "contract"
+   ],
+   "published": "2026-12-20",
+   "title": "Early Intervention Emotional Health and Wellbeing Service",
+   "buyer": {
+    "name": "NHS NOTTINGHAM AND NOTTINGHAMSHIRE INTEGRATED CARE BOARD",
+    "identifier": "GB-FTS-139719"
+   },
+   "is_framework": false,
+   "suppliers": [
+    {
+     "name": "The Centre Place",
+     "identifier": "GB-FTS-189307"
+    }
+   ],
+   "supplier_count": 1,
+   "contracts": [
+    {
+     "start": null,
+     "end": null,
+     "max_extent": null,
+     "signed": "2026-12-14",
+     "value": 148254,
+     "currency": "GBP"
+    }
+   ],
+   "cpv": [
+    "85100000"
+   ],
+   "matched_by": "buyer_name",
+   "url": "https://www.find-tender.service.gov.uk/Notice/120643-2026"
+  },
   {
    "ocid": "ocds-h6vhtk-07d533",
    "notice_id": "120090-2026",
@@ -11172,33 +12593,6 @@
    }
   },
   {
-   "ocid": "ocds-h6vhtk-0691da",
-   "notice_id": "118020-2026",
-   "tag": [
-    "planningUpdate"
-   ],
-   "published": "2026-12-14",
-   "title": "Adults Residential and Nursing Care Framework (Market Engagement Summary)",
-   "buyer": {
-    "name": "Southend-on-Sea City Council",
-    "ppon": "PJDT-6566-GZNX"
-   },
-   "is_framework": true,
-   "suppliers": [],
-   "supplier_count": 0,
-   "contracts": [],
-   "cpv": [
-    "85144100"
-   ],
-   "matched_by": "cpv_851_health_services",
-   "url": "https://www.find-tender.service.gov.uk/Notice/118020-2026",
-   "tenderValue": {
-    "amount": 296000000,
-    "currency": "GBP",
-    "basis": "estimated, including VAT"
-   }
-  },
-  {
    "ocid": "ocds-h6vhtk-07c345",
    "notice_id": "118130-2026",
    "tag": [
@@ -19486,34 +20880,6 @@
    "url": "https://www.find-tender.service.gov.uk/Notice/116771-2026"
   },
   {
-   "ocid": "ocds-h6vhtk-07ceb9",
-   "notice_id": "116768-2026",
-   "tag": [
-    "awardUpdate",
-    "contractUpdate"
-   ],
-   "published": "2026-12-09",
-   "title": "Berlin Ventricular Assist Devices",
-   "buyer": {
-    "name": "Great Ormond Street Hospital for Children NHS Foundation Trust",
-    "ppon": "PPYL-1513-MZZL"
-   },
-   "is_framework": false,
-   "suppliers": [
-    {
-     "name": "Berlin Heart GmbH",
-     "ppon": "PTVC-4489-ZCDN"
-    }
-   ],
-   "supplier_count": 1,
-   "contracts": [],
-   "cpv": [
-    "33182000"
-   ],
-   "matched_by": "buyer_name",
-   "url": "https://www.find-tender.service.gov.uk/Notice/116768-2026"
-  },
-  {
    "ocid": "ocds-h6vhtk-07ce2a",
    "notice_id": "116745-2026",
    "tag": [
@@ -19999,34 +21365,6 @@
     "currency": "GBP",
     "basis": "estimated, including VAT"
    }
-  },
-  {
-   "ocid": "ocds-h6vhtk-07ce53",
-   "notice_id": "116607-2026",
-   "tag": [
-    "award",
-    "contract"
-   ],
-   "published": "2026-12-09",
-   "title": "Fully automated robotic microtome system for histopathology laboratories",
-   "buyer": {
-    "name": "ST GEORGE'S UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
-    "identifier": "GB-NHS-RJ7"
-   },
-   "is_framework": false,
-   "suppliers": [
-    {
-     "name": "Morphle Labs",
-     "ppon": "PYQD-5871-GRJV"
-    }
-   ],
-   "supplier_count": 1,
-   "contracts": [],
-   "cpv": [
-    "33100000"
-   ],
-   "matched_by": "buyer_name",
-   "url": "https://www.find-tender.service.gov.uk/Notice/116607-2026"
   },
   {
    "ocid": "ocds-h6vhtk-07ce6d",
@@ -31068,34 +32406,6 @@
    ],
    "matched_by": "buyer_name",
    "url": "https://www.find-tender.service.gov.uk/Notice/114507-2026"
-  },
-  {
-   "ocid": "ocds-h6vhtk-07c9a6",
-   "notice_id": "114502-2026",
-   "tag": [
-    "award",
-    "contract"
-   ],
-   "published": "2026-12-03",
-   "title": "Provision of Micro-CT System's & Associated Products",
-   "buyer": {
-    "name": "ALDER HEY CHILDREN'S NHS FOUNDATION TRUST",
-    "identifier": "GB-NHS-RBS"
-   },
-   "is_framework": false,
-   "suppliers": [
-    {
-     "name": "Nikon Metrology Europe NV",
-     "companies_house": "40074464"
-    }
-   ],
-   "supplier_count": 1,
-   "contracts": [],
-   "cpv": [
-    "38582000"
-   ],
-   "matched_by": "buyer_name",
-   "url": "https://www.find-tender.service.gov.uk/Notice/114502-2026"
   },
   {
    "ocid": "ocds-h6vhtk-07c9db",
@@ -51455,34 +52765,6 @@
    }
   },
   {
-   "ocid": "ocds-h6vhtk-06a565",
-   "notice_id": "110365-2026",
-   "tag": [
-    "award",
-    "contract"
-   ],
-   "published": "2026-11-20",
-   "title": "Care Home Brokerage Services",
-   "buyer": {
-    "name": "The Dudley Group NHS Foundation Trust",
-    "ppon": "PRGP-5218-PVYD"
-   },
-   "is_framework": false,
-   "suppliers": [
-    {
-     "name": "How to Find a Care Home",
-     "ppon": "PTND-4335-LZDP"
-    }
-   ],
-   "supplier_count": 1,
-   "contracts": [],
-   "cpv": [
-    "75122000"
-   ],
-   "matched_by": "buyer_name",
-   "url": "https://www.find-tender.service.gov.uk/Notice/110365-2026"
-  },
-  {
    "ocid": "ocds-h6vhtk-07c0d4",
    "notice_id": "110364-2026",
    "tag": [
@@ -61137,58 +62419,6 @@
    }
   },
   {
-   "ocid": "ocds-h6vhtk-061262",
-   "notice_id": "108075-2026",
-   "tag": [
-    "tenderUpdate"
-   ],
-   "published": "2026-11-13",
-   "title": "Diagnostic and Capital Equipment and Related Accessories and Services",
-   "buyer": {
-    "name": "SUPPLY CHAIN COORDINATION LIMITED",
-    "ppon": "PLLH-1887-BMRL"
-   },
-   "is_framework": true,
-   "suppliers": [],
-   "supplier_count": 0,
-   "contracts": [],
-   "cpv": [
-    "31211110",
-    "31500000",
-    "31520000",
-    "31524000",
-    "31682200",
-    "33100000",
-    "33110000",
-    "33111000",
-    "33111100",
-    "33111400",
-    "33111610",
-    "33111650",
-    "33111700",
-    "33111710",
-    "33111720",
-    "33111721",
-    "33111800",
-    "33112000",
-    "33112200",
-    "33112300",
-    "33113000",
-    "33113110",
-    "33115000",
-    "33115100",
-    "33115200"
-   ],
-   "matched_by": "cpv_33_medical",
-   "url": "https://www.find-tender.service.gov.uk/Notice/108075-2026",
-   "framework": {
-    "method": "withAndWithoutReopeningCompetition",
-    "type": "open",
-    "open_scheme": true,
-    "scheme_end": "2031-04-02"
-   }
-  },
-  {
    "ocid": "ocds-h6vhtk-06cc52",
    "notice_id": "108103-2026",
    "tag": [
@@ -68374,34 +69604,6 @@
    ],
    "matched_by": "buyer_name",
    "url": "https://www.find-tender.service.gov.uk/Notice/105979-2026"
-  },
-  {
-   "ocid": "ocds-h6vhtk-06e837",
-   "notice_id": "106042-2026",
-   "tag": [
-    "award",
-    "contract"
-   ],
-   "published": "2026-11-09",
-   "title": "Endotoxin Testing Consumables & Maintenance",
-   "buyer": {
-    "name": "NHS Wales Shared Services Partnership-Procurement Services (hosted by Velindre University NHS Trust)",
-    "ppon": "PXWV-6492-CGMN"
-   },
-   "is_framework": false,
-   "suppliers": [
-    {
-     "name": "Cotton Mouton Diagnostics Ltd",
-     "ppon": "PJQZ-6917-CLCD"
-    }
-   ],
-   "supplier_count": 1,
-   "contracts": [],
-   "cpv": [
-    "33140000"
-   ],
-   "matched_by": "buyer_name",
-   "url": "https://www.find-tender.service.gov.uk/Notice/106042-2026"
   },
   {
    "ocid": "ocds-h6vhtk-07b7dc",
