@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "21/12/2026",
- "generated": "2026-12-21",
+ "dataAsOf": "22/12/2026",
+ "generated": "2026-12-22",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,27 +22,184 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-12-13",
-   "to": "2026-12-21",
+   "from": "2026-12-14",
+   "to": "2026-12-22",
    "days": 8,
-   "run": "2026-12-21"
+   "run": "2026-12-22"
   },
   "notes": [
-   "Find a Tender (tender stage): 11 digital lane notice(s) from 3189 release(s) over 32 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-13",
-   "Find a Tender (planning stage): 6 digital lane notice(s) from 3189 release(s) over 32 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-13"
+   "Find a Tender (tender stage): 11 digital lane notice(s) from 3600 release(s) over 36 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-14",
+   "Find a Tender (planning stage): 7 digital lane notice(s) from 3600 release(s) over 36 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-14"
   ]
  },
  "counts": {
-  "awards": 532,
-  "awardsClinical": 65,
+  "awards": 544,
+  "awardsClinical": 66,
   "openNotices": 49,
   "openNoticesClinical": 11,
   "marketEngagement": 8,
   "marketEngagementClinical": 3
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "NENC120 GPIT and Corporate IT Service Provision for NENC ICB",
+   "buyer": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
+   "published": "2026-12-22",
+   "suppliers": [
+    "N3I LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72222300"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121385-2026",
+   "ocid": "ocds-h6vhtk-07d2d5"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "PRO-172 2026_27 Content Creation",
+   "buyer": "Leeds and York Partnership NHS Foundation Trust",
+   "published": "2026-12-22",
+   "suppliers": [
+    "Deadline Digital Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-12-02",
+   "value": 20000.0,
+   "digitalCpv": [
+    "72212783"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121303-2026",
+   "ocid": "ocds-h6vhtk-07ce39"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "CPC Drive: Salary Sacrifice for Cars, Vehicle Leasing and Vehicle Hire",
+   "buyer": "Leeds and York Partnership NHS Foundation Trust, trading as North of England NHS Commercial Procurement Collaborative (\"NOE CPC\")",
+   "published": "2026-12-22",
+   "suppliers": [
+    "Tuskerdirect Limited",
+    "FleetEV Limited",
+    "GMP Drivercare Ltd"
+   ],
+   "isFramework": true,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000",
+    "72260000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121366-2026",
+   "ocid": "ocds-h6vhtk-052859"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "HPFT - Values Screener",
+   "buyer": "Hertfordshire Partnership University NHS Foundation Trust",
+   "published": "2026-12-22",
+   "suppliers": [
+    "A Kind Life Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": "2028-03-31",
+   "value": 25000.0,
+   "digitalCpv": [
+    "72260000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121314-2026",
+   "ocid": "ocds-h6vhtk-07d8c2"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Arbutus Analyzer audit software & support",
+   "buyer": "York and Scarborough Teaching Hospital NHS Foundation Trust",
+   "published": "2026-12-22",
+   "suppliers": [
+    "Technology4Business Ltd."
+   ],
+   "isFramework": false,
+   "contractEnd": "2028-12-31",
+   "value": 13741.56,
+   "digitalCpv": [
+    "48517000",
+    "72261000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121261-2026",
+   "ocid": "ocds-h6vhtk-07d89b"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "CNWL - SOW CNWL 08 – Project Management Services for AVT Pilots and SystmOne Opt",
+   "buyer": "Central and North West London NHS Foundation Trust",
+   "published": "2026-12-22",
+   "suppliers": [
+    "Tecknuovo Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72222300"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121208-2026",
+   "ocid": "ocds-h6vhtk-07d87e"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Enterprise Knowledge and Document Management Platform",
+   "buyer": "North West Anglia NHS Foundation Trust",
+   "published": "2026-12-22",
+   "suppliers": [
+    "Eolas Medical Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": "2029-12-09",
+   "value": 80100.0,
+   "digitalCpv": [
+    "48000000",
+    "72260000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121145-2026",
+   "ocid": "ocds-h6vhtk-07d85b"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Clinical Audit Management Software",
+   "buyer": "BUCKINGHAMSHIRE HEALTHCARE NHS TRUST",
+   "published": "2026-12-22",
+   "suppliers": [
+    "MEANTIME AMAT LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": 67500,
+   "digitalCpv": [
+    "72212517"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121142-2026",
+   "ocid": "ocds-h6vhtk-07d859"
+  },
   {
    "lane": "digital",
    "clinical": false,
@@ -99,6 +256,123 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/120794-2026",
    "ocid": "ocds-h6vhtk-07d799"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Alamut Visual Plus",
+   "buyer": "Manchester University NHS Foundation Trust",
+   "published": "2026-12-21",
+   "suppliers": [
+    "SOPHiA GENETICS Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-12-02",
+   "value": 53230.8,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121108-2026",
+   "ocid": "ocds-h6vhtk-07d847"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "planning",
+   "title": "NHSL415-27 Provision of Structured Cabling and Associated Passive Network Infrastructure Services",
+   "buyer": "NHS Lanarkshire",
+   "published": "2026-12-21",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72700000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121072-2026",
+   "ocid": "ocds-h6vhtk-07d834"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Check Your Security Ltd - TDSI Access Control Software",
+   "buyer": "Norfolk and Norwich University Hospitals NHS Foundation Trust",
+   "published": "2026-12-21",
+   "suppliers": [
+    "Check Your Security Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": "2029-03-31",
+   "value": 19751.25,
+   "digitalCpv": [
+    "72267100"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121064-2026",
+   "ocid": "ocds-h6vhtk-07d82f"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "tender",
+   "title": "Restricted to G Cloud 15 Provision of Network connectivity",
+   "buyer": "Rotherham Doncaster and South Humber NHS Foundation Trust",
+   "published": "2026-12-21",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72260000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121027-2026",
+   "ocid": "ocds-h6vhtk-07d81b"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "planning",
+   "title": "Research Delivery Data and Intelligence (RDDI)",
+   "buyer": "NHS Business Services Authority",
+   "published": "2026-12-21",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000",
+    "48517000",
+    "72000000",
+    "72212218",
+    "72212517",
+    "72222300",
+    "72262000",
+    "72263000",
+    "72268000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121016-2026",
+   "ocid": "ocds-h6vhtk-07d816"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "tender",
+   "title": "Framework for Digital Office and Transformation Solutions (DOTS)",
+   "buyer": "Guy's and St Thomas' NHS Foundation Trust",
+   "published": "2026-12-21",
+   "suppliers": [],
+   "isFramework": true,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000",
+    "72000000",
+    "72200000",
+    "72512000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/120985-2026",
+   "ocid": "ocds-h6vhtk-05cec4"
   },
   {
    "lane": "digital",
@@ -640,25 +914,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/118774-2026",
    "ocid": "ocds-h6vhtk-07d31f"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "award",
-   "title": "NENC120 GPIT and Corporate IT Service Provision for NENC ICB",
-   "buyer": "NHS NORTH EAST AND NORTH CUMBRIA INTEGRATED CARE BOARD",
-   "published": "2026-12-15",
-   "suppliers": [
-    "N3I LIMITED"
-   ],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "72222300"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/118641-2026",
-   "ocid": "ocds-h6vhtk-07d2d5"
   },
   {
    "lane": "digital",
@@ -1235,25 +1490,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/116564-2026",
    "ocid": "ocds-h6vhtk-07ce55"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "award",
-   "title": "PRO-172 2026_27 Content Creation",
-   "buyer": "Leeds and York Partnership NHS Foundation Trust",
-   "published": "2026-12-09",
-   "suppliers": [
-    "Deadline Digital Ltd"
-   ],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "72212783"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/116507-2026",
-   "ocid": "ocds-h6vhtk-07ce39"
   },
   {
    "lane": "digital",
@@ -10136,28 +10372,6 @@
  ],
  "openNotices": [
   {
-   "title": "Building Management System (BMS)",
-   "buyer": "SOMERSET NHS FOUNDATION TRUST",
-   "status": "active",
-   "rawStatus": "active",
-   "stage": "open tender",
-   "date": "2026-11-30",
-   "closingDate": "2026-12-21T10:00:00Z",
-   "startDate": null,
-   "url": "https://www.find-tender.service.gov.uk/Notice/113089-2026",
-   "source": "Find a Tender",
-   "cpv": "72267000",
-   "valueAmount": 1200000,
-   "valueCurrency": "GBP",
-   "valueBasis": "net",
-   "ocid": "ocds-h6vhtk-07c01e",
-   "lane": "digital",
-   "digitalCpv": [
-    "72267000"
-   ],
-   "clinical": false
-  },
-  {
    "title": "CHILD HEALTH INFRASTRUCTURE AND NETWORK UPGRADE",
    "buyer": "BETSI CADWALDR UNIVERSITY HEALTH BOARD",
    "status": "active",
@@ -11260,6 +11474,28 @@
     "72300000"
    ],
    "clinical": true
+  },
+  {
+   "title": "NHSL415-27 Provision of Structured Cabling and Associated Passive Network Infrastructure Services",
+   "buyer": "NHS Lanarkshire",
+   "status": "planning",
+   "rawStatus": "planned",
+   "stage": "preliminary market engagement / planning",
+   "date": "2026-12-21",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/121072-2026",
+   "source": "Find a Tender",
+   "cpv": "72700000",
+   "valueAmount": 1000000,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-07d834",
+   "lane": "digital",
+   "digitalCpv": [
+    "72700000"
+   ],
+   "clinical": false
   }
  ],
  "marketEngagement": [
@@ -11730,6 +11966,12 @@
    "to": "2026-12-21",
    "days": 8,
    "run": "2026-12-21"
+  },
+  {
+   "from": "2026-12-14",
+   "to": "2026-12-22",
+   "days": 8,
+   "run": "2026-12-22"
   }
  ]
 }
