@@ -8750,6 +8750,16 @@ def build_open_tenders(rx, slug, ot_doc, fa_doc=None, today=None):
             "source": "Find a Tender",
         })
         seen.add(a.get("url"))
+    # 22/12/2026: the same tender reached the panel twice, once from the open-tenders
+    # feed under its Contracts Finder URL and once from the framework awards under its
+    # Find a Tender URL (Decontamination Managed Services for BTHFT & LTHT). Same title,
+    # same buyer, same closing day is the same notice. Keep the Find a Tender row; a
+    # Contracts Finder row with no Find a Tender twin is kept as it was.
+    def _twin_key(o):
+        return ((o.get("title") or "").strip().lower(), (o.get("buyer") or "").strip().lower(),
+                str(o.get("closingDate") or "")[:10])
+    fts_keys = {_twin_key(o) for o in out if o.get("source") == "Find a Tender"}
+    out = [o for o in out if not (o.get("source") == "Contracts Finder" and _twin_key(o) in fts_keys)]
     return out
 
 
