@@ -14,7 +14,7 @@
  "generatedFrom": {
   "frameworks.json": "2026-12-14",
   "differentiator.json published": 39679,
-  "differentiator.json held": 305718
+  "differentiator.json held": 305798
  },
  "counts": {
   "frameworks": 122,
@@ -25,11 +25,11 @@
   "outOfScope": 19,
   "inScope": 103,
   "supplierNamesUnresolved": 299,
-  "inScopeSuppliersNeedingCrawl": 219,
+  "inScopeSuppliersNeedingCrawl": 221,
   "inScopeSuppliersNeedingDomain": 188,
-  "suppliersRefused": 546,
+  "suppliersRefused": 545,
   "suppliersRefusedButPublishingElsewhere": 161,
-  "suppliersCapturedNothingCounted": 2,
+  "suppliersCapturedNothingCounted": 1,
   "suppliersDuplicateOfCaptured": 1,
   "blockedFrameworks": 3,
   "frameworksWithExclusions": 4,
@@ -1564,13 +1564,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "HORIBA UK",
-     "domain": "www.horiba.com",
-     "reason": "the site's WordPress API returned HTTP 403; the WooCommerce Store API returned HTTP 403; gave up while reading the sitemap \u2014 the site answers too slowly to crawl inside its budget; no readable /sitemap.xml (HTTP Error 404: Not Found)",
-     "checked": "2026-09-22",
-     "bucket": "refused"
-    },
-    {
      "supplier": "International Scientific Supplies",
      "domain": "intscientific.com",
      "reason": "neither intscientific.com nor www.intscientific.com answered \u2014 the domain does not resolve or serves no usable certificate",
@@ -1665,7 +1658,7 @@
      "supplier": "Wolf Laboratories",
      "domain": "www.wolflabs.co.uk",
      "reason": "robots.txt disallows automated reading of this site",
-     "checked": "2026-09-22",
+     "checked": "2026-12-22",
      "bucket": "refused"
     },
     {
@@ -1813,7 +1806,7 @@
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 4,
     "heldNeedingCategory": 8,
-    "capturedNothingCounted": 0,
+    "capturedNothingCounted": 1,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
     "needDomain": 27
@@ -1884,7 +1877,9 @@
     "VWR International (Avantor)",
     "Williams Medical Supplies"
    ],
-   "capturedNothingCounted": [],
+   "capturedNothingCounted": [
+    "HORIBA UK"
+   ],
    "notCrawled": [
     "1 Stop Medical Supplies",
     "Abbott Toxicology",
@@ -1935,7 +1930,6 @@
     "Grifols UK Ltd",
     "Haier Biomedical",
     "Helena Biosciences",
-    "HORIBA UK",
     "International Scientific Supplies",
     "Medecon Healthcare UK",
     "Nova Biomedical",
@@ -1952,7 +1946,7 @@
     "Wolf Laboratories"
    ],
    "unknown": [],
-   "actionableTotal": 39,
+   "actionableTotal": 40,
    "blockedReason": null,
    "deferred": null
   },
@@ -1988,6 +1982,10 @@
      "domain": "igeamedical.com"
     },
     {
+     "supplier": "Kaiser Medical Technology Ltd",
+     "domain": "kaisermedicaltech.com"
+    },
+    {
      "supplier": "Lima Orthopaedics UK Ltd",
      "domain": "limacorporate.com"
     },
@@ -1998,6 +1996,10 @@
     {
      "supplier": "Ortho Solutions UK Ltd",
      "domain": "orthosol.com"
+    },
+    {
+     "supplier": "United Orthopaedic Corporation UK Limited",
+     "domain": "uk.unitedorthopedic.com"
     },
     {
      "supplier": "M.D.M Medical Ltd",
@@ -2466,8 +2468,8 @@
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 6,
-    "heldNeedingCategory": 8,
-    "capturedNothingCounted": 2,
+    "heldNeedingCategory": 10,
+    "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
     "needDomain": 2
@@ -2526,15 +2528,14 @@
     "Advita Ortho UK Limited",
     "IGEA S.p.A. Branch UK",
     "Integra LifeSciences (Integra Neurosciences)",
+    "Kaiser Medical Technology Ltd",
     "Lima Orthopaedics UK Ltd",
     "NSK United Kingdom Limited",
     "Ortho Solutions UK Ltd",
-    "Q Medical Technologies Ltd"
-   ],
-   "capturedNothingCounted": [
-    "Kaiser Medical Technology Ltd",
+    "Q Medical Technologies Ltd",
     "United Orthopaedic Corporation UK Limited"
    ],
+   "capturedNothingCounted": [],
    "notCrawled": [
     "M.D.M Medical Ltd",
     "Permedica UK Limited"
