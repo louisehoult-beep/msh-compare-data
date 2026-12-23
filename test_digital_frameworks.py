@@ -283,7 +283,7 @@ class Extras(unittest.TestCase):
             raise RuntimeError("boom")
         entries, not_added = rdf.build_extras(f, "2026-10-20")
         self.assertEqual(entries, [])
-        self.assertEqual(len(not_added), 9)
+        self.assertEqual(len(not_added), 10)
         self.assertTrue(all("Nothing recorded" in n["reason"] for n in not_added))
 
 
