@@ -12,16 +12,16 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-22T07:03:47+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-22 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-23T06:33:36+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-23 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "open_opportunities": 181,
-  "held_in_full_archive": 5679,
-  "pre_market_engagement": 19,
-  "framework_further_competition": 19,
-  "distinct_authorities": 88
+  "open_opportunities": 184,
+  "held_in_full_archive": 5685,
+  "pre_market_engagement": 20,
+  "framework_further_competition": 18,
+  "distinct_authorities": 87
  },
  "opportunities": [
   {
@@ -75,6 +75,77 @@
    "first_seen": "2026-11-06"
   },
   {
+   "ref": "C500195",
+   "name": "Provision of a Debt and Money Advice Service",
+   "authority": "Rotherham Doncaster and South Humber NHS Foundation Trust",
+   "description": "For the provision of a money and debt advice service to Rdash NHS FT",
+   "category": "Debt Management Services",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-22",
+   "deadline": "2027-01-15",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500195",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "ref": "C500104",
+   "name": "NENC106 Referral Management System (RMS): ADHD & Autism assessment triage EOI",
+   "authority": "NHS North East and North Cumbria Integrated Care Board",
+   "description": "North East and North Cumbria Integrated Care Board (NENC ICB) (the Relevant Authority) is issuing an invitation to an Expression of Interest (EOI) regarding a potential Referral Management System (RMS): ADHD & Autism assessment triage service for North East and North Cumbria region.\r\n\r\nThe Relevant Authority has issued this EOI process for the market to participate in future market engagement to gather information in order to gain a better understanding of the proposed service and to understand market capacity and appetite within the North East and North Cumbria Region.  \r\n\r\nExpressions of Interest must be submitted via Atamis by 12 Noon, 19 January 2027.",
+   "category": "Care and Treatment - Mental Health",
+   "opens": "2026-12-22",
+   "deadline": "2027-01-19",
+   "labels": [
+    "pre_market_engagement"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500104",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "ref": "C500054",
+   "name": "EEAST - Inspections of Training Scaffolding (261030)",
+   "authority": "East of England Ambulance Service NHS Trust",
+   "description": "Inspections of Training Scaffolding (261030)",
+   "category": "Scaffolding services",
+   "opens": "2026-12-22",
+   "deadline": "2027-01-20",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500054",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "ref": "C500051",
+   "name": "Deceased Persons Transport & Temporary Mortuary Storage",
+   "authority": "East Kent Hospitals University NHS Foundation Trust",
+   "description": "East Kent Hospitals University NHS Foundation Trust invites suitably experienced providers to tender for the transportation and temporary refrigerated storage of deceased persons.\r\n\r\nThe procurement comprises two independently awardable lots:\r\n\r\n- Lot 1: Deceased Persons Transport: Safe, dignified and reliable transportation of deceased persons between Trust sites and other designated locations, including London hospitals.\r\n- Lot 2: Temporary Refrigerated Mortuary Storage: Provision of secure, temperature-controlled external mortuary storage, including capacity for 40 reserved refrigerated spaces to support the Trust's operational requirements.\r\n\r\nSuppliers may submit a tender for either lot or both lots.\r\n\r\nThe proposed contract duration is 36 months, with options to extend for two further periods of 12 months, giving a maximum duration of five years.\r\n\r\nThe Trust welcomes applications from suitably qualified specialist providers, including smaller businesses. Previous experience of NHS tendering is not required.",
+   "category": "Cadaver transport and storage equipment and supplies",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-22",
+   "deadline": "2027-02-05",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500051",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "ref": "C487178",
+   "name": "NHS National Framework for Pertuzumab",
+   "authority": "NHS England",
+   "description": "Project title: NHS National Framework for Pertuzumab\r\n\r\nOffer reference number: CM/TNS/26/5765\r\n\r\nPeriod of framework: 1 May 2027 to 31 August 2028 with an option or options to extend (at the Authority’s discretion) for a period or periods up to a total of 24 months.\r\n\r\nPublished By: Medicines Procurement and Supply Chain - NHS Medicines Value & Access, NHS England",
+   "category": "Pharmaceutical products",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-22",
+   "deadline": "2027-01-25",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487178",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "ref": "C486032",
+   "name": "HIV Retention and Re-engagement Initiative",
+   "authority": "NHS England",
+   "description": "The Government HIV Action Plan (HIVAP) 2025-30 was published on 1st December 2025, and outlines the ambition to eliminate HIV transmissions by 2030. The HIVAP outlines a number of actions and commitments across multiple bodies (DHSC, Local Authorities, NHS) to achieve this ambition.\r\n\r\nAdult HIV services were directly commissioned by Specialised Services until commissioning responsibility was delegated to ICBs in 2025. NHS England Specialised Commissioning is still accountable for HIV services.\r\n\r\nThe HIVAP includes a commitment to invest £9m of funding over 3 years to support the retention and re-engagement of people with HIV in HIV care. The funding will be allocated over 3 years (April 2026- March 2029), with £3m per year. \r\n\r\nThrough engagement with partners and stakeholders, we have agreed parity in funding between NHS providers and voluntary and community sector organisations (VCSOs). \r\n\r\nFurther detail on the funding allocation to VCSOs can be found in the documentation attached to this business case.",
+   "opens": "2026-12-22",
+   "deadline": "2027-01-28",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C486032",
+   "first_seen": "2026-12-23"
+  },
+  {
    "ref": "C499594",
    "name": "Inspection of External Facades",
    "authority": "Guy's and St Thomas' NHS Foundation Trust",
@@ -111,6 +182,21 @@
    "first_seen": "2026-12-19"
   },
   {
+   "ref": "C498284",
+   "name": "Framework Agreement for the provision of Cisco Network Equipment",
+   "authority": "Northumbria Healthcare Facilities Management",
+   "description": "Framework Agreement for the provision of Cisco Network Equipment",
+   "category": "Computer Hardware & Software",
+   "procurement_route": "PA23 Open or Competitive Flexible Procedure - New Framework",
+   "opens": "2026-12-21",
+   "deadline": "2027-01-25",
+   "labels": [
+    "digital"
+   ],
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498284",
+   "first_seen": "2026-12-22"
+  },
+  {
    "ref": "C495736",
    "name": "Trust-wide Retail Services Concession",
    "authority": "Barts Health NHS Trust",
@@ -130,7 +216,7 @@
    "category": "Wide area network WAN maintenance or support",
    "procurement_route": "PA23 Framework - Further Competition",
    "opens": "2026-12-21",
-   "deadline": "2027-01-15",
+   "deadline": "2027-01-21",
    "labels": [
     "framework_further_competition"
    ],
@@ -173,7 +259,7 @@
   },
   {
    "ref": "C402074",
-   "name": "Framework for Digital Office and Transformation Solutions (DOTS)",
+   "name": "Digital Office and Transformation Solutions (DOTS) Framework",
    "authority": "NHS London Procurement Partnership (Hosted by Guy's and St Thomas' NHS FT)",
    "description": "Framework for Digital Office and Transformation Solutions (DOTS). To replace Digital Document Solutions (DDS)",
    "category": "IT",
@@ -224,18 +310,6 @@
    "deadline": "2027-01-15",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C499035",
    "first_seen": "2026-12-19"
-  },
-  {
-   "ref": "C498337",
-   "name": "Barts Leadership Development Programmes",
-   "authority": "Barts Health NHS Trust",
-   "description": "Barts Leadership Development Programmes",
-   "category": "Training & Education Services",
-   "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
-   "opens": "2026-12-18",
-   "deadline": "2027-01-12",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498337",
-   "first_seen": "2026-12-21"
   },
   {
    "ref": "C498200",
@@ -442,7 +516,7 @@
    "description": "North West London Procurement Services (NWLPS) is running a procurement on behalf of Imperial College Healthcare NHS Trust (ICHT) to appoint a supplier for a new Remote Dispensing Service. The supplier will dispense Trust outpatient prescriptions from registered remote premises and deliver them to patients, including refrigerated medicines. The contract is for 2 years with an option to extend for a further 12 months, and the procurement is run under the Provider Selection Regime (PSR).",
    "category": "Pharmacy Services",
    "opens": "2026-12-16",
-   "deadline": "2027-01-20",
+   "deadline": "2027-02-03",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496934",
    "first_seen": "2026-12-17"
   },
@@ -782,21 +856,6 @@
    "deadline": "2027-02-01",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C381879",
    "first_seen": "2026-12-10"
-  },
-  {
-   "ref": "C496449",
-   "name": "STH - e-Consent",
-   "authority": "Sheffield Teaching Hospitals NHS Foundation Trust",
-   "description": "Digitise patient consent moving away from paper consent",
-   "category": "Computer Software Licences",
-   "procurement_route": "PA23 Below threshold - award under framework - competitive selection process",
-   "opens": "2026-12-08",
-   "deadline": "2026-12-22",
-   "labels": [
-    "digital"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496449",
-   "first_seen": "2026-12-08"
   },
   {
    "ref": "C496448",
@@ -1506,18 +1565,6 @@
    "first_seen": "2026-11-26"
   },
   {
-   "ref": "C488250",
-   "name": "8027/27 Provision of Water Systems Authorising Engineer",
-   "authority": "Guy's and St Thomas' NHS Foundation Trust",
-   "description": "Provision of Water Systems Authorising Engineer",
-   "category": "Engineering Services - Other",
-   "procurement_route": "PA23 Open Procedure",
-   "opens": "2026-11-25",
-   "deadline": "2026-12-22",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C488250",
-   "first_seen": "2026-11-26"
-  },
-  {
    "ref": "C486864",
    "name": "R/WP – 26/27 – LTH and ELHT Confidential Waste",
    "authority": "East Lancashire Hospitals NHS Trust",
@@ -1690,21 +1737,6 @@
    "deadline": "2027-01-26",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C489763",
    "first_seen": "2026-11-11"
-  },
-  {
-   "ref": "C473015",
-   "name": "Framework Reopen - Mental Health Inpatient Beds PROC.90.004",
-   "authority": "Birmingham & Solihull Mental Health Foundation Trust",
-   "description": "Re-Opening of the Mental Health Adult Acute & PICU Inpatient Beds Framework",
-   "category": "Care and Treatment - Mental Health",
-   "procurement_route": "PSR Framework - Further Competition",
-   "opens": "2026-11-04",
-   "deadline": "2026-12-22",
-   "labels": [
-    "framework_further_competition"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C473015",
-   "first_seen": "2026-11-05"
   },
   {
    "ref": "C487833",
