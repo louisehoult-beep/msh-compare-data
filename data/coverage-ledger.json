@@ -14,7 +14,7 @@
  "generatedFrom": {
   "frameworks.json": "2026-12-14",
   "differentiator.json published": 39679,
-  "differentiator.json held": 305798
+  "differentiator.json held": 306322
  },
  "counts": {
   "frameworks": 122,
@@ -25,9 +25,9 @@
   "outOfScope": 19,
   "inScope": 103,
   "supplierNamesUnresolved": 299,
-  "inScopeSuppliersNeedingCrawl": 221,
+  "inScopeSuppliersNeedingCrawl": 222,
   "inScopeSuppliersNeedingDomain": 188,
-  "suppliersRefused": 545,
+  "suppliersRefused": 544,
   "suppliersRefusedButPublishingElsewhere": 161,
   "suppliersCapturedNothingCounted": 1,
   "suppliersDuplicateOfCaptured": 1,
@@ -1255,6 +1255,10 @@
    "coverageOfTarget": 35.2,
    "crawlWorklist": [
     {
+     "supplier": "HORIBA UK",
+     "domain": "horiba.com"
+    },
+    {
      "supplier": "Immucor (IBG Immucor)",
      "domain": null
     },
@@ -1805,8 +1809,8 @@
    "actionable": {
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 4,
-    "heldNeedingCategory": 8,
-    "capturedNothingCounted": 1,
+    "heldNeedingCategory": 9,
+    "capturedNothingCounted": 0,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
     "needDomain": 27
@@ -1869,6 +1873,7 @@
    ],
    "heldOnly": [
     "Critical Healthcare",
+    "HORIBA UK",
     "Immucor (IBG Immucor)",
     "Launch Diagnostics",
     "Oxford Biosystems",
@@ -1877,9 +1882,7 @@
     "VWR International (Avantor)",
     "Williams Medical Supplies"
    ],
-   "capturedNothingCounted": [
-    "HORIBA UK"
-   ],
+   "capturedNothingCounted": [],
    "notCrawled": [
     "1 Stop Medical Supplies",
     "Abbott Toxicology",
@@ -2178,13 +2181,6 @@
      "bucket": "refused"
     },
     {
-     "supplier": "Lavender Medical",
-     "domain": "lavendermedical.com",
-     "reason": "robots.txt disallows automated reading of this site",
-     "checked": "2026-09-23",
-     "bucket": "refused"
-    },
-    {
      "supplier": "Leda Orthopaedics Ltd",
      "domain": "ledaortho.com",
      "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
@@ -2469,7 +2465,7 @@
     "unresolvedNames": 0,
     "publishedElsewhereNeedingCategory": 6,
     "heldNeedingCategory": 10,
-    "capturedNothingCounted": 0,
+    "capturedNothingCounted": 1,
     "duplicateOfCapturedSupplier": 0,
     "crawlable": 0,
     "needDomain": 2
@@ -2535,7 +2531,9 @@
     "Q Medical Technologies Ltd",
     "United Orthopaedic Corporation UK Limited"
    ],
-   "capturedNothingCounted": [],
+   "capturedNothingCounted": [
+    "Lavender Medical"
+   ],
    "notCrawled": [
     "M.D.M Medical Ltd",
     "Permedica UK Limited"
@@ -2564,7 +2562,6 @@
     "joimax UK",
     "JRI Orthopaedics Ltd",
     "KLS Martin UK Limited",
-    "Lavender Medical",
     "Leda Orthopaedics Ltd",
     "Link Orthopaedics UK Ltd",
     "Marquardt UK",
@@ -2587,7 +2584,7 @@
     "Venturis Medical Ltd"
    ],
    "unknown": [],
-   "actionableTotal": 18,
+   "actionableTotal": 19,
    "blockedReason": null,
    "deferred": null
   },
