@@ -4422,14 +4422,14 @@ print("  the two shared award notices are shared on purpose")
 # The interventional radiology and neurology panels carry these too. That overlap
 # is deliberate: the same notice really is bought by all three patches. If it ever
 # stops appearing on the others, one of the rules has drifted.
-_ir_titles = {a["title"] for a in load_panel(IR)["awards"]}
+_ir_titles = matched_titles(IR)  # the rule, not the capped display slice (23/12/2026)
 # 22/12/2026: neurology matches 74 awards and publishes the newest 40, so the 2025 notice
 # had been pushed off the display cap by newer awards while the rule still matched it.
 # Same fix as matched_titles() above (18/09/2026): ask the rule, not the capped slice.
 _nr_titles = {a["title"] for a in load_panel(NEURO)["awards"]}
 _nr_matched = matched_titles(NEURO)
 check("interventional radiology still carries the thrombectomy consumables notice",
-      "Interventional Neuro Radiology and Thrombectomy Consumables" in _ir_titles)
+      "interventional neuro radiology and thrombectomy consumables" in _ir_titles)
 check("neurology still carries it too",
       "interventional neuro radiology and thrombectomy consumables" in _nr_matched)
 # And the divergence from the neurology rule is deliberate: neurology excludes the
