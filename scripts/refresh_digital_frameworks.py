@@ -624,6 +624,10 @@ def build_extras(fetcher, today):
     attempt("NHS SBS Digital Workplace Solutions 2 (SBS10510)", SBS + "digital-workplace-solutions/",
             lambda: build_award(fetcher, "074808-2025", "Digital Workplace Solutions 2", "NHS Shared Business Services Limited",
                                 today, "digital-workplace-solutions"))
+    attempt("NHS SBS Digital Dictation, Speech Recognition and Outsourced Transcription Solutions 2 (SBS10505)",
+            SBS + "digital-dictation-speech-recognition-and-outsourced-transcription/",
+            lambda: build_sbs_page_only(fetcher, "digital-dictation-speech-recognition-and-outsourced-transcription",
+                                        "Digital Dictation, Speech Recognition and Outsourced Transcription Solutions 2", today))
     attempt("NHS SBS Tech Devices (SBS10515)", SBS + "tech-devices-link-4/",
             lambda: build_sbs_page_only(fetcher, "tech-devices-link-4", "Tech Devices", today))
     attempt("NHS SBS Digital Health Advisory (SBS10225)", SBS + "digital-health-advisory/",
