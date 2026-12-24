@@ -125,6 +125,12 @@ jobs:
       - name: Tender and contract awards, matched to Hub companies
         run: python3 scripts/refresh_awards.py --days 8
 
+      # The digital feed skips notices already in the medical feed. Rebuild it
+      # after the awards refresh, or one notice sits in both and verify.py fails
+      # (run of 20/12/2026). Reads local files only.
+      - name: Drop digital award rows now covered by the medical feed
+        run: python3 scripts/refresh_company_digital_awards.py
+
       - name: Companies House — profiles, accounts categories and officers
         if: ${{ env.COMPANIES_HOUSE_KEY != '' }}
         run: python3 scripts/refresh_companies_house.py
@@ -159,7 +165,7 @@ jobs:
           git config user.name "hub-bot"
           git config user.email "contact@elevateandthrive.uk"
           git add data/frameworks.json data/framework-lots.json data/company-financials.json \
-                  data/company-awards.json data/pending-awards.json \
+                  data/company-awards.json data/company-digital-awards.json data/pending-awards.json \
                   data/supplier-index.json data/supplier-seed.json
           git diff --cached --quiet || git commit -m "company intelligence: frameworks + awards + Companies House $(date -u +'%F')"
           # Same retry-and-re-gate pattern as weekly-refresh.yml. A rebase COMBINES
