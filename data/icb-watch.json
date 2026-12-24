@@ -638,7 +638,12 @@
    "execSources": [
     "https://devon.icb.nhs.uk/nhs-devon/nhs-devon-board/board-members/"
    ],
-   "fetchErrors": [],
+   "fetchErrors": [
+    {
+     "url": "https://devon.icb.nhs.uk/nhs-devon/nhs-devon-board/board-members/",
+     "error": "HTTPError"
+    }
+   ],
    "digital": {
     "published": false,
     "titles": [],
@@ -1875,7 +1880,16 @@
     "https://nhsdorset.nhs.uk/about/board/",
     "https://nhsdorset.nhs.uk/about/executive/"
    ],
-   "fetchErrors": [],
+   "fetchErrors": [
+    {
+     "url": "https://nhsdorset.nhs.uk/about/board/",
+     "error": "HTTPError"
+    },
+    {
+     "url": "https://nhsdorset.nhs.uk/about/executive/",
+     "error": "HTTPError"
+    }
+   ],
    "digital": {
     "published": false,
     "titles": [],
@@ -2944,7 +2958,9 @@
  ],
  "pending": {},
  "leadersCheckedOn": "2026-12-24",
- "sourceErrorsToday": {},
+ "sourceErrorsToday": {
+  "leaders": "NHS England leaders page has no 'Find your local integrated care system leadership' heading (1999 bytes, title '')."
+ },
  "sourceErrors": [
   "leaders: NHS England leaders page has no 'Find your local integrated care system leadership' heading (1999 bytes, title '').",
   "statement: NHS England 'integrated care in your area' wording not found (1999 bytes, title '').",
@@ -2953,7 +2969,7 @@
    "source": "leaders",
    "message": "NHS England leaders page has no 'Find your local integrated care system leadership' heading (1999 bytes, title '').",
    "firstSeen": "2026-10-01",
-   "lastSeen": "2026-12-23"
+   "lastSeen": "2026-12-24"
   }
  ]
 }
