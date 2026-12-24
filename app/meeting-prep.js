@@ -50,6 +50,8 @@
      brand line, instead of the grouped seed search terms (30/09/2026). Fails
      soft to the seed labels as they were. */
   var NHSSC = BASE + 'data/nhssc-cache.json' + CB;
+  /* Items from each trust's own board papers (24/12/2026). Fails soft. */
+  var TRUSTBOARD = BASE + 'data/trust-board-papers-news.json' + CB;
   /* The Hub's one product-type vocabulary, used to rank competitors by the
      kind of product they sell (20/11/2026). Fails soft. */
   var PTYPES_URL = BASE + 'data/product-types.json' + CB;
@@ -144,11 +146,16 @@
     fetch(PRESSURES).then(function(r){return r.json();}).catch(function(){return null;}),
     fetch(NHSSC).then(function(r){return r.json();}).catch(function(){return null;}),
     fetch(TRUSTJAG).then(function(r){return r.json();}).catch(function(){return null;}),
-    fetch(PTYPES_URL).then(function(r){return r.json();}).catch(function(){return null;})
-  ]).then(function(res){ render(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9]); })
+    fetch(PTYPES_URL).then(function(r){return r.json();}).catch(function(){return null;}),
+    fetch(TRUSTBOARD).then(function(r){return r.json();}).catch(function(){return null;})
+  ]).then(function(res){ render(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10]); })
     .catch(function(){ MOUNT.innerHTML = '<div style="font-family:Inter,system-ui,sans-serif;color:#8a6d00;">Meeting prep is temporarily unavailable — please try again shortly.</div>'; });
 
-  function render(index, cfg, seed, specMap, prodFile, contactFile, pressureFile, nhsscFile, jagFile, ptypeFile){
+  function render(index, cfg, seed, specMap, prodFile, contactFile, pressureFile, nhsscFile, jagFile, ptypeFile, boardFile){
+    var BOARD_BY_CODE = {};
+    ((boardFile && boardFile.items) || []).forEach(function(b){
+      if (b.verifiedOn) (BOARD_BY_CODE[b.odsCode] = BOARD_BY_CODE[b.odsCode] || []).push(b);
+    });
     var CONTACT_BY_CODE = (contactFile && contactFile.trusts) || {};
     var CONTACTS_ASOF = (contactFile && contactFile.asOf) || '';
     var PRESS_BY_CODE = (pressureFile && pressureFile.trusts) || {};
@@ -1146,6 +1153,14 @@
               + (f.source ? ' <a href="' + esc(f.source) + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-size:11.5px;font-weight:600;">' + esc(f.where || 'source') + ' &#8599;</a>' : '');
           });
           body += '<div style="margin-top:10px;font-weight:700;">From their own annual report &amp; board papers:</div>' + li(rf);
+        }
+        // Their own board papers, each quote checked against the source.
+        var bp = BOARD_BY_CODE[tr.code] || [];
+        if (bp.length){
+          body += '<div style="margin-top:10px;font-weight:700;">From their latest board papers:</div>' + li(bp.slice(0, 6).map(function(b){
+            return esc(b.headline) + ' <a href="' + esc(b.paperUrl) + '" target="_blank" rel="noopener" style="color:#14304F;text-decoration:underline;text-underline-offset:2px;font-size:11.5px;font-weight:600;">'
+              + esc(ukDate(b.meetingDate)) + ', ' + (/^\d+$/.test(b.page) ? 'page ' : '') + esc(b.page) + ' &#8599;</a>';
+          }));
         }
         // Named people — verified from public sources.
         if (tr.people && tr.people.length){

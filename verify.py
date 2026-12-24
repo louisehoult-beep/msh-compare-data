@@ -695,6 +695,24 @@ def check_npm_finder(doc, fwdoc):
                     ref.get("starts"), ref.get("ends")))
 
 
+def check_board_papers(doc, name):
+    """Every published board paper item has passed the quote-on-page check
+    (scripts/board_papers.py verify) and carries what the Hub prints about it."""
+    if not doc:
+        FAIL("board-papers", "data/%s is missing." % name)
+        return
+    for n, it in enumerate(doc.get("items") or []):
+        missing = [k for k in ("board", "meetingDate", "paperTitle", "paperUrl",
+                               "page", "headline", "quote", "verifiedOn")
+                   if not it.get(k)]
+        if name.startswith("trust-") and not it.get("odsCode"):
+            missing.append("odsCode")
+        if missing:
+            FAIL("board-papers", "%s item %d (%s) lacks %s. Run "
+                 "scripts/board_papers.py verify; never add verifiedOn by hand."
+                 % (name, n, str(it.get("headline"))[:60], ", ".join(missing)))
+
+
 def check_icb_watch(doc, today_iso=None):
     today_iso = today_iso or today().isoformat()
     if doc is None:
@@ -7596,6 +7614,8 @@ def main():
     check_wales_buyer_map(load("wales-buyer-map.json"), trust_codes)
     check_trust_jag(load("trust-jag.json"), trust_codes)
     check_icb_watch(load("icb-watch.json"))
+    check_board_papers(load("board-papers-news.json"), "board-papers-news.json")
+    check_board_papers(load("trust-board-papers-news.json"), "trust-board-papers-news.json")
     check_npm_finder(load("npm-finder.json"), load("frameworks.json"))
     n = check_contacts(load("trust-contacts.json"), trust_codes, blocked, retention) or 0
     check_tags(load("trust-contacts.json"), load("products.json"))

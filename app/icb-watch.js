@@ -244,8 +244,28 @@
     return true;
   }
 
+  /* Board papers (items and how they are checked) sit under the ICB watch.
+     Git-served in app/board-papers.js. */
+  var boardsLoaded = false;
+  function loadBoardPapers(){
+    var w = document.getElementById(MOUNT_ID);
+    if (!w || boardsLoaded) return;
+    boardsLoaded = true;
+    if (!document.getElementById('msh-boardpapers')) {
+      var d = document.createElement('div');
+      d.id = 'msh-boardpapers';
+      w.parentNode.insertBefore(d, w.nextSibling);
+    }
+    fetch('https://raw.githubusercontent.com/louisehoult-beep/msh-compare-data/main/app/board-papers.js', {cache: 'no-cache'})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(s){ (new Function(s))(); })
+      .catch(function(){});
+  }
+
   if (!mount()) {
     var tries = 0;
-    var t = setInterval(function(){ if (mount() || ++tries > 40) clearInterval(t); }, 120);
+    var t = setInterval(function(){ if (mount() || ++tries > 40) { clearInterval(t); loadBoardPapers(); } }, 120);
+  } else {
+    loadBoardPapers();
   }
 })();
