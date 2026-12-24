@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "23/12/2026",
- "generated": "2026-12-23",
+ "dataAsOf": "24/12/2026",
+ "generated": "2026-12-24",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,21 +22,21 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-12-15",
-   "to": "2026-12-23",
+   "from": "2026-12-16",
+   "to": "2026-12-24",
    "days": 8,
-   "run": "2026-12-23"
+   "run": "2026-12-24"
   },
   "notes": [
-   "Find a Tender (tender stage): 9 digital lane notice(s) from 3620 release(s) over 37 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-15",
-   "Find a Tender (planning stage): 7 digital lane notice(s) from 3620 release(s) over 37 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-15"
+   "Find a Tender (tender stage): 9 digital lane notice(s) from 3478 release(s) over 35 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-16",
+   "Find a Tender (planning stage): 6 digital lane notice(s) from 3478 release(s) over 35 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-16"
   ]
  },
  "counts": {
-  "awards": 553,
-  "awardsClinical": 67,
+  "awards": 568,
+  "awardsClinical": 72,
   "openNotices": 49,
   "openNoticesClinical": 11,
   "marketEngagement": 8,
@@ -49,7 +49,7 @@
    "stage": "award",
    "title": "Paediatric Artificial Intelligence Clinical Decision Support Development and Evaluation",
    "buyer": "ALDER HEY CHILDREN'S NHS FOUNDATION TRUST",
-   "published": "2026-12-23",
+   "published": "2026-12-24",
    "suppliers": [
     "HERO AI LTD"
    ],
@@ -60,8 +60,215 @@
     "72212180",
     "72262000"
    ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/121924-2026",
+   "url": "https://www.find-tender.service.gov.uk/Notice/122269-2026",
    "ocid": "ocds-h6vhtk-07da05"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "tender",
+   "title": "Provision of Payroll and Pension Services PA23 Tender",
+   "buyer": "University Hospitals of Leicester NHS Trust",
+   "published": "2026-12-24",
+   "suppliers": [],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122341-2026",
+   "ocid": "ocds-h6vhtk-06b9f6"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Penetration Testing Services",
+   "buyer": "NHS England",
+   "published": "2026-12-24",
+   "suppliers": [
+    "ACCENTURE (UK) LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72800000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122375-2026",
+   "ocid": "ocds-h6vhtk-07db17"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Core Fraxinus Patient Flow Licence, Service and Support",
+   "buyer": "UNIVERSITY HOSPITALS OF DERBY AND BURTON NHS FOUNDATION TRUST",
+   "published": "2026-12-24",
+   "suppliers": [
+    "FRAXINUS INFORMATION TECHNOLOGY LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-11-05",
+   "value": 45000.0,
+   "digitalCpv": [
+    "72267000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122374-2026",
+   "ocid": "ocds-h6vhtk-07db16"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Penetration Testing Services",
+   "buyer": "NHS England",
+   "published": "2026-12-24",
+   "suppliers": [
+    "CGI IT UK Limited (GJ)"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72800000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122373-2026",
+   "ocid": "ocds-h6vhtk-07db15"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "PathoSys Cancer Reporting System Support & Maintenance",
+   "buyer": "UNIVERSITY HOSPITALS OF DERBY AND BURTON NHS FOUNDATION TRUST",
+   "published": "2026-12-24",
+   "suppliers": [
+    "ADVANCED EXPERT SYSTEMS LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-10-30",
+   "value": 30513.99,
+   "digitalCpv": [
+    "72267000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122371-2026",
+   "ocid": "ocds-h6vhtk-07db13"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "DAWN Software Maintenance & Support",
+   "buyer": "UNIVERSITY HOSPITALS OF DERBY AND BURTON NHS FOUNDATION TRUST",
+   "published": "2026-12-24",
+   "suppliers": [
+    "4S INFORMATION SYSTEMS LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-10-31",
+   "value": 29545.22,
+   "digitalCpv": [
+    "72267000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122370-2026",
+   "ocid": "ocds-h6vhtk-07db12"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "Electronic Patient Records System Contract Term Extension (VEAT Notification)",
+   "buyer": "Barts Health NHS Trust",
+   "published": "2026-12-24",
+   "suppliers": [
+    "Oracle Health"
+   ],
+   "isFramework": true,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48180000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122307-2026",
+   "ocid": "ocds-h6vhtk-07dae7"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "\"Myendo\" Software Licence Renewal",
+   "buyer": "MID CHESHIRE HOSPITALS NHS FOUNDATION TRUST",
+   "published": "2026-12-24",
+   "suppliers": [
+    "Ultramed"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-09-30",
+   "value": 25800.0,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122287-2026",
+   "ocid": "ocds-h6vhtk-07dadb"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "EPR - Benefits Optimisation Services",
+   "buyer": "United Lincolnshire Teaching Hospitals NHS Trust",
+   "published": "2026-12-24",
+   "suppliers": [
+    "Procea Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-05-29",
+   "value": 76875.0,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122268-2026",
+   "ocid": "ocds-h6vhtk-07dace"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "EPR - Business Change Analysis Services",
+   "buyer": "United Lincolnshire Teaching Hospitals NHS Trust",
+   "published": "2026-12-24",
+   "suppliers": [
+    "Procea Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-06-29",
+   "value": 53200.0,
+   "digitalCpv": [
+    "72000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122236-2026",
+   "ocid": "ocds-h6vhtk-07dab7"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Healthset Dedicated Data Migration Specialists",
+   "buyer": "University Hospitals Dorset NHS Foundation Trust",
+   "published": "2026-12-24",
+   "suppliers": [
+    "The Black Fallow Company"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72263000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122225-2026",
+   "ocid": "ocds-h6vhtk-07daab"
   },
   {
    "lane": "digital",
@@ -100,6 +307,120 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/121730-2026",
    "ocid": "ocds-h6vhtk-07d995"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "MYR national escalation analytics",
+   "buyer": "NHS England",
+   "published": "2026-12-23",
+   "suppliers": [
+    "Carnall Farrar Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": "2028-03-31",
+   "value": 2800000.0,
+   "digitalCpv": [
+    "72310000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122033-2026",
+   "ocid": "ocds-h6vhtk-07d948"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "MUSE SYSTEM SERVICE SUPPORT AGREEMENT",
+   "buyer": "MERSEY AND WEST LANCASHIRE TEACHING HOSPITALS NHS TRUST",
+   "published": "2026-12-23",
+   "suppliers": [
+    "GE HEALTHCARE LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": "2028-01-27",
+   "value": 10992,
+   "digitalCpv": [
+    "72253200"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122186-2026",
+   "ocid": "ocds-h6vhtk-07da92"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Managed Security Service (MSS) SIEM and SOC Service",
+   "buyer": "NORFOLK AND NORWICH UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+   "published": "2026-12-23",
+   "suppliers": [
+    "SAPPHIRE TECHNOLOGIES LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72200000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122122-2026",
+   "ocid": "ocds-h6vhtk-07da6f"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "title": "Omnicell Remote Access License and Server",
+   "buyer": "MERSEY AND WEST LANCASHIRE TEACHING HOSPITALS NHS TRUST",
+   "published": "2026-12-23",
+   "suppliers": [
+    "OMNICELL LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": "2026-12-25",
+   "value": 25850,
+   "digitalCpv": [
+    "48800000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122065-2026",
+   "ocid": "ocds-h6vhtk-07da4d"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "HPFT - Ambient Voice Technology (AVT)",
+   "buyer": "Hertfordshire Partnership University NHS Foundation Trust",
+   "published": "2026-12-23",
+   "suppliers": [
+    "accuRx"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72260000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122003-2026",
+   "ocid": "ocds-h6vhtk-07da27"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "title": "RSFT - Provision of Electronic Pre-Operative Assessment Solution",
+   "buyer": "Royal Surrey County Hospital NHS Foundation Trust",
+   "published": "2026-12-23",
+   "suppliers": [
+    "Isla Care Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72268000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/121970-2026",
+   "ocid": "ocds-h6vhtk-06d687"
   },
   {
    "lane": "digital",
@@ -296,25 +617,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/121626-2026",
    "ocid": "ocds-h6vhtk-07d95a"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "award",
-   "title": "MYR national escalation analytics",
-   "buyer": "NHS England",
-   "published": "2026-12-22",
-   "suppliers": [
-    "Carnall Farrar Ltd"
-   ],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "72310000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/121576-2026",
-   "ocid": "ocds-h6vhtk-07d948"
   },
   {
    "lane": "digital",
@@ -2289,23 +2591,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/114023-2026",
    "ocid": "ocds-h6vhtk-07c8ca"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "tender",
-   "title": "Provision of Payroll and Pension Services PA23 Tender",
-   "buyer": "University Hospitals of Leicester NHS Trust",
-   "published": "2026-12-02",
-   "suppliers": [],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "48000000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/114001-2026",
-   "ocid": "ocds-h6vhtk-06b9f6"
   },
   {
    "lane": "digital",
@@ -10546,28 +10831,6 @@
  ],
  "openNotices": [
   {
-   "title": "CHILD HEALTH INFRASTRUCTURE AND NETWORK UPGRADE",
-   "buyer": "BETSI CADWALDR UNIVERSITY HEALTH BOARD",
-   "status": "active",
-   "rawStatus": "active",
-   "stage": "open tender",
-   "date": "2026-12-10",
-   "closingDate": "2026-12-23T12:00:00+00:00",
-   "startDate": null,
-   "url": "https://www.find-tender.service.gov.uk/Notice/117271-2026",
-   "source": "Find a Tender",
-   "cpv": "30000000",
-   "valueAmount": 30000.0,
-   "valueCurrency": "GBP",
-   "valueBasis": "net",
-   "ocid": "ocds-h6vhtk-07cfcd",
-   "lane": "digital",
-   "digitalCpv": [
-    "48000000"
-   ],
-   "clinical": false
-  },
-  {
    "title": "Gamma Camera",
    "buyer": "Royal Surrey County Hospital NHS Foundation Trust",
    "status": "active",
@@ -11670,23 +11933,31 @@
     "72700000"
    ],
    "clinical": false
+  },
+  {
+   "title": "Provision of Payroll and Pension Services PA23 Tender",
+   "buyer": "University Hospitals of Leicester NHS Trust",
+   "status": "active",
+   "rawStatus": "active",
+   "stage": "open tender",
+   "date": "2026-12-24",
+   "closingDate": null,
+   "startDate": null,
+   "url": "https://www.find-tender.service.gov.uk/Notice/122341-2026",
+   "source": "Find a Tender",
+   "cpv": "48000000",
+   "valueAmount": 3644000.0,
+   "valueCurrency": "GBP",
+   "valueBasis": "net",
+   "ocid": "ocds-h6vhtk-06b9f6",
+   "lane": "digital",
+   "digitalCpv": [
+    "48000000"
+   ],
+   "clinical": false
   }
  ],
  "marketEngagement": [
-  {
-   "lane": "digital",
-   "clinical": false,
-   "labels": [
-    "pre_market_engagement"
-   ],
-   "title": "Cyber Supplier and Third Party Risk Management capability - Market Engagement",
-   "authority": "NHS England",
-   "category": "Software package and information systems",
-   "opens": "2026-12-02",
-   "deadline": "2026-12-23",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C491809",
-   "ref": "C491809"
-  },
   {
    "lane": "digital",
    "clinical": false,
@@ -11700,6 +11971,20 @@
    "deadline": "2026-12-31",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496259",
    "ref": "C496259"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "labels": [
+    "framework_further_competition"
+   ],
+   "title": "Inventory Management System (IMS)",
+   "authority": "Royal Papworth Hospital NHS Foundation Trust",
+   "category": "Inventory management software development services",
+   "opens": "2026-12-23",
+   "deadline": "2027-01-06",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500164",
+   "ref": "C500164"
   },
   {
    "lane": "digital",
@@ -11787,12 +12072,6 @@
   }
  ],
  "windows": [
-  {
-   "from": "2026-10-12",
-   "to": "2026-10-20",
-   "days": 8,
-   "run": "2026-10-20"
-  },
   {
    "from": "2026-10-13",
    "to": "2026-10-21",
@@ -12146,6 +12425,12 @@
    "to": "2026-12-23",
    "days": 8,
    "run": "2026-12-23"
+  },
+  {
+   "from": "2026-12-16",
+   "to": "2026-12-24",
+   "days": 8,
+   "run": "2026-12-24"
   }
  ]
 }
