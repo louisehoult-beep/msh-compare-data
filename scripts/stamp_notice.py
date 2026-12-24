@@ -137,6 +137,8 @@ REFS = {
     # is detectable until it holds two readings. Minted with
     # `stamp_notice.py --mint`.
     "nhs-app-partner-history.json": "ETH-D6239402B",
+    # Contracts ending soon (24/12/2026). Minted with `stamp_notice.py --mint`.
+    "contract-ends.json":      "ETH-DFC247EB0",
     "trust-pressures.json":    "ETH-DAE43C750",
     "nhssc-procurement-calendar.json": "ETH-DBC575194",
     "framework-date-conflicts.json":   "ETH-D2368919F",
