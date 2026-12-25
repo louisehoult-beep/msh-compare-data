@@ -12,13 +12,13 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-24T06:44:37+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-24 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-25T06:59:00+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-25 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
   "open_opportunities": 188,
-  "held_in_full_archive": 5691,
+  "held_in_full_archive": 5692,
   "pre_market_engagement": 21,
   "framework_further_competition": 19,
   "distinct_authorities": 90
@@ -58,6 +58,18 @@
    "deadline": "2027-02-12",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487879",
    "first_seen": "2026-11-06"
+  },
+  {
+   "ref": "C377175",
+   "name": "Decontamination and Sterilisation of NHSBT Instruments and Equipment",
+   "authority": "NHS Blood and Transplant",
+   "description": "Provision of Offsite Autoclaving & Sterilisation Services",
+   "category": "Operational Services",
+   "procurement_route": "PA23 Open Procedure",
+   "opens": "2026-12-24",
+   "deadline": "2027-01-25",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C377175",
+   "first_seen": "2026-12-25"
   },
   {
    "ref": "C500603",
@@ -434,7 +446,7 @@
    "category": "Computer Software Licences",
    "procurement_route": "PA23 Competitive Flexible Procedure",
    "opens": "2026-12-18",
-   "deadline": "2027-01-19",
+   "deadline": "2027-02-02",
    "labels": [
     "digital",
     "digital_clinical"
@@ -454,18 +466,6 @@
     "framework_further_competition"
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C499298",
-   "first_seen": "2026-12-18"
-  },
-  {
-   "ref": "C499281",
-   "name": "Provox Voice Prosthesis",
-   "authority": "The Shrewsbury and Telford Hospital NHS Trust",
-   "description": "Provox Voice Prosthesis",
-   "category": "Medical Consumables",
-   "procurement_route": "Below Threshold - 3 Quotes",
-   "opens": "2026-12-17",
-   "deadline": "2026-12-24",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C499281",
    "first_seen": "2026-12-18"
   },
   {
@@ -1341,7 +1341,7 @@
    "category": "Software package and information systems",
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-12-02",
-   "deadline": "2027-01-08",
+   "deadline": "2027-01-29",
    "labels": [
     "digital"
    ],
@@ -1477,7 +1477,7 @@
    "description": "The aim of the Procurement is to procure a Cryopreservation Storage-Only Service based at Royal Surrey NHS Foundation Trust and in partnership with Berkshire and Surrey Pathology Service, provides regulated ongoing storage of existing gametes (sperm and oocytes) and embryos in accordance with the Human Fertilisation and Embryology Act 1990 (as amended) and the Human Fertilisation and Embryology Act 2008, under a valid HFEA Storage Licence. [legislation.gov.uk].",
    "procurement_route": "PA23 Open Procedure",
    "opens": "2026-11-30",
-   "deadline": "2027-01-04",
+   "deadline": "2027-01-25",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494641",
    "first_seen": "2026-11-30"
   },
