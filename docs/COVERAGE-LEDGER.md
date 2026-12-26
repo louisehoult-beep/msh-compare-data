@@ -41,10 +41,10 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Framework | Speciality | Awarded | Published | Coverage | Left | Refused | State |
 |---|---|---|---|---|---|---|---|
 | Laboratory Diagnostics, Point of Care Testing and Pathology Managed Services | pathology | 122 | 43 | 35.2% | 40 | 52 | STARTED |
-| Total Orthopaedic Solutions 3 | ortho | 101 | 36 | 35.6% | 19 | 61 | STARTED |
+| Total Orthopaedic Solutions 3 | ortho | 101 | 36 | 35.6% | 20 | 60 | STARTED |
 | Orthotics, Podiatry and Immobilisation | orthotics | 63 | 27 | 42.9% | 22 | 25 | STARTED |
 | Minimally Invasive Surgery, Related Equipment and Accessories | mis | 60 | 19 | 31.7% | 22 | 37 | STARTED |
-| Endoscopy, Endourology and Oncology Ablation Consumables and Associated Products | endoscopy, gastro, endourology, oncology | 58 | 28 | 48.3% | 13 | 31 | STARTED |
+| Endoscopy, Endourology and Oncology Ablation Consumables and Associated Products | endoscopy, gastro, endourology, oncology | 58 | 28 | 48.3% | 14 | 30 | STARTED |
 | Maternity, Obstetrics, Gynaecology and Sexual Health Products | womens | 57 | 25 | 43.9% | 16 | 31 | STARTED |
 | Urology and Bowel Management | continence | 57 | 22 | 38.6% | 24 | 34 | STARTED |
 | Advanced Wound Care | wound | 56 | 22 | 39.3% | 18 | 37 | STARTED |
