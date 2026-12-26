@@ -12,8 +12,8 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-25T06:59:00+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-25 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-26T06:41:07+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-26 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
