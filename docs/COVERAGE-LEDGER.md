@@ -41,11 +41,11 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Framework | Speciality | Awarded | Published | Coverage | Left | Refused | State |
 |---|---|---|---|---|---|---|---|
 | Laboratory Diagnostics, Point of Care Testing and Pathology Managed Services | pathology | 122 | 43 | 35.2% | 40 | 52 | STARTED |
-| Total Orthopaedic Solutions 3 | ortho | 101 | 36 | 35.6% | 19 | 61 | STARTED |
-| Orthotics, Podiatry and Immobilisation | orthotics | 63 | 27 | 42.9% | 21 | 26 | STARTED |
-| Minimally Invasive Surgery, Related Equipment and Accessories | mis | 60 | 19 | 31.7% | 22 | 37 | STARTED |
-| Endoscopy, Endourology and Oncology Ablation Consumables and Associated Products | endoscopy, gastro, endourology, oncology | 58 | 28 | 48.3% | 13 | 31 | STARTED |
-| Maternity, Obstetrics, Gynaecology and Sexual Health Products | womens | 57 | 25 | 43.9% | 16 | 31 | STARTED |
+| Total Orthopaedic Solutions 3 | ortho | 101 | 36 | 35.6% | 20 | 60 | STARTED |
+| Orthotics, Podiatry and Immobilisation | orthotics | 63 | 27 | 42.9% | 22 | 25 | STARTED |
+| Minimally Invasive Surgery, Related Equipment and Accessories | mis | 60 | 19 | 31.7% | 22 | 36 | STARTED |
+| Endoscopy, Endourology and Oncology Ablation Consumables and Associated Products | endoscopy, gastro, endourology, oncology | 58 | 28 | 48.3% | 14 | 30 | STARTED |
+| Maternity, Obstetrics, Gynaecology and Sexual Health Products | womens | 57 | 25 | 43.9% | 16 | 30 | STARTED |
 | Urology and Bowel Management | continence | 57 | 22 | 38.6% | 24 | 34 | STARTED |
 | Advanced Wound Care | wound | 56 | 22 | 39.3% | 18 | 37 | STARTED |
 | Digital Diagnostic Solutions | digital | 54 | 11 | 20.4% | 4 | 36 | STARTED · 7 EXCLUDED |
@@ -57,7 +57,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Electrodes, Ultrasound Gels, Defibrillation and Related Consumables | cardiology | 37 | 15 | 40.5% | 7 | 27 | STARTED |
 | Respiratory Solutions | respiratory | 37 | 18 | 48.6% | 12 | 19 | STARTED · 1 EXCLUDED |
 | Patient Monitoring Equipment, Bedside Equipment Alarm Monitoring Systems, Related Products and Services | monitoring | 35 | 13 | 37.1% | 9 | 19 | STARTED |
-| Electrosurgical Consumables and Related Accessories | theatres | 33 | 15 | 45.5% | 11 | 20 | STARTED |
+| Electrosurgical Consumables and Related Accessories | theatres | 33 | 15 | 45.5% | 11 | 19 | STARTED |
 | Aids for Daily Living | rehab | 31 | 16 | 51.6% | 7 | 16 | STARTED |
 | Wheelchairs, Specialist Seating and Related Services | rehab | 31 | 10 | 32.3% | 7 | 19 | STARTED |
 | Skin Cleansing, Disinfection and Hygiene | skin-prep | 29 | 11 | 37.9% | 8 | 23 | STARTED |
@@ -82,7 +82,7 @@ They stay in Awarded and in every record; they leave Left and the pick list.
 | Clinical and Sharps Waste Management | infection | 14 | 5 | 35.7% | 5 | 11 | STARTED |
 | Radiotherapy Ancillary Devices incl Dosimetry Patient Positioning and QA Devices | imaging, oncology | 13 | 5 | 38.5% | 1 | 8 | STARTED · DEFERRED |
 | Radiotherapy Treatment Systems and Associated Options and Related Services | oncology | 13 | 6 | 46.2% | 3 | 6 | STARTED |
-| Disposable and Washable Continence Care | continence | 12 | 5 | 41.7% | 3 | 9 | STARTED |
+| Disposable and Washable Continence Care | continence | 12 | 5 | 41.7% | 3 | 8 | STARTED |
 | Insulin Pumps, Continuous Glucose Monitoring, Products Contributing to the Delivery of Hybrid Closed Loop Pathways and Associated Products | diabetes | 12 | 3 | 25.0% | 1 | 9 | STARTED |
 | Prosthetic Components and Associated Products | orthotics | 12 | 6 | 50.0% | 0 | 6 | STARTED · BLOCKED |
 | Surgical Gloves | theatres | 9 | 3 | 33.3% | 4 | 6 | STARTED |

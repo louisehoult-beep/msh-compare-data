@@ -1,7 +1,7 @@
 {
  "rule": "The Wales buyer map. Welsh NHS organisations are taken from the NHS Organisation Data Service register every run and filtered on the register's own country field, never on 'has no ICB link'. An organisation whose ODS record carries a legal end date is excluded, because ODS leaves merged and dissolved bodies at status Active. The procurement route is read at NWSSP's own site and every field carries the URL and the date it was read. Buyer-name spellings and their counts are read from the Find a Tender and Contracts Finder notices already captured in data/company-awards.json; nothing is inferred from a name that does not appear in a notice. NWSSP has no ODS record of its own, so it appears as the procurement route rather than as an organisation.",
- "asOf": "21/12/2026",
- "generated": "2026-12-21",
+ "asOf": "28/12/2026",
+ "generated": "2026-12-28",
  "sources": [
   {
    "name": "NHS Organisation Data Service (ODS) ORD API",
@@ -63,7 +63,7 @@
   "healthBoards": 7,
   "trusts": 3,
   "buyerNameSpellings": 28,
-  "awardNotices": 258,
+  "awardNotices": 265,
   "suppliersWithWelshAwards": 187
  },
  "organisations": [
@@ -130,7 +130,7 @@
     },
     {
      "name": "Swansea Bay University Health Board",
-     "awardNotices": 1
+     "awardNotices": 2
     }
    ],
    "noticeSpellingsSource": "Find a Tender and Contracts Finder award notices captured in data/company-awards.json. Tied to this ODS code by a place-name stem that belongs to this organisation and nothing else in the notices."
@@ -236,7 +236,7 @@
    "noticeSpellings": [
     {
      "name": "NHS Wales Shared Services Partnership-Procurement Services (hosted by Velindre University NHS Trust)",
-     "awardNotices": 161
+     "awardNotices": 166
     },
     {
      "name": "NHS Wales Shared Service Partnership (hosted by Velindre NHS Trust)",
@@ -313,18 +313,18 @@
  "buyerNames": [
   {
    "name": "NHS Wales Shared Services Partnership-Procurement Services (hosted by Velindre University NHS Trust)",
-   "awards": 161,
+   "awards": 166,
    "firstSeen": "2021-01-18",
-   "lastSeen": "2026-12-04",
+   "lastSeen": "2026-12-23",
    "sources": [
     "Find a Tender"
    ]
   },
   {
    "name": "NHS Wales Shared Services Partnership",
-   "awards": 38,
+   "awards": 39,
    "firstSeen": "2021-01-13",
-   "lastSeen": "2023-04-07",
+   "lastSeen": "2026-12-24",
    "sources": [
     "Find a Tender"
    ]
@@ -388,6 +388,15 @@
    "awards": 2,
    "firstSeen": "2023-02-14",
    "lastSeen": "2024-01-23",
+   "sources": [
+    "Find a Tender"
+   ]
+  },
+  {
+   "name": "Swansea Bay University Health Board",
+   "awards": 2,
+   "firstSeen": "2026-12-03",
+   "lastSeen": "2026-12-16",
    "sources": [
     "Find a Tender"
    ]
@@ -510,15 +519,6 @@
    ]
   },
   {
-   "name": "Swansea Bay University Health Board",
-   "awards": 1,
-   "firstSeen": "2026-12-03",
-   "lastSeen": "2026-12-03",
-   "sources": [
-    "Find a Tender"
-   ]
-  },
-  {
    "name": "Velindre NHS Trust, NHS Shared Services Partnership - Procurement Services (on behalf of All Wales Health Boards and Trusts)",
    "awards": 1,
    "firstSeen": "2025-05-29",
@@ -566,6 +566,10 @@
  ],
  "suppliersWithWelshAwards": [
   {
+   "company": "B. Braun Medical",
+   "awards": 5
+  },
+  {
    "company": "Rocialle Healthcare",
    "awards": 5
   },
@@ -574,11 +578,11 @@
    "awards": 4
   },
   {
-   "company": "B. Braun Medical",
+   "company": "Baxter / Hillrom",
    "awards": 4
   },
   {
-   "company": "Baxter / Hillrom",
+   "company": "GE HealthCare",
    "awards": 4
   },
   {
@@ -594,11 +598,11 @@
    "awards": 3
   },
   {
-   "company": "GE HealthCare",
+   "company": "Getinge",
    "awards": 3
   },
   {
-   "company": "Getinge",
+   "company": "Karl Storz UK",
    "awards": 3
   },
   {
@@ -659,10 +663,6 @@
   },
   {
    "company": "Bayer",
-   "awards": 2
-  },
-  {
-   "company": "Blatchford Limited",
    "awards": 2
   }
  ],
