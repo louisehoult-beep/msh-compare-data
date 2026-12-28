@@ -12,8 +12,8 @@
  },
  "rule": "A framework counts as DONE only when every supplier awarded on it has at least one product published with a gated category in the Differentiator. Suppliers whose name will not resolve against the company alias registry are listed as unknown and never guessed.",
  "generatedFrom": {
-  "frameworks.json": "2026-12-14",
-  "differentiator.json published": 39679,
+  "frameworks.json": "2026-12-27",
+  "differentiator.json published": 39681,
   "differentiator.json held": 306473
  },
  "counts": {
@@ -25,10 +25,10 @@
   "outOfScope": 19,
   "inScope": 103,
   "supplierNamesUnresolved": 299,
-  "inScopeSuppliersNeedingCrawl": 226,
+  "inScopeSuppliersNeedingCrawl": 227,
   "inScopeSuppliersNeedingDomain": 188,
-  "suppliersRefused": 541,
-  "suppliersRefusedButPublishingElsewhere": 161,
+  "suppliersRefused": 540,
+  "suppliersRefusedButPublishingElsewhere": 160,
   "suppliersCapturedNothingCounted": 0,
   "suppliersDuplicateOfCaptured": 1,
   "blockedFrameworks": 3,
@@ -2966,6 +2966,10 @@
      "domain": "appliedmedical.com"
     },
     {
+     "supplier": "Healthcare 25 Ltd",
+     "domain": "healthcare25.co.uk"
+    },
+    {
      "supplier": "Laprosurge Limited",
      "domain": "laprosurge.com"
     },
@@ -3154,13 +3158,6 @@
      "domain": "www.fairmontmedical.com",
      "reason": "robots.txt disallows automated reading of this site",
      "checked": "2026-12-13",
-     "bucket": "heldOnly"
-    },
-    {
-     "supplier": "Healthcare 25 Ltd",
-     "domain": "healthcare25.co.uk",
-     "reason": "the sitemap's product-path URLs are the site's clinical speciality navigation, not a product list \u2014 all 12 captured names are category headings (Personal Hygiene, Surgical Instruments, Urology, Urogynaecology, PPE, Paediatric Health, Cardiothoracic, Head & Neck Surgery, ENT, Women's Health, General Surgery, Plastic & Cosmetic Surgery) with no product beneath them in the capture, so publishing them would state 12 products where the capture read none; RE-CHECKED 28/09/2026 (^o289): there is no real product path to re-crawl against. The site's own sitemap index (Yoast) carries only post, page, events and category sitemaps; its WordPress REST API exposes no product post type; and every /products/<speciality>/ page is a category page listing product-line headings as text (e.g. /products/urology/: Monopolar Resectoscopes, Bipolar Resectoscopes, Cystoscopy Instruments) with no individual product URLs beneath them. The 12 nav-label rows held under the range key 'Gemini Surgical UK' were therefore removed from supplier-products.json, supplier-product-detail.json and the differentiator category map on 28/09/2026: since 'Gemini Surgical UK' became an alias of Healthcare 25 Ltd (18/09/2026, ^o535) that key matched a live index record, so the failed capture was no longer safely held. The 12 labels are preserved in this refusal. Re-crawl only if the site gains product-level pages.",
-     "checked": "2026-09-28",
      "bucket": "heldOnly"
     },
     {
@@ -3724,6 +3721,10 @@
    "coverageOfTarget": 43.9,
    "crawlWorklist": [
     {
+     "supplier": "Healthcare 25 Ltd",
+     "domain": "healthcare25.co.uk"
+    },
+    {
      "supplier": "Unisurge International Limited",
      "domain": "unisurge.com"
     }
@@ -3905,13 +3906,6 @@
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
      "checked": "2026-09-05",
      "bucket": "publishedElsewhere"
-    },
-    {
-     "supplier": "Healthcare 25 Ltd",
-     "domain": "healthcare25.co.uk",
-     "reason": "the sitemap's product-path URLs are the site's clinical speciality navigation, not a product list \u2014 all 12 captured names are category headings (Personal Hygiene, Surgical Instruments, Urology, Urogynaecology, PPE, Paediatric Health, Cardiothoracic, Head & Neck Surgery, ENT, Women's Health, General Surgery, Plastic & Cosmetic Surgery) with no product beneath them in the capture, so publishing them would state 12 products where the capture read none; RE-CHECKED 28/09/2026 (^o289): there is no real product path to re-crawl against. The site's own sitemap index (Yoast) carries only post, page, events and category sitemaps; its WordPress REST API exposes no product post type; and every /products/<speciality>/ page is a category page listing product-line headings as text (e.g. /products/urology/: Monopolar Resectoscopes, Bipolar Resectoscopes, Cystoscopy Instruments) with no individual product URLs beneath them. The 12 nav-label rows held under the range key 'Gemini Surgical UK' were therefore removed from supplier-products.json, supplier-product-detail.json and the differentiator category map on 28/09/2026: since 'Gemini Surgical UK' became an alias of Healthcare 25 Ltd (18/09/2026, ^o535) that key matched a live index record, so the failed capture was no longer safely held. The 12 labels are preserved in this refusal. Re-crawl only if the site gains product-level pages.",
-     "checked": "2026-09-28",
-     "bucket": "heldOnly"
     },
     {
      "supplier": "RB Medical Engineering Ltd",
@@ -7494,6 +7488,10 @@
    "coverageOfTarget": 45.5,
    "crawlWorklist": [
     {
+     "supplier": "Healthcare 25 Ltd",
+     "domain": "healthcare25.co.uk"
+    },
+    {
      "supplier": "Surgica Limited",
      "domain": null
     },
@@ -7587,13 +7585,6 @@
      "domain": "uk.erbegroup.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; no readable /sitemap.xml (HTTP Error 404: Not Found); the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue",
      "checked": "2026-12-13",
-     "bucket": "heldOnly"
-    },
-    {
-     "supplier": "Healthcare 25 Ltd",
-     "domain": "healthcare25.co.uk",
-     "reason": "the sitemap's product-path URLs are the site's clinical speciality navigation, not a product list \u2014 all 12 captured names are category headings (Personal Hygiene, Surgical Instruments, Urology, Urogynaecology, PPE, Paediatric Health, Cardiothoracic, Head & Neck Surgery, ENT, Women's Health, General Surgery, Plastic & Cosmetic Surgery) with no product beneath them in the capture, so publishing them would state 12 products where the capture read none; RE-CHECKED 28/09/2026 (^o289): there is no real product path to re-crawl against. The site's own sitemap index (Yoast) carries only post, page, events and category sitemaps; its WordPress REST API exposes no product post type; and every /products/<speciality>/ page is a category page listing product-line headings as text (e.g. /products/urology/: Monopolar Resectoscopes, Bipolar Resectoscopes, Cystoscopy Instruments) with no individual product URLs beneath them. The 12 nav-label rows held under the range key 'Gemini Surgical UK' were therefore removed from supplier-products.json, supplier-product-detail.json and the differentiator category map on 28/09/2026: since 'Gemini Surgical UK' became an alias of Healthcare 25 Ltd (18/09/2026, ^o535) that key matched a live index record, so the failed capture was no longer safely held. The 12 labels are preserved in this refusal. Re-crawl only if the site gains product-level pages.",
-     "checked": "2026-09-28",
      "bucket": "heldOnly"
     },
     {
@@ -8230,22 +8221,22 @@
     {
      "supplier": "Premium Wipes & Textiles Ltd",
      "domain": "pwt-uk.com",
-     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; gave up while reading the sitemap \u2014 the site answers too slowly to crawl inside its budget; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-28",
+     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-12-28",
      "bucket": "refused"
     },
     {
      "supplier": "Procotech Limited",
      "domain": "procotech.com",
-     "reason": "the site's WordPress API exposes no product catalogue \u2014 its only product-named post types are document libraries (jp_pay_product), which hold manuals and leaflets, not a product range; the WooCommerce Store API returned HTTP 404; gave up while reading the sitemap \u2014 the site answers too slowly to crawl inside its budget; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-28",
+     "reason": "the site's WordPress API exposes no product catalogue \u2014 its only product-named post types are document libraries (jp_pay_product), which hold manuals and leaflets, not a product range; the WooCommerce Store API returned HTTP 404; the sitemap carries 1 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-12-28",
      "bucket": "refused"
     },
     {
      "supplier": "Saraco Industries",
      "domain": "www.saraco-industries.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-28",
+     "checked": "2026-12-28",
      "bucket": "refused"
     },
     {
@@ -8258,8 +8249,8 @@
     {
      "supplier": "TerraMed Limited",
      "domain": "www.terramed.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; a Wix storefront, but its sitemap.xml lists no products sitemap",
-     "checked": "2026-09-28",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 5 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-12-28",
      "bucket": "refused"
     },
     {
@@ -12050,6 +12041,10 @@
     {
      "supplier": "Attends Ltd",
      "domain": "attends.co.uk"
+    },
+    {
+     "supplier": "Healthcare 25 Ltd",
+     "domain": "healthcare25.co.uk"
     }
    ],
    "domainsMissing": [
@@ -12090,13 +12085,6 @@
      "domain": "forma-care.co.uk",
      "reason": "neither forma-care.co.uk nor www.forma-care.co.uk answered \u2014 the domain does not resolve or serves no usable certificate",
      "checked": "2026-10-30",
-     "bucket": "heldOnly"
-    },
-    {
-     "supplier": "Healthcare 25 Ltd",
-     "domain": "healthcare25.co.uk",
-     "reason": "the sitemap's product-path URLs are the site's clinical speciality navigation, not a product list \u2014 all 12 captured names are category headings (Personal Hygiene, Surgical Instruments, Urology, Urogynaecology, PPE, Paediatric Health, Cardiothoracic, Head & Neck Surgery, ENT, Women's Health, General Surgery, Plastic & Cosmetic Surgery) with no product beneath them in the capture, so publishing them would state 12 products where the capture read none; RE-CHECKED 28/09/2026 (^o289): there is no real product path to re-crawl against. The site's own sitemap index (Yoast) carries only post, page, events and category sitemaps; its WordPress REST API exposes no product post type; and every /products/<speciality>/ page is a category page listing product-line headings as text (e.g. /products/urology/: Monopolar Resectoscopes, Bipolar Resectoscopes, Cystoscopy Instruments) with no individual product URLs beneath them. The 12 nav-label rows held under the range key 'Gemini Surgical UK' were therefore removed from supplier-products.json, supplier-product-detail.json and the differentiator category map on 28/09/2026: since 'Gemini Surgical UK' became an alias of Healthcare 25 Ltd (18/09/2026, ^o535) that key matched a live index record, so the failed capture was no longer safely held. The 12 labels are preserved in this refusal. Re-crawl only if the site gains product-level pages.",
-     "checked": "2026-09-28",
      "bucket": "heldOnly"
     },
     {
@@ -13826,8 +13814,8 @@
     {
      "supplier": "TerraMed Limited",
      "domain": "www.terramed.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; a Wix storefront, but its sitemap.xml lists no products sitemap",
-     "checked": "2026-09-28",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 5 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-12-28",
      "bucket": "refused"
     },
     {
@@ -16850,7 +16838,7 @@
      "supplier": "Saraco Industries",
      "domain": "www.saraco-industries.com",
      "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-28",
+     "checked": "2026-12-28",
      "bucket": "refused"
     },
     {
@@ -18013,8 +18001,8 @@
     {
      "supplier": "TerraMed Limited",
      "domain": "www.terramed.co.uk",
-     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; a Wix storefront, but its sitemap.xml lists no products sitemap",
-     "checked": "2026-09-28",
+     "reason": "the site's WordPress API returned HTTP 404; the WooCommerce Store API returned HTTP 404; the sitemap carries 5 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-12-28",
      "bucket": "refused"
     },
     {
@@ -19383,8 +19371,8 @@
     {
      "supplier": "Premium Wipes & Textiles Ltd",
      "domain": "pwt-uk.com",
-     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; gave up while reading the sitemap \u2014 the site answers too slowly to crawl inside its budget; not a Wix storefront (sitemap.xml carries no Wix marker)",
-     "checked": "2026-09-28",
+     "reason": "the site's WordPress API exposes no product post type; the WooCommerce Store API returned HTTP 404; the sitemap carries 0 URLs under /product/, /products/, /our-products/, /range/, /ranges/, too few to call a catalogue; not a Wix storefront (sitemap.xml carries no Wix marker)",
+     "checked": "2026-12-28",
      "bucket": "refused"
     },
     {
