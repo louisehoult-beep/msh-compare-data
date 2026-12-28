@@ -7572,6 +7572,30 @@ def check_gates_watch(doc):
                  % p.get("id"))
 
 
+def check_planned_awards(registry, fa, medical, digital, lane):
+    """A UK5 transparency notice is a planned direct award, never an award."""
+    ids = set((registry or {}).get("notices") or [])
+    if not ids:
+        FAIL("planned-awards", "state/planned-direct-awards.json is missing or empty.")
+        return
+    for r in (fa or {}).get("awards") or []:
+        if (r.get("noticeType") == "UK5") != (r.get("notice_id") in ids):
+            FAIL("planned-awards", "framework-awards.json %s: noticeType %r disagrees with "
+                                   "planned-direct-awards.json." % (r.get("notice_id"), r.get("noticeType")))
+    for name, doc in (("company-awards.json", medical), ("company-digital-awards.json", digital)):
+        rows = [r for v in ((doc or {}).get("companies") or {}).values() for r in v]
+        for k in ("unmatched", "ambiguous", "_rows"):
+            rows += (doc or {}).get(k) or []
+        for r in rows:
+            url = r.get("url") or ""
+            if "find-tender" in url and url.rsplit("/", 1)[-1] in ids:
+                FAIL("planned-awards", "%s counts UK5 notice %s as an award." % (name, url))
+    for r in (lane or {}).get("awards") or []:
+        url = r.get("url") or ""
+        if url.rsplit("/", 1)[-1] in ids and r.get("stage") != "planned direct award":
+            FAIL("planned-awards", "digital-lane.json shows UK5 notice %s as %r." % (url, r.get("stage")))
+
+
 def main():
     offline = "--offline" in sys.argv
     as_json = "--json" in sys.argv
@@ -7716,6 +7740,9 @@ def main():
     check_awareness(load("awareness-days.json"))
     check_digital_lane(load("digital-lane.json"), load("company-awards.json"),
                        load("open-tenders.json"))
+    check_planned_awards(load(os.path.join("..", "state", "planned-direct-awards.json")), load("framework-awards.json"),
+                         load("company-awards.json"), load("company-digital-awards.json"),
+                         load("digital-lane.json"))
     check_company_digital_awards(load("company-digital-awards.json"), load("supplier-seed.json"),
                                  load("digital-lane.json"), load("company-awards.json"), report_js)
     check_trust_digital_profile(load("trust-digital-profile.json"), load("trust-map.json"))

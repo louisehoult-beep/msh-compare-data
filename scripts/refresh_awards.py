@@ -91,6 +91,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import company_match
+import notice_type as NT
 import seed_format
 import stamp_notice
 
@@ -261,6 +262,7 @@ def rows_from_release(rel, source, section, only_award=None):
     if not relevant(tender, title, awards):
         return []
     cpv = headline_cpv(tender, awards)
+    ntype = NT.notice_type(rel)
     buyer = ((rel.get("buyer") or {}).get("name") or "").strip()
     out = []
     for award in (awards if only_award is None else [only_award]):
@@ -301,6 +303,7 @@ def rows_from_release(rel, source, section, only_award=None):
                 "periodStart": period.get("startDate"),
                 "periodEnd": period.get("endDate"),
                 "ocid": rel.get("ocid", ""),
+                **({"noticeType": ntype} if ntype else {}),
             })
     return out
 
@@ -329,6 +332,8 @@ def fts_award_rows(releases):
     rows, seen = [], set()
     for rel in sorted(releases, key=lambda r: r.get("date") or "", reverse=True):
         if not is_award_release(rel):
+            continue
+        if NT.notice_type(rel) == NT.PLANNED:
             continue
         ocid = rel.get("ocid") or rel.get("id") or ""
         for award in rel.get("awards") or []:
@@ -383,7 +388,9 @@ def fetch_fts(days, max_pages=150):
             time.sleep(PAGE_SLEEP)
     if url and pages >= max_pages:
         complete = False
-    award_releases = sum(1 for r in releases if is_award_release(r))
+    NT.register(r["id"] for r in releases if NT.notice_type(r) == NT.PLANNED)
+    award_releases = sum(1 for r in releases if is_award_release(r)
+                         and NT.notice_type(r) != NT.PLANNED)
     rows = fts_award_rows(releases)
     note = ("Find a Tender: %d supplier row(s) from %d award release(s) among %d "
             "release(s) of all notice types over %d page(s)"
@@ -638,8 +645,13 @@ def assemble(rows, seed, existing, window, notes, complete, history=None):
     index = company_match.build_index(seed)
     today = dt.date.today()
 
+    planned = NT.planned_ids()
+    rows = [r for r in rows if not NT.is_planned(r.get("url"), planned)]
+
     kept = {}
     for row in (existing or {}).get("_rows", []):
+        if NT.is_planned(row.get("url"), planned):
+            continue
         kept[dedup_key(row)] = row
     for row in rows:
         kept[dedup_key(row)] = row
@@ -652,6 +664,8 @@ def assemble(rows, seed, existing, window, notes, complete, history=None):
     to_resolve = list(kept.values())
     h_dupes = 0
     for row in h_rows:
+        if NT.is_planned(row.get("url"), planned):
+            continue
         if dedup_key(row) in seen_url or award_key(row) in seen_award:
             h_dupes += 1
             continue

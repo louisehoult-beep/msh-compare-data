@@ -708,6 +708,9 @@
         h += '<tr><td style="white-space:nowrap;">' + esc(a.date || '') + '</td>';
         h += '<td>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.title) + '</a>' : esc(a.title));
         /* A planning or tender notice is a buyer's intention, not an award (01/10/2026). */
+        if (a.stage === 'planned direct award') {
+          h += ' <span class="sp-chip" style="font-weight:600;">Planned direct award, not yet awarded</span>';
+        }
         if (a.stage === 'planning' || a.stage === 'tender') {
           h += ' <span class="sp-chip" style="font-weight:600;">' + (a.stage === 'planning' ? 'Planning notice, not yet awarded' : 'Tender notice, not yet awarded') + '</span>';
         }

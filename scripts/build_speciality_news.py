@@ -122,6 +122,8 @@ from redact_personal import redact_text  # public repo: an email stays only attr
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT_DIR = os.path.join(ROOT, "data", "speciality-news")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import notice_type as NT  # noqa: E402
 
 MAX_AGE_DAYS = 31
 # A safety ceiling, not a display count: the speciality pages render six
@@ -1544,7 +1546,12 @@ def build(only_id=None, dry_run=False, pause=0.6):
         # STABLE sort putting anything flagged as a sales opportunity on top
         # (Lou, 16/09/2026) before the cap, so an opportunity can never be cut.
         primary = carry_forward(fresh, read_previous(slug), cutoff, check=link_gone)
-        items = polish(combine(primary, by_keyword.get(slug, [])))
+        # A UK5 notice is a planned direct award. News written about one says
+        # "award", so it is left out altogether.
+        planned = NT.planned_ids()
+        primary = [i for i in primary if not NT.is_planned(i.get("link"), planned)]
+        keyword = [i for i in by_keyword.get(slug, []) if not NT.is_planned(i.get("link"), planned)]
+        items = polish(combine(primary, keyword))
         doc = {
             "speciality": slug,
             "generatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),

@@ -74,6 +74,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import company_match  # noqa: E402
+import notice_type as NT  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -177,7 +178,8 @@ def fetch_release(ocid):
     data = get("%s/%s" % (FTS_API, ocid))
     releases = data.get("releases", []) or []
     award_rels = [r for r in releases
-                 if "award" in (r.get("tag") or []) and r.get("awards")]
+                 if "award" in (r.get("tag") or []) and r.get("awards")
+                 and NT.notice_type(r) != NT.PLANNED]
     if not award_rels:
         return None
     # Latest by date if more than one award-stage release exists.

@@ -52,6 +52,10 @@ MAX_COMP_FACTS = 3
 MIN_COMP_SHARE = 1.0    # a competitor brand must hold at least this % of the market
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import notice_type as NT  # noqa: E402
+
+
 def load(p):
     with open(os.path.join(ROOT, p), encoding='utf-8') as f:
         return json.load(f)
@@ -245,7 +249,8 @@ def build():
             for li in panel.get('localIntel') or []:
                 if li.get('group') == 'formulary' and mentions(li.get('fact', ''), s['terms']) and str(li.get('url', '')).startswith('http'):
                     facts.append(fact('formulary', li['org'] + ': ' + li['title'], li['fact'], li['url'], li['org'], li.get('verifiedOn')))
-        return facts
+        planned = NT.planned_ids()
+        return [f for f in facts if not NT.is_planned(f.get('u'), planned)]
 
     def rank(f):
         order = {'news': 0, 'tariff': 1, 'discontinued': 2, 'award': 3, 'share': 4, 'framework': 5, 'formulary': 6}

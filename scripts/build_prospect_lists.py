@@ -146,6 +146,8 @@ def build(asof, days, out):
         pub = parse_date(a.get("published"))
         if not pub or pub < window:
             continue
+        if a.get("noticeType") == "UK5":  # planned direct award, not an award
+            continue
         for sup in a.get("suppliers") or []:
             canon = alias.get(norm(sup.get("name")))
             if canon:

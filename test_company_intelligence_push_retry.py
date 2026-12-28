@@ -64,7 +64,7 @@ REPO = os.path.dirname(os.path.abspath(__file__))
 WORKFLOW = os.path.join(REPO, ".github", "workflows", "company-intelligence.yml")
 STEP_NAME = "Commit updates"
 
-# The seven files the step's `git add` names (data/framework-lots.json added
+# The files the step's `git add` names (data/framework-lots.json added
 # 30/09/2026 with the framework-lots step). They all have to exist in the
 # synthetic repo or the step dies on the add for the wrong reason.
 UNLISTED = "data/hub-calendar.json"
@@ -75,6 +75,7 @@ TRACKED = [
     "data/company-financials.json",
     "data/company-awards.json",
     "data/pending-awards.json",
+    "state/planned-direct-awards.json",
     "data/supplier-index.json",
     "data/supplier-seed.json",
 ]
@@ -199,6 +200,7 @@ def build_race(root, script, dirty_extra=False):
     run(["git", "config", "user.name", "t"], cwd=seed)
     os.makedirs(os.path.join(seed, "data"))
     os.makedirs(os.path.join(seed, "scripts"))
+    os.makedirs(os.path.join(seed, "state"))
     # A data file the job rewrites but does NOT git-add (stamp_notice.py,
     # prune_calendar.py and backfill_product_categories.py all do this on the
     # real runner). Tracked, so a change to it is an UNSTAGED change.

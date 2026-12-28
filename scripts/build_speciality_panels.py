@@ -49,6 +49,8 @@ OUT = os.path.join(DATA, "speciality-panels")
 # inflated by 15. Every name goes through the registry before it reaches a member.
 sys.path.insert(0, os.path.join(ROOT, "company-aliases"))
 import company_alias  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import notice_type as NT  # noqa: E402
 
 # How many rows of each rolling feed a panel carries. The page shows the most recent
 # and links out for the rest; an unbounded list would put a 2021 award at the top of
@@ -8298,7 +8300,7 @@ def successor_award(f, fa_doc):
             continue
         if (a.get("title") or "").strip().lower() != name:
             continue
-        if notice_stage(a.get("tag")) != "award" or not a.get("suppliers"):
+        if notice_stage(a.get("tag"), a.get("noticeType")) != "award" or not a.get("suppliers"):
             continue
         starts = [_iso(c.get("start")) for c in (a.get("contracts") or [])]
         starts = [s for s in starts if s]
@@ -8550,7 +8552,9 @@ PLANNING_TAGS = {"planning", "planningUpdate"}
 TENDER_TAGS = {"tender", "tenderUpdate"}
 
 
-def notice_stage(tags):
+def notice_stage(tags, ntype=None):
+    if ntype == NT.PLANNED:
+        return NT.PLANNED_STAGE
     t = set(tags or [])
     if not t:
         return None
@@ -8586,6 +8590,7 @@ def matched_awards(rx, rule, th_doc, fa_doc):
     rows = []
     schema = th_doc["schema"]
     ix = {k: i for i, k in enumerate(schema)}
+    planned = NT.planned_ids()
     for r in th_doc["rows"]:
         title = r[ix["t"]]
         if not match_title(rx, title):
@@ -8599,6 +8604,7 @@ def matched_awards(rx, rule, th_doc, fa_doc):
             "value": r[ix["v"]],
             "periodEnd": r[ix["pe"]],
             "source": "tender-history",
+            **({"stage": NT.PLANNED_STAGE} if NT.is_planned(r[ix["u"]], planned) else {}),
         })
     # CPV CORROBORATES, IT NEVER ADMITS. A CPV code on a notice carrying a basket of
     # them says what family the buyer filed it under, not what is being bought:
@@ -8633,7 +8639,7 @@ def matched_awards(rx, rule, th_doc, fa_doc):
             "periodEnd": None,
             "cpv": cpvs,
             "isFramework": a.get("is_framework"),
-            "stage": notice_stage(a.get("tag")),
+            "stage": notice_stage(a.get("tag"), a.get("noticeType")),
             "source": "framework-awards",
             "cpvCorroborates": by_cpv,
         })
@@ -8729,7 +8735,7 @@ def build_open_tenders(rx, slug, ot_doc, fa_doc=None, today=None):
             })
     seen = {o.get("url") for o in out}
     for a in (fa_doc or {}).get("awards") or []:
-        if notice_stage(a.get("tag")) != "tender" or a.get("url") in seen:
+        if notice_stage(a.get("tag"), a.get("noticeType")) != "tender" or a.get("url") in seen:
             continue
         closing = a.get("tenderClosing")
         if not closing or str(closing)[:10] < today:
@@ -10412,7 +10418,7 @@ def build(slug, sources):
             "awardsShown": len(awards),
             "awardsMatched": award_total,
             "awardsWithheldByBuyerCap": awards_withheld,
-            "awardsShownNotYetAwarded": sum(1 for a in awards if a.get("stage") in ("planning", "tender")),
+            "awardsShownNotYetAwarded": sum(1 for a in awards if a.get("stage") in ("planning", "tender", NT.PLANNED_STAGE)),
             "openTenders": len(open_tenders),
             "localIntel": len(local_intel),
             "suppliersFrameworkNamedAlsoTagged": sum(1 for s in suppliers if s.get("directoryTagged")),

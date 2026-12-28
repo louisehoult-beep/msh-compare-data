@@ -41,6 +41,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import digital_lane_rules as R  # noqa: E402
+import notice_type as NT  # noqa: E402
 
 OUT_PATH = "data/digital-lane.json"
 FA_PATH = "data/framework-awards.json"
@@ -92,7 +93,8 @@ def award_rows(fa_doc):
         if not R.in_lane(buyer, cpvs):
             continue
         tags = set(a.get("tag") or [])
-        stage = ("award" if tags & AWARD_TAGS else
+        stage = (NT.PLANNED_STAGE if a.get("noticeType") == NT.PLANNED else
+                 "award" if tags & AWARD_TAGS else
                  "tender" if tags & {"tender", "tenderUpdate"} else
                  "planning" if tags & {"planning", "planningUpdate"} else "other")
         values = [c.get("value") for c in a.get("contracts") or [] if c.get("value") is not None]
@@ -100,6 +102,7 @@ def award_rows(fa_doc):
             "lane": "digital",
             "clinical": R.clinical(a.get("title")),
             "stage": stage,
+            "noticeType": a.get("noticeType"),
             "title": a.get("title"),
             "buyer": buyer,
             "published": a.get("published"),

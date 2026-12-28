@@ -46,7 +46,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import company_match  # noqa: E402
+import company_match
+import notice_type as NT  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 SEED = os.path.join(ROOT, "data", "supplier-seed.json")
@@ -194,7 +195,10 @@ def build(seed, lane, medical, previous, frameworks=None):
     prev = previous or {}
     carried = [r for rows in (prev.get("companies") or {}).values() for r in rows or []]
     carried += list(prev.get("unmatched") or []) + list(prev.get("ambiguous") or [])
+    planned = NT.planned_ids()
     for r in rows_from_lane(lane) + carried:
+        if NT.is_planned(r.get("url"), planned):
+            continue
         k = row_key(r)
         if k in seen:
             continue

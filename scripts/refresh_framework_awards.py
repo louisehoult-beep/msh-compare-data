@@ -60,6 +60,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from redact_personal import redact_text  # noqa: E402
+import notice_type as NT  # noqa: E402
 
 API = "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages"
 
@@ -208,6 +209,7 @@ def extract(release: dict, cpvs: list[str], reason: str) -> dict:
         "ocid": release.get("ocid"),
         "notice_id": release.get("id"),
         "tag": release.get("tag"),
+        "noticeType": NT.notice_type(release),
         "published": iso_date(release.get("date")),
         "title": tender.get("title"),
         "buyer": org_ids(buyer),
@@ -273,6 +275,7 @@ def main() -> int:
 
     scanned = 0
     kept: dict[str, dict] = {}
+    planned: set[str] = set()
     pages = 0
 
     while url and pages < MAX_PAGES:
@@ -294,6 +297,13 @@ def main() -> int:
             if not rec["ocid"]:
                 continue
             prev = kept.get(rec["ocid"])
+            if rec["noticeType"] == NT.PLANNED:
+                planned.add(rec["notice_id"])
+                # a planned direct award never replaces a later, real notice
+                if prev is not None and prev["noticeType"] != NT.PLANNED:
+                    continue
+            elif prev is not None and prev["noticeType"] == NT.PLANNED:
+                prev = None
             # keep the richest version of a repeated OCID
             if prev is None or (rec["supplier_count"] > prev["supplier_count"]) \
                     or (len(rec["contracts"]) > len(prev["contracts"])):
@@ -330,7 +340,10 @@ def main() -> int:
         if ocid not in store:
             store[ocid] = rec
             added += 1
-        elif rec["supplier_count"] >= store[ocid].get("supplier_count", 0):
+        elif rec["noticeType"] == NT.PLANNED and store[ocid].get("noticeType") != NT.PLANNED:
+            continue
+        elif (rec["supplier_count"] >= store[ocid].get("supplier_count", 0)
+              or store[ocid].get("noticeType") == NT.PLANNED):
             store[ocid] = rec
             updated += 1
 
@@ -387,6 +400,8 @@ def main() -> int:
         },
         "awards": awards,
     }
+
+    NT.register(planned)
 
     with open(OUT, "w") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
