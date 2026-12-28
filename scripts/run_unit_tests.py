@@ -223,6 +223,7 @@ RUN = [
     "test_awards_history.py",
     "test_awards_notice.py",            # 17/11/2026, refresh_awards.write() keeps the _notice block
     "test_award_keywords.py",
+    "test_notice_type.py",
     "test_supplier_index_awards.py",
     "test_supplier_index_framework_dedupe.py",
     "test_tariff_bnf_filter.py",
