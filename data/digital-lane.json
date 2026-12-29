@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "28/12/2026",
- "generated": "2026-12-28",
+ "dataAsOf": "29/12/2026",
+ "generated": "2026-12-29",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -21,20 +21,88 @@
  "untouched": "data/company-awards.json and data/open-tenders.json keep their CPV 33 medical rule. Nothing in this file is written to them.",
  "coverage": {
   "complete": true,
-  "window": null,
+  "window": {
+   "from": "2026-12-21",
+   "to": "2026-12-29",
+   "days": 8,
+   "run": "2026-12-29"
+  },
   "notes": [
-   "--offline: no notice feed fetched this run; open notices carried from the previous run."
+   "Find a Tender (tender stage): 3 digital lane notice(s) from 1903 release(s) over 20 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-21",
+   "Find a Tender (planning stage): 2 digital lane notice(s) from 1903 release(s) over 20 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-21"
   ]
  },
  "counts": {
-  "awards": 571,
-  "awardsClinical": 72,
+  "awards": 574,
+  "awardsClinical": 74,
   "openNotices": 49,
   "openNoticesClinical": 11,
   "marketEngagement": 8,
   "marketEngagementClinical": 3
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "noticeType": "UK7",
+   "title": "Provision of Managed Security Service (MSS) SIEM & SOC",
+   "buyer": "NORFOLK AND NORWICH UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+   "published": "2026-12-29",
+   "suppliers": [
+    "SAPPHIRE TECHNOLOGIES LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": "2029-03-31",
+   "value": 853500.0,
+   "digitalCpv": [
+    "72200000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122480-2026",
+   "ocid": "ocds-h6vhtk-07da6f"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "noticeType": "UK6",
+   "title": "Robotic process automation software solution",
+   "buyer": "Manchester University NHS Foundation Trust",
+   "published": "2026-12-29",
+   "suppliers": [
+    "Automation Anywhere, Inc."
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122517-2026",
+   "ocid": "ocds-h6vhtk-07db75"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "noticeType": "UK7",
+   "title": "Virtual Ward and Proactive Care Remote Patient Monitoring Service",
+   "buyer": "Nottinghamshire Healthcare NHS Foundation Trust",
+   "published": "2026-12-29",
+   "suppliers": [
+    "Doccla UK Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-12-14",
+   "value": 99719.0,
+   "digitalCpv": [
+    "48517000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122457-2026",
+   "ocid": "ocds-h6vhtk-07db49"
+  },
   {
    "lane": "digital",
    "clinical": false,
@@ -54,6 +122,27 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/122424-2026",
    "ocid": "ocds-h6vhtk-07db38"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "noticeType": null,
+   "title": "Pathology LIMS Upgrade",
+   "buyer": "BARKING, HAVERING AND REDBRIDGE UNIVERSITY HOSPITALS NHS TRUST",
+   "published": "2026-12-28",
+   "suppliers": [
+    "Phoenix Software Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": 2280734.0,
+   "digitalCpv": [
+    "48800000",
+    "72100000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122429-2026",
+   "ocid": "ocds-h6vhtk-07db3b"
   },
   {
    "lane": "digital",
@@ -413,26 +502,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/122186-2026",
    "ocid": "ocds-h6vhtk-07da92"
-  },
-  {
-   "lane": "digital",
-   "clinical": false,
-   "stage": "award",
-   "noticeType": "UK6",
-   "title": "Managed Security Service (MSS) SIEM and SOC Service",
-   "buyer": "NORFOLK AND NORWICH UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
-   "published": "2026-12-23",
-   "suppliers": [
-    "SAPPHIRE TECHNOLOGIES LIMITED"
-   ],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "72200000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/122122-2026",
-   "ocid": "ocds-h6vhtk-07da6f"
   },
   {
    "lane": "digital",
@@ -12693,12 +12762,6 @@
  ],
  "windows": [
   {
-   "from": "2026-10-17",
-   "to": "2026-10-25",
-   "days": 8,
-   "run": "2026-10-25"
-  },
-  {
    "from": "2026-10-18",
    "to": "2026-10-26",
    "days": 8,
@@ -13051,6 +13114,12 @@
    "to": "2026-12-28",
    "days": 8,
    "run": "2026-12-28"
+  },
+  {
+   "from": "2026-12-21",
+   "to": "2026-12-29",
+   "days": 8,
+   "run": "2026-12-29"
   }
  ]
 }
