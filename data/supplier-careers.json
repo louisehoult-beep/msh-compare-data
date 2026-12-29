@@ -10,7 +10,7 @@
   "ref": "ETH-D503B3895",
   "contact": "contact@elevateandthrive.uk"
  },
- "generatedOn": "2026-12-22",
+ "generatedOn": "2026-12-29",
  "firstRun": false,
  "rule": "A careers page URL is recorded on the company's own link or a conventional path answering from its own domain. A role COUNT is recorded only where each role was read as a discrete record — an applicant tracking system's public API, or schema.org JobPosting structured data. Layouts are never pattern-counted. Everything else is refused, with the reason kept.",
  "scope": "UK ROLES ONLY. Where the source can filter by its own country facet, ukRoleCount is the company's own UK total and ukCountFrom says 'source'. Otherwise the whole board is read and UK roles are picked out from the locations the company published; roles it published with NO location are EXCLUDED and counted in rolesUnplaceable, because folding them in either direction would invent a number. totalRolesAllLocations, where present, is the source's own worldwide figure — context, never the headline.",
@@ -18,15 +18,15 @@
  "ukRule": "uk is true only where the company's own published location names a UK nation, city or region; false where it names somewhere else; null where no location was published. rolesWithoutLocation gives the denominator a UK count must be read against.",
  "sharedRoleRule": "Each role URL is attributed once. Where several supplier records share one careers site (e.g. four Abbott entities on one Abbott board), the role is held by one record chosen deterministically — the record whose own domain is the careers site's domain; otherwise the group's parent record; otherwise the lowest record by name — and the others do not repeat it. Identity policy shared-careers-site-role-attribution (Lou, 28/09/2026).",
  "counts": {
-  "checked": 521,
+  "checked": 514,
   "withCareersPage": 460,
-  "withRoleCount": 23,
-  "refused": 497,
-  "ukRoles": 106,
-  "distinctRoleUrls": 106,
+  "withRoleCount": 22,
+  "refused": 491,
+  "ukRoles": 107,
+  "distinctRoleUrls": 107,
   "attributedToAnotherRecord": 1,
-  "completeBreakdowns": 23,
-  "rolesUnplaceable": 336
+  "completeBreakdowns": 22,
+  "rolesUnplaceable": 334
  },
  "suppliers": [
   {
@@ -72,14 +72,14 @@
   {
    "name": "AOTI",
    "domain": "aotinc.net",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://aotinc.net/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "greenhouse",
    "atsAccount": "aoti",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 4,
+   "rolesUnplaceable": 5,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -605,7 +605,7 @@
   {
    "name": "Accora",
    "domain": "accora.care",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://accora.care/careers",
    "careersUrlFoundBy": "nav",
    "ats": "workable",
@@ -916,7 +916,7 @@
   {
    "name": "B.N.O.S Meditech Ltd",
    "domain": "www.meditech.uk.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.meditech.uk.com/about-us/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1146,7 +1146,7 @@
   {
    "name": "Brainomix",
    "domain": "www.brainomix.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://apply.workable.com/brainomix-2/",
    "careersUrlFoundBy": "nav",
    "ats": "workable",
@@ -1239,14 +1239,14 @@
   {
    "name": "CardioScan Ltd",
    "domain": "www.cardioscan.co",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.cardioscan.co/careers",
    "careersUrlFoundBy": "nav",
    "ats": "bamboohr",
    "atsAccount": "cardioscan",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 8,
+   "rolesUnplaceable": 9,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -1331,14 +1331,14 @@
   {
    "name": "Civica",
    "domain": "www.civica.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.civica.com/en-us/about-us/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "workable",
    "atsAccount": "civica-uk-ltd-1",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 52,
+   "rolesUnplaceable": 50,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -1545,14 +1545,14 @@
   {
    "name": "Daniels Health (Sharpsmart)",
    "domain": "www.sharpsmart.co.uk",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.sharpsmart.co.uk/careers",
    "careersUrlFoundBy": "nav",
    "ats": "greenhouse",
    "atsAccount": "sharpsmart",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 6,
+   "rolesUnplaceable": 8,
    "ukRoleCount": 3,
    "rolesRetrieved": 3,
    "complete": true,
@@ -1691,7 +1691,7 @@
   {
    "name": "EOS Imaging",
    "domain": "www.eos-imaging.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://apply.workable.com/eos-imaging/",
    "careersUrlFoundBy": "nav",
    "ats": "workable",
@@ -1710,8 +1710,8 @@
   {
    "name": "EUROIMMUN UK",
    "domain": "www.euroimmun.co.uk",
-   "checkedOn": "2026-10-06",
-   "careersUrl": "https://www.euroimmun.co.uk/career/",
+   "checkedOn": "2026-12-29",
+   "careersUrl": "https://jobs.revvity.com/en/EuroimmunInternational",
    "careersUrlFoundBy": "nav",
    "ats": "successfactors",
    "refused": "the careers page hands off to a successfactors site named “revvity”, which does not carry this company's own identity — a parent or group careers site. Its roles are not this company's, so no count is stated. The page is linked."
@@ -1727,8 +1727,8 @@
   {
    "name": "Edwards Lifesciences",
    "domain": "www.edwards.com",
-   "checkedOn": "2026-10-06",
-   "careersUrl": "https://www.edwards.com/careers",
+   "checkedOn": "2026-12-29",
+   "careersUrl": "https://www.edwards.com/careers/university-recruiting/cardiovascular-innovation-fellowship",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
@@ -1744,7 +1744,7 @@
   {
    "name": "Endosoft Limited",
    "domain": "www.endosoft.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.endosoft.com/careers/",
    "careersUrlFoundBy": "nav",
    "countMethod": "jsonld",
@@ -1762,7 +1762,7 @@
   {
    "name": "Ennogen Healthcare",
    "domain": "ennogen.com",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://ennogen.com/careers",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1770,7 +1770,7 @@
   {
    "name": "Epredia",
    "domain": "www.epredia.com",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.epredia.com/about/careers",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
@@ -1779,7 +1779,7 @@
   {
    "name": "Erbe Medical UK Ltd",
    "domain": "uk.erbegroup.com",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://uk.erbegroup.com/uk-en/career/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1787,7 +1787,7 @@
   {
    "name": "Ergea UK and Ireland Limited (Althea UK and Ireland Limited)",
    "domain": "ergeagroup.com",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://ergeagroup.com/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1795,7 +1795,7 @@
   {
    "name": "Esaote",
    "domain": "www.esaote.com",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.esaote.com/esaote-group/people/worklife-at-esaote/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1811,7 +1811,7 @@
   {
    "name": "Etac Ltd",
    "domain": "www.etac.com",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.etac.com/about-us/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1819,7 +1819,7 @@
   {
    "name": "Eureka Physiocare Ltd",
    "domain": "www.eurekaphysiocare.co.uk",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.eurekaphysiocare.co.uk/careers",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1827,7 +1827,7 @@
   {
    "name": "Fairmont Medical Products Limited",
    "domain": "www.fairmontmedical.com",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.fairmontmedical.com.au/careers",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1835,7 +1835,7 @@
   {
    "name": "Feedback Medical Limited",
    "domain": "feedbackmedical.com",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://feedbackmedical.com/about-us/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1843,7 +1843,7 @@
   {
    "name": "Felgains",
    "domain": "felgains.com",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.felgains.com/about-us/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1851,29 +1851,21 @@
   {
    "name": "Ferno (UK) Limited",
    "domain": "ferno.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://ferno.com/old/careers?hl=en-us",
-   "careersUrlFoundBy": "nav",
-   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
-  },
-  {
-   "name": "Fisher & Paykel Healthcare",
-   "domain": "www.fphcare.com",
-   "checkedOn": "2026-10-13",
-   "careersUrl": "https://careers.fphcare.com/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
    "name": "Flen Health UK Ltd",
    "domain": "flenhealth.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.flenhealth.com/careers",
    "careersUrlFoundBy": "nav",
    "countMethod": "jsonld",
-   "totalRolesAllLocations": 3,
+   "totalRolesAllLocations": 5,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 0,
+   "rolesUnplaceable": 2,
    "ukRoleCount": 1,
    "rolesRetrieved": 1,
    "complete": true,
@@ -1904,7 +1896,7 @@
   {
    "name": "Freedom Neuro BV",
    "domain": "curonix.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://curonix.com/about/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1912,7 +1904,7 @@
   {
    "name": "Fresenius Kabi Ltd",
    "domain": "www.fresenius-kabi.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.fresenius-kabi.com/work-with-us",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1920,20 +1912,16 @@
   {
    "name": "Fresenius Medical Care UK",
    "domain": "freseniusmedicalcare.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://jobs.freseniusmedicalcare.com/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
-   "atsAccount": "freseniusmedicalcare",
-   "countMethod": "ats",
-   "totalRolesAllLocations": 1994,
-   "rolesExcludedBlank": 6,
-   "refused": "the source publishes no country filter, and only 514 of its 1994 roles were retrieved before the fetch cap. UK roles picked out of a partial board would be a floor, not a count, so none is stated. The page is linked."
+   "refused": "workday detected (account https://freseniusmedicalcare.wd3.myworkdayjobs.com/fme) but its public API did not answer (HTTPError)"
   },
   {
    "name": "Frontier Therapeutics",
    "domain": "frontier-group.co.uk",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.frontier-group.co.uk/join-our-team",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1941,7 +1929,7 @@
   {
    "name": "Fukuda Denshi UK Ltd",
    "domain": "www.fukuda.co.uk",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.fukuda.co.uk/careers",
    "careersUrlFoundBy": "path",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1949,7 +1937,7 @@
   {
    "name": "Future Health Works Ltd. (t/a myrecovery & msk.ai)",
    "domain": "www.myrecovery.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.myrecovery.com/careers",
    "careersUrlFoundBy": "nav",
    "refused": "careers page returned HTTP 404"
@@ -1957,7 +1945,7 @@
   {
    "name": "GAMA Healthcare",
    "domain": "gamahealthcare.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://gamahealthcare.com/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1965,7 +1953,7 @@
   {
    "name": "GN ReSound UK",
    "domain": "www.resound.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.resound.com/en-us/why-resound/careers",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
@@ -1982,7 +1970,7 @@
   {
    "name": "GV Health",
    "domain": "www.gvhealth.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://gvhealth.com/careers",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -1990,7 +1978,7 @@
   {
    "name": "Gailarde Ltd",
    "domain": "gailarde.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://gailarde.com/pages/careers-at-gailarde",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2006,7 +1994,7 @@
   {
    "name": "Genmed Enterprises Ltd",
    "domain": "genmedltd.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://genmedltd.com/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2014,7 +2002,7 @@
   {
    "name": "Getinge",
    "domain": "www.getinge.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.getinge.com/us/company/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2031,7 +2019,7 @@
   {
    "name": "Global Health and Safety Ltd",
    "domain": "globalhealth.co.uk",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://globalhealth.co.uk/why-work-with-us/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2048,9 +2036,17 @@
   {
    "name": "Glooko Ltd",
    "domain": "glooko.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://glooko.com/careers/",
    "careersUrlFoundBy": "nav",
+   "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
+  },
+  {
+   "name": "Grafton Optical Company Limited",
+   "domain": "www.graftonoptical.com",
+   "checkedOn": "2026-12-29",
+   "careersUrl": "https://www.graftonoptical.com/about/careers",
+   "careersUrlFoundBy": "path",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
   },
   {
@@ -2072,7 +2068,7 @@
   {
    "name": "Guerbet Laboratories Limited",
    "domain": "www.guerbet.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.guerbet.com/careers-0",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2080,7 +2076,7 @@
   {
    "name": "H & R Healthcare Ltd",
    "domain": "mediq.co.uk",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://careersatmediq.com/?utm_source=mediq.co.uk&utm_medium=website&utm_campaign=mediq-uk&utm_id=Mediq",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2088,7 +2084,7 @@
   {
    "name": "HC21 (UK) Ltd",
    "domain": "healthcare21.eu",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://healthcare21.eu/ireland-careers/",
    "careersUrlFoundBy": "path",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2096,7 +2092,7 @@
   {
    "name": "HD Clinical Ltd",
    "domain": "www.nexus-hdc.com",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.nexus-hdc.com/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2121,7 +2117,7 @@
   {
    "name": "Harvest Healthcare",
    "domain": "harvesthealthcare.co.uk",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://harvesthealthcare.co.uk/vacancies/",
    "careersUrlFoundBy": "path",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2138,7 +2134,7 @@
   {
    "name": "Healthy.io",
    "domain": "healthy.io",
-   "checkedOn": "2026-10-13",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://healthy.io/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
@@ -2146,14 +2142,14 @@
   {
    "name": "Heartflow UK Ltd",
    "domain": "www.heartflow.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.heartflow.com/about/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "greenhouse",
    "atsAccount": "heartflowinc",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 36,
+   "rolesUnplaceable": 33,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -2370,7 +2366,7 @@
   {
    "name": "Inari Medical",
    "domain": "inarimedical.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.inarimedical.com/our-careers",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
@@ -2384,6 +2380,7 @@
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 0,
+   "newRoles": 0,
    "roles": []
   },
   {
@@ -2486,33 +2483,14 @@
   {
    "name": "Jazz Pharmaceuticals",
    "domain": "jazzpharma.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://careers.jazzpharma.com/",
    "careersUrlFoundBy": "nav",
    "ats": "successfactors",
    "atsAccount": "jazzpharma",
    "countMethod": "jsonld",
    "totalRolesAllLocations": 4,
-   "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 3,
-   "ukRoleCount": 1,
-   "rolesRetrieved": 1,
-   "complete": true,
-   "commercialRoles": 0,
-   "clinicalRoles": 0,
-   "newRoles": 1,
-   "roles": [
-    {
-     "title": "Manager, Packaging Technology - MS&T (Remote / Home Based)",
-     "location": "London, City of",
-     "uk": true,
-     "url": "https://careers.jazzpharma.com/job/london/manager-packaging-technology-ms-and-t-remote-home-based/50396/104770038640",
-     "posted": "2026-12-18",
-     "commercial": false,
-     "clinical": false,
-     "new": true
-    }
-   ]
+   "refused": "the source publishes no country filter, and only 3 of its 4 roles were retrieved before the fetch cap. UK roles picked out of a partial board would be a floor, not a count, so none is stated. The page is linked."
   },
   {
    "name": "Johnson & Johnson Surgical Vision",
@@ -2914,7 +2892,7 @@
   {
    "name": "Merit Medical",
    "domain": "merit.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.merit.com/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
@@ -2922,20 +2900,31 @@
    "countMethod": "ats",
    "totalRolesAllLocations": 89,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 21,
-   "ukRoleCount": 2,
-   "rolesRetrieved": 2,
+   "rolesUnplaceable": 18,
+   "ukRoleCount": 3,
+   "rolesRetrieved": 3,
    "complete": true,
-   "commercialRoles": 2,
+   "commercialRoles": 3,
    "clinicalRoles": 0,
+   "newRoles": 1,
    "roles": [
+    {
+     "title": "Territory Manager- UK North East, UK East & London",
+     "location": "United Kingdom, Virtual",
+     "uk": true,
+     "url": "https://merit.wd503.myworkdayjobs.com/Merit/job/United-Kingdom-Virtual/Territory-Manager--UK-North-East--UK-East---London_JR118360",
+     "commercial": true,
+     "clinical": false,
+     "new": true
+    },
     {
      "title": "Territory Manager- UK East London",
      "location": "United Kingdom, Virtual",
      "uk": true,
      "url": "https://merit.wd503.myworkdayjobs.com/Merit/job/United-Kingdom-Virtual/Territory-Manager--UK-East-London_JR117619",
      "commercial": true,
-     "clinical": false
+     "clinical": false,
+     "new": false
     },
     {
      "title": "Territory Manager- UK North Yorkshire & North East",
@@ -2943,7 +2932,8 @@
      "uk": true,
      "url": "https://merit.wd503.myworkdayjobs.com/Merit/job/United-Kingdom-Virtual/Territory-Manager--UK-North-Yorkshire---North-East_JR117617",
      "commercial": true,
-     "clinical": false
+     "clinical": false,
+     "new": false
     }
    ]
   },
@@ -3214,13 +3204,13 @@
   {
    "name": "Orthofix Limited",
    "domain": "orthofix.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://orthofix.com/about/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "orthofix",
    "countMethod": "ats",
-   "totalRolesAllLocations": 23,
+   "totalRolesAllLocations": 20,
    "ukCountFrom": "source",
    "rolesUnplaceable": 0,
    "ukRoleCount": 0,
@@ -3228,6 +3218,7 @@
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 0,
+   "newRoles": 0,
    "roles": []
   },
   {
@@ -3402,14 +3393,14 @@
   {
    "name": "Penumbra",
    "domain": "penumbrainc.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.penumbrainc.com/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "lever",
    "atsAccount": "penumbrainc",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 25,
+   "rolesUnplaceable": 27,
    "ukRoleCount": 1,
    "rolesRetrieved": 1,
    "complete": true,
@@ -3553,20 +3544,21 @@
   {
    "name": "QuidelOrtho (Ortho Clinical Diagnostics UK)",
    "domain": "www.quidelortho.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.quidelortho.com/global/en/careers/careers-home",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "orthoclinical",
    "countMethod": "ats",
-   "totalRolesAllLocations": 16,
+   "totalRolesAllLocations": 14,
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 16,
+   "rolesUnplaceable": 14,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 0,
+   "newRoles": 0,
    "roles": []
   },
   {
@@ -3763,14 +3755,14 @@
   {
    "name": "Saluda Medical",
    "domain": "www.saludamedical.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.saludamedical.com/about-saluda/careers/",
    "careersUrlFoundBy": "nav",
    "ats": "bamboohr",
    "atsAccount": "saludamedical",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 18,
+   "rolesUnplaceable": 19,
    "ukRoleCount": 0,
    "rolesRetrieved": 0,
    "complete": true,
@@ -3915,14 +3907,14 @@
   {
    "name": "Sirtex Medical",
    "domain": "www.sirtex.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.sirtex.com/us/about-sirtex/careers/explore-global-career-opportunities/",
    "careersUrlFoundBy": "nav",
    "ats": "smartrecruiters",
    "atsAccount": "Sirtex",
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
-   "rolesUnplaceable": 17,
+   "rolesUnplaceable": 19,
    "ukRoleCount": 1,
    "rolesRetrieved": 1,
    "complete": true,
@@ -4570,13 +4562,13 @@
   {
    "name": "Tandem Diabetes Care",
    "domain": "tandemdiabetes.com",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://www.tandemdiabetes.com/about-us/careers",
    "careersUrlFoundBy": "nav",
    "ats": "workday",
    "atsAccount": "tandemdiabetes",
    "countMethod": "ats",
-   "totalRolesAllLocations": 37,
+   "totalRolesAllLocations": 35,
    "ukCountFrom": "location strings published by the company",
    "rolesUnplaceable": 29,
    "ukRoleCount": 1,
@@ -4584,7 +4576,7 @@
    "complete": true,
    "commercialRoles": 1,
    "clinicalRoles": 0,
-   "newRoles": 1,
+   "newRoles": 0,
    "roles": [
     {
      "title": "HCP Marketing Manager, International",
@@ -4593,7 +4585,7 @@
      "url": "https://tandemdiabetes.wd12.myworkdayjobs.com/tandemdiabetes/job/United-Kingdom-Remote/HCP-Marketing-Manager--International_JR101731",
      "commercial": true,
      "clinical": false,
-     "new": true
+     "new": false
     }
    ]
   },
@@ -4681,7 +4673,7 @@
   {
    "name": "Topcon GB Medical",
    "domain": "topconhealthcare.eu",
-   "checkedOn": "2026-12-22",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://topconhealthcare.eu/en_EU/careers",
    "careersUrlFoundBy": "nav",
    "ats": "smartrecruiters",
@@ -4689,13 +4681,24 @@
    "countMethod": "ats",
    "ukCountFrom": "location strings published by the company",
    "rolesUnplaceable": 1,
-   "ukRoleCount": 0,
-   "rolesRetrieved": 0,
+   "ukRoleCount": 1,
+   "rolesRetrieved": 1,
    "complete": true,
    "commercialRoles": 0,
    "clinicalRoles": 0,
-   "newRoles": 0,
-   "roles": []
+   "newRoles": 1,
+   "roles": [
+    {
+     "title": "Instructional Designer – Global Training (parental leave cover)",
+     "location": "UK, gb",
+     "uk": true,
+     "url": "https://jobs.smartrecruiters.com/TopconEuropeMedicalBV/744000168496230",
+     "posted": "2026-12-22",
+     "commercial": false,
+     "clinical": false,
+     "new": true
+    }
+   ]
   },
   {
    "name": "Total Mobile",
@@ -4919,7 +4922,7 @@
   {
    "name": "eKare",
    "domain": "ekare.ai",
-   "checkedOn": "2026-10-06",
+   "checkedOn": "2026-12-29",
    "careersUrl": "https://ekare.ai/careers/",
    "careersUrlFoundBy": "nav",
    "refused": "the page publishes no role records (no applicant tracking system and no JobPosting structured data), so no count is stated"
