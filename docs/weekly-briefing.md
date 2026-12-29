@@ -19,3 +19,5 @@ Aneeka Hussain's request: one Monday email telling a member what changed in THEI
 3. Members who already pressed "Tell me when it starts" have `briefing: true`; treat them as opted in only if Lou agrees.
 
 Dry run: `python3 scripts/weekly_briefing.py --today 2026-10-26 --members members.json --out out/`
+
+A contract award whose supplier field repeats the notice title word for word (four words or more) shows "Supplier not named on the notice", as a lower-case fragment does.

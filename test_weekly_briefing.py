@@ -130,6 +130,12 @@ good = wb.render_html(wb.build(M, TODAY, Fake(awards=[dict(AW, supplier="Lakesid
 check("fragment supplier not shown as a supplier", "york and scarborough" not in bad and "Supplier not named" in bad)
 check("real supplier still shown", "Supplier: Lakeside Healthcare." in good)
 
+# A supplier that is the notice title word for word is a copy, not a company (UKRI-7638, 28/12 data).
+dup = wb.render_html(wb.build(M, TODAY, Fake(awards=[dict(AW, title="UKRI-7638 MRC LMS Consumables", supplier="UKRI-7638 MRC LMS Consumables")])))
+check("title copied into supplier not shown", "Supplier: UKRI" not in dup and "Supplier not named" in dup)
+short = wb.render_html(wb.build(M, TODAY, Fake(awards=[dict(AW, title="Create Fertility", supplier="Create Fertility")])))
+check("short same-as-title supplier kept", "Supplier: Create Fertility." in short)
+
 # One purchase published as several notices reads as one tender line, with every notice still linked (14/12 data).
 TN = {"speciality": "dermatology", "title": "Virtual Ward Solution", "buyer": "A Trust", "closingDate": "2026-11-02T12:00:00Z"}
 ft = Fake(news=[NEWS_IN])

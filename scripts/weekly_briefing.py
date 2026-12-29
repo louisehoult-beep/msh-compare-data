@@ -125,12 +125,16 @@ def _norm_title(t):
     return re.sub(r"[^a-z0-9]+", " ", str(t).lower()).strip()
 
 
-def _supplier(s):
+def _supplier(s, title=""):
     """The supplier as the notice names it, or the not-named line. A multi-word name in all lower case is a
     fragment lifted from the notice text (the 16/11 sample showed 'york and scarborough' as a supplier), not a
     registered name, so it is never shown as one."""
     s = str(s or "").strip()
     if not s or (" " in s and s == s.lower()):
+        return "Supplier not named on the notice"
+    # A supplier that repeats the notice title word for word (four words or more) is the title copied into the
+    # field (UKRI-7638, 28/12 data), not a company. Short matches such as "Create Fertility" are real names.
+    if title and len(s.split()) >= 4 and _norm_title(s) == _norm_title(title):
         return "Supplier not named on the notice"
     return s
 
@@ -191,7 +195,7 @@ def speciality_section(data, slug, today):
         if not a.get("isFramework") and _in_window(a.get("date"), today) and _safe_url(a.get("url")):
             sec["awards"].append({
                 "title": a.get("title", ""), "url": a["url"], "date": a["date"],
-                "buyer": a.get("buyer") or "", "supplier": _supplier(a.get("supplier")),
+                "buyer": a.get("buyer") or "", "supplier": _supplier(a.get("supplier"), a.get("title")),
             })
     for u in (panel.get("mhraDsu") or {}).get("updates", []) or []:
         if _in_window(u.get("published"), today) and _safe_url(u.get("url")):
