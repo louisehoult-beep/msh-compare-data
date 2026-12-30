@@ -12,16 +12,16 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-29T07:41:39+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-29 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-30T07:18:21+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-30 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
   "open_opportunities": 188,
-  "held_in_full_archive": 5692,
+  "held_in_full_archive": 5693,
   "pre_market_engagement": 21,
   "framework_further_competition": 19,
-  "distinct_authorities": 90
+  "distinct_authorities": 89
  },
  "opportunities": [
   {
@@ -60,6 +60,18 @@
    "first_seen": "2026-11-06"
   },
   {
+   "ref": "C500737",
+   "name": "CE ICB - Patient Choice Accreditation Process",
+   "authority": "NHS Central East Integrated Care Board",
+   "description": "This Accreditation Process will be carried out in accordance with the requirements of The Health Care Services (Provider Selection Regime) Regulations 2023 (the Regulations\") and the requirements relating to patient choice.\"",
+   "category": "Health services",
+   "procurement_route": "PSR Direct Award - Process B",
+   "opens": "2026-12-29",
+   "deadline": "2027-01-28",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500737",
+   "first_seen": "2026-12-30"
+  },
+  {
    "ref": "C377175",
    "name": "Decontamination and Sterilisation of NHSBT Instruments and Equipment",
    "authority": "NHS Blood and Transplant",
@@ -96,6 +108,17 @@
    "opens": "2026-12-23",
    "deadline": "2027-01-18",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500427",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "ref": "C500422",
+   "name": "Birmingham & Solihull & Black Country Steps to Safety Service",
+   "authority": "NHS Birmingham and Solihull Integrated Care Board",
+   "description": "Provision of Steps to Safety service for Black Country ICB",
+   "category": "Health services",
+   "opens": "2026-12-23",
+   "deadline": "2027-01-06",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500422",
    "first_seen": "2026-12-24"
   },
   {
@@ -461,7 +484,7 @@
    "description": "HSDU generator",
    "procurement_route": "PA23 Framework - Further Competition",
    "opens": "2026-12-17",
-   "deadline": "2027-01-19",
+   "deadline": "2027-01-26",
    "labels": [
     "framework_further_competition"
    ],
@@ -971,17 +994,6 @@
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495532",
    "first_seen": "2026-12-09"
-  },
-  {
-   "ref": "C495007",
-   "name": "PRJ4042 - Project Smith - Lambeth",
-   "authority": "NHS South East London Integrated Care Board",
-   "description": "Project Smith supports community development for empowerment of local residents, leading to improved health and wellbeing. It recognises that the community and people are assets and have connections that can improve health and well-being at local level.",
-   "category": "Healthcare",
-   "opens": "2026-12-08",
-   "deadline": "2026-12-29",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495007",
-   "first_seen": "2026-12-01"
   },
   {
    "ref": "C493697",
@@ -1941,7 +1953,7 @@
    "description": "Cancer Information System",
    "category": "Computer Software Licences",
    "opens": "2025-12-17",
-   "deadline": "2027-01-18",
+   "deadline": "2027-01-25",
    "labels": [
     "digital"
    ],
@@ -2371,16 +2383,6 @@
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C25811",
    "first_seen": "2026-08-28"
-  },
-  {
-   "ref": "C500422",
-   "name": "Birmingham & Solihull & Black Country Steps to Safety Service",
-   "authority": "NHS Birmingham and Solihull Integrated Care Board",
-   "description": "Provision of Steps to Safety service for Black Country ICB",
-   "category": "Health services",
-   "deadline": "2027-01-06",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500422",
-   "first_seen": "2026-12-24"
   },
   {
    "ref": "C498027",
