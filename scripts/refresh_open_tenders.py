@@ -225,6 +225,53 @@ def relevant(tender, title):
     return bool(STRONG_KW.search(title))
 
 
+# ---------------------------------------------------------------- textiles lane
+# Added 31/12/2026. Linen, laundry, uniform and patient-wear notices carry CPVs in
+# 18, 19, 395 and 983, so the medical rule above dropped every one of them. This lane
+# admits them for HEALTH buyers only: the same words under a police force or a council
+# are not an NHS signal. It is the one place a buyer name is read.
+TEXTILES_SLUG = "workwear-and-hospital-textiles"
+TEXTILE_CPV = ("3951", "3952", "3956", "181", "1833", "192", "9831")
+TEXTILE_KW = re.compile(
+    r"\b(linens?|laundry|laundering|launderable|textiles?|uniforms?|workwear|scrubs|"
+    r"bedding|patient (?:wear|gowns?)|reusable gowns?)\b", re.I)
+# Machines and their upkeep, not textiles or a linen service.
+TEXTILE_EXCLUDE = re.compile(
+    r"\b(repairs?|maintenance|machines?|washing machines?|dryers?|parts|cleanroom)\b", re.I)
+HEALTH_BUYER = re.compile(
+    r"\b(nhs|integrated care|health board|health and social care|"
+    r"supply chain coordination|hospitals?)\b", re.I)
+
+
+def relevant_textiles(tender, title, buyer):
+    if not HEALTH_BUYER.search(buyer or ""):
+        return False
+    if EXCLUDE.search(title) or TEXTILE_EXCLUDE.search(title):
+        return False
+    return (headline_cpv(tender).startswith(TEXTILE_CPV)
+            or bool(TEXTILE_KW.search(title)))
+
+
+def planned_dates(tender):
+    """(expected tender notice date, earliest contract start), as the notice states
+    them, or None. Never estimated."""
+    expected = ((tender.get("communication") or {}).get("futureNoticeDate") or "")[:10]
+    starts = [((lot or {}).get("contractPeriod") or {}).get("startDate") or ""
+              for lot in tender.get("lots") or []]
+    starts.append((tender.get("contractPeriod") or {}).get("startDate") or "")
+    starts = sorted(x[:10] for x in starts if x)
+    return expected or None, (starts[0] if starts else None)
+
+
+def lapsed_plan(row, today_iso):
+    """A textiles plan whose stated dates have all passed, or that states none. Buyers
+    rarely withdraw these, so the feed alone would show a 2025 plan as upcoming."""
+    if row.get("speciality") != TEXTILES_SLUG or row.get("status") != "planning":
+        return False
+    dates = [d for d in (row.get("expectedNoticeDate"), row.get("contractStart")) if d]
+    return not dates or max(dates) < today_iso
+
+
 def cf_guid(release_id):
     return re.sub(r"-\d+$", "", release_id or "")
 
@@ -264,9 +311,13 @@ def row_from_release(rel, source, today_iso, keep=None):
     output always uses relevant() unchanged."""
     tender = rel.get("tender") or {}
     title = (tender.get("title") or "").strip()
+    textiles = False
     if keep is None:
         if not relevant(tender, title):
-            return None
+            textiles = relevant_textiles(
+                tender, title, ((rel.get("buyer") or {}).get("name") or "").strip())
+            if not textiles:
+                return None
     elif not keep(tender, title, ((rel.get("buyer") or {}).get("name") or "").strip()):
         return None
     status = (tender.get("status") or "").strip().lower()
@@ -309,6 +360,11 @@ def row_from_release(rel, source, today_iso, keep=None):
         "speciality": tag_speciality(title, buyer),
         "ocid": rel.get("ocid", ""),
     }
+    if textiles:
+        row["speciality"] = TEXTILES_SLUG
+        row["expectedNoticeDate"], row["contractStart"] = planned_dates(tender)
+        if lapsed_plan(row, today_iso):
+            return None
     if keep is not None:
         # The digital lane admits on ANY CPV on the notice (headline, additional,
         # items), so the row must carry them all or the gate re-tests only the
@@ -495,6 +551,30 @@ def backfill_values(existing):
     return filled
 
 
+def backfill_textiles(today_iso, path="data/pipeline-notices.json"):
+    """One-off: read the CURRENT record of every textiles plan already held in
+    pipeline-notices.json, which reaches further back than the fetch window. A plan
+    that has since gone to tender or been awarded is judged on its latest release."""
+    rows = []
+    # 109800-2026 (NHS SBS, Linen and Laundry Services 2) is an early-engagement
+    # notice, so pipeline-notices.json does not hold it.
+    extra = [{"ocid": "ocds-h6vhtk-07bfa4", "title": "Linen and Laundry Services 2",
+              "buyer": "NHS Shared Business Services Limited"}]
+    for held in ((load(path) or {}).get("fts") or []) + extra:
+        probe = {"classification": {"scheme": "CPV", "id": (held.get("cpv") or [""])[0]}}
+        if not relevant_textiles(probe, held.get("title") or "", held.get("buyer")):
+            continue
+        pkg = get(FTS_API.replace("ocdsReleasePackages", "ocdsRecordPackages")
+                  + "/" + held["ocid"])
+        rels = [r for rec in pkg.get("records") or [] for r in rec.get("releases") or []]
+        for rel in latest_per_ocid(rels):
+            row = row_from_release(rel, "Find a Tender", today_iso)
+            if row:
+                rows.append(row)
+        time.sleep(PAGE_SLEEP)
+    return rows
+
+
 def assemble(rows, existing, window, notes, complete, today):
     kept = {}
     for row in (existing or {}).get("_rows", []):
@@ -502,6 +582,8 @@ def assemble(rows, existing, window, notes, complete, today):
         # a live "open now" list, not a history.
         cd = row.get("closingDate")
         if cd and cd[:10] < today.isoformat():
+            continue
+        if lapsed_plan(row, today.isoformat()):
             continue
         kept[dedup_key(row)] = row
     for row in rows:
@@ -535,13 +617,14 @@ def assemble(rows, existing, window, notes, complete, today):
         "filterRule": (
             "A notice is in scope when the buyer's HEADLINE CPV classification is in "
             "division 33 (medical equipment, pharmaceuticals and personal care "
-            "products), or its TITLE carries a high-confidence device term. Buyer "
-            "names are never matched on. Services, estates, IT, transport and "
+            "products), or its TITLE carries a high-confidence device term. Linen, "
+            "laundry, uniform and patient-wear notices are also in scope when the "
+            "buyer is a health body; no other rule reads the buyer's name. Other services, estates, IT, transport and "
             "consumer notices are excluded even under a medical buyer."
         ),
         "specialityRule": (
             "Best-effort keyword match on the notice title against the Hub's own "
-            "43-slug speciality taxonomy. 'unclassified' means the title alone "
+            "speciality taxonomy. 'unclassified' means the title alone "
             "did not carry a recognised term — the notice is still shown, just "
             "unfiltered by speciality."
         ),
@@ -587,6 +670,9 @@ def main(argv=None):
     ap.add_argument("--days", type=int, default=DEFAULT_DAYS)
     ap.add_argument("--dry-run", action="store_true",
                     help="fetch and report, write nothing")
+    ap.add_argument("--backfill-textiles", action="store_true",
+                    help="one-off: add the textiles plans already held in "
+                         "pipeline-notices.json; reads no other notices")
     args = ap.parse_args(argv)
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -597,6 +683,19 @@ def main(argv=None):
     today_iso = today.isoformat()
     window = {"from": (today - dt.timedelta(days=args.days)).isoformat(),
               "to": today_iso, "days": args.days, "run": today_iso}
+
+    if args.backfill_textiles:
+        rows = backfill_textiles(today_iso)
+        cov = (existing or {}).get("coverage") or {}
+        doc = assemble(rows, existing, None, (cov.get("notes") or []) + [
+            "Textiles backfill: %d planned notice(s) read from their current record."
+            % len(rows)], cov.get("complete", False), today)
+        doc["coverage"]["window"] = cov.get("window")
+        for r in rows:
+            print("  %s | %s | %s" % (r["url"][-11:], r["buyer"], r["title"]))
+        if not args.dry_run:
+            write(doc)
+        return 0
 
     # BOTH stages, one pass each, per feed. "tender" = open for bids now;
     # "planning" = Procurement Act pipeline / PIN / preliminary market engagement,

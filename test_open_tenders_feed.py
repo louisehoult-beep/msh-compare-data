@@ -166,5 +166,39 @@ class BackfillStoredValue(unittest.TestCase):
         self.assertIsNone(row["valueAmount"])
 
 
+class TextilesLane(unittest.TestCase):
+
+    @staticmethod
+    def rel(title, cpv, buyer, status="planning", lots=None):
+        return {"id": "000001-2026", "ocid": "ocds-x", "date": "2026-11-01T00:00:00Z",
+                "buyer": {"name": buyer},
+                "tender": {"title": title, "status": status, "lots": lots or [],
+                           "classification": {"scheme": "CPV", "id": cpv}}}
+
+    def row(self, *a, **k):
+        return OT.row_from_release(self.rel(*a, **k), "Find a Tender", TODAY)
+
+    LOTS = [{"contractPeriod": {"startDate": "2027-10-01T00:00:00Z"}}]
+
+    def test_health_buyer_linen_plan_is_admitted(self):
+        r = self.row("Linen Laundering Service", "98310000", "Some NHS Trust",
+                     lots=self.LOTS)
+        self.assertEqual(r["speciality"], OT.TEXTILES_SLUG)
+        self.assertEqual(r["contractStart"], "2027-10-01")
+
+    def test_non_health_buyer_is_not(self):
+        self.assertIsNone(self.row("Uniforms", "18100000", "Some Police Force",
+                                   lots=self.LOTS))
+
+    def test_machine_repairs_are_not(self):
+        self.assertIsNone(self.row("Laundry machine repairs", "50000000",
+                                   "Some NHS Trust", lots=self.LOTS))
+
+    def test_lapsed_plan_is_dropped(self):
+        self.assertIsNone(self.row(
+            "Linen", "39518000", "Some NHS Trust",
+            lots=[{"contractPeriod": {"startDate": "2025-01-01"}}]))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
