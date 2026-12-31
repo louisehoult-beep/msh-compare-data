@@ -12,14 +12,14 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-30T07:18:21+00:00",
- "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-30 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
+ "generated": "2026-12-31T07:22:58+00:00",
+ "subset_rule": "Still listed on the Atamis search AND response deadline on or after 2026-12-31 (the day this ran). Derived from data/atamis-opportunities.json, which stays the full archive. `time_remaining` is not carried: it goes stale, so compute it from `deadline` at render time.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
-  "open_opportunities": 188,
-  "held_in_full_archive": 5693,
-  "pre_market_engagement": 21,
+  "open_opportunities": 186,
+  "held_in_full_archive": 5695,
+  "pre_market_engagement": 20,
   "framework_further_competition": 19,
   "distinct_authorities": 89
  },
@@ -60,16 +60,27 @@
    "first_seen": "2026-11-06"
   },
   {
-   "ref": "C500737",
-   "name": "CE ICB - Patient Choice Accreditation Process",
-   "authority": "NHS Central East Integrated Care Board",
-   "description": "This Accreditation Process will be carried out in accordance with the requirements of The Health Care Services (Provider Selection Regime) Regulations 2023 (the Regulations\") and the requirements relating to patient choice.\"",
-   "category": "Health services",
-   "procurement_route": "PSR Direct Award - Process B",
-   "opens": "2026-12-29",
-   "deadline": "2027-01-28",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500737",
-   "first_seen": "2026-12-30"
+   "ref": "C500623",
+   "name": "PRJ 4049 Stroke Recovery & Communication Support Services",
+   "authority": "NHS North East London Integrated Care Board",
+   "description": "TBC",
+   "category": "NHS Healthcare Services - Mental Health",
+   "opens": "2026-12-30",
+   "deadline": "2027-01-18",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500623",
+   "first_seen": "2026-12-31"
+  },
+  {
+   "ref": "C461067",
+   "name": "Supply of Good Manufacturing Practice Grade Media for Production (CBC)",
+   "authority": "NHS Blood and Transplant",
+   "description": "Supply of GMP Grade Media for CBC Production",
+   "category": "Reagents and contrast media",
+   "procurement_route": "PA23 Below Threshold - open competition",
+   "opens": "2026-12-30",
+   "deadline": "2027-01-29",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C461067",
+   "first_seen": "2026-12-31"
   },
   {
    "ref": "C377175",
@@ -492,17 +503,6 @@
    "first_seen": "2026-12-18"
   },
   {
-   "ref": "C499226",
-   "name": "STG- Trumpf Medical equipment",
-   "authority": "St George's University Hospitals NHS Foundation Trust",
-   "description": "Provision of a five-year specialist service and maintenance contract for the existing Trumpf Medical equipment installed in Theatre 5 and 6 at St. George's Hospital, including TruPort pendants, hose replacement (due in 2030), iLED7 operating lights with monitors and battery backup, cameras and receivers, as per quote Q-692.",
-   "procurement_route": "PA23 Below threshold - award under framework - award without competition",
-   "opens": "2026-12-17",
-   "deadline": "2026-12-30",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C499226",
-   "first_seen": "2026-12-18"
-  },
-  {
    "ref": "C499221",
    "name": "HFT Trust HQ Fit out",
    "authority": "Humber Teaching NHS Foundation Trust",
@@ -604,6 +604,18 @@
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497512",
    "first_seen": "2026-12-17"
+  },
+  {
+   "ref": "C497499",
+   "name": "DGFT - Women's Integrated Neighborhood Service",
+   "authority": "The Dudley Group NHS Foundation Trust",
+   "description": "Commission a neighborhood-based women’s health service that safely substitutes appropriate existing hospital gynaecology activity with coordinated care closer to home. The service will improve access and experience, reduce unnecessary outpatient attendance and follow-up, support health equity and release specialist capacity for complex and urgent care. This is a phased pathway transformation, not an unfunded expansion of activity.",
+   "category": "Health services",
+   "procurement_route": "PSR Most Suitable Provider",
+   "opens": "2026-12-16",
+   "deadline": "2027-01-11",
+   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497499",
+   "first_seen": "2026-12-22"
   },
   {
    "ref": "C496934",
@@ -747,20 +759,6 @@
    "first_seen": "2026-12-16"
   },
   {
-   "ref": "C498159",
-   "name": "SWL Debt Collection Services",
-   "authority": "St George's University Hospitals NHS Foundation Trust",
-   "description": "Further market engagement, to inform the commercial model, data sets and contract implementation process.",
-   "category": "Debt Collection Services",
-   "opens": "2026-12-14",
-   "deadline": "2026-12-30",
-   "labels": [
-    "pre_market_engagement"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498159",
-   "first_seen": "2026-12-15"
-  },
-  {
    "ref": "C497772",
    "name": "Witley House Landscape Improvement Works",
    "authority": "South London and Maudsley NHS Trust",
@@ -768,7 +766,7 @@
    "category": "Agricultural and Landscape Services",
    "procurement_route": "PA23 Below Threshold - open competition",
    "opens": "2026-12-14",
-   "deadline": "2027-01-11",
+   "deadline": "2027-01-29",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C497772",
    "first_seen": "2026-12-14"
   },
@@ -964,23 +962,9 @@
    "category": "Minor Works",
    "procurement_route": "PA23 Below Threshold - open competition",
    "opens": "2026-12-08",
-   "deadline": "2027-01-08",
+   "deadline": "2027-01-15",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496185",
    "first_seen": "2026-12-09"
-  },
-  {
-   "ref": "C496170",
-   "name": "Electronic-Pre-Operative assessment",
-   "authority": "Portsmouth Hospitals University National Health Service Trust",
-   "description": "Electronic Pre-Operative assessment solution",
-   "category": "IT software package",
-   "opens": "2026-12-08",
-   "deadline": "2026-12-30",
-   "labels": [
-    "digital"
-   ],
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496170",
-   "first_seen": "2026-12-08"
   },
   {
    "ref": "C495532",
@@ -1338,7 +1322,7 @@
    "category": "Orthopaedic prostheses",
    "procurement_route": "PA23 Framework - Further Competition",
    "opens": "2026-12-02",
-   "deadline": "2027-01-11",
+   "deadline": "2027-01-18",
    "labels": [
     "framework_further_competition"
    ],
@@ -1532,18 +1516,6 @@
    "opens": "2026-11-27",
    "deadline": "2027-01-12",
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494796",
-   "first_seen": "2026-11-28"
-  },
-  {
-   "ref": "C494332",
-   "name": "Debt Recovery Services - SWL",
-   "authority": "St George's University Hospitals NHS Foundation Trust",
-   "description": "On behalf of South West London NHS Trusts, the South West London Procurement Partnership (SWLPP) is seeking to appoint a suitably experienced supplier to provide debt recovery services. The appointed supplier will support the Trust in recovering outstanding debts owed to the organisation, providing an effective, efficient and professional debt recovery service.\r\n\r\nThe proposed contract will have an initial term of 36 months, with the option to extend for a further 24 months (two optional 12-month extensions), subject to the Trust’s requirements and satisfactory supplier performance.",
-   "category": "Debt Collection Services",
-   "procurement_route": "PA23 Competitive Flexible Procedure",
-   "opens": "2026-11-27",
-   "deadline": "2026-12-30",
-   "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C494332",
    "first_seen": "2026-11-28"
   },
   {
