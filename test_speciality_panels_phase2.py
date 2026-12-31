@@ -297,13 +297,16 @@ class OrthopaedicsLotsAndStages(unittest.TestCase):
 
     def test_a_planning_notice_is_labelled_not_presented_as_an_award(self):
         p = panel("orthopaedics-and-trauma")
-        tos4 = [a for a in p["awards"] if a["title"] == "Total Orthopaedic Solutions 4"]
-        self.assertEqual(len(tos4), 1)
-        # Planning on 01/10/2026; Find a Tender moved it to the tender stage by
-        # 20/10/2026. Either way it is not yet an award, which is the claim tested.
-        self.assertIn(tos4[0]["stage"], ("planning", "tender"))
-        self.assertIsNone(tos4[0]["supplier"])
+        # The panel shows only the newest awards, so one named notice (TOS4) can
+        # age out of the window without anything being wrong (red 31/12/2026).
+        # The claim tested is that every notice not yet awarded is labelled as
+        # such and names no supplier; check all of them, and that some exist.
+        pending = [a for a in p["awards"] if a.get("stage") in ("planning", "tender")]
+        self.assertGreaterEqual(len(pending), 1)
+        for a in pending:
+            self.assertIsNone(a["supplier"], a["title"])
         self.assertGreaterEqual(p["counts"]["awardsShownNotYetAwarded"], 1)
+        self.assertEqual(p["counts"]["awardsShownNotYetAwarded"], len(pending))
 
     def test_notice_stage_from_tags(self):
         self.assertEqual(B.notice_stage(["award", "contract"]), "award")
