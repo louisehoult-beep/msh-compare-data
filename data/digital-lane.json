@@ -12,8 +12,8 @@
  },
  "lane": "digital",
  "panel": "digital-and-medical-it",
- "dataAsOf": "30/12/2026",
- "generated": "2026-12-30",
+ "dataAsOf": "31/12/2026",
+ "generated": "2026-12-31",
  "source": "Find a Tender and Contracts Finder OCDS notices (Open Government Licence v3), via data/framework-awards.json and a live tender/planning pass; Atamis Health Family public opportunity search via data/atamis-opportunities-live.json.",
  "laneRule": "A Find a Tender or Contracts Finder notice is in this lane when the buyer name is an NHS body (contains \"NHS\", \"Integrated Care Board\" or \"Health Board\"; bare \"Trust\" is not a match) AND a Common Procurement Vocabulary (CPV) code on the notice begins 48 (software package and information systems) or 72 (IT services). An Atamis opportunity carries no CPV code, so its own Category text stands in: a software, information systems or IT services category, or a title naming a clinical digital system. Every Atamis authority is an NHS body by construction.",
  "clinicalRule": "CPV 48 and 72 are bought for payroll, finance, human resources and office systems as much as for clinical ones, so a lane row is not a claim of health technology. A row is flagged clinical only when its TITLE names a clinical system or a regulated digital product (electronic patient record, electronic prescribing, picture archiving and communication system (PACS), laboratory information management system (LIMS), artificial intelligence (AI), ambient voice, virtual ward, remote monitoring and the other terms in scripts/digital_lane_rules.py). Bare 'software', 'digital', 'IT' and 'licence' never flag a row. The speciality page shows clinical rows only.",
@@ -22,20 +22,20 @@
  "coverage": {
   "complete": true,
   "window": {
-   "from": "2026-12-22",
-   "to": "2026-12-30",
+   "from": "2026-12-23",
+   "to": "2026-12-31",
    "days": 8,
-   "run": "2026-12-30"
+   "run": "2026-12-31"
   },
   "notes": [
-   "Find a Tender (tender stage): 1 digital lane notice(s) from 1529 release(s) over 16 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-22",
-   "Find a Tender (planning stage): 0 digital lane notice(s) from 1529 release(s) over 16 page(s), all notice types, stage read from tender.status",
-   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-22"
+   "Find a Tender (tender stage): 1 digital lane notice(s) from 1069 release(s) over 11 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (tender stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-23",
+   "Find a Tender (planning stage): 0 digital lane notice(s) from 1069 release(s) over 11 page(s), all notice types, stage read from tender.status",
+   "Contracts Finder (planning stage): 0 digital lane notice(s) from 100 release(s) over 1 page(s), back to 2026-12-23"
   ]
  },
  "counts": {
-  "awards": 575,
+  "awards": 580,
   "awardsClinical": 74,
   "openNotices": 49,
   "openNoticesClinical": 11,
@@ -43,6 +43,146 @@
   "marketEngagementClinical": 3
  },
  "awards": [
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "noticeType": "UK6",
+   "title": "HPFT - Ambient Voice Technology (AVT)",
+   "buyer": "Hertfordshire Partnership University NHS Foundation Trust",
+   "published": "2026-12-31",
+   "suppliers": [
+    "accuRx"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72260000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122704-2026",
+   "ocid": "ocds-h6vhtk-07da27"
+  },
+  {
+   "lane": "digital",
+   "clinical": true,
+   "stage": "award",
+   "noticeType": "UK7",
+   "title": "Licence Agreement for First Databank Multilex drug database and e-prescribing decision support tool",
+   "buyer": "South Tyneside and Sunderland NHS Foundation Trust",
+   "published": "2026-12-31",
+   "suppliers": [
+    "FIRST DATABANK UK LTD"
+   ],
+   "isFramework": false,
+   "contractEnd": "2031-12-31",
+   "value": 337312,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122723-2026",
+   "ocid": "ocds-h6vhtk-07d0b2"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "noticeType": "UK7",
+   "title": "ENHT - Medicode Software License and Support",
+   "buyer": "East and North Hertfordshire Teaching NHS Trust",
+   "published": "2026-12-31",
+   "suppliers": [
+    "KCI Medical Limited"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-11-27",
+   "value": 104310.32,
+   "digitalCpv": [
+    "72212218"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122714-2026",
+   "ocid": "ocds-h6vhtk-07dbeb"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "noticeType": "UK7",
+   "title": "Provision of CONNECTPlus for Acne Digital Healthcare Services",
+   "buyer": "SOMERSET NHS FOUNDATION TRUST",
+   "published": "2026-12-30",
+   "suppliers": [
+    "HEALTH AND CARE INNOVATIONS LIMITED"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-10-31",
+   "value": 10000.0,
+   "digitalCpv": [
+    "72250000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122698-2026",
+   "ocid": "ocds-h6vhtk-07dbe5"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "noticeType": "UK7",
+   "title": "Community Pharmacy electronic prescription service",
+   "buyer": "NORTH CHESHIRE & MERSEY NHS FOUNDATION TRUST",
+   "published": "2026-12-30",
+   "suppliers": [
+    "CLEO SYSTEMS 24 LTD"
+   ],
+   "isFramework": false,
+   "contractEnd": "2029-01-03",
+   "value": 148037.84,
+   "digitalCpv": [
+    "48000000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122693-2026",
+   "ocid": "ocds-h6vhtk-07dbe0"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "noticeType": "UK6",
+   "title": "ENHT - Medical Rostering Solution",
+   "buyer": "East and North Hertfordshire Teaching NHS Trust",
+   "published": "2026-12-30",
+   "suppliers": [
+    "Rotamap Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": null,
+   "value": null,
+   "digitalCpv": [
+    "72260000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122691-2026",
+   "ocid": "ocds-h6vhtk-07dbdf"
+  },
+  {
+   "lane": "digital",
+   "clinical": false,
+   "stage": "award",
+   "noticeType": "UK7",
+   "title": "2085 - NECS Solarwinds Renewal",
+   "buyer": "NHS North East and North Cumbria Integrated Care Board",
+   "published": "2026-12-30",
+   "suppliers": [
+    "TET Ltd"
+   ],
+   "isFramework": false,
+   "contractEnd": "2027-12-31",
+   "value": 14555.24,
+   "digitalCpv": [
+    "48200000"
+   ],
+   "url": "https://www.find-tender.service.gov.uk/Notice/122669-2026",
+   "ocid": "ocds-h6vhtk-07dbd3"
+  },
   {
    "lane": "digital",
    "clinical": false,
@@ -542,26 +682,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/122065-2026",
    "ocid": "ocds-h6vhtk-07da4d"
-  },
-  {
-   "lane": "digital",
-   "clinical": true,
-   "stage": "award",
-   "noticeType": "UK6",
-   "title": "HPFT - Ambient Voice Technology (AVT)",
-   "buyer": "Hertfordshire Partnership University NHS Foundation Trust",
-   "published": "2026-12-23",
-   "suppliers": [
-    "accuRx"
-   ],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "72260000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/122003-2026",
-   "ocid": "ocds-h6vhtk-07da27"
   },
   {
    "lane": "digital",
@@ -1825,26 +1945,6 @@
    ],
    "url": "https://www.find-tender.service.gov.uk/Notice/117738-2026",
    "ocid": "ocds-h6vhtk-07d0dd"
-  },
-  {
-   "lane": "digital",
-   "clinical": true,
-   "stage": "award",
-   "noticeType": "UK6",
-   "title": "Licence Agreement for First Databank Multilex drug database and e-prescribing decision support tool",
-   "buyer": "South Tyneside and Sunderland NHS Foundation Trust",
-   "published": "2026-12-11",
-   "suppliers": [
-    "FIRST DATABANK UK LTD"
-   ],
-   "isFramework": false,
-   "contractEnd": null,
-   "value": null,
-   "digitalCpv": [
-    "48000000"
-   ],
-   "url": "https://www.find-tender.service.gov.uk/Notice/117672-2026",
-   "ocid": "ocds-h6vhtk-07d0b2"
   },
   {
    "lane": "digital",
@@ -12782,12 +12882,6 @@
  ],
  "windows": [
   {
-   "from": "2026-10-19",
-   "to": "2026-10-27",
-   "days": 8,
-   "run": "2026-10-27"
-  },
-  {
    "from": "2026-10-20",
    "to": "2026-10-28",
    "days": 8,
@@ -13140,6 +13234,12 @@
    "to": "2026-12-30",
    "days": 8,
    "run": "2026-12-30"
+  },
+  {
+   "from": "2026-12-23",
+   "to": "2026-12-31",
+   "days": 8,
+   "run": "2026-12-31"
   }
  ]
 }
