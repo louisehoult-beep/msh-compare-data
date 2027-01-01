@@ -479,6 +479,7 @@ function viewSignIn() {
         ? `<input id="email" type="email" autocomplete="email" placeholder="you@company.com">
            <input id="password" type="password" autocomplete="current-password" placeholder="Password">
            <button id="pwsignin" class="btn">Sign in</button>
+           <p class="small">Your Hub website password does not work here. Use an email code.</p>
            <button id="usecode" class="link">Sign in with an email code instead</button>`
         : `<input id="email" type="email" autocomplete="email" placeholder="you@company.com">
            <button id="send" class="btn">Send my code</button>
