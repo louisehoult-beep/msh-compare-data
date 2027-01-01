@@ -12,14 +12,14 @@
  },
  "source": "Atamis Health Family public opportunity search",
  "source_url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects",
- "generated": "2026-12-31T07:22:58+00:00",
+ "generated": "2027-01-01T07:39:30+00:00",
  "access_note": "One request per day. The endpoint returns the whole result set in a single response, so this is the least burdensome access pattern available. See the script docstring for the robots.txt / OGL position.",
  "field_caveat": "The public Atamis data carries NO supplier name, NO contract value, NO CPV code and NO contract end date. Those fields exist in Atamis but are behind supplier login. Contract end dates come from Find a Tender: see data/framework-awards.json.",
  "classification_rule": "pre_market_engagement: title or description matches market engagement, pre-engagement, expression of interest, EOI, soft market, market sounding, prior information, request for information or RFI. framework_further_competition: the title, description or Procurement Route matches further competition, mini-competition, call-off or framework mini/further. digital: the Atamis Category is a software, information systems or IT services category (the stand-in for CPV 48/72, since Atamis carries no CPV), or the title names a clinical digital system; digital_clinical: the title test alone. Both rules are in scripts/digital_lane_rules.py. PME (pre-market engagement) counts as pre_market_engagement from 20/10/2026. A record may carry several labels or none. Procurement Route is the unnamed ninth CSV column, recovered by this script.",
  "counts": {
   "total_held": 5695,
-  "live_on_last_run": 5662,
-  "new_this_run": 2,
+  "live_on_last_run": 5661,
+  "new_this_run": 0,
   "newly_delisted_this_run": 1,
   "pre_market_engagement": 934,
   "framework_further_competition": 319,
@@ -185,7 +185,8 @@
     "digital"
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C500164",
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-24",
+   "delisted_on": "2027-01-01"
   },
   {
    "ref": "C499393",
@@ -1267,7 +1268,7 @@
    "procurement_route": "",
    "opens": "2026-12-09",
    "deadline": "2026-12-31",
-   "time_remaining": "< 1 day",
+   "time_remaining": "Closed",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C487492",
    "first_seen": "2026-12-09"
@@ -1431,14 +1432,14 @@
    "procurement_route": "",
    "opens": "2026-12-08",
    "deadline": "2027-01-14",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C456775",
    "first_seen": "2026-12-09"
   },
   {
    "ref": "C496259",
-   "name": "Electronic Data Management (EDM) Solution (Pre-Market Engagement)",
+   "name": "Electronic Document Management (EDM) Solution (Pre-Market Engagement)",
    "authority": "Great Ormond Street Hospital for Children NHS Foundation Trust",
    "description": "Great Ormond Street Hospital for Children NHS Foundation Trust (GOSH) invites suppliers to provide information on enterprise electronic document management solutions suitable for NHS clinical and non-clinical use. This exercise is for market understanding and indicative pricing only; it is not a tender or commitment to procure.\r\nThis exercise will inform the Trust's future procurement and renewal strategy.",
    "category": "IT Support and Services",
@@ -1448,7 +1449,8 @@
    "time_remaining": "Closed",
    "labels": [
     "pre_market_engagement",
-    "digital"
+    "digital",
+    "digital_clinical"
    ],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C496259",
    "first_seen": "2026-12-08"
@@ -1697,7 +1699,7 @@
    "procurement_route": "",
    "opens": "2026-12-03",
    "deadline": "2027-01-07",
-   "time_remaining": "< 2 weeks",
+   "time_remaining": "< 1 week",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C495756",
    "first_seen": "2026-12-04"
@@ -2545,7 +2547,7 @@
    "procurement_route": "",
    "opens": "2026-11-23",
    "deadline": "2026-12-31",
-   "time_remaining": "< 12 hours",
+   "time_remaining": "Closed",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C471265",
    "first_seen": "2026-11-24"
@@ -2662,7 +2664,7 @@
    "procurement_route": "",
    "opens": "2026-11-18",
    "deadline": "2027-01-14",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C492584",
    "first_seen": "2026-11-19"
@@ -2676,7 +2678,7 @@
    "procurement_route": "PA23 Competitive Flexible Procedure",
    "opens": "2026-11-18",
    "deadline": "2027-01-14",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C492187",
    "first_seen": "2026-11-20"
@@ -10231,7 +10233,7 @@
    "procurement_route": "PSR Framework - Further Competition",
    "opens": "2026-08-10",
    "deadline": "2027-01-14",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [
     "framework_further_competition"
    ],
@@ -42937,7 +42939,7 @@
   },
   {
    "ref": "C357457",
-   "name": "Radiotherapy",
+   "name": "Provision of Radiotherapy Managed Service",
    "authority": "Leeds Teaching Hospitals NHS Trust",
    "description": "LTHT is considering options to work with a partner to enable the successful development and delivery of a satellite radiotherapy unit. The investment objectives are: \r\n1.\tTo create additional radiotherapy capacity for adults in the region \r\n2.\tTo address health inequalities across the catchment population\r\n3.\tTo improve local access to radiotherapy and improve uptake in certain areas.",
    "category": "Comprehensive health services",
@@ -82442,7 +82444,7 @@
    "procurement_route": "PA23 Below Threshold - open competition",
    "opens": null,
    "deadline": "2027-01-14",
-   "time_remaining": "< 1 month",
+   "time_remaining": "< 2 weeks",
    "labels": [],
    "url": "https://health-family-contract-search.secure.force.com/?searchtype=Projects&searchStr=C498027",
    "first_seen": "2026-12-15"
