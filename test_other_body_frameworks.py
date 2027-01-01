@@ -143,6 +143,14 @@ class Rows(unittest.TestCase):
                                      serve(""))["status"], "NOT_CHECKED")
 
 
+class Ended(unittest.TestCase):
+    def test_ended_row_without_dates_line_is_not_a_fault(self):
+        row = {"name": "x", "url": "https://www.sbs.nhs.uk/x", "reference": "SBS10015", "ends": "31 Dec 2026"}
+        page = lambda url: "<p>Framework Agreement Reference: SBS10015</p><p>This agreement ended.</p>"
+        self.assertEqual(c.check_row(row, page, today="2027-01-01")["status"], "ENDED")
+        self.assertEqual(c.check_row(row, page, today="2026-12-31")["status"], "UNPARSEABLE")
+
+
 class Apply(unittest.TestCase):
     def test_apply_writes_only_values_read_and_keeps_notes(self):
         doc = {"otherBodies": [

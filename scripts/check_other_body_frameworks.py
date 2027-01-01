@@ -27,6 +27,7 @@ Outcomes per row:
   GONE          the page answered 404/410
   UNPARSEABLE   the page loaded but the expected wording was not there
   UNREACHABLE   network error, timeout, or the site's own outage page
+  ENDED         past its stored end date and the page states no new dates
   NOT_CHECKED   no parser for this source, or nothing dated to compare
 
 Usage:
@@ -186,7 +187,7 @@ def compare(row, read):
     return diffs
 
 
-def check_row(row, fetcher=None):
+def check_row(row, fetcher=None, today=None):
     fetcher = fetcher or fetch
     out = {"name": row.get("name"), "url": row.get("url"), "reference": row.get("reference"),
            "status": None, "detail": "", "diffs": [], "read": None}
@@ -212,6 +213,13 @@ def check_row(row, fetcher=None):
         out.update(status="UNREACHABLE", detail=str(e))
         return out
     except ValueError as e:
+        # A framework past its stored end date often swaps its dates line for an
+        # "ended" notice (SBS10015, 01/01/2027). That is expected, not a fault.
+        # A page that still states dates is compared as usual, so an extension
+        # still shows as CHANGED.
+        if stored_date(row["ends"]) < (today or dt.date.today().isoformat()):
+            out.update(status="ENDED", detail="past its stored end date %s and the page states no new dates" % row["ends"])
+            return out
         out.update(status="UNPARSEABLE", detail=str(e))
         return out
     out["read"] = read
