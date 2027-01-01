@@ -792,6 +792,8 @@ orx = B.compile_rule(B.SPECIALITY_RULES[ORTHO])
 
 print("\nFALSE POSITIVES — every one matched a draft rule and was read and rejected")
 o_must_not_match = [
+    # Community care beds, not orthopaedics (01/01/2027).
+    "Integrated Community Care Service providing Step Down Beds to Patients with Spinal Cord Injuries",
     # A mixed pharmacy basket caught on the word musculoskeletal. Theatres and
     # Surgical excludes the same notice for the same reason.
     "NP40925 Analgesics, Anaesthetics, Musculoskeletal & Joint Disease Medicines",

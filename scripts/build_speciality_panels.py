@@ -775,7 +775,11 @@ SPECIALITY_RULES = {
             # 01/10/2026: "Laerdal Trauma Manikin (Simulator)" (Swansea Bay, 22/09/2026)
             # matched on trauma. A training manikin is clinical education equipment,
             # not an implant or a theatre consumable.
-            r"manikins?|mannequins?|simulat\w*)\b"
+            r"manikins?|mannequins?|simulat\w*|"
+            # 01/01/2027: "Integrated Community Care Service providing Step Down Beds
+            # to Patients with Spinal Cord Injuries" (Mersey and West Lancashire,
+            # 30/12/2026) matched on spinal. Community care beds, not orthopaedics.
+            r"step[- ]down beds?)\b"
         ),
         # The three CPV families the matching notices actually carry, read off them
         # rather than assumed: 331417 orthopaedic supplies (fracture devices, pins and
