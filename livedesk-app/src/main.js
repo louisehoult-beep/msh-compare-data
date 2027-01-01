@@ -333,11 +333,14 @@ async function openHub() {
   render();
 }
 
+// A member through the website: the server matched the email they signed in with.
+const webMember = () => !!(S.status && S.status.via === 'hub');
+
 function hubCard() {
-  if (!CONFIG.revenueCatKey[PLATFORM]) return '';
-  if (S.hubActive) {
+  if (!webMember() && !CONFIG.revenueCatKey[PLATFORM]) return '';
+  if (S.hubActive || webMember()) {
     return `<section class="card feature"><h2>Hub membership</h2>
-      <p>Every desk and tool on the Hub. Signed in as <b>${esc(S.user && S.user.email)}</b>, the same account on the website.</p>
+      <p>Every desk and tool on the Hub. Signed in as <b>${esc(S.user && S.user.email)}</b>${S.hubActive ? ', the same account on the website' : ''}.</p>
       <button id="openhub" class="btn">Open the Hub</button></section>`;
   }
   if (!S.hubPackages.length) return '';
@@ -467,7 +470,7 @@ function viewSignIn() {
   <main class="pad">
     ${sent ? '' : `<ul class="perks"><li>MHRA alerts, recalls and supply notices</li><li>NICE guidance, tenders and NHS policy</li><li>Alerts at 9am, 12 noon and 4pm</li></ul>`}
     <h1>${sent ? 'Enter your code' : 'Sign in'}</h1>
-    <p class="lead">${sent ? `We sent a 6-digit code to <b>${esc(S.pendingEmail)}</b>.` : 'Enter your email and we will send you a sign-in code. No password needed.'}</p>
+    <p class="lead">${sent ? `We sent a 6-digit code to <b>${esc(S.pendingEmail)}</b>.` : 'Enter your email and we will send you a sign-in code. No password needed. Already a Hub member? Use your Hub email and you are in.'}</p>
     ${sent
       ? `<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code">
          <button id="verify" class="btn">Sign in</button>
@@ -496,7 +499,7 @@ function viewAccess() {
     <h1>${relink ? 'Reconnect your Hub membership' : 'Get the Live Desk'}</h1>
     <section class="card feature">
       <h2>Hub member?</h2>
-      <p>${relink ? 'Your Hub connection needs a quick monthly check.' : 'The Live Desk app is included in Hub membership.'} Connect once and you are in.</p>
+      <p>${relink ? 'Your Hub connection needs a quick monthly check.' : 'The Live Desk app is included in Hub membership.'} Sign in with your Hub email and you are in. Different email? Connect once.</p>
       <button id="hub" class="btn">${relink ? 'Reconnect' : 'Connect my Hub membership'}</button>
     </section>
     ${CONFIG.revenueCatKey[PLATFORM] ? `<section class="card">
@@ -723,7 +726,7 @@ function viewAccount() {
       ${isGuest() ? '<p class="small">To use the Live Desk on another phone or tablet, install the app there and tap Restore purchases with the same store account. Signing in is optional.</p>' : ''}</section>
     ${st.via === 'store' ? `<button id="manage" class="btn ghost">Manage subscription</button>` : ''}
     ${hubCard()}
-    <button id="hub" class="btn ghost">${st.via === 'hub' ? 'Re-check Hub membership' : 'Connect Hub membership'}</button>
+    ${st.via === 'hub' ? '' : '<button id="hub" class="btn ghost">Connect Hub membership</button>'}
     ${CONFIG.revenueCatKey[PLATFORM] ? '<button id="restore" class="btn ghost">Restore purchases</button>' : ''}
     <p class="small"><a data-open="${CONFIG.supportUrl}">Help and contact</a> · <a data-open="${CONFIG.privacyUrl}">Privacy policy</a> · <a data-open="${CONFIG.termsUrl}">Terms</a></p>
     ${isGuest() ? '' : '<button id="signout" class="btn ghost">Sign out</button>'}
@@ -770,7 +773,7 @@ function viewHub() {
     return `<main class="pad">
       <h1>The Hub</h1>
       <p class="lead">Every Hub desk and tool, inside the app, for Hub members.</p>
-      ${S.hubActive ? '' : `<section class="card feature">
+      ${S.hubActive || webMember() ? '' : `<section class="card feature">
         <h2>Hub member?</h2>
         <p>Log in once with your Hub details. The app keeps you logged in.</p>
         <button class="btn" data-hub="login">Log in to the Hub</button>
