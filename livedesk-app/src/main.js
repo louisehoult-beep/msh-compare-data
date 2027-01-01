@@ -770,11 +770,11 @@ function viewHub() {
     return `<main class="pad">
       <h1>The Hub</h1>
       <p class="lead">Every Hub desk and tool, inside the app, for Hub members.</p>
-      <section class="card feature">
+      ${S.hubActive ? '' : `<section class="card feature">
         <h2>Hub member?</h2>
         <p>Log in once with your Hub details. The app keeps you logged in.</p>
         <button class="btn" data-hub="login">Log in to the Hub</button>
-      </section>
+      </section>`}
       ${hubCard()}
       ${S.note ? `<p class="note" role="status">${esc(S.note)}</p>` : ''}
     </main>`;
